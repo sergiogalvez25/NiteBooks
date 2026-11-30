@@ -1,0 +1,17 @@
+{
+  "name": "estudio-libros-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Estudio de Libros: monorepo (Electron app + Python backend)",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "typecheck": "npm --prefix app run typecheck",
+    "test": "node scripts/test-all.mjs",
+    "test:py": "node scripts/run-pytest.mjs",
+    "test:unit": "npm --prefix app run test:unit",
+    "test:e2e": "npm --prefix app run test:e2e",
+    "dist": "node scripts/package.mjs"
+  }
+}

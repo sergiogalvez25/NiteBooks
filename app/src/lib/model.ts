@@ -1,0 +1,344 @@
+/**
+ * Book document model (book.json). Units are typographic points (pt).
+ * Shared by the Electron main process (storage) and the renderer.
+ */
+import { KDP_TRIMS, inToPt } from './kdpSpecs'
+
+export const SCHEMA_VERSION = 1
+
+export type BookType = 'puzzles' | 'handwriting' | 'coloring'
+export type BookStatus = 'draft' | 'in_progress' | 'complete' | 'exported'
+export type PuzzleKind = 'wordsearch' | 'sudoku' | 'crossword' | 'arrowword' | 'maze' | 'kakuro' | 'differences'
+export type ContentKind = PuzzleKind | 'handwriting' | 'coloring'
+export type ExtraKind = 'title_page' | 'copyright' | 'instructions' | 'belongs_to' | 'blank' | 'coloring_back'
+export type PageKind = ContentKind | ExtraKind | 'solutions'
+export type PageRole = 'content' | 'solution' | 'extra'
+export type PageStatus = 'pending' | 'generated' | 'confirmed'
+export type ElementType = 'puzzle' | 'text' | 'image' | 'svg' | 'shape'
+export type OrderMode = 'blocks' | 'interleaved' | 'manual'
+export type SolutionsMode = 'end' | 'after_each_block' | 'none'
+export type ExtraPageOption = 'title_page' | 'copyright' | 'instructions' | 'belongs_to' | 'blank_to_even'
+
+export interface PlanItem {
+  kind: ContentKind
+  count: number
+  /** Puzzles per page (default 1). */
+  perPage: number
+}
+
+export interface Plan {
+  items: PlanItem[]
+  orderMode: OrderMode
+  solutionsMode: SolutionsMode
+  extraPages: ExtraPageOption[]
+  /** Solutions drawn per solution page. */
+  solutionsPerPage: number
+  /** Coloring books: insert a blank/soft back page after each drawing. */
+  singleSided: boolean
+  /** Pattern for coloring back pages. */
+  backStyle: 'blank' | 'soft_pattern'
+}
+
+export type FrameStyle = 'none' | 'simple' | 'double' | 'rounded' | 'decorative'
+export type PageNumberPosition = 'bottom-center' | 'bottom-outside' | 'top-outside'
+export type PageNumberStyle = 'plain' | 'dashes' | 'circle' | 'page_n'
+
+export interface BookFormat {
+  trimId: string
+  trimWidthPt: number
+  trimHeightPt: number
+  bleed: boolean
+  /** Requested margins; effective margins are never below the KDP minimums. */
+  margins: { insidePt: number; outsidePt: number; topPt: number; bottomPt: number }
+  frame: { style: FrameStyle; widthPt: number; color: string; paddingPt: number }
+  colorMode: 'bw' | 'color'
+  palette: string[]
+  fonts: { title: string; body: string }
+  pageNumbers: {
+    show: boolean
+    position: PageNumberPosition
+    style: PageNumberStyle
+    /** First physical page that shows a number. The number shown is the physical page index. */
+    startPage: number
+    hideOnExtras: boolean
+    sizePt: number
+  }
+  header: { show: boolean; showTheme: boolean; sizePt: number; align: 'center' | 'left' }
+  footer: { show: boolean; text: string; sizePt: number }
+}
+
+export interface PageElement {
+  id: string
+  type: ElementType
+  /** Position relative to the live (safe) area's top-left corner, in pt. */
+  x: number
+  y: number
+  w: number
+  h: number
+  rotation: number
+  locked: boolean
+  name?: string
+  props: Record<string, any>
+}
+
+export interface PageOverrides {
+  header?: { hidden?: boolean; text?: string; theme?: string }
+  footer?: { hidden?: boolean; text?: string }
+  pageNumber?: { hidden?: boolean }
+  frame?: { hidden?: boolean }
+}
+
+export interface SolutionRef {
+  pageId: string
+  /** Index of the puzzle inside the page (perPage > 1). */
+  item: number
+}
+
+export interface Page {
+  id: string
+  index: number
+  role: PageRole
+  status: PageStatus
+  kind: PageKind
+  /** Stable key used to keep pages when the plan changes. */
+  key: string
+  /** Puzzle number of the first puzzle on the page (per kind). */
+  number?: number
+  params: Record<string, any>
+  seed: number
+  generated: any | null
+  elements: PageElement[]
+  overrides: PageOverrides
+  /** Solution pages: which puzzles they show. */
+  solutionRefs?: SolutionRef[]
+}
+
+export interface ExportRecord {
+  id: string
+  at: string
+  target: 'kdp' | 'a4' | 'letter' | 'metadata'
+  file: string
+  pages: number
+  ok: boolean
+  warnings: string[]
+}
+
+export interface BookMetadata {
+  kdp: {
+    title: string
+    subtitle: string
+    series: string
+    volume: string
+    author: string
+    description: string
+    keywords: string[]
+    categories: string
+    language: string
+    ageRange: string
+    paperType: 'white' | 'cream'
+    inkType: 'bw' | 'color'
+    priceNotes: string
+  }
+  etsy: { title: string; tags: string[]; description: string }
+}
+
+export interface Book {
+  schemaVersion: number
+  id: string
+  type: BookType
+  status: BookStatus
+  createdAt: string
+  updatedAt: string
+  plan: Plan
+  format: BookFormat
+  pages: Page[]
+  metadata: BookMetadata
+  cover: { file: string | null; notes: string; generator: null }
+  containsAI: boolean
+  exports: ExportRecord[]
+  /** Wizard step last visited (1–6). */
+  wizardStep: number
+}
+
+/** Lightweight entry in library.json. */
+export interface LibraryEntry {
+  id: string
+  type: BookType
+  title: string
+  status: BookStatus
+  confirmed: number
+  total: number
+  createdAt: string
+  updatedAt: string
+  hasThumb: boolean
+  coverFile: string | null
+  trashedAt?: string | null
+}
+
+export const BOOK_TYPE_LABEL: Record<BookType, string> = {
+  puzzles: 'Pasatiempos',
+  handwriting: 'Caligrafía',
+  coloring: 'Colorear'
+}
+
+export const STATUS_LABEL: Record<BookStatus, string> = {
+  draft: 'Borrador',
+  in_progress: 'En curso',
+  complete: 'Completo',
+  exported: 'Exportado'
+}
+
+export const PAGE_STATUS_LABEL: Record<PageStatus, string> = {
+  pending: 'Pendiente',
+  generated: 'Generada',
+  confirmed: 'Confirmada'
+}
+
+export const EXTRA_OPTION_LABEL: Record<ExtraPageOption, string> = {
+  belongs_to: 'Este libro pertenece a…',
+  title_page: 'Portadilla',
+  copyright: 'Página de copyright',
+  instructions: 'Instrucciones',
+  blank_to_even: 'Página en blanco para cuadrar (par)'
+}
+
+export function uid(): string {
+  if (typeof globalThis.crypto?.randomUUID === 'function') return globalThis.crypto.randomUUID()
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16)
+  })
+}
+
+export function newSeed(): number {
+  return Math.floor(Math.random() * 2_000_000_000) + 1
+}
+
+export function defaultFormat(type: BookType): BookFormat {
+  const trim = KDP_TRIMS.find((t) => t.id === (type === 'puzzles' ? '8.5x11' : '8.5x11'))!
+  return {
+    trimId: trim.id,
+    trimWidthPt: inToPt(trim.widthIn),
+    trimHeightPt: inToPt(trim.heightIn),
+    bleed: false,
+    margins: { insidePt: inToPt(0.5), outsidePt: inToPt(0.5), topPt: inToPt(0.5), bottomPt: inToPt(0.5) },
+    frame: { style: 'none', widthPt: 1, color: '#000000', paddingPt: 8 },
+    colorMode: 'bw',
+    palette: ['#000000', '#555555', '#999999', '#dddddd'],
+    fonts: { title: 'fredoka', body: 'nunito' },
+    pageNumbers: { show: true, position: 'bottom-center', style: 'plain', startPage: 1, hideOnExtras: true, sizePt: 10 },
+    header: { show: type !== 'coloring', showTheme: true, sizePt: 22, align: 'center' },
+    footer: { show: false, text: '', sizePt: 9 }
+  }
+}
+
+export function defaultPlan(type: BookType): Plan {
+  const items: PlanItem[] =
+    type === 'puzzles'
+      ? [
+          { kind: 'wordsearch', count: 12, perPage: 1 },
+          { kind: 'sudoku', count: 6, perPage: 1 }
+        ]
+      : type === 'handwriting'
+        ? [{ kind: 'handwriting', count: 22, perPage: 1 }]
+        : [{ kind: 'coloring', count: 11, perPage: 1 }]
+  return {
+    items,
+    orderMode: 'blocks',
+    solutionsMode: type === 'puzzles' ? 'end' : 'none',
+    extraPages: ['title_page', 'copyright', 'blank_to_even'],
+    solutionsPerPage: 4,
+    singleSided: type === 'coloring',
+    backStyle: 'blank'
+  }
+}
+
+export function defaultMetadata(title: string): BookMetadata {
+  return {
+    kdp: {
+      title,
+      subtitle: '',
+      series: '',
+      volume: '',
+      author: '',
+      description: '',
+      keywords: ['', '', '', '', '', '', ''],
+      categories: '',
+      language: 'Español',
+      ageRange: '',
+      paperType: 'white',
+      inkType: 'bw',
+      priceNotes: ''
+    },
+    etsy: { title, tags: Array.from({ length: 13 }, () => ''), description: '' }
+  }
+}
+
+export function createBook(type: BookType, title: string, now = new Date().toISOString()): Book {
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    id: uid(),
+    type,
+    status: 'draft',
+    createdAt: now,
+    updatedAt: now,
+    plan: defaultPlan(type),
+    format: defaultFormat(type),
+    pages: [],
+    metadata: defaultMetadata(title),
+    cover: { file: null, notes: '', generator: null },
+    containsAI: false,
+    exports: [],
+    wizardStep: 1
+  }
+}
+
+export function bookTitle(b: Book): string {
+  return b.metadata?.kdp?.title?.trim() || 'Libro sin título'
+}
+
+export function toLibraryEntry(b: Book, extra: { hasThumb: boolean }): LibraryEntry {
+  const total = b.pages.length
+  return {
+    id: b.id,
+    type: b.type,
+    title: bookTitle(b),
+    status: b.status,
+    confirmed: b.pages.filter((p) => p.status === 'confirmed').length,
+    total,
+    createdAt: b.createdAt,
+    updatedAt: b.updatedAt,
+    hasThumb: extra.hasThumb,
+    coverFile: b.cover?.file ?? null
+  }
+}
+
+/** Status derived from page progress unless the book was exported/completed. */
+export function deriveStatus(b: Book): BookStatus {
+  if (b.status === 'exported' || b.status === 'complete') return b.status
+  if (b.pages.length === 0) return 'draft'
+  return b.pages.some((p) => p.status !== 'pending') ? 'in_progress' : 'draft'
+}
+
+/** Deep clone a book for duplication, with fresh ids. */
+export function duplicateBook(b: Book, now = new Date().toISOString()): Book {
+  const copy: Book = JSON.parse(JSON.stringify(b))
+  const idMap = new Map<string, string>()
+  copy.id = uid()
+  copy.createdAt = now
+  copy.updatedAt = now
+  copy.status = copy.pages.some((p) => p.status !== 'pending') ? 'in_progress' : 'draft'
+  copy.exports = []
+  copy.metadata.kdp.title = `${bookTitle(b)} (copia)`
+  for (const p of copy.pages) {
+    const nid = uid()
+    idMap.set(p.id, nid)
+    p.id = nid
+    for (const e of p.elements) e.id = uid()
+  }
+  for (const p of copy.pages) {
+    if (p.solutionRefs) p.solutionRefs = p.solutionRefs.map((r) => ({ ...r, pageId: idMap.get(r.pageId) ?? r.pageId }))
+    if (p.key.startsWith('back:')) p.key = `back:${idMap.get(p.key.slice(5)) ?? p.key.slice(5)}`
+  }
+  return copy
+}

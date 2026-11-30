@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Inter UI';
+  src: url('./assets/fonts/Inter.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 220 20% 98%;
+    --foreground: 224 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 25% 12%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 94%;
+    --secondary-foreground: 224 25% 18%;
+    --muted: 220 16% 95%;
+    --muted-foreground: 220 9% 44%;
+    --accent: 220 16% 93%;
+    --accent-foreground: 224 25% 14%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 35 92% 45%;
+    --warning-foreground: 0 0% 100%;
+    --success: 152 60% 36%;
+    --success-foreground: 0 0% 100%;
+    --border: 220 14% 89%;
+    --input: 220 14% 86%;
+    --ring: 243 75% 59%;
+    --radius: 0.7rem;
+    --sidebar: 220 22% 96%;
+    --sidebar-foreground: 224 20% 20%;
+    --puzzles: 262 72% 56%;
+    --handwriting: 173 75% 34%;
+    --coloring: 21 90% 52%;
+    --canvas-bg: 220 14% 90%;
+  }
+
+  .dark {
+    --background: 224 18% 8%;
+    --foreground: 220 15% 92%;
+    --card: 224 16% 11%;
+    --card-foreground: 220 15% 92%;
+    --popover: 224 16% 12%;
+    --popover-foreground: 220 15% 92%;
+    --primary: 243 80% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 224 14% 17%;
+    --secondary-foreground: 220 15% 90%;
+    --muted: 224 14% 15%;
+    --muted-foreground: 220 9% 62%;
+    --accent: 224 14% 18%;
+    --accent-foreground: 220 15% 94%;
+    --destructive: 0 70% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 224 25% 10%;
+    --success: 152 55% 46%;
+    --success-foreground: 224 25% 10%;
+    --border: 224 13% 19%;
+    --input: 224 13% 23%;
+    --ring: 243 80% 68%;
+    --sidebar: 224 18% 10%;
+    --sidebar-foreground: 220 15% 85%;
+    --puzzles: 262 80% 70%;
+    --handwriting: 170 60% 48%;
+    --coloring: 24 92% 60%;
+    --canvas-bg: 224 14% 6%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    overflow: hidden;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer components {
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-muted;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-foreground/5 to-transparent;
+  }
+  .canvas-surface {
+    background-color: hsl(var(--canvas-bg));
+    background-image: radial-gradient(hsl(var(--foreground) / 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .page-shadow {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 8px 28px rgb(0 0 0 / 0.14);
+  }
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-muted px-1 font-mono text-[10px] font-medium text-muted-foreground;
+  }
+}
+
+/* Print route: exact page sizes, no browser chrome. */
+.print-root {
+  background: white;
+}
+.print-root .print-page {
+  display: block;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+}
+.print-root .print-page:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}

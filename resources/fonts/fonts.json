@@ -1,0 +1,162 @@
+[
+  {
+    "id": "playwrite-es",
+    "family": "Playwrite ES",
+    "file": "PlaywriteES.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/playwritees-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Playwrite+ES",
+    "commercialUse": true,
+    "category": "handwriting",
+    "handwriting": true,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1428,
+      "descender": -504,
+      "xHeight": 500,
+      "capHeight": 1000
+    }
+  },
+  {
+    "id": "playwrite-es-guides",
+    "family": "Playwrite ES Guides",
+    "file": "PlaywriteESGuides-Regular.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/playwriteesguides-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Playwrite+ES+Guides",
+    "commercialUse": true,
+    "category": "handwriting",
+    "handwriting": true,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1428,
+      "descender": -504,
+      "xHeight": 500,
+      "capHeight": 1000
+    }
+  },
+  {
+    "id": "andika",
+    "family": "Andika",
+    "file": "Andika-Regular.ttf",
+    "boldFile": "Andika-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/andika-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Andika",
+    "commercialUse": true,
+    "category": "print-learning",
+    "handwriting": true,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 2048,
+      "ascender": 2500,
+      "descender": -800,
+      "xHeight": 1040,
+      "capHeight": 1485
+    }
+  },
+  {
+    "id": "nunito",
+    "family": "Nunito",
+    "file": "Nunito.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/nunito-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Nunito",
+    "commercialUse": true,
+    "category": "sans",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1011,
+      "descender": -353,
+      "xHeight": 484,
+      "capHeight": 705
+    }
+  },
+  {
+    "id": "fredoka",
+    "family": "Fredoka",
+    "file": "Fredoka.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/fredoka-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Fredoka",
+    "commercialUse": true,
+    "category": "display",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 974,
+      "descender": -236,
+      "xHeight": 500,
+      "capHeight": 700
+    }
+  },
+  {
+    "id": "lora",
+    "family": "Lora",
+    "file": "Lora.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/lora-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Lora",
+    "commercialUse": true,
+    "category": "serif",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1006,
+      "descender": -274,
+      "xHeight": 500,
+      "capHeight": 700
+    }
+  },
+  {
+    "id": "atkinson",
+    "family": "Atkinson Hyperlegible",
+    "file": "AtkinsonHyperlegible-Regular.ttf",
+    "boldFile": "AtkinsonHyperlegible-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/atkinsonhyperlegible-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Atkinson+Hyperlegible",
+    "commercialUse": true,
+    "category": "sans",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 950,
+      "descender": -290,
+      "xHeight": 496,
+      "capHeight": 668
+    }
+  },
+  {
+    "id": "inter",
+    "family": "Inter",
+    "file": "Inter.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/inter-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Inter",
+    "commercialUse": true,
+    "category": "sans",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 2048,
+      "ascender": 1984,
+      "descender": -494,
+      "xHeight": 1118,
+      "capHeight": 1490
+    }
+  }
+]

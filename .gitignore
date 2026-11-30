@@ -1,0 +1,17 @@
+node_modules/
+app/out/
+app/dist/
+app/test-results/
+app/playwright-report/
+backend/.venv/
+backend/build/
+backend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.spec
+!backend/estudio-backend.spec
+.DS_Store
+Thumbs.db
+*.log
+.tmp/
