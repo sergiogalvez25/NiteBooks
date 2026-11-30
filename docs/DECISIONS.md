@@ -61,3 +61,9 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **«A una cara» en el imprimible** = quitar reversos y páginas en blanco (pensado para impresoras domésticas). En el PDF de KDP, la opción equivalente del paso 1 *añade* los reversos.
 - **Validación**: tolerancia de ±0,75 pt en el tamaño de página (Chromium redondea a micras). Las fuentes Type 3 cuentan como incrustadas. Si el backend no está disponible, la exportación se completa con el aviso «No se pudo validar».
 - **Ficha .txt en UTF-8 con BOM y saltos CRLF**, para que el Bloc de notas de Windows la abra bien.
+
+## Empaquetado
+- **PyInstaller en modo carpeta** (no un solo archivo): arranca más rápido y evita descomprimir 160 MB en cada inicio. Sin consola (`console=False`); el punto de entrada redirige stdout y stderr a `devnull` porque en ese modo son `None`.
+- **`freeze.py` parchea `dis._get_const_info`** solo con Python 3.10.0 (fallo conocido que rompe PyInstaller); no toca el Python del sistema.
+- **electron-builder**: NSIS x64 por usuario, con elección de carpeta. Los recursos incluidos y el backend congelado van como `extraResources` (`resources/` y `backend/estudio-backend/`). `node_modules` se excluye del asar porque el renderer ya va empaquetado por Vite y el proceso principal solo usa Electron y Node. Sin firma de código ni icono propio (pendiente).
+- **Prueba de la app empaquetada sobre `win-unpacked`** en vez de ejecutar el instalador, para no modificar el sistema durante el desarrollo.

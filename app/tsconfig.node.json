@@ -13,5 +13,5 @@
     "baseUrl": ".",
     "paths": { "@/*": ["src/*"] }
   },
-  "include": ["electron/**/*", "electron.vite.config.ts", "src/shared/**/*.ts", "e2e/**/*", "playwright.config.ts", "vitest.config.ts"]
+  "include": ["electron/**/*", "electron.vite.config.ts", "src/shared/**/*.ts", "e2e/**/*", "e2e-packaged/**/*", "playwright.config.ts", "playwright.packaged.config.ts", "vitest.config.ts"]
 }

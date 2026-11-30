@@ -12,7 +12,7 @@
 | 5. Caligrafía | ✅ Completa | Vitest: maquetación de filas, pautas y trazos; pytest: contenido de las fichas e inspección de fuentes; e2e: libro de caligrafía exportado con la fuente incrustada |
 | 6. Colorear | ✅ Completa | pytest: limpieza con imágenes sintéticas (umbral, manchas, huecos, grosor, vectorización, transparencia, rutas con tildes), mandalas y patrones; e2e: libro de colorear exportado con imagen importada marcada como IA |
 | 7. Pulido | ✅ Completa | Batería completa en verde: 320 pytest, 57 Vitest y 9 e2e; typecheck limpio |
-| 8. Empaquetado (opcional) | ⏳ | |
+| 8. Empaquetado (opcional) | ✅ Completa | Backend congelado probado (health, generación y limpieza); e2e de la app empaquetada (`win-unpacked`): arranca, lanza el backend y genera una página |
 
 ## Fase 0: Base
 - Monorepo: `app/` (Electron + electron-vite + React + TS + Tailwind) y `backend/` (FastAPI).
@@ -75,3 +75,40 @@
 - Paleta aplicable desde Recursos en el paso «Formato»; soluciones por página configurables también en el paso 4.
 - Las fuentes variables se sustituyeron por instancias estáticas (PDF con TrueType con nombre).
 - README con la instalación y el arranque en PowerShell, tests y problemas frecuentes.
+
+## Fase 8: Empaquetado
+- `npm run dist` congela el backend con PyInstaller (`backend/freeze.py` + `estudio-backend.spec`, una carpeta de unos 160 MB) y genera con electron-builder el instalador NSIS x64 `app\dist\EstudioDeLibros-Setup-0.1.0.exe`. La app instalada no necesita Node ni Python.
+- `npm run test:packaged` prueba la app empaquetada (`app\dist\win-unpacked`).
+
+---
+
+# Informe final
+
+## Qué funciona
+- Las 8 fases del briefing, con sus tests de cierre en verde: **320 tests de pytest**, **57 de Vitest**, **9 e2e de Playwright** (más 1 e2e de la app empaquetada) y typecheck limpio.
+- Flujo completo para los tres tipos de libro: crear → planificar → formato → generar, revisar, colocar y confirmar página a página → soluciones y extras → ficha → comprobación previa → exportar PDF KDP, A4, Carta y ficha, con validación automática.
+- Los e2e exportan y validan con pypdf libros reales: uno de prueba de 24 páginas, uno mixto con los 7 pasatiempos, uno de caligrafía y uno de colorear con imagen importada marcada como IA.
+
+## Cómo comprobarlo
+```powershell
+npm run setup      # una vez
+npm test           # toda la batería
+npm run dev        # usar la app
+```
+
+## Limitaciones y problemas conocidos
+- **Cifras de KDP**: están centralizadas en `kdpSpecs.ts` y `kdp_specs.py` (con un test que comprueba que coinciden), pero **hay que verificarlas en la guía oficial** antes de publicar.
+- **No se ha probado una subida real a KDP** ni una impresión física; la validación es estructural (páginas, tamaños, fuentes).
+- **Autodefinido «ligero»**: con un diccionario de ~400 palabras no se puede rellenar un autodefinido denso clásico. Algunas letras pertenecen a una sola palabra y aparecen bloques negros. Ampliar el diccionario mejora el resultado.
+- **Texto punteado de caligrafía**: en el PDF sale como glifos Type 3 (vectoriales e incrustados). El validador lo indica como aviso informativo.
+- **Vectorización** con potracer (Python puro): de unos segundos a un minuto con imágenes grandes y complejas (el lado mayor se limita a 1600 px).
+- **Sudoku**: la graduación por técnicas solo se garantiza en 9×9; en 4×4 y 6×6 la dificultad va solo por pistas.
+- **Lienzo**: los elementos rotados no usan el imán.
+- **Miniaturas del dashboard**: se rasterizan desde SVG y pueden mostrar la fuente de respaldo (no afecta a los PDF).
+- **Instalador sin firmar** y con el icono por defecto de Electron: Windows SmartScreen mostrará un aviso. El instalador NSIS se generó pero **no se ejecutó** en esta máquina (para no modificar el sistema); se probó su contenido (`win-unpacked`).
+- **Python 3.10.0**: tiene un fallo que rompe PyInstaller; `freeze.py` lo sortea solo para ese proceso. Se recomienda Python 3.12.
+
+## Fuera de alcance (preparado)
+- Generador de portadas: hueco en el modelo (`cover.generator`) y en la interfaz («Próximamente»).
+- Proveedor de IA de imágenes y de sugerencias de palabras: interfaces `ImageProvider` y `WordSuggestionProvider` con proveedores desactivados; «Próximamente» en Ajustes y en el editor.
+- Subida automática a KDP o Etsy: no se intenta (no hay API pública de KDP).

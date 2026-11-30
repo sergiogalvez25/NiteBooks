@@ -12,6 +12,7 @@
     "test:py": "node scripts/run-pytest.mjs",
     "test:unit": "npm --prefix app run test:unit",
     "test:e2e": "npm --prefix app run test:e2e",
-    "dist": "node scripts/package.mjs"
+    "dist": "node scripts/package.mjs",
+    "test:packaged": "npm --prefix app run test:packaged"
   }
 }
