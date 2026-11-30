@@ -10,14 +10,14 @@ export type BookType = 'puzzles' | 'handwriting' | 'coloring'
 export type BookStatus = 'draft' | 'in_progress' | 'complete' | 'exported'
 export type PuzzleKind = 'wordsearch' | 'sudoku' | 'crossword' | 'arrowword' | 'maze' | 'kakuro' | 'differences'
 export type ContentKind = PuzzleKind | 'handwriting' | 'coloring'
-export type ExtraKind = 'title_page' | 'copyright' | 'instructions' | 'belongs_to' | 'blank' | 'coloring_back'
+export type ExtraKind = 'cover_image' | 'title_page' | 'copyright' | 'instructions' | 'belongs_to' | 'blank' | 'coloring_back'
 export type PageKind = ContentKind | ExtraKind | 'solutions'
 export type PageRole = 'content' | 'solution' | 'extra'
 export type PageStatus = 'pending' | 'generated' | 'confirmed'
 export type ElementType = 'puzzle' | 'text' | 'image' | 'svg' | 'shape'
 export type OrderMode = 'blocks' | 'interleaved' | 'manual'
 export type SolutionsMode = 'end' | 'after_each_block' | 'none'
-export type ExtraPageOption = 'title_page' | 'copyright' | 'instructions' | 'belongs_to' | 'blank_to_even'
+export type ExtraPageOption = 'cover_image' | 'title_page' | 'copyright' | 'instructions' | 'belongs_to' | 'blank_to_even'
 
 export interface PlanItem {
   kind: ContentKind
@@ -195,6 +195,7 @@ export const PAGE_STATUS_LABEL: Record<PageStatus, string> = {
 }
 
 export const EXTRA_OPTION_LABEL: Record<ExtraPageOption, string> = {
+  cover_image: 'Portada (imagen propia)',
   belongs_to: 'Este libro pertenece a…',
   title_page: 'Portadilla',
   copyright: 'Página de copyright',
@@ -311,6 +312,11 @@ export function toLibraryEntry(b: Book, extra: { hasThumb: boolean }): LibraryEn
     hasThumb: extra.hasThumb,
     coverFile: b.cover?.file ?? null
   }
+}
+
+/** The book contains AI content if a generated item or a cover image is marked as AI. */
+export function computeContainsAI(b: Book): boolean {
+  return b.pages.some((p) => p.generated?.containsAI === true || (p.kind === 'cover_image' && p.params?.aiGenerated === true))
 }
 
 /** Status derived from page progress unless the book was exported/completed. */

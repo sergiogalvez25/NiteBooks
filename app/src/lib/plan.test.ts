@@ -99,6 +99,15 @@ describe('buildPages', () => {
     expect(refs).toHaveLength(5)
   })
 
+  it('puts the cover image first, followed by a blank verso', () => {
+    const b = book()
+    b.plan.extraPages = ['cover_image', 'title_page']
+    const pages = buildPages(b)
+    expect(pages.slice(0, 3).map((p) => p.kind)).toEqual(['cover_image', 'blank', 'title_page'])
+    expect(pages[0].status).toBe('pending')
+    expect(pages[1].status).toBe('generated')
+  })
+
   it('coloring single-sided inserts back pages', () => {
     const b = createBook('coloring', 'Colorear')
     b.plan.items = [{ kind: 'coloring', count: 3, perPage: 1 }]

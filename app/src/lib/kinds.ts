@@ -18,6 +18,7 @@ export const KINDS: Record<PageKind, KindInfo> = {
   differences: { label: 'Encuentra las diferencias', plural: 'Diferencias', hasSolution: true, bookType: 'puzzles' },
   handwriting: { label: 'Caligrafía', plural: 'Fichas de caligrafía', hasSolution: false, bookType: 'handwriting' },
   coloring: { label: 'Dibujo para colorear', plural: 'Dibujos', hasSolution: false, bookType: 'coloring' },
+  cover_image: { label: 'Portada', plural: 'Portadas', hasSolution: false, bookType: null },
   title_page: { label: 'Portadilla', plural: 'Portadillas', hasSolution: false, bookType: null },
   copyright: { label: 'Copyright', plural: 'Copyright', hasSolution: false, bookType: null },
   instructions: { label: 'Instrucciones', plural: 'Instrucciones', hasSolution: false, bookType: null },
@@ -93,6 +94,8 @@ export function defaultParams(kind: PageKind): Record<string, any> {
         cleanup: { threshold: 15, blockSize: 31, denoise: 40, minLineWidth: 1, closeGaps: 2, vectorize: true },
         aiGenerated: false
       }
+    case 'cover_image':
+      return { file: null, naturalW: 0, naturalH: 0, fit: 'page', aiGenerated: null }
     case 'title_page':
       return { title: '', subtitle: '', author: '' }
     case 'copyright':

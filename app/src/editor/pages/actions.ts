@@ -2,7 +2,7 @@ import { toast } from 'sonner'
 import { useEditor } from '@/store/editor'
 import { kindEditors } from '../kinds/registry'
 import { defaultParams } from '@/lib/kinds'
-import { newSeed, type Page } from '@/lib/model'
+import { computeContainsAI, newSeed, type Page } from '@/lib/model'
 import { kdpGeometry } from '@/lib/geometry'
 
 export function needsGeneration(page: Page): boolean {
@@ -43,7 +43,7 @@ export async function generatePage(pageId: string, opts: { newSeed?: boolean; re
     }))
     if (generated.containsAI !== undefined) {
       const st2 = useEditor.getState()
-      const ai = st2.book!.pages.some((p) => p.generated?.containsAI === true)
+      const ai = computeContainsAI(st2.book!)
       if (ai !== st2.book!.containsAI) st2.updateBook((b) => ({ ...b, containsAI: ai }))
     }
     syncSolutionStatuses(pageId)
@@ -70,6 +70,8 @@ export function syncSolutionStatuses(pageId: string) {
 }
 
 export function canConfirm(page: Page): string | null {
+  if (page.kind === 'cover_image' && !page.params.file) return 'Importa la imagen de portada antes de confirmarla.'
+  if (page.kind === 'cover_image' && typeof page.params.aiGenerated !== 'boolean') return 'Indica si la portada está generada con IA.'
   if (page.role === 'content' && needsGeneration(page) && !page.generated) return 'Genera la página antes de confirmarla.'
   if (page.role === 'solution' && page.status === 'pending') return 'Las soluciones aparecerán cuando se generen sus pasatiempos.'
   return null

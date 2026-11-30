@@ -1,4 +1,5 @@
-import { memo } from 'react'
+import { memo, useEffect } from 'react'
+import { bookAssetUrl, trackImage } from './assets'
 import type { Book, BookFormat, Page } from '@/lib/model'
 import { contentArea, reservedBands, type PageGeometry } from '@/lib/geometry'
 import { pageTitle } from '@/lib/plan'
@@ -75,7 +76,7 @@ export function showsPageNumber(format: BookFormat, page: Page, physicalIndex: n
   const pn = format.pageNumbers
   if (!pn.show || page.overrides?.pageNumber?.hidden) return false
   if (page.role === 'extra' && pn.hideOnExtras) return false
-  if (page.kind === 'blank' || page.kind === 'coloring_back') return false
+  if (page.kind === 'blank' || page.kind === 'coloring_back' || page.kind === 'cover_image') return false
   return physicalIndex >= (pn.startPage || 1)
 }
 
@@ -203,6 +204,30 @@ export function Guides({ geom, format, page }: { geom: PageGeometry; format: Boo
   )
 }
 
+/** Cover page: an imported image over the whole page (to the bleed edge) or inside the margins. */
+function CoverImage({ book, page, geom, mode }: { book: Book; page: Page; geom: PageGeometry; mode: RenderMode }) {
+  const p = page.params
+  const src = p.file ? bookAssetUrl(book.id, p.file) : null
+  useEffect(() => {
+    if (src) void trackImage(src)
+  }, [src])
+  if (!src) {
+    if (mode === 'print') return null
+    const { live } = geom
+    return (
+      <g>
+        <rect x={live.x} y={live.y} width={live.w} height={live.h} rx={10} fill="#f4f4f6" stroke="#c9c9d1" strokeDasharray="6 5" />
+        <text x={live.x + live.w / 2} y={live.y + live.h / 2} textAnchor="middle" fontSize={13} fill="#8a8a96" fontFamily="'Inter UI', sans-serif">
+          Importa la imagen de portada en el panel de la derecha
+        </text>
+      </g>
+    )
+  }
+  const full = p.fit !== 'margins'
+  const r = full ? { x: 0, y: 0, w: geom.width, h: geom.height } : geom.live
+  return <image href={src} x={r.x} y={r.y} width={r.w} height={r.h} preserveAspectRatio={full ? 'xMidYMid slice' : 'xMidYMid meet'} />
+}
+
 export interface PageSvgProps {
   book: Book
   page: Page
@@ -221,7 +246,8 @@ export const PageSvg = memo(function PageSvg({ book, page, geom, physicalIndex, 
   const format = book.format
   const ctx: RenderCtx = { book, page, format, geom, mode, physicalIndex }
   const content = contentArea(format, geom.live, page)
-  const frameOn = format.frame.style !== 'none' && !page.overrides?.frame?.hidden && page.kind !== 'blank' && page.kind !== 'coloring_back'
+  const isCover = page.kind === 'cover_image'
+  const frameOn = format.frame.style !== 'none' && !page.overrides?.frame?.hidden && page.kind !== 'blank' && page.kind !== 'coloring_back' && !isCover
   const w = pixelWidth ?? geom.width
   const h = pixelWidth ? (pixelWidth * geom.height) / geom.width : geom.height
   const units = pixelWidth ? '' : 'pt'
@@ -236,9 +262,10 @@ export const PageSvg = memo(function PageSvg({ book, page, geom, physicalIndex, 
       style={{ display: 'block', background: 'white' }}
     >
       <rect x={0} y={0} width={geom.width} height={geom.height} fill="#ffffff" />
+      {isCover && <CoverImage book={book} page={page} geom={geom} mode={mode} />}
       <g transform={`translate(${geom.live.x} ${geom.live.y})`}>
         {frameOn && <Frame format={format} w={geom.live.w} h={geom.live.h} />}
-        {page.kind !== 'blank' && page.kind !== 'coloring_back' && <HeaderFooter ctx={ctx} />}
+        {page.kind !== 'blank' && page.kind !== 'coloring_back' && !isCover && <HeaderFooter ctx={ctx} />}
         {page.elements.map((el) => (
           <ElementView key={el.id} el={el} ctx={ctx} content={content} />
         ))}

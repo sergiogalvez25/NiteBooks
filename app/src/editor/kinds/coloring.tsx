@@ -50,7 +50,9 @@ function setBookAI() {
   const st = useEditor.getState()
   const b = st.book
   if (!b) return
-  const ai = b.pages.some((p) => p.kind === 'coloring' && p.params?.source === 'import' && p.params?.aiGenerated === true)
+  const ai =
+    b.pages.some((p) => p.kind === 'coloring' && p.params?.source === 'import' && p.params?.aiGenerated === true) ||
+    b.pages.some((p) => p.kind === 'cover_image' && p.params?.aiGenerated === true)
   if (ai !== b.containsAI) st.updateBook((x) => ({ ...x, containsAI: ai }))
 }
 

@@ -31,6 +31,16 @@ describe('quality warnings', () => {
     expect(msgs.some((m) => m.includes('0.25 pt'))).toBe(true)
   })
 
+  it('warns about low-resolution full-page covers and missing bleed', () => {
+    const cover = { ...page, kind: 'cover_image' as const, role: 'extra' as const, elements: [], params: { file: 'assets/c.png', naturalW: 1000, naturalH: 1300, fit: 'page' } }
+    const msgs = pageWarnings(book, cover, geom).map((w) => w.message)
+    expect(msgs.some((m) => m.includes('La portada queda a'))).toBe(true)
+    expect(msgs.some((m) => m.includes('sin sangrado'))).toBe(true)
+    const big = { ...cover, params: { ...cover.params, naturalW: 2700, naturalH: 3500 } }
+    const bled = { ...book, format: { ...book.format, bleed: true } }
+    expect(pageWarnings(bled, big, geom)).toEqual([])
+  })
+
   it('effective dpi', () => {
     expect(effectiveDpi(3000, 3000, 720, 720)).toBe(300)
     expect(effectiveDpi(1000, 2000, 72, 72)).toBe(1000)

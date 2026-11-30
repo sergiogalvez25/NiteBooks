@@ -69,6 +69,7 @@ export function PageContent({ ctx, rect }: ContentProps): ReactNode {
     case 'coloring_back':
       return <ColoringBackPage ctx={ctx} rect={rect} />
     case 'blank':
+    case 'cover_image': // drawn by PageSvg (it may cover the whole page)
       return null
     case 'solutions':
       return <SolutionsContent ctx={ctx} rect={rect} />

@@ -30,7 +30,7 @@ function newPage(partial: Partial<Page> & Pick<Page, 'role' | 'kind' | 'key'>): 
   }
 }
 
-const FRONT_EXTRAS: ExtraKind[] = ['belongs_to', 'title_page', 'copyright', 'instructions']
+const FRONT_EXTRAS: ExtraKind[] = ['cover_image', 'belongs_to', 'title_page', 'copyright', 'instructions']
 
 function sameRefs(a: SolutionRef[] | undefined, b: SolutionRef[]): boolean {
   if (!a || a.length !== b.length) return false
@@ -147,7 +147,13 @@ export function buildPages(book: Book, plan: Plan = book.plan): Page[] {
   const result: Page[] = []
   for (const k of FRONT_EXTRAS) {
     if (!plan.extraPages.includes(k as any)) continue
-    result.push(take(`extra:${k}`) ?? newPage({ role: 'extra', kind: k, key: `extra:${k}`, status: 'generated' }))
+    // The cover needs an image first, so it starts pending.
+    result.push(take(`extra:${k}`) ?? newPage({ role: 'extra', kind: k, key: `extra:${k}`, status: k === 'cover_image' ? 'pending' : 'generated' }))
+  }
+  // A full-page cover is page 1 (recto); a blank verso keeps the content on the same sides.
+  if (plan.extraPages.includes('cover_image')) {
+    const k = 'extra:cover_back'
+    result.splice(1, 0, take(k) ?? newPage({ role: 'extra', kind: 'blank', key: k, status: 'generated' }))
   }
   const withBacks = (pages: Page[]): Page[] => {
     if (book.type !== 'coloring' || !plan.singleSided) return pages
