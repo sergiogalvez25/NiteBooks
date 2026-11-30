@@ -2,3 +2,4 @@
 import './extras'
 import './puzzles'
 import './handwriting'
+import './coloring'

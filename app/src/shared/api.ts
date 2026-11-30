@@ -93,4 +93,8 @@ export interface Api {
     ready(payload: PrintReadyDTO): void
     error(message: string): void
   }
+  /** Only active when the app runs under e2e tests (ESTUDIO_E2E). */
+  test: {
+    setNextOpenFile(path: string): Promise<void>
+  }
 }

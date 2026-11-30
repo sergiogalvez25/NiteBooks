@@ -71,8 +71,11 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
   h('res:deleteFile', (k: FileResourceKind, name: string) => resources.deleteFile(k, name))
   h('res:readFileText', (rel: string) => resources.readFileText(rel))
 
-  // Dialogs
+  // Dialogs (e2e tests can queue the answer of the next "open file" dialog)
+  const testOpenQueue: string[] = []
+  if (process.env.ESTUDIO_E2E) h('test:setNextOpenFile', (p: string) => void testOpenQueue.push(p))
   h('dialog:openFile', async (opts: { title?: string; filters?: Electron.FileFilter[]; multi?: boolean }) => {
+    if (process.env.ESTUDIO_E2E && testOpenQueue.length) return [testOpenQueue.shift()!]
     const r = await dialog.showOpenDialog(getWin()!, {
       title: opts.title,
       filters: opts.filters,

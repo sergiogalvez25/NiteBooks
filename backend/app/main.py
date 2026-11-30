@@ -5,6 +5,7 @@ from app import __version__
 from app.api.routes import router
 from app.api.generate import router as generate_router
 from app.api.fonts import router as fonts_router
+from app.api.coloring import router as coloring_router
 
 
 def create_app() -> FastAPI:
@@ -24,6 +25,7 @@ def create_app() -> FastAPI:
     app.include_router(router)
     app.include_router(generate_router)
     app.include_router(fonts_router)
+    app.include_router(coloring_router)
     return app
 
 

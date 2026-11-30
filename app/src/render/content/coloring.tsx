@@ -1,0 +1,75 @@
+import { useEffect } from 'react'
+import { registerContent, type ItemProps } from './registry'
+import { InlineSvg } from '../elements'
+import { bookAssetUrl, trackImage } from '../assets'
+import { fontFamily } from '../fonts'
+import { TextBlock } from '../TextBlock'
+import { lw } from '../context'
+import type { Rect } from '@/lib/geometry'
+
+const INK = '#111111'
+
+function fit(rect: Rect, w: number, h: number): Rect {
+  const s = Math.min(rect.w / w, rect.h / h)
+  return { x: rect.x + (rect.w - w * s) / 2, y: rect.y + (rect.h - h * s) / 2, w: w * s, h: h * s }
+}
+
+function VectorArt({ item, rect, lineWidthPt, clipId }: { item: any; rect: Rect; lineWidthPt: number; clipId: string }) {
+  const [vx, vy, vw, vh] = item.viewBox as number[]
+  const r = fit(rect, vw, vh)
+  const scale = r.w / vw
+  const sw = lw(lineWidthPt) / scale
+  return (
+    <svg x={r.x} y={r.y} width={r.w} height={r.h} viewBox={`${vx} ${vy} ${vw} ${vh}`}>
+      {item.clip && (
+        <defs>
+          <clipPath id={clipId}>
+            <path d={item.clip} />
+          </clipPath>
+        </defs>
+      )}
+      <g clipPath={item.clip ? `url(#${clipId})` : undefined} fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">
+        {item.paths.map((d: string, i: number) => (
+          <path key={i} d={d} />
+        ))}
+      </g>
+      {item.outline && <path d={item.outline} fill="none" stroke={INK} strokeWidth={sw * 1.8} strokeLinejoin="round" />}
+    </svg>
+  )
+}
+
+function RasterArt({ src, rect, w, h }: { src: string; rect: Rect; w: number; h: number }) {
+  useEffect(() => {
+    void trackImage(src)
+  }, [src])
+  const r = fit(rect, w, h)
+  return <image href={src} x={r.x} y={r.y} width={r.w} height={r.h} preserveAspectRatio="xMidYMid meet" />
+}
+
+function Coloring({ ctx, rect, item }: ItemProps) {
+  const p = ctx.page.params
+  const showTitle = !!p.title && !ctx.format.header.show
+  const titleH = showTitle ? 34 : 0
+  const phraseH = p.phrase ? 40 : 0
+  const art: Rect = { x: rect.x, y: rect.y + titleH, w: rect.w, h: rect.h - titleH - phraseH }
+  const tf = fontFamily(ctx.format.fonts.title)
+  const bf = fontFamily(ctx.format.fonts.body)
+  let body: React.ReactNode = null
+  if (item.source === 'mandala' || item.source === 'pattern') {
+    body = <VectorArt item={item} rect={art} lineWidthPt={p.lineWidthPt ?? 1.2} clipId={`clip-${ctx.page.id}`} />
+  } else if (item.source === 'import' && item.svgFile) {
+    const r = fit(art, item.width, item.height)
+    body = <InlineSvg url={bookAssetUrl(ctx.book.id, item.svgFile)} r={r} />
+  } else if (item.source === 'import' && item.pngFile) {
+    body = <RasterArt src={bookAssetUrl(ctx.book.id, item.pngFile)} rect={art} w={item.width} h={item.height} />
+  }
+  return (
+    <g>
+      {showTitle && <TextBlock x={rect.x} y={rect.y} w={rect.w} text={p.title} family={tf} size={20} weight={700} align="center" />}
+      {body}
+      {p.phrase && <TextBlock x={rect.x} y={rect.y + rect.h - phraseH + 10} w={rect.w} text={p.phrase} family={bf} size={14} align="center" italic />}
+    </g>
+  )
+}
+
+registerContent('coloring', { render: (p) => <Coloring {...p} /> })

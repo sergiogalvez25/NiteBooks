@@ -47,6 +47,14 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Pautas en gris** (no en color) para que valgan en interiores en blanco y negro; la banda de la altura x de la pauta Montessori va sombreada muy suave (#f3f3f3).
 - **No se usa ningún nombre comercial** de cuadernos de caligrafía.
 
+## Colorear
+- **Cerrar huecos** = dilatación de radio r + erosión de radio r/2. Un *closing* clásico no une extremos de líneas finas; esta variante une huecos de hasta ~1,5·r a cambio de engrosar ligeramente la línea (bien para colorear). Se avisa en la interfaz.
+- **Desenfoque gaussiano 3×3 en lugar de mediana** antes del umbral: la mediana borraba las líneas de 1 px.
+- **Resolución de trabajo**: el lado mayor se limita a 2400 px para la limpieza y a 1600 px para vectorizar (potracer es Python puro: entre unos segundos y un minuto según la imagen).
+- **La pregunta de IA es un sí/no obligatorio** (no una casilla que se puede pasar por alto): sin respuesta no se puede aplicar la limpieza ni generar la página. `containsAI` se recalcula a partir del contenido generado vigente.
+- **El resultado de la importación** se guarda en `books/<id>/assets/` (SVG o PNG) junto al original; «Regenerar» vuelve a procesar el original con los parámetros actuales.
+- **Costura de pruebas**: con `ESTUDIO_E2E`, el IPC `test:setNextOpenFile` permite a los e2e responder al diálogo nativo «Abrir archivo». No existe fuera de las pruebas.
+
 ## Exportación
 - **PDF por ventana oculta + `printToPDF`** con `preferCSSPageSize` y `@page { size: W pt H pt; margin: 0 }`. La ventana avisa con `print:ready` cuando las fuentes (`document.fonts.load`) y los recursos (contador de cargas pendientes) están listos.
 - **Imprimible A4/Carta**: la página de diseño (tamaño trim, sin sangrado) se reescala de manera uniforme (≤ 100 %) y se centra en el papel. Los márgenes se vuelven simétricos manteniendo el mismo ancho y alto de área útil, así la maquetación es idéntica. La numeración se recalcula según las páginas incluidas.

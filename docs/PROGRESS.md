@@ -10,7 +10,7 @@
 | 3. Exportación | ✅ Completa | pytest: validador PDF (páginas, tamaños, fuentes incrustadas) y specs espejo; e2e: exportar un libro de 24 páginas (KDP + A4 + Carta + ficha) y validarlo |
 | 4. Pasatiempos | ✅ Completa | pytest: validez de los 7 generadores con muchas semillas (unicidad, sumas, caminos, numeración, diferencias), determinismo y API; e2e: libro mixto completo exportado y gestor de listas |
 | 5. Caligrafía | ✅ Completa | Vitest: maquetación de filas, pautas y trazos; pytest: contenido de las fichas e inspección de fuentes; e2e: libro de caligrafía exportado con la fuente incrustada |
-| 6. Colorear | ⏳ | |
+| 6. Colorear | ✅ Completa | pytest: limpieza con imágenes sintéticas (umbral, manchas, huecos, grosor, vectorización, transparencia, rutas con tildes), mandalas y patrones; e2e: libro de colorear exportado con imagen importada marcada como IA |
 | 7. Pulido | ⏳ | |
 | 8. Empaquetado (opcional) | ⏳ | |
 
@@ -61,3 +61,11 @@
 - Pautas Montessori (4 líneas), doble pauta, cuadrícula y una línea, con altura y separación ajustables; tamaño de letra calculado a partir de la altura x de la fuente.
 - Fila: modelo en tinta → copias punteadas o en gris (número configurable y desvanecido opcional) → espacio libre; fila vacía final para escribir solo; punto de inicio opcional.
 - Los cambios de pauta y estructura se ven al momento; la página de impresión espera a las fuentes antes de maquetar.
+
+## Fase 6: Colorear
+- **Mandalas** vectoriales: simetría radial (4–36 ejes), capas concéntricas, motivos (pétalos, hojas, gotas, arcos y puntos), complejidad y grosor de línea (mínimo 0,5 pt).
+- **Patrones geométricos**: hexágonos, triángulos, cuadrados, escamas y círculos, con rellenos tipo zentangle (concéntricos, rayas, puntos y estrella), a página completa o dentro de un círculo, corazón, estrella o cuadrado.
+- **Importar imagen**: diálogo antes/después con deslizadores (umbral, zona, manchas, grosor mínimo, cerrar huecos) y vectorización con potracer o PNG limpio con aviso de ppp. Pregunta obligatoria «¿Está generada con IA?»; si se responde que sí, el libro queda con `containsAI = true` y la ficha, la comprobación previa, el copyright y la ficha exportada lo recuerdan.
+- **A una cara**: reverso en blanco o con patrón suave tras cada dibujo (paso 1).
+- Título y frase opcionales por página; marco del formato común.
+- **IA conectada (futuro)**: interfaz `ImageProvider` con `DisabledProvider` (y lo mismo para sugerencias de palabras); en Ajustes y en el editor aparece como «Próximamente».

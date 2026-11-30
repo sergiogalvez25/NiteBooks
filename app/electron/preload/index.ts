@@ -61,6 +61,9 @@ const api: Api = {
   print: {
     ready: (p) => ipcRenderer.send('print:ready', p),
     error: (m) => ipcRenderer.send('print:error', m)
+  },
+  test: {
+    setNextOpenFile: inv('test:setNextOpenFile') as any
   }
 }
 

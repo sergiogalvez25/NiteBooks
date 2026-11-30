@@ -43,7 +43,7 @@ export async function generatePage(pageId: string, opts: { newSeed?: boolean; re
     }))
     if (generated.containsAI !== undefined) {
       const st2 = useEditor.getState()
-      const ai = st2.book!.pages.some((p) => p.generated?.containsAI || p.params?.aiGenerated)
+      const ai = st2.book!.pages.some((p) => p.generated?.containsAI === true)
       if (ai !== st2.book!.containsAI) st2.updateBook((b) => ({ ...b, containsAI: ai }))
     }
     syncSolutionStatuses(pageId)

@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 from app.core.rng import item_seed
 from app.generators.errors import GenerationError
+from app.generators.coloring import mandala, patterns
 from app.generators.handwriting import worksheet
 from app.generators.puzzles import arrowword, crossword, differences, kakuro, maze, sudoku, wordsearch
 
@@ -19,6 +20,8 @@ GENERATORS: dict[str, Callable[[dict, int], dict]] = {
     "arrowword": arrowword.generate,
     "differences": differences.generate,
     "handwriting": worksheet.generate,
+    "mandala": lambda p, s: mandala.generate(p.get("mandala", p), s),
+    "pattern": lambda p, s: patterns.generate({**p.get("pattern", {}), "aspect": p.get("aspect", 0.77)}, s),
 }
 
 # Internal fields not needed by the renderer (kept out of book.json).
