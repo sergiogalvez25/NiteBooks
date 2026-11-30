@@ -9,7 +9,7 @@ from app.api.coloring import router as coloring_router
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Estudio de Libros backend", version=__version__)
+    app = FastAPI(title="NiteBooks backend", version=__version__)
     # Only reachable on 127.0.0.1; the renderer runs on a dev-server/file origin.
     app.add_middleware(
         CORSMiddleware,

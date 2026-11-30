@@ -1,7 +1,7 @@
 import { test, expect, waitBackendReady } from './fixtures'
 
 test('la app abre y el backend responde', async ({ app, page }) => {
-  await expect(page).toHaveTitle(/Estudio de Libros/)
+  await expect(page).toHaveTitle(/NiteBooks/)
   await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible()
   await waitBackendReady(page)
   const health = await page.evaluate(async () => {

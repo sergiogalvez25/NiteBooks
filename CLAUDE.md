@@ -2,7 +2,7 @@
 
 La especificación completa del producto está en [docs/BRIEFING.md](docs/BRIEFING.md). **Léela entera antes de tocar el código.**
 
-App: **Estudio de Libros** (constante `APP_NAME`), una app de escritorio local (Electron + React + TS, con un backend Python/FastAPI) para crear libros de actividades (pasatiempos, caligrafía y colorear) para Amazon KDP y para imprimibles de Etsy y Gumroad.
+App: **NiteBooks** (constante `APP_NAME`), una app de escritorio local (Electron + React + TS, con un backend Python/FastAPI) para crear libros de actividades (pasatiempos, caligrafía y colorear) para Amazon KDP y para imprimibles de Etsy y Gumroad.
 
 ## Reglas de trabajo (resumen de la sección 0 del briefing)
 

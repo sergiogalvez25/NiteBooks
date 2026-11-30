@@ -1,4 +1,4 @@
-# Estudio de Libros
+# NiteBooks
 
 Aplicación de escritorio (Windows) para diseñar, generar, editar y exportar libros de actividades:
 
@@ -45,12 +45,12 @@ $env:PYTHON = "C:\Ruta\a\Python312\python.exe"; npm run setup
 npm run dev
 ```
 
-Se abre la ventana de **Estudio de Libros**. La app lanza sola el motor de generación (Python) en un puerto local libre; el punto verde de la barra lateral indica que está listo.
+Se abre la ventana de **NiteBooks**. La app lanza sola el motor de generación (Python) en un puerto local libre; el punto verde de la barra lateral indica que está listo.
 
-Tus libros se guardan en `Documentos\EstudioLibros\` (puedes cambiar la carpeta en **Ajustes**):
+Tus libros se guardan en `Documentos\NiteBooks\` (puedes cambiar la carpeta en **Ajustes**):
 
 ```
-EstudioLibros\
+NiteBooks\
 ├─ books\<id>\book.json     # el libro (se puede reabrir y reexportar)
 ├─ books\<id>\assets\       # imágenes importadas y resultados vectorizados
 ├─ books\<id>\exports\      # PDF y fichas exportados

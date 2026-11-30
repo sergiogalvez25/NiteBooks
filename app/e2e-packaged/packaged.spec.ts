@@ -3,7 +3,7 @@ import { mkdtempSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
-const exe = resolve(__dirname, '..', 'dist', 'win-unpacked', 'Estudio de Libros.exe')
+const exe = resolve(__dirname, '..', 'dist', 'win-unpacked', 'NiteBooks.exe')
 
 test('la app empaquetada arranca, lanza el backend congelado y genera una página', async () => {
   test.skip(!existsSync(exe), 'Primero ejecuta npm run dist')

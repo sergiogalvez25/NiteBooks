@@ -5,7 +5,7 @@ import { registerIpc } from './ipc'
 import { registerAssetProtocol } from './protocol'
 import { loadRenderer } from './window'
 
-export const APP_NAME = 'Estudio de Libros'
+export const APP_NAME = 'NiteBooks'
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -24,6 +24,8 @@ function createWindow(): void {
     minHeight: 800,
     show: false,
     title: APP_NAME,
+    // In development the exe is electron.exe; give the window the NiteBooks icon.
+    icon: app.isPackaged ? undefined : join(app.getAppPath(), 'build', 'icon.png'),
     backgroundColor: '#0b0d12',
     autoHideMenuBar: true,
     webPreferences: {

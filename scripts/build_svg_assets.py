@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "resources" / "svg-assets"
-LICENSE = "Original de Estudio de Libros (CC0) — uso comercial permitido"
+LICENSE = "Original de NiteBooks (CC0) — uso comercial permitido"
 W = "#ffffff"
 
 

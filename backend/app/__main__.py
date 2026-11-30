@@ -14,7 +14,7 @@ def main() -> None:
         sys.stdout = open(os.devnull, "w", encoding="utf-8")
     if sys.stderr is None:
         sys.stderr = open(os.devnull, "w", encoding="utf-8")
-    parser = argparse.ArgumentParser(description="Estudio de Libros backend")
+    parser = argparse.ArgumentParser(description="NiteBooks backend")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()

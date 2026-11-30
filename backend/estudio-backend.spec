@@ -1,4 +1,4 @@
-# PyInstaller spec for the Estudio de Libros backend (one-folder build).
+# PyInstaller spec for the NiteBooks backend (one-folder build).
 # Build: .venv\Scripts\pyinstaller.exe --noconfirm estudio-backend.spec
 from PyInstaller.utils.hooks import collect_submodules
 

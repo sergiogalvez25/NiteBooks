@@ -1,8 +1,8 @@
 {
-  "name": "estudio-libros-monorepo",
+  "name": "nitebooks-monorepo",
   "private": true,
   "version": "0.1.0",
-  "description": "Estudio de Libros: monorepo (Electron app + Python backend)",
+  "description": "NiteBooks: monorepo (Electron app + Python backend)",
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "dev": "npm --prefix app run dev",

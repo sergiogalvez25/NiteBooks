@@ -1,9 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { LayoutGrid, Puzzle, PenLine, Palette, Library, Settings, BookOpen } from 'lucide-react'
+import { LayoutGrid, Puzzle, PenLine, Palette, Library, Settings } from 'lucide-react'
+import logo from '@/assets/logo.svg'
 import { cn } from '@/lib/utils'
 import { BackendBanner, BackendDot } from './BackendStatus'
 
-export const APP_NAME = 'Estudio de Libros'
+export const APP_NAME = 'NiteBooks'
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: LayoutGrid, end: true, accent: '' },
@@ -19,9 +20,7 @@ export function Layout() {
     <div className="flex h-full">
       <aside className="flex w-60 shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground">
         <div className="flex items-center gap-2.5 px-5 pb-6 pt-6">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-puzzles text-white shadow-md">
-            <BookOpen className="h-5 w-5" />
-          </div>
+          <img src={logo} alt="" className="h-9 w-9 rounded-lg shadow-md" />
           <div>
             <div className="text-[15px] font-semibold leading-tight tracking-tight">{APP_NAME}</div>
             <div className="text-[11px] text-muted-foreground">KDP · Etsy · Gumroad</div>

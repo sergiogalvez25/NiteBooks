@@ -1,11 +1,11 @@
 {
-  "name": "estudio-libros",
-  "productName": "Estudio de Libros",
+  "name": "nitebooks",
+  "productName": "NiteBooks",
   "version": "0.1.0",
-  "description": "Estudio de Libros: diseña, genera y exporta libros de actividades para KDP e imprimibles.",
+  "description": "NiteBooks: diseña, genera y exporta libros de actividades para KDP e imprimibles.",
   "main": "out/main/index.js",
   "private": true,
-  "author": "Estudio de Libros",
+  "author": "NiteBooks",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
@@ -17,8 +17,8 @@
     "dist": "electron-vite build && electron-builder --win"
   },
   "build": {
-    "appId": "com.estudiolibros.app",
-    "productName": "Estudio de Libros",
+    "appId": "com.nitebooks.app",
+    "productName": "NiteBooks",
     "directories": {
       "output": "dist"
     },
@@ -47,15 +47,17 @@
           "arch": ["x64"]
         }
       ],
-      "signAndEditExecutable": false
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "Estudio de Libros",
-      "artifactName": "EstudioDeLibros-Setup-${version}.${ext}"
+      "shortcutName": "NiteBooks",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "NiteBooks-Setup-${version}.${ext}"
     }
   },
   "dependencies": {

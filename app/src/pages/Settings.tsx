@@ -153,7 +153,7 @@ export default function SettingsPage() {
       </Section>
 
       <div className="flex items-center gap-2 px-1 text-xs text-muted-foreground">
-        <Info className="h-3.5 w-3.5" /> Estudio de Libros {version}
+        <Info className="h-3.5 w-3.5" /> NiteBooks {version}
       </div>
     </div>
   )

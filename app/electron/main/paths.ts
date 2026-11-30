@@ -35,5 +35,5 @@ export function userDataDir(): string {
 }
 
 export function defaultLibraryDir(): string {
-  return process.env.ESTUDIO_LIBRARY_DIR || join(app.getPath('documents'), 'EstudioLibros')
+  return process.env.ESTUDIO_LIBRARY_DIR || join(app.getPath('documents'), 'NiteBooks')
 }
