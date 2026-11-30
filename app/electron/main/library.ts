@@ -12,6 +12,7 @@ import {
   statSync
 } from 'node:fs'
 import { migrateBook } from '../../src/lib/migrations'
+import { buildPages } from '../../src/lib/plan'
 import {
   createBook,
   deriveStatus,
@@ -131,6 +132,7 @@ export class Library {
   create(type: BookType, title: string): Book {
     this.ensure()
     const b = createBook(type, title)
+    b.pages = buildPages(b)
     this.write(b)
     return b
   }

@@ -61,7 +61,7 @@ export function BookGrid({ books, fixedType, empty }: { books: LibraryEntry[]; f
           </div>
         )}
         <Select
-          className="w-40"
+          className="w-48"
           ariaLabel="Filtrar por estado"
           value={status}
           onValueChange={(v) => setStatus(v)}

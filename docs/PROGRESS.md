@@ -5,8 +5,8 @@
 | Fase | Estado | Tests |
 |---|---|---|
 | 0. Base | ✅ Completa | pytest `/health`; e2e: la app abre y el backend responde |
-| 1. Datos y Dashboard | ⏳ | |
-| 2. Editor común | ⏳ | |
+| 1. Datos y Dashboard | ✅ Completa | Vitest: modelo, migraciones y plan; e2e: crear, duplicar, eliminar/restaurar, secciones y ajustes |
+| 2. Editor común | ✅ Completa | Vitest: specs KDP, márgenes/geometría, plan, imán, calidad y comprobación previa; e2e: recorrer el wizard con páginas vacías |
 | 3. Exportación | ⏳ | |
 | 4. Pasatiempos | ⏳ | |
 | 5. Caligrafía | ⏳ | |
@@ -18,3 +18,19 @@
 - Monorepo: `app/` (Electron + electron-vite + React + TS + Tailwind) y `backend/` (FastAPI).
 - Electron lanza el backend (`backend/.venv`) en un puerto libre, espera a `/health` y avisa al renderer. Si el proceso cae, reintenta hasta 5 veces y después muestra un aviso con el botón «Reintentar».
 - Scripts: `npm run setup`, `npm run dev` y `npm test` (más `test:py`, `test:unit` y `test:e2e`).
+
+## Fase 1: Datos y Dashboard
+- Biblioteca en disco (`books/<id>/book.json`, `assets/`, `exports/`, `thumb.png` y `library.json`) con escritura atómica y reconstrucción del índice.
+- Modelo `book.json` v1 con migración desde v0. Papelera recuperable.
+- Dashboard: tarjetas con miniatura, tipo, estado, progreso y fecha; búsqueda, filtros por tipo y estado, y ordenación; duplicar, exportar y eliminar; estado vacío.
+- Paneles de sección y página de Ajustes (biblioteca, Python, tema, unidades e IA «Próximamente»).
+
+## Fase 2: Editor común
+- Wizard de 6 pasos con navegación libre y paso recordado (`wizardStep`).
+- Paso 1: recuentos por tipo, puzzles por página, orden por bloques, intercalado o manual (arrastrando), soluciones (al final, tras cada bloque o sin soluciones), páginas extra y, en colorear, impresión a una cara. Contador en vivo con avisos de KDP y medianil mínimo. Si un cambio va a borrar páginas ya generadas, pide confirmación.
+- Paso 2: trim KDP o personalizado, sangrado, márgenes con mínimo de KDP (en mm o pulgadas), marco, color, tipografías comerciales, cabecera, pie y números de página; plantillas; vista previa a doble página con guías.
+- Paso 3: lista de páginas (miniaturas o lista) con progreso, lienzo con react-konva sobre el SVG (seleccionar, mover, redimensionar, rotar, imán a márgenes, centros y otros elementos, bloqueo), zoom y ajuste a pantalla, guías de margen, zona de contenido, sangrado y medianil, y un panel de parámetros, elemento y sobrescrituras. Generar, regenerar (tres variantes), ajustar, confirmar (pasa a la siguiente pendiente), saltar y anterior. Se pueden añadir texto, imagen, forma y SVG de la biblioteca. Atajos de teclado y panel «?». Avisos de calidad en vivo.
+- Paso 4: soluciones (derivadas de los puzzles) y páginas extra con su formulario.
+- Paso 5: ficha KDP y Etsy/Gumroad, portada importada y calculadora de lomo; generador de portadas «Próximamente».
+- Paso 6: vista general, comprobación previa y exportación (ver la fase 3).
+- Undo/redo por página (Ctrl+Z / Ctrl+Y) y autoguardado con indicador.
