@@ -11,7 +11,7 @@
 | 4. Pasatiempos | ✅ Completa | pytest: validez de los 7 generadores con muchas semillas (unicidad, sumas, caminos, numeración, diferencias), determinismo y API; e2e: libro mixto completo exportado y gestor de listas |
 | 5. Caligrafía | ✅ Completa | Vitest: maquetación de filas, pautas y trazos; pytest: contenido de las fichas e inspección de fuentes; e2e: libro de caligrafía exportado con la fuente incrustada |
 | 6. Colorear | ✅ Completa | pytest: limpieza con imágenes sintéticas (umbral, manchas, huecos, grosor, vectorización, transparencia, rutas con tildes), mandalas y patrones; e2e: libro de colorear exportado con imagen importada marcada como IA |
-| 7. Pulido | ⏳ | |
+| 7. Pulido | ✅ Completa | Batería completa en verde: 320 pytest, 57 Vitest y 9 e2e; typecheck limpio |
 | 8. Empaquetado (opcional) | ⏳ | |
 
 ## Fase 0: Base
@@ -69,3 +69,9 @@
 - **A una cara**: reverso en blanco o con patrón suave tras cada dibujo (paso 1).
 - Título y frase opcionales por página; marco del formato común.
 - **IA conectada (futuro)**: interfaz `ImageProvider` con `DisabledProvider` (y lo mismo para sugerencias de palabras); en Ajustes y en el editor aparece como «Próximamente».
+
+## Fase 7: Pulido
+- Revisión visual con capturas en tema claro y oscuro a 1280×800 y 1440×900: stepper sin cortes, barra de herramientas del lienzo adaptable (solo iconos con `aria-label` por debajo de 1536 px), zoom «ajustar a pantalla» corregido y miniaturas del dashboard.
+- Paleta aplicable desde Recursos en el paso «Formato»; soluciones por página configurables también en el paso 4.
+- Las fuentes variables se sustituyeron por instancias estáticas (PDF con TrueType con nombre).
+- README con la instalación y el arranque en PowerShell, tests y problemas frecuentes.

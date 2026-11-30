@@ -167,17 +167,17 @@ export function PagesStep({ mode, onNext }: { mode: 'content' | 'extras'; onNext
           </Tooltip>
           <div className="mx-2 h-5 w-px bg-border" />
           <Tooltip content="Añadir texto">
-            <Button variant="ghost" size="sm" onClick={addText} data-testid="add-text">
-              <Type /> Texto
+            <Button variant="ghost" size="sm" onClick={addText} data-testid="add-text" aria-label="Añadir texto">
+              <Type /> <span className="hidden 2xl:inline">Texto</span>
             </Button>
           </Tooltip>
-          <Button variant="ghost" size="sm" onClick={addImage}>
-            <ImageIcon /> Imagen
+          <Button variant="ghost" size="sm" onClick={addImage} aria-label="Añadir imagen" title="Añadir imagen">
+            <ImageIcon /> <span className="hidden 2xl:inline">Imagen</span>
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm">
-                <Shapes /> Forma
+              <Button variant="ghost" size="sm" aria-label="Añadir forma" title="Añadir forma">
+                <Shapes /> <span className="hidden 2xl:inline">Forma</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
@@ -195,10 +195,23 @@ export function PagesStep({ mode, onNext }: { mode: 'content' | 'extras'; onNext
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button variant="ghost" size="sm" onClick={() => setSvgOpen(true)}>
-            <Sticker /> SVG
+          <Button variant="ghost" size="sm" onClick={() => setSvgOpen(true)} aria-label="Añadir SVG de la biblioteca" title="Añadir SVG de la biblioteca">
+            <Sticker /> <span className="hidden 2xl:inline">SVG</span>
           </Button>
           <div className="flex-1" />
+          {mode === 'extras' && book.type === 'puzzles' && book.plan.solutionsMode !== 'none' && (
+            <div className="mr-2 flex items-center gap-2 text-xs text-muted-foreground">
+              Soluciones por página
+              <NumberField
+                className="h-8 w-28"
+                value={book.plan.solutionsPerPage}
+                min={1}
+                max={12}
+                onChange={(v) => useEditor.getState().applyPlan({ ...book.plan, solutionsPerPage: v })}
+                ariaLabel="Soluciones por página"
+              />
+            </div>
+          )}
           <Tooltip content={guides ? 'Ocultar guías' : 'Mostrar guías'}>
             <Button variant="ghost" size="icon-sm" onClick={() => setGuides(!guides)} aria-label="Guías">
               {guides ? <Eye /> : <EyeOff />}

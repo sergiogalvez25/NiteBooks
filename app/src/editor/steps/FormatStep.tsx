@@ -95,8 +95,10 @@ export function FormatStep({ onNext }: { onNext: () => void }) {
   const [tplName, setTplName] = useState('')
   const min = minMargins(f, Math.max(book.pages.length, KDP.minPages))
 
+  const [palettes, setPalettes] = useState<{ id: string; name: string; colors: string[] }[]>([])
   useEffect(() => {
     window.api.resources.readJson<FormatTemplate[]>('templates.json').then((t) => setTemplates(Array.isArray(t) ? t : []))
+    window.api.resources.readJson<any[]>('palettes.json').then((p) => setPalettes(Array.isArray(p) ? p : []))
   }, [])
 
   const set = (patch: Partial<BookFormat> | ((f: BookFormat) => BookFormat)) =>
@@ -220,6 +222,32 @@ export function FormatStep({ onNext }: { onNext: () => void }) {
               <div className="flex gap-2 rounded-lg bg-warning/10 p-3 text-xs text-warning">
                 <AlertTriangle className="h-4 w-4 shrink-0" /> El interior a color encarece bastante la impresión en KDP. Úsalo solo si el libro lo necesita.
               </div>
+            )}
+            {palettes.length > 0 && (
+              <FieldRow label="Aplicar paleta">
+                <Select
+                  ariaLabel="Aplicar paleta"
+                  placeholder="Elegir de Recursos…"
+                  value=""
+                  onValueChange={(pid) => {
+                    const pal = palettes.find((x) => x.id === pid)
+                    if (pal) set({ palette: pal.colors.slice(0, 4) })
+                  }}
+                  options={palettes.map((x) => ({
+                    value: x.id,
+                    label: (
+                      <span className="flex items-center gap-2">
+                        <span className="flex">
+                          {x.colors.slice(0, 4).map((c, i) => (
+                            <span key={i} className="h-3 w-3 rounded-sm border" style={{ background: c }} />
+                          ))}
+                        </span>
+                        {x.name}
+                      </span>
+                    )
+                  }))}
+                />
+              </FieldRow>
             )}
             <FieldRow label="Paleta">
               <div className="flex gap-1.5">
