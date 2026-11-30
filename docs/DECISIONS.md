@@ -20,4 +20,20 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Protocolo `estudio://`** (privilegiado) para servir fuentes, SVG e imágenes de la biblioteca al renderer y a la ventana de impresión: `estudio://res/…` y `estudio://book/<id>/…`.
 - **Las coordenadas de los elementos son relativas al origen del área útil (live area)**, no al borde de la página. Así, al alternarse el medianil entre pares e impares o al reordenar páginas, el contenido sigue dentro de los márgenes. El elemento principal («Contenido») tiene `autoFit` y ocupa el área de contenido hasta que el usuario lo mueve o lo redimensiona.
 - **Márgenes medidos desde el borde de la página PDF** (con sangrado, desde el borde del sangrado). Esto encaja con la tabla de KDP: 0,375" con sangrado = 0,125" de sangrado + 0,25".
+- **Número de página = índice físico** de la página en el PDF. El ajuste «Empezar a numerar en la página N» oculta el número en las páginas anteriores, sin renumerar. Las páginas en blanco y los reversos no llevan número.
+- **Varios puzzles por página**: el plan cuenta *puzzles*, no páginas. Una página con 2 sudokus se titula «Sudokus nº 3–4» y cada puzzle lleva su número pequeño.
 - **Esquema v1 con migración desde v0** (documentos sin `schemaVersion`). Un libro con una versión de esquema más nueva que la de la app se rechaza con un mensaje claro.
+
+## Editor
+- **Undo/redo por página** con una pila propia en el store (máx. 100 pasos), en vez del middleware `zundo`: el historial tiene que ir por página y `zundo` es global. Los cambios de formato, plan y ficha no entran en el historial (no son «de página»).
+- **Lienzo híbrido**: el contenido se dibuja con los mismos componentes SVG que la exportación (WYSIWYG) y encima va un `Stage` de react-konva con rectángulos transparentes para seleccionar, mover, redimensionar y rotar. Así nunca hay dos implementaciones del render.
+- **El plan se aplica al momento** (sin botón «Aplicar»). Si un cambio va a borrar páginas con contenido generado, se pide confirmación.
+- **Las páginas extra nacen como «generadas»** (no necesitan generador), pero hay que confirmarlas en el paso 4 igual que el resto.
+- **Miniatura del dashboard**: `thumb.png` se genera rasterizando el SVG de la página más representativa (unos segundos después de editar). Si se importa una portada, la portada tiene prioridad. En la miniatura las fuentes web pueden salir con la fuente de respaldo (limitación de SVG→canvas); no afecta a los PDF.
+
+## Exportación
+- **PDF por ventana oculta + `printToPDF`** con `preferCSSPageSize` y `@page { size: W pt H pt; margin: 0 }`. La ventana avisa con `print:ready` cuando las fuentes (`document.fonts.load`) y los recursos (contador de cargas pendientes) están listos.
+- **Imprimible A4/Carta**: la página de diseño (tamaño trim, sin sangrado) se reescala de manera uniforme (≤ 100 %) y se centra en el papel. Los márgenes se vuelven simétricos manteniendo el mismo ancho y alto de área útil, así la maquetación es idéntica. La numeración se recalcula según las páginas incluidas.
+- **«A una cara» en el imprimible** = quitar reversos y páginas en blanco (pensado para impresoras domésticas). En el PDF de KDP, la opción equivalente del paso 1 *añade* los reversos.
+- **Validación**: tolerancia de ±0,75 pt en el tamaño de página (Chromium redondea a micras). Las fuentes Type 3 cuentan como incrustadas. Si el backend no está disponible, la exportación se completa con el aviso «No se pudo validar».
+- **Ficha .txt en UTF-8 con BOM y saltos CRLF**, para que el Bloc de notas de Windows la abra bien.

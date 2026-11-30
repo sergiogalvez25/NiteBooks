@@ -7,7 +7,7 @@
 | 0. Base | ✅ Completa | pytest `/health`; e2e: la app abre y el backend responde |
 | 1. Datos y Dashboard | ✅ Completa | Vitest: modelo, migraciones y plan; e2e: crear, duplicar, eliminar/restaurar, secciones y ajustes |
 | 2. Editor común | ✅ Completa | Vitest: specs KDP, márgenes/geometría, plan, imán, calidad y comprobación previa; e2e: recorrer el wizard con páginas vacías |
-| 3. Exportación | ⏳ | |
+| 3. Exportación | ✅ Completa | pytest: validador PDF (páginas, tamaños, fuentes incrustadas) y specs espejo; e2e: exportar un libro de 24 páginas (KDP + A4 + Carta + ficha) y validarlo |
 | 4. Pasatiempos | ⏳ | |
 | 5. Caligrafía | ⏳ | |
 | 6. Colorear | ⏳ | |
@@ -34,3 +34,9 @@
 - Paso 5: ficha KDP y Etsy/Gumroad, portada importada y calculadora de lomo; generador de portadas «Próximamente».
 - Paso 6: vista general, comprobación previa y exportación (ver la fase 3).
 - Undo/redo por página (Ctrl+Z / Ctrl+Y) y autoguardado con indicador.
+
+## Fase 3: Exportación
+- PDF interior KDP (tamaño exacto con sangrado opcional, medianil alterno y fuentes incrustadas), con nombre `<titulo>_KDP_interior_<trim>.pdf`.
+- PDF imprimible A4 y Carta (márgenes simétricos y escalado a la hoja), con opciones de soluciones y «a una cara».
+- Ficha `.txt` y `.json` (KDP + Etsy, con lomo y tamaño de portada).
+- Validación automática con pypdf e informe en la interfaz; el libro pasa a «exportado» y queda un historial de exportaciones.
