@@ -1,0 +1,26 @@
+# nombre: Emociones
+alegría
+tristeza
+miedo
+sorpresa
+enfado
+calma
+ternura
+cariño
+amor
+amistad
+ilusión
+esperanza
+nostalgia
+vergüenza
+orgullo
+envidia
+celos
+ansiedad
+confianza
+gratitud
+paciencia
+valentía
+curiosidad
+entusiasmo
+serenidad

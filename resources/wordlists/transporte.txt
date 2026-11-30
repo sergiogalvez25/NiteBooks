@@ -1,0 +1,27 @@
+# nombre: Medios de transporte
+coche
+autobús
+tren
+metro
+tranvía
+avión
+helicóptero
+barco
+velero
+canoa
+bicicleta
+moto
+patinete
+camión
+furgoneta
+taxi
+ambulancia
+tractor
+cohete
+globo
+submarino
+ferri
+yate
+caravana
+carruaje
+teleférico

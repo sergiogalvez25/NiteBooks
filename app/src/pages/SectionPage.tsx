@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import { Play } from 'lucide-react'
 import type { BookType } from '@/lib/model'

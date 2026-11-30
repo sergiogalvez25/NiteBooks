@@ -1,0 +1,27 @@
+# nombre: El espacio
+planeta
+estrella
+galaxia
+cometa
+asteroide
+meteorito
+satélite
+órbita
+cohete
+astronauta
+telescopio
+nebulosa
+luna
+sol
+tierra
+marte
+venus
+júpiter
+saturno
+urano
+neptuno
+mercurio
+eclipse
+constelación
+universo
+gravedad

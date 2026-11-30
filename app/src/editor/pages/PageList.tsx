@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { CheckCircle2, Circle, CircleDot, LayoutGrid, List, Loader2 } from 'lucide-react'
+import { CheckCircle2, Circle, CircleDot, LayoutGrid, List, Loader2, Sparkles } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { generatePage, needsGeneration } from './actions'
 import { useEditor } from '@/store/editor'
 import { cn } from '@/lib/utils'
 import { pageTitle } from '@/lib/plan'
@@ -21,7 +23,10 @@ export function PageList({ pages }: { pages: Page[] }) {
   const setPage = useEditor((s) => s.setPage)
   const [view, setView] = useState<'thumbs' | 'list'>('thumbs')
   const activeRef = useRef<HTMLButtonElement>(null)
+  const cancelRef = useRef(false)
+  const [bulk, setBulk] = useState<{ done: number; total: number } | null>(null)
   const confirmed = pages.filter((p) => p.status === 'confirmed').length
+  const pendingGen = pages.filter((p) => needsGeneration(p) && !p.generated)
 
   useEffect(() => {
     activeRef.current?.scrollIntoView({ block: 'nearest' })
@@ -49,6 +54,40 @@ export function PageList({ pages }: { pages: Page[] }) {
         <div className="text-[11px] tabular-nums text-muted-foreground" data-testid="pages-progress">
           {confirmed} de {pages.length} confirmadas
         </div>
+        {pendingGen.length > 0 && (
+          <Button
+            size="sm"
+            variant={bulk ? 'outline' : 'secondary'}
+            className="w-full"
+            data-testid="generate-all"
+            onClick={async () => {
+              if (bulk) {
+                cancelRef.current = true
+                return
+              }
+              cancelRef.current = false
+              const ids = pendingGen.map((p) => p.id)
+              setBulk({ done: 0, total: ids.length })
+              for (let i = 0; i < ids.length; i++) {
+                if (cancelRef.current) break
+                setPage(ids[i])
+                await generatePage(ids[i])
+                setBulk({ done: i + 1, total: ids.length })
+              }
+              setBulk(null)
+            }}
+          >
+            {bulk ? (
+              <>
+                <Loader2 className="animate-spin" /> {bulk.done}/{bulk.total} · Detener
+              </>
+            ) : (
+              <>
+                <Sparkles /> Generar pendientes ({pendingGen.length})
+              </>
+            )}
+          </Button>
+        )}
       </div>
       <div className={cn('min-h-0 flex-1 overflow-y-auto p-2', view === 'thumbs' ? 'grid grid-cols-2 content-start gap-2' : 'space-y-0.5')} role="listbox" aria-label="Lista de páginas">
         {pages.length === 0 && <p className="col-span-2 p-4 text-center text-xs text-muted-foreground">No hay páginas en este paso.</p>}

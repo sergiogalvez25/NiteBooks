@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { Plus, BookOpen, Sparkles } from 'lucide-react'
 import { useApp } from '@/store/app'
 import { Button } from '@/components/ui/button'

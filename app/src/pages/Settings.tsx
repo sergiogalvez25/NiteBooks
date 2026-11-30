@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FolderOpen, Sun, Moon, Monitor, Sparkles, RotateCw, Info } from 'lucide-react'
 import { toast } from 'sonner'
 import { useApp } from '@/store/app'

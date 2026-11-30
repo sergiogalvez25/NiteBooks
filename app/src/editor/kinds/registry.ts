@@ -11,6 +11,8 @@ export interface KindFormProps {
 export interface GeneratedContent {
   items: any[]
   warnings?: string[]
+  /** Params to merge into the page after generating (e.g. the resolved theme). */
+  paramsPatch?: Record<string, any>
   [k: string]: any
 }
 

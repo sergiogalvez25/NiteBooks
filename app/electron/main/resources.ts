@@ -3,6 +3,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, copyFileSync, rmSync,
 import { bundledResourcesDir } from './paths'
 import { safeJoin, writeAtomic } from './library'
 
+function readUtf8(p: string): string {
+  return readFileSync(p, 'utf-8').replace(/^\uFEFF/, '')
+}
+
 export type TextResourceKind = 'wordlists' | 'clues'
 export type FileResourceKind = 'fonts' | 'svg-assets'
 const JSON_FILES = ['fonts/fonts.json', 'svg-assets/assets.json', 'palettes.json', 'templates.json'] as const
@@ -29,7 +33,7 @@ export class Resources {
     const markerFile = join(this.root, '.seeded.json')
     let seeded: string[] = []
     try {
-      seeded = JSON.parse(readFileSync(markerFile, 'utf-8'))
+      seeded = JSON.parse(readUtf8(markerFile))
     } catch {
       seeded = []
     }
@@ -61,14 +65,14 @@ export class Resources {
   /** Add bundled entries (by id) missing from the user's json list. */
   private mergeJsonList(srcFile: string, dstFile: string): void {
     try {
-      const src = JSON.parse(readFileSync(srcFile, 'utf-8'))
-      const dst = JSON.parse(readFileSync(dstFile, 'utf-8'))
+      const src = JSON.parse(readUtf8(srcFile))
+      const dst = JSON.parse(readUtf8(dstFile))
       if (!Array.isArray(src) || !Array.isArray(dst)) return
       const removed: string[] = []
       const ids = new Set(dst.map((x: any) => x.id))
       const markers = join(this.root, '.removed.json')
       try {
-        removed.push(...JSON.parse(readFileSync(markers, 'utf-8')))
+        removed.push(...JSON.parse(readUtf8(markers)))
       } catch {
         /* none */
       }
@@ -89,7 +93,7 @@ export class Resources {
     const markers = join(this.root, '.removed.json')
     let removed: string[] = []
     try {
-      removed = JSON.parse(readFileSync(markers, 'utf-8'))
+      removed = JSON.parse(readUtf8(markers))
     } catch {
       removed = []
     }
@@ -108,7 +112,7 @@ export class Resources {
     return readdirSync(dir)
       .filter((f) => f.endsWith('.txt'))
       .map((f) => {
-        const content = readFileSync(join(dir, f), 'utf-8')
+        const content = readUtf8(join(dir, f))
         const lines = content.split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith('#'))
         const header = content.match(/^#\s*nombre:\s*(.+)$/im)
         return { id: basename(f, '.txt'), name: header ? header[1].trim() : prettify(basename(f, '.txt')), count: lines.length }
@@ -117,7 +121,7 @@ export class Resources {
   }
 
   readText(kind: TextResourceKind, id: string): string {
-    return readFileSync(safeJoin(this.textDir(kind), `${id}.txt`), 'utf-8')
+    return readUtf8(safeJoin(this.textDir(kind), `${id}.txt`))
   }
 
   writeText(kind: TextResourceKind, id: string, content: string): string {
@@ -132,7 +136,7 @@ export class Resources {
 
   /** Import a txt/csv file. CSV: first column (wordlists) or "word;clue" pairs (clues). */
   importText(kind: TextResourceKind, srcPath: string): string {
-    const raw = readFileSync(srcPath, 'utf-8').replace(/^﻿/, '')
+    const raw = readUtf8(srcPath)
     const ext = extname(srcPath).toLowerCase()
     let lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
     if (ext === '.csv') {
@@ -155,7 +159,7 @@ export class Resources {
   readJson(file: JsonResource): any {
     const f = safeJoin(this.root, file)
     if (!existsSync(f)) return []
-    return JSON.parse(readFileSync(f, 'utf-8'))
+    return JSON.parse(readUtf8(f))
   }
 
   writeJson(file: JsonResource, data: unknown): void {
@@ -182,7 +186,7 @@ export class Resources {
   }
 
   readFileText(rel: string): string {
-    return readFileSync(safeJoin(this.root, rel), 'utf-8')
+    return readUtf8(safeJoin(this.root, rel))
   }
 }
 

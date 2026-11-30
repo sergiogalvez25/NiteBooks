@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
 from app.api.routes import router
+from app.api.generate import router as generate_router
+from app.api.fonts import router as fonts_router
 
 
 def create_app() -> FastAPI:
@@ -20,6 +22,8 @@ def create_app() -> FastAPI:
         return {"status": "ok", "version": __version__}
 
     app.include_router(router)
+    app.include_router(generate_router)
+    app.include_router(fonts_router)
     return app
 
 

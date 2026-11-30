@@ -1,0 +1,61 @@
+# nombre: Animales
+oso;Animal que hiberna
+ave;Animal con plumas
+oca;Ave parecida al ganso
+boa;Serpiente grande
+pez;Nada con aletas
+gato;Felino doméstico
+perro;Mejor amigo del hombre
+leon;Rey de la selva
+tigre;Felino rayado
+lobo;Aúlla a la luna
+zorro;Animal astuto de cola tupida
+rana;Anfibio saltador
+sapo;Anfibio verrugoso
+pato;Ave que dice cuac
+foca;Mamífero marino con bigotes
+vaca;Da leche
+toro;Animal con cuernos
+cerdo;Animal que gruñe
+oveja;Da lana
+cabra;Le gusta trepar
+burro;Animal de carga
+caballo;Animal que relincha
+conejo;Orejas largas
+gallina;Pone huevos
+gallo;Canta al amanecer
+jirafa;Cuello muy largo
+cebra;Caballo rayado
+elefante;Tiene trompa
+camello;Tiene jorobas
+ballena;Mamífero enorme del mar
+delfin;Mamífero marino muy listo
+tortuga;Lleva su casa a cuestas
+pulpo;Tiene ocho brazos
+abeja;Hace miel
+hormiga;Insecto trabajador
+araña;Teje su tela
+mosca;Insecto zumbón
+grillo;Canta en las noches de verano
+caracol;Molusco con concha
+erizo;Tiene púas
+ardilla;Come nueces
+castor;Construye presas
+ciervo;Tiene cornamenta
+koala;Come eucalipto
+panda;Oso blanco y negro
+canguro;Salta y tiene bolsa
+pinguino;Ave que no vuela
+loro;Repite palabras
+aguila;Ave rapaz
+buho;Ave nocturna
+cisne;Ave de cuello largo
+lagarto;Reptil que toma el sol
+serpiente;Reptil sin patas
+cocodrilo;Reptil de gran boca
+gorila;Gran primate
+mono;Primate juguetón
+raton;Roedor pequeño
+rata;Roedor grande
+puma;Felino americano
+nutria;Nada en el río

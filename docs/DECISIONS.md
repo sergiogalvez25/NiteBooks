@@ -31,6 +31,15 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Las páginas extra nacen como «generadas»** (no necesitan generador), pero hay que confirmarlas en el paso 4 igual que el resto.
 - **Miniatura del dashboard**: `thumb.png` se genera rasterizando el SVG de la página más representativa (unos segundos después de editar). Si se importa una portada, la portada tiene prioridad. En la miniatura las fuentes web pueden salir con la fuente de respaldo (limitación de SVG→canvas); no afecta a los PDF.
 
+## Pasatiempos
+- **El backend no lee los recursos**: el frontend le envía las palabras, las pistas o la lista de SVG. Si una página no tiene lista elegida, se va **rotando entre las listas** (o diccionarios) según el número del puzzle, para dar variedad sin configurar nada.
+- **Semilla por puzzle**: con varios puzzles por página, cada uno usa `seed + i·104729`.
+- **Sudoku**: la técnica exigida solo se garantiza en 9×9; en 4×4 y 6×6 la dificultad se gradúa solo por pistas (con singles basta para resolverlos todos).
+- **Autodefinido**: con un diccionario pequeño no es viable el autodefinido «denso» clásico (toda letra cruzada dos veces). Se permite que una letra pertenezca a una sola palabra, siempre que no quede aislada. Las casillas que no definen ninguna palabra se dibujan como bloques negros. Se generan 3 rejillas válidas y se elige la de menos bloques; nunca se corta por tiempo, para conservar el determinismo.
+- **Kakuro**: las casillas negras van en gris oscuro (#4a4a4a) para gastar menos tinta, con los números en blanco.
+- **Diferencias**: la escena mide 1000×620 unidades. Umbrales de visibilidad: objetos ≥ 80 u, desplazamientos ≥ 180 u, cambios de tamaño ×1,4 o ×0,7, cambios de color de al menos 2 escalones de gris y volteo solo en dibujos asimétricos. La solución marca la posición en el dibujo B (y, en «mover», también la original con línea discontinua).
+- **Dibujos SVG incluidos**: hechos para esta app (CC0) por `scripts/build_svg_assets.py`. El cuerpo va relleno con `currentColor` para poder cambiar el color.
+
 ## Exportación
 - **PDF por ventana oculta + `printToPDF`** con `preferCSSPageSize` y `@page { size: W pt H pt; margin: 0 }`. La ventana avisa con `print:ready` cuando las fuentes (`document.fonts.load`) y los recursos (contador de cargas pendientes) están listos.
 - **Imprimible A4/Carta**: la página de diseño (tamaño trim, sin sangrado) se reescala de manera uniforme (≤ 100 %) y se centra en el papel. Los márgenes se vuelven simétricos manteniendo el mismo ancho y alto de área útil, así la maquetación es idéntica. La numeración se recalcula según las páginas incluidas.

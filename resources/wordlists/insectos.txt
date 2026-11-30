@@ -1,0 +1,25 @@
+# nombre: Insectos y bichos
+mariposa
+abeja
+hormiga
+libélula
+mosquito
+grillo
+saltamontes
+escarabajo
+mariquita
+avispa
+pulga
+polilla
+cigarra
+luciérnaga
+oruga
+araña
+caracol
+lombriz
+ciempiés
+mantis
+garrapata
+mosca
+chinche
+termita

@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import type { Book, Page } from '@/lib/model'
 import { kdpGeometry, printableDesignGeometry, printablePlacement } from '@/lib/geometry'

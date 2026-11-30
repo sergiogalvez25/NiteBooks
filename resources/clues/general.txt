@@ -1,0 +1,662 @@
+# nombre: Diccionario general
+# Formato: palabra;pista corta. Pistas originales, pensadas para crucigramas y autodefinidos.
+al;Contracción de a y el
+de;Preposición de origen
+el;Artículo masculino
+en;Preposición de lugar
+es;Tercera persona de ser
+ha;Del verbo haber
+la;Nota musical
+le;Pronombre átono
+lo;Artículo neutro
+me;Pronombre de primera persona
+mi;Nota musical
+no;Negación
+os;A vosotros
+se;Pronombre reflexivo
+si;Nota musical
+su;Posesivo de él
+te;Infusión
+tu;Posesivo de ti
+un;Artículo indeterminado
+ya;Ahora mismo
+yo;Pronombre personal
+va;Del verbo ir
+ve;Del verbo ver
+do;Primera nota musical
+re;Segunda nota musical
+fa;Cuarta nota musical
+as;Carta de valor uno
+oh;Interjección de asombro
+ah;Expresión de alivio
+eh;Sirve para llamar
+ay;Queja de dolor
+uf;Expresión de cansancio
+ni;Conjunción negativa
+id;Marchaos
+ea;Interjección para animar
+da;Del verbo dar
+di;Del verbo decir
+vi;Del verbo ver
+fe;Creencia
+pi;Número 3,1416…
+ce;Nombre de la letra C
+pe;Nombre de la letra P
+ja;Risa escrita
+sol;Astro rey
+mar;Gran masa de agua salada
+pan;Se hornea con harina
+sal;Condimento blanco
+luz;Lo contrario de oscuridad
+oso;Animal que hiberna
+ave;Animal con plumas
+uva;Fruto de la vid
+ola;Onda en el mar
+rio;Corriente de agua
+mes;Treinta días
+dia;Veinticuatro horas
+asa;Mango de la taza
+aro;Anillo o argolla
+oro;Metal precioso
+oca;Ave parecida al ganso
+ojo;Órgano de la vista
+era;Período de la historia
+esa;Demostrativo femenino
+ese;Demostrativo masculino
+eso;Demostrativo neutro
+ala;Sirve para volar
+ama;Dueña de la casa
+amo;Dueño
+ajo;Bulbo de olor fuerte
+año;Doce meses
+ara;Del verbo arar
+aso;Del verbo asar
+ata;Del verbo atar
+aun;Incluso
+bar;Cafetería
+boa;Serpiente grande
+bol;Cuenco
+cal;Polvo blanco de obra
+can;Perro
+cae;Del verbo caer
+col;Verdura de hojas
+con;Preposición de compañía
+dar;Entregar
+dos;Número par
+ego;El yo
+eta;Letra griega
+fin;Final
+gas;Ni sólido ni líquido
+gol;Tanto en el fútbol
+hay;Del verbo haber
+hoy;Este día
+ida;Lo contrario de vuelta
+ira;Enfado grande
+las;Artículo plural
+los;Artículo plural
+ley;Norma legal
+leo;Del verbo leer
+lio;Embrollo
+mal;Lo contrario de bien
+mil;Diez veces cien
+mio;Posesivo de yo
+muy;En gran medida
+nos;Pronombre plural
+oda;Poema de alabanza
+oir;Percibir sonidos
+ole;Grito de ánimo
+osa;Hembra del oso
+par;Dos unidades
+paz;Ausencia de guerra
+pie;Extremo de la pierna
+pez;Nada con aletas
+por;Preposición de causa
+que;Pronombre relativo
+red;Malla para pescar
+rey;Monarca
+ria;Entrada del mar en la costa
+roe;Del verbo roer
+rol;Papel que se interpreta
+ron;Licor de caña
+sed;Ganas de beber
+ser;Existir
+sin;Falto de
+son;Del verbo ser
+soy;Del verbo ser
+sur;Punto cardinal
+tal;Semejante
+tan;Apócope de tanto
+tea;Antorcha
+tia;Hermana del padre
+tio;Hermano de la madre
+tos;Expulsión brusca de aire
+tus;Posesivo plural
+una;Artículo femenino
+uno;Primer número
+uso;Empleo
+vas;Del verbo ir
+ver;Mirar
+vez;Ocasión
+via;Camino
+voz;Sonido al hablar
+zoo;Parque de animales
+eje;Barra sobre la que gira algo
+eco;Repetición de un sonido
+ole;Grito flamenco
+rol;Papel en una obra
+ala;Parte del avión
+ato;Del verbo atar
+oso;Animal de los bosques
+gen;Unidad de herencia
+nao;Barco antiguo
+res;Cabeza de ganado
+ene;Nombre de la letra N
+ese;Nombre de la letra S
+ele;Nombre de la letra L
+eme;Nombre de la letra M
+ere;Nombre de la letra R
+efe;Nombre de la letra F
+ama;Dueña
+ana;Medida antigua de longitud
+ser;Ente
+ras;A nivel de
+ron;Bebida de las Antillas
+tez;Piel de la cara
+mus;Juego de naipes
+nata;Crema de la leche
+nota;Calificación escolar
+nube;Vapor en el cielo
+nave;Barco o astronave
+nada;Ninguna cosa
+nido;Casa del pájaro
+rosa;Flor con espinas
+rata;Roedor grande
+rana;Anfibio saltador
+rama;Brazo del árbol
+rota;Partida
+roca;Piedra grande
+ruta;Itinerario
+seda;Tejido del gusano
+sopa;Plato con caldo
+sala;Habitación grande
+sapo;Anfibio verrugoso
+seco;Sin agua
+sano;Con buena salud
+soda;Agua con gas
+tapa;Cubre una caja
+tela;Tejido
+tira;Cinta estrecha
+toro;Animal con cuernos
+tina;Bañera
+topo;Excava galerías
+todo;La totalidad
+vaca;Da leche
+vela;Da luz con mecha
+vino;Bebida de uva
+vaso;Recipiente para beber
+voto;Papeleta electoral
+lana;Pelo de la oveja
+lata;Envase de metal
+lago;Agua rodeada de tierra
+lobo;Aúlla a la luna
+loro;Ave que habla
+luna;Satélite de la Tierra
+lupa;Lente de aumento
+lima;Fruta cítrica verde
+leon;Rey de la selva
+mapa;Dibujo de un territorio
+mesa;Mueble para comer
+mono;Primate
+moto;Vehículo de dos ruedas
+mula;Cruce de yegua y burro
+mano;Tiene cinco dedos
+miel;La fabrican las abejas
+malo;Lo contrario de bueno
+osar;Atreverse
+oler;Percibir aromas
+orar;Rezar
+pala;Sirve para cavar
+pato;Ave que dice cuac
+pera;Fruta de agua
+pelo;Crece en la cabeza
+pico;Boca del ave
+pipa;Semilla de girasol
+piso;Vivienda
+polo;Extremo de la Tierra
+puma;Felino americano
+rayo;Chispa de tormenta
+remo;Mueve la barca
+risa;Muestra de alegría
+rima;Igualdad de sonidos
+ropa;Prendas de vestir
+saco;Bolsa grande
+seta;Hongo
+solo;Sin compañía
+taco;Palabrota
+taza;Recipiente con asa
+tema;Asunto
+toga;Prenda del juez
+urna;Caja para votar
+velo;Tela que cubre
+vida;Existencia
+viga;Madero del techo
+yema;Parte amarilla del huevo
+yate;Barco de recreo
+yoga;Disciplina de posturas
+zona;Área
+arco;Lanza flechas
+alma;Espíritu
+amor;Cariño profundo
+arpa;Instrumento de cuerdas
+asno;Burro
+aula;Clase del colegio
+aura;Halo
+baño;Cuarto de aseo
+boca;Sirve para comer
+bota;Calzado alto
+bola;Esfera
+buho;Ave nocturna
+cama;Mueble para dormir
+cara;Rostro
+casa;Hogar
+cena;Comida de la noche
+cero;Nada en números
+cima;Punto más alto
+cine;Sala de películas
+cola;Fila de gente
+copa;Trofeo
+cuna;Cama de bebé
+dado;Cubo con puntos
+dama;Señora
+duna;Monte de arena
+edad;Años vividos
+este;Punto cardinal
+faro;Guía a los barcos
+foca;Mamífero marino
+foto;Imagen
+gato;Felino doméstico
+gota;Pizca de líquido
+hada;Ser mágico con varita
+hilo;Hebra para coser
+hora;Sesenta minutos
+idea;Pensamiento
+isla;Tierra rodeada de agua
+joya;Adorno valioso
+kilo;Mil gramos
+lazo;Nudo decorativo
+leña;Madera para el fuego
+lira;Instrumento antiguo
+loma;Colina pequeña
+lodo;Barro
+masa;Mezcla de harina
+mina;Yacimiento
+moda;Tendencia
+mora;Fruto de la zarza
+musa;Inspiración
+oeste;Punto cardinal
+ocho;Número tras el siete
+onda;Ola
+oreja;Órgano del oído
+oveja;Da lana
+ojal;Agujero del botón
+olor;Aroma
+olmo;Árbol de sombra
+once;Diez más uno
+pena;Tristeza
+paso;Movimiento al andar
+pata;Pie de un animal
+puré;Crema de verduras
+rojo;Color de la sangre
+rueda;Gira en el coche
+sabio;Que sabe mucho
+silla;Asiento con respaldo
+selva;Bosque tropical
+suelo;Lo pisamos
+tarta;Pastel
+tigre;Felino rayado
+torre;Construcción alta
+trigo;Cereal del pan
+verde;Color de la hierba
+viaje;Desplazamiento
+zorro;Animal astuto
+arbol;Tiene tronco y ramas
+arena;Hay en la playa
+avion;Vuela con alas
+barco;Navega
+brazo;Parte del cuerpo
+campo;Terreno abierto
+canto;Acción de cantar
+cebra;Caballo rayado
+cielo;Está sobre nosotros
+clavo;Se martillea
+coche;Automóvil
+cueva;Gruta
+fresa;Fruta roja
+fuego;Llama
+globo;Se infla
+hielo;Agua congelada
+huevo;Lo pone la gallina
+lapiz;Sirve para escribir
+leche;Bebida blanca
+libro;Tiene páginas
+limon;Fruto ácido
+llave;Abre la puerta
+mango;Fruta tropical
+melon;Fruta de verano
+monte;Elevación del terreno
+mundo;Planeta Tierra
+nariz;Sirve para oler
+nieve;Agua helada que cae
+noche;Cuando sale la luna
+perro;Mejor amigo del hombre
+piano;Instrumento de teclas
+plato;Vajilla para comer
+playa;Orilla del mar
+queso;Derivado lácteo
+raton;Roedor pequeño
+reloj;Marca la hora
+dedo;Tiene uña
+cabra;Animal de monte
+camello;Tiene jorobas
+caballo;Animal que relincha
+conejo;Orejas largas
+gallina;Pone huevos
+jirafa;Cuello muy largo
+ballena;Mamífero enorme del mar
+delfin;Mamífero marino listo
+tortuga;Lleva su casa a cuestas
+abeja;Hace miel
+hormiga;Insecto trabajador
+araña;Teje su tela
+pulpo;Tiene ocho brazos
+pajaro;Animal que vuela
+paloma;Ave mensajera
+sirena;Mitad mujer, mitad pez
+dragon;Monstruo que echa fuego
+castillo;Fortaleza medieval
+princesa;Hija del rey
+escuela;Colegio
+maestro;Enseña en clase
+pizarra;Se escribe con tiza
+mochila;Se lleva a la espalda
+tijeras;Sirven para cortar
+cuaderno;Libreta
+bandera;Símbolo de un país
+puente;Cruza el río
+montaña;Monte alto
+volcan;Expulsa lava
+estrella;Brilla de noche
+planeta;Gira alrededor del Sol
+cometa;Vuela con el viento
+pelota;Balón
+muñeca;Juguete con forma humana
+cocina;Lugar para guisar
+ventana;Abertura en la pared
+puerta;Se abre para entrar
+espejo;Refleja la imagen
+sombrero;Se lleva en la cabeza
+zapato;Calzado
+camisa;Prenda con botones
+abrigo;Prenda de invierno
+bufanda;Abriga el cuello
+paraguas;Protege de la lluvia
+verano;Estación calurosa
+otoño;Caen las hojas
+invierno;Estación fría
+primavera;Florecen las plantas
+naranja;Fruta y color
+platano;Fruta amarilla
+manzana;Fruta del árbol prohibido
+cereza;Fruta roja pequeña
+sandia;Fruta grande de verano
+tomate;Hortaliza roja
+patata;Tubérculo
+cebolla;Hace llorar al cortarla
+lechuga;Base de la ensalada
+zanahoria;Hortaliza naranja
+pimiento;Hortaliza verde o roja
+arroz;Grano de la paella
+harina;Polvo del trigo
+azucar;Endulza el café
+aceite;Se saca de la aceituna
+huerto;Se cultivan verduras
+jardin;Tiene flores
+bosque;Lugar con muchos árboles
+desierto;Lugar muy seco
+oceano;Gran masa de agua
+nube;Trae la lluvia
+lluvia;Agua del cielo
+viento;Aire en movimiento
+trueno;Ruido de tormenta
+arcoiris;Siete colores
+musica;Arte de los sonidos
+guitarra;Instrumento de seis cuerdas
+tambor;Instrumento de percusión
+flauta;Instrumento de viento
+violin;Se toca con arco
+canción;Música con letra
+baile;Movimiento al ritmo
+fiesta;Celebración
+regalo;Obsequio
+amigo;Compañero querido
+familia;Padres e hijos
+abuelo;Padre del padre
+hermano;Hijo de los mismos padres
+bebe;Niño muy pequeño
+medico;Cura enfermos
+bombero;Apaga incendios
+policia;Agente del orden
+cartero;Reparte cartas
+pintor;Pinta cuadros
+cocinero;Prepara comidas
+granjero;Trabaja en la granja
+piloto;Conduce el avión
+tren;Va por las vías
+barca;Embarcación pequeña
+cohete;Viaja al espacio
+bici;Vehículo de pedales
+autobus;Transporte colectivo
+camion;Transporta mercancías
+calle;Vía urbana
+ciudad;Población grande
+pueblo;Población pequeña
+plaza;Espacio abierto urbano
+museo;Exposición de arte
+mercado;Lugar de compraventa
+tienda;Comercio
+dinero;Sirve para pagar
+moneda;Dinero de metal
+tesoro;Riqueza escondida
+mapa;Plano
+brujula;Señala el norte
+reina;Esposa del rey
+corona;Se lleva en la cabeza real
+espada;Arma de hoja larga
+escudo;Protege del golpe
+caballero;Hombre de armadura
+mago;Hace trucos
+circo;Espectáculo con payasos
+payaso;Hace reír
+teatro;Lugar de las obras
+cuento;Historia corta
+poema;Obra en verso
+letra;Signo del alfabeto
+numero;Cifra
+suma;Operación de añadir
+resta;Operación de quitar
+reloj;Da la hora
+minuto;Sesenta segundos
+semana;Siete días
+lunes;Primer día laboral
+domingo;Último día de la semana
+enero;Primer mes
+mayo;Quinto mes
+julio;Séptimo mes
+cumple;Aniversario coloquial
+tarta;Postre de cumpleaños
+helado;Postre frío
+galleta;Dulce crujiente
+chocolate;Se hace con cacao
+cafe;Bebida negra
+agua;Líquido vital
+zumo;Jugo de fruta
+sopa;Primer plato caliente
+salsa;Acompaña a la comida
+caldo;Líquido de cocer
+pollo;Cría de gallina
+pescado;Pez para comer
+carne;Alimento de origen animal
+mantel;Cubre la mesa
+cuchara;Sirve para la sopa
+tenedor;Tiene púas
+cuchillo;Sirve para cortar
+vaso;Se llena de agua
+botella;Envase de cuello estrecho
+cesta;Recipiente de mimbre
+caja;Recipiente con tapa
+bolsa;Sirve para llevar cosas
+llave;Cierra la puerta
+cama;Para dormir
+sofa;Asiento mullido
+lampara;Da luz
+techo;Parte alta de la casa
+pared;Muro
+suelo;Piso
+escalera;Tiene peldaños
+balcon;Sale de la fachada
+tejado;Cubierta de la casa
+salon;Sala de estar
+hueso;Forma el esqueleto
+diente;Está en la boca
+lengua;Órgano del gusto
+pierna;Sirve para andar
+rodilla;Articulación de la pierna
+codo;Articulación del brazo
+hombro;Une brazo y tronco
+cabeza;Parte superior del cuerpo
+corazon;Bombea la sangre
+pulmon;Órgano de la respiración
+sangre;Líquido rojo vital
+piel;Cubre el cuerpo
+uña;Crece en el dedo
+ceja;Pelo sobre el ojo
+labio;Borde de la boca
+alegria;Felicidad
+tristeza;Pena
+miedo;Temor
+calma;Tranquilidad
+sueño;Ganas de dormir
+juego;Diversión
+puzle;Rompecabezas
+ajedrez;Juego de reyes y peones
+carta;Naipe o misiva
+dado;Se tira en el parchís
+meta;Final de la carrera
+equipo;Grupo de jugadores
+balon;Se usa en el fútbol
+red;Hay en la portería
+raqueta;Se usa en el tenis
+piscina;Para nadar
+nadar;Moverse en el agua
+correr;Ir deprisa
+saltar;Elevarse del suelo
+leer;Pasar la vista por un texto
+escribir;Trazar letras
+pintar;Dar color
+cantar;Emitir música con la voz
+bailar;Mover el cuerpo al ritmo
+dormir;Descansar de noche
+comer;Tomar alimento
+beber;Tomar líquido
+reir;Mostrar alegría
+llorar;Derramar lágrimas
+mirar;Usar la vista
+oir;Usar el oído
+tocar;Usar el tacto
+abrir;Lo contrario de cerrar
+cerrar;Lo contrario de abrir
+subir;Ir hacia arriba
+bajar;Ir hacia abajo
+entrar;Pasar adentro
+salir;Ir afuera
+alto;De gran estatura
+bajo;De poca altura
+grande;De gran tamaño
+nuevo;Recién hecho
+viejo;De mucha edad
+rapido;Veloz
+lento;Despacio
+feliz;Contento
+dulce;Sabor del azúcar
+amargo;Sabor del café solo
+salado;Con sal
+frio;Baja temperatura
+calor;Alta temperatura
+blanco;Color de la nieve
+negro;Color del carbón
+azul;Color del cielo
+gris;Color de la ceniza
+rosa;Color pálido rojizo
+marron;Color de la tierra
+morado;Color violeta
+ambar;Color de la miel
+oliva;Fruto del olivo
+nuez;Fruto seco con cáscara
+almendra;Fruto seco alargado
+pino;Árbol de hoja perenne
+roble;Árbol de bellotas
+palmera;Árbol de los oasis
+cactus;Planta con espinas
+flor;Parte bonita de la planta
+hoja;Verde en el árbol
+raiz;Parte bajo tierra
+tallo;Sostiene la flor
+semilla;Germina en la tierra
+fruto;Nace de la flor
+abeto;Árbol de Navidad
+hierba;Cubre el prado
+prado;Campo de hierba
+granja;Tiene animales
+cerdo;Animal que gruñe
+gallo;Canta al amanecer
+pavo;Ave de corral grande
+burro;Animal de carga
+oveja;Animal de rebaño
+cabra;Le gusta trepar
+vaca;Animal que muge
+pez;Vive en el agua
+rana;Croa en la charca
+lagarto;Reptil que toma el sol
+serpiente;Reptil sin patas
+cocodrilo;Reptil de gran boca
+koala;Come eucalipto
+panda;Oso blanco y negro
+canguro;Salta con bolsa
+pinguino;Ave que no vuela
+loro;Repite palabras
+aguila;Ave rapaz
+buitre;Ave carroñera
+cisne;Ave de cuello blanco
+grulla;Ave zancuda
+mosca;Insecto zumbón
+mariquita;Insecto con puntos
+grillo;Canta en verano
+caracol;Molusco con concha
+gusano;Animal sin patas
+erizo;Tiene púas
+ardilla;Come nueces
+castor;Construye presas
+nutria;Nada en el río
+liebre;Parecida al conejo
+ciervo;Tiene cornamenta
+alce;Ciervo grande del norte
+lobo;Animal que aúlla
+zorro;Animal de cola tupida
+mapache;Lleva antifaz
+tigre;Gran felino de rayas
+leopardo;Felino con manchas
+elefante;Tiene trompa
+rinoceronte;Tiene cuerno en la nariz
+hipopotamo;Vive en el río africano
+gorila;Gran primate
+camaleon;Cambia de color

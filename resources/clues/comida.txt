@@ -1,0 +1,51 @@
+# nombre: Comida y cocina
+pan;Se hornea con harina
+sal;Condimento blanco
+uva;Fruto de la vid
+ajo;Bulbo de olor fuerte
+col;Verdura de hojas
+nata;Crema de la leche
+miel;La fabrican las abejas
+sopa;Plato con caldo
+pera;Fruta de agua
+lima;Fruta cítrica verde
+mango;Fruta tropical
+melon;Fruta de verano
+fresa;Fruta roja con pepitas
+limon;Fruto ácido
+queso;Derivado lácteo
+leche;Bebida blanca
+huevo;Lo pone la gallina
+arroz;Grano de la paella
+harina;Polvo del trigo
+azucar;Endulza el café
+aceite;Se saca de la aceituna
+tomate;Hortaliza roja
+patata;Tubérculo
+cebolla;Hace llorar al cortarla
+lechuga;Base de la ensalada
+zanahoria;Hortaliza naranja
+pimiento;Hortaliza verde o roja
+naranja;Fruta cítrica
+platano;Fruta amarilla
+manzana;Fruta de piel roja o verde
+cereza;Fruta roja pequeña
+sandia;Fruta grande de verano
+helado;Postre frío
+galleta;Dulce crujiente
+chocolate;Se hace con cacao
+cafe;Bebida negra
+zumo;Jugo de fruta
+caldo;Líquido de cocer
+pollo;Carne de ave
+pescado;Pez para comer
+tarta;Pastel
+salsa;Acompaña a la comida
+nuez;Fruto seco con cáscara
+almendra;Fruto seco alargado
+oliva;Fruto del olivo
+cuchara;Sirve para la sopa
+tenedor;Tiene púas
+cuchillo;Sirve para cortar
+plato;Pieza de vajilla
+taza;Recipiente con asa

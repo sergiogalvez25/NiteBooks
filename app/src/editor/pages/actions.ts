@@ -33,14 +33,19 @@ export async function generatePage(pageId: string, opts: { newSeed?: boolean; re
   }
   st.setBusy(pageId, 'Generando…')
   try {
-    const generated = await ed.generate(target, book)
+    const { paramsPatch, ...generated } = await ed.generate(target, book)
     useEditor.getState().updatePage(pageId, (p) => ({
       ...p,
       seed: target.seed,
-      params: target.params,
+      params: { ...target.params, ...(paramsPatch ?? {}) },
       generated,
       status: 'generated'
     }))
+    if (generated.containsAI !== undefined) {
+      const st2 = useEditor.getState()
+      const ai = st2.book!.pages.some((p) => p.generated?.containsAI || p.params?.aiGenerated)
+      if (ai !== st2.book!.containsAI) st2.updateBook((b) => ({ ...b, containsAI: ai }))
+    }
     syncSolutionStatuses(pageId)
     if (generated.warnings?.length) toast.warning(generated.warnings[0])
     return true

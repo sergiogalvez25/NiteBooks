@@ -8,7 +8,7 @@
 | 1. Datos y Dashboard | ✅ Completa | Vitest: modelo, migraciones y plan; e2e: crear, duplicar, eliminar/restaurar, secciones y ajustes |
 | 2. Editor común | ✅ Completa | Vitest: specs KDP, márgenes/geometría, plan, imán, calidad y comprobación previa; e2e: recorrer el wizard con páginas vacías |
 | 3. Exportación | ✅ Completa | pytest: validador PDF (páginas, tamaños, fuentes incrustadas) y specs espejo; e2e: exportar un libro de 24 páginas (KDP + A4 + Carta + ficha) y validarlo |
-| 4. Pasatiempos | ⏳ | |
+| 4. Pasatiempos | ✅ Completa | pytest: validez de los 7 generadores con muchas semillas (unicidad, sumas, caminos, numeración, diferencias), determinismo y API; e2e: libro mixto completo exportado y gestor de listas |
 | 5. Caligrafía | ⏳ | |
 | 6. Colorear | ⏳ | |
 | 7. Pulido | ⏳ | |
@@ -40,3 +40,17 @@
 - PDF imprimible A4 y Carta (márgenes simétricos y escalado a la hoja), con opciones de soluciones y «a una cara».
 - Ficha `.txt` y `.json` (KDP + Etsy, con lomo y tamaño de portada).
 - Validación automática con pypdf e informe en la interfaz; el libro pasa a «exportado» y queda un historial de exportaciones.
+
+## Fase 4: Pasatiempos
+- Generadores deterministas por semilla (backend `generators/puzzles/`), en el orden del briefing:
+  - **Sopa de letras**: direcciones configurables, mayúsculas sin tildes conservando la Ñ, relleno según la frecuencia de letras del español, sin apariciones duplicadas por azar y descarte de palabras contenidas en otras.
+  - **Sudoku** 4×4, 6×6 y 9×9: solución única y dificultad graduada por pistas y técnicas (singles → parejas/apuntadas → avanzadas).
+  - **Laberinto** rectangular o circular (theta), backtracking o Prim, entrada y salida, solución dibujada.
+  - **Crucigrama** libre: rejilla conectada, sin palabras accidentales, numeración y pistas.
+  - **Kakuro**: solución única, sumas correctas, sin repeticiones; relleno sesgado a sumas extremas y ennegrecimiento de casillas ambiguas.
+  - **Autodefinido**: búsqueda en profundidad sobre un trie, con flechas y casillas de pista que definen 1 o 2 palabras; sin letras aisladas ni palabras repetidas.
+  - **Encuentra las diferencias**: escena con SVG de Recursos y exactamente N diferencias visibles (quitar, color, mover, voltear y tamaño).
+- Soluciones automáticas en miniatura con la numeración de los puzzles; varios puzzles por página; opción «letra grande».
+- Botón «Generar pendientes» (en serie, con progreso y opción de detener).
+- Recursos incluidos: 22 listas de palabras por tema, 3 diccionarios de pistas (general con más de 400 entradas, animales y comida) y 24 dibujos SVG originales.
+- Página Recursos: CRUD, importación y exportación de listas y pistas; fuentes con licencia (importación con lectura de métricas y permiso de incrustación); SVG; paletas y plantillas.
