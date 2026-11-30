@@ -2,7 +2,7 @@
   {
     "id": "playwrite-es",
     "family": "Playwrite ES",
-    "file": "PlaywriteES.ttf",
+    "file": "PlaywriteES-Regular.ttf",
     "boldFile": null,
     "license": "SIL Open Font License 1.1",
     "licenseFile": "licenses/playwritees-OFL.txt",
@@ -62,8 +62,8 @@
   {
     "id": "nunito",
     "family": "Nunito",
-    "file": "Nunito.ttf",
-    "boldFile": null,
+    "file": "Nunito-Regular.ttf",
+    "boldFile": "Nunito-Bold.ttf",
     "license": "SIL Open Font License 1.1",
     "licenseFile": "licenses/nunito-OFL.txt",
     "url": "https://fonts.google.com/specimen/Nunito",
@@ -82,8 +82,8 @@
   {
     "id": "fredoka",
     "family": "Fredoka",
-    "file": "Fredoka.ttf",
-    "boldFile": null,
+    "file": "Fredoka-Regular.ttf",
+    "boldFile": "Fredoka-Bold.ttf",
     "license": "SIL Open Font License 1.1",
     "licenseFile": "licenses/fredoka-OFL.txt",
     "url": "https://fonts.google.com/specimen/Fredoka",
@@ -102,8 +102,8 @@
   {
     "id": "lora",
     "family": "Lora",
-    "file": "Lora.ttf",
-    "boldFile": null,
+    "file": "Lora-Regular.ttf",
+    "boldFile": "Lora-Bold.ttf",
     "license": "SIL Open Font License 1.1",
     "licenseFile": "licenses/lora-OFL.txt",
     "url": "https://fonts.google.com/specimen/Lora",
@@ -142,8 +142,8 @@
   {
     "id": "inter",
     "family": "Inter",
-    "file": "Inter.ttf",
-    "boldFile": null,
+    "file": "Inter-Regular.ttf",
+    "boldFile": "Inter-Bold.ttf",
     "license": "SIL Open Font License 1.1",
     "licenseFile": "licenses/inter-OFL.txt",
     "url": "https://fonts.google.com/specimen/Inter",

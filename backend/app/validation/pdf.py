@@ -63,13 +63,16 @@ def _iter_fonts(resources, seen: set[int]) -> Iterable[tuple[str, DictionaryObje
         return
     fonts = _resolve(resources.get("/Font"))
     if fonts:
-        for _, ref in fonts.items():
+        for key_name, ref in fonts.items():
             f = _resolve(ref)
-            key = id(f)
+            key = getattr(ref, "idnum", None) or id(f)
             if key in seen:
                 continue
             seen.add(key)
-            yield str(f.get("/BaseFont", "/(sin nombre)"))[1:], f
+            if f.get("/Subtype") == "/Type3":
+                yield f"Type 3 ({str(key_name)[1:]})", f
+            else:
+                yield str(f.get("/BaseFont", "/(sin nombre)"))[1:], f
     xobjects = _resolve(resources.get("/XObject"))
     if xobjects:
         for _, ref in xobjects.items():
@@ -122,6 +125,10 @@ def validate_pdf(
     not_embedded = [f.name for f in rep.fonts if not f.embedded]
     if not_embedded:
         rep.errors.append("Fuentes no incrustadas: " + ", ".join(not_embedded))
+    if any(f.name.startswith("Type 3") for f in rep.fonts):
+        rep.warnings.append(
+            "Incluye glifos Type 3 (texto punteado de caligrafía o fuentes variables): van incrustados como dibujos vectoriales y KDP los acepta."
+        )
     if reader.is_encrypted:
         rep.errors.append("El PDF está cifrado; KDP no lo acepta.")
     rep.ok = not rep.errors

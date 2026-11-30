@@ -75,6 +75,15 @@ export function FontFaces() {
   return <style data-testid="font-faces">{cssFor(fonts)}</style>
 }
 
+/** Bumps when web fonts finish loading so text measured with canvas is re-laid out. */
+const useFontsVersionStore = create<{ v: number }>(() => ({ v: 0 }))
+if (typeof document !== 'undefined' && document.fonts) {
+  document.fonts.addEventListener('loadingdone', () => useFontsVersionStore.setState((s) => ({ v: s.v + 1 })))
+}
+export function useFontsVersion(): number {
+  return useFontsVersionStore((s) => s.v)
+}
+
 /** Make sure the given fonts are loaded (used before printing). */
 export async function ensureFontsLoaded(ids: string[]): Promise<string[]> {
   const fonts = useFonts.getState().fonts.filter((f) => ids.includes(f.id) && f.commercialUse)

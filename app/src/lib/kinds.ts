@@ -71,7 +71,7 @@ export function defaultParams(kind: PageKind): Record<string, any> {
         guide: 'montessori',
         rowHeightPt: 54,
         rowGapPt: 14,
-        content: 'a\nb\nc',
+        content: '',
         wordlistId: '',
         copies: 4,
         fade: true,

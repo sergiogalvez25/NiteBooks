@@ -40,6 +40,13 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Diferencias**: la escena mide 1000×620 unidades. Umbrales de visibilidad: objetos ≥ 80 u, desplazamientos ≥ 180 u, cambios de tamaño ×1,4 o ×0,7, cambios de color de al menos 2 escalones de gris y volteo solo en dibujos asimétricos. La solución marca la posición en el dibujo B (y, en «mover», también la original con línea discontinua).
 - **Dibujos SVG incluidos**: hechos para esta app (CC0) por `scripts/build_svg_assets.py`. El cuerpo va relleno con `currentColor` para poder cambiar el color.
 
+## Caligrafía
+- **La maquetación de filas va en el frontend** (`lib/handwriting.ts`, función pura con medición inyectada), porque depende de las métricas reales de la fuente en el navegador. El backend (`generators/handwriting`) solo elige el contenido de forma determinista (letra por ficha, sílabas automáticas, muestra de palabras de una lista).
+- **Contenido automático**: con el contenido vacío, cada ficha de letras toma la letra siguiente del abecedario (con Ñ) según su número, y las sílabas rotan por consonantes. Un libro nuevo sale variado sin escribir nada.
+- **Instancias estáticas de las fuentes variables** (`scripts/instance_fonts.py`): Chromium incrusta las fuentes variables como Type 3 sin nombre. El texto punteado de las copias (trazo con `stroke-dasharray`) también sale como glifos Type 3, que siguen siendo vectoriales e incrustados; el validador lo indica como aviso informativo.
+- **Pautas en gris** (no en color) para que valgan en interiores en blanco y negro; la banda de la altura x de la pauta Montessori va sombreada muy suave (#f3f3f3).
+- **No se usa ningún nombre comercial** de cuadernos de caligrafía.
+
 ## Exportación
 - **PDF por ventana oculta + `printToPDF`** con `preferCSSPageSize` y `@page { size: W pt H pt; margin: 0 }`. La ventana avisa con `print:ready` cuando las fuentes (`document.fonts.load`) y los recursos (contador de cargas pendientes) están listos.
 - **Imprimible A4/Carta**: la página de diseño (tamaño trim, sin sangrado) se reescala de manera uniforme (≤ 100 %) y se centra en el papel. Los márgenes se vuelven simétricos manteniendo el mismo ancho y alto de área útil, así la maquetación es idéntica. La numeración se recalcula según las páginas incluidas.

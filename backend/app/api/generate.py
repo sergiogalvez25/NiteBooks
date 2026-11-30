@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 from app.core.rng import item_seed
 from app.generators.errors import GenerationError
+from app.generators.handwriting import worksheet
 from app.generators.puzzles import arrowword, crossword, differences, kakuro, maze, sudoku, wordsearch
 
 router = APIRouter()
@@ -17,6 +18,7 @@ GENERATORS: dict[str, Callable[[dict, int], dict]] = {
     "kakuro": kakuro.generate,
     "arrowword": arrowword.generate,
     "differences": differences.generate,
+    "handwriting": worksheet.generate,
 }
 
 # Internal fields not needed by the renderer (kept out of book.json).

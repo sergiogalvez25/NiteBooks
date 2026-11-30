@@ -195,13 +195,23 @@ export function planWarnings(total: number, bookType: Book['type']): PlanWarning
   return w
 }
 
+export const HANDWRITING_TITLE: Record<string, string> = {
+  prewriting: 'Trazos',
+  letters: 'Letras',
+  syllables: 'Sílabas',
+  words: 'Palabras',
+  phrases: 'Frases',
+  numbers: 'Números'
+}
+
 /** Header title for a page, e.g. "Sopa de letras nº 12". */
 export function pageTitle(page: Page, bookType?: Book['type']): string {
   if (page.overrides?.header?.text) return page.overrides.header.text
   if (page.role === 'solution') return 'Soluciones'
   if (page.role === 'extra') return KINDS[page.kind].label
   const k = KINDS[page.kind]
-  if (page.kind === 'handwriting' || page.kind === 'coloring') return page.params?.title || (bookType === 'coloring' ? '' : k.label)
+  if (page.kind === 'coloring') return page.params?.title || ''
+  if (page.kind === 'handwriting') return page.params?.title || HANDWRITING_TITLE[page.params?.exercise as string] || k.label
   const n = page.number ?? 1
   const count = page.params?.puzzleCount ?? 1
   return count > 1 ? `${k.plural} nº ${n}–${n + count - 1}` : `${k.label} nº ${n}`

@@ -53,14 +53,27 @@ export default function PrintPage() {
     return { w: pl.paper.widthPt, h: pl.paper.heightPt }
   }, [book, target, pages.length])
 
+  // 1) load the fonts BEFORE laying out (text is measured with canvas), 2) render, 3) wait for assets.
+  const [families, setFamilies] = useState<string[] | null>(null)
   useEffect(() => {
-    if (!book || !size || !fontsLoaded) return
+    if (!book || !fontsLoaded) return
+    let cancelled = false
+    ensureFontsLoaded(fontsUsed(book))
+      .then((f) => !cancelled && setFamilies(f))
+      .catch((e) => window.api.print.error(String(e?.message ?? e)))
+    return () => {
+      cancelled = true
+    }
+  }, [book, fontsLoaded])
+
+  useEffect(() => {
+    if (!book || !size || !families) return
     let cancelled = false
     ;(async () => {
       try {
-        const families = await ensureFontsLoaded(fontsUsed(book))
         await raf()
         await whenAssetsSettled()
+        await document.fonts.ready
         await raf()
         await raf()
         if (cancelled) return
@@ -72,9 +85,9 @@ export default function PrintPage() {
     return () => {
       cancelled = true
     }
-  }, [book, size, fontsLoaded, pages])
+  }, [book, size, families, pages])
 
-  if (!book || !size) return null
+  if (!book || !size || !families) return null
 
   const css = `@page { size: ${size.w}pt ${size.h}pt; margin: 0; } html, body { margin: 0 !important; padding: 0 !important; }`
   const design = target === 'kdp' ? null : printableDesignGeometry(book.format, book.pages.length)

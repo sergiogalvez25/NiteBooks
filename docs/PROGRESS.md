@@ -9,7 +9,7 @@
 | 2. Editor común | ✅ Completa | Vitest: specs KDP, márgenes/geometría, plan, imán, calidad y comprobación previa; e2e: recorrer el wizard con páginas vacías |
 | 3. Exportación | ✅ Completa | pytest: validador PDF (páginas, tamaños, fuentes incrustadas) y specs espejo; e2e: exportar un libro de 24 páginas (KDP + A4 + Carta + ficha) y validarlo |
 | 4. Pasatiempos | ✅ Completa | pytest: validez de los 7 generadores con muchas semillas (unicidad, sumas, caminos, numeración, diferencias), determinismo y API; e2e: libro mixto completo exportado y gestor de listas |
-| 5. Caligrafía | ⏳ | |
+| 5. Caligrafía | ✅ Completa | Vitest: maquetación de filas, pautas y trazos; pytest: contenido de las fichas e inspección de fuentes; e2e: libro de caligrafía exportado con la fuente incrustada |
 | 6. Colorear | ⏳ | |
 | 7. Pulido | ⏳ | |
 | 8. Empaquetado (opcional) | ⏳ | |
@@ -54,3 +54,10 @@
 - Botón «Generar pendientes» (en serie, con progreso y opción de detener).
 - Recursos incluidos: 22 listas de palabras por tema, 3 diccionarios de pistas (general con más de 400 entradas, animales y comida) y 24 dibujos SVG originales.
 - Página Recursos: CRUD, importación y exportación de listas y pistas; fuentes con licencia (importación con lectura de métricas y permiso de incrustación); SVG; paletas y plantillas.
+
+## Fase 5: Caligrafía
+- Fuentes OFL verificadas (Playwrite ES, Playwrite ES Guides, Andika, Nunito, Fredoka, Lora, Atkinson Hyperlegible e Inter), con licencia en `resources/fonts/licenses/` y metadatos en `fonts.json`. Las variables se convierten en instancias estáticas para que el PDF lleve TrueType con nombre.
+- Ejercicios: trazos de preescritura (líneas, ondas, bucles, zigzag, espirales y arcos), letras (minúscula, mayúscula o ambas; automáticas siguiendo el abecedario), sílabas, palabras (escritas o de una lista), frases y números.
+- Pautas Montessori (4 líneas), doble pauta, cuadrícula y una línea, con altura y separación ajustables; tamaño de letra calculado a partir de la altura x de la fuente.
+- Fila: modelo en tinta → copias punteadas o en gris (número configurable y desvanecido opcional) → espacio libre; fila vacía final para escribir solo; punto de inicio opcional.
+- Los cambios de pauta y estructura se ven al momento; la página de impresión espera a las fuentes antes de maquetar.

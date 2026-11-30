@@ -14,21 +14,21 @@ FONTS = ROOT / "resources" / "fonts"
 OFL = "SIL Open Font License 1.1"
 FONTS_DEF = [
     # id, family, file, bold file, license file, url, category, handwriting
-    ("playwrite-es", "Playwrite ES", "PlaywriteES.ttf", None, "playwritees-OFL.txt",
+    ("playwrite-es", "Playwrite ES", "PlaywriteES-Regular.ttf", None, "playwritees-OFL.txt",
      "https://fonts.google.com/specimen/Playwrite+ES", "handwriting", True),
     ("playwrite-es-guides", "Playwrite ES Guides", "PlaywriteESGuides-Regular.ttf", None, "playwriteesguides-OFL.txt",
      "https://fonts.google.com/specimen/Playwrite+ES+Guides", "handwriting", True),
     ("andika", "Andika", "Andika-Regular.ttf", "Andika-Bold.ttf", "andika-OFL.txt",
      "https://fonts.google.com/specimen/Andika", "print-learning", True),
-    ("nunito", "Nunito", "Nunito.ttf", None, "nunito-OFL.txt",
+    ("nunito", "Nunito", "Nunito-Regular.ttf", "Nunito-Bold.ttf", "nunito-OFL.txt",
      "https://fonts.google.com/specimen/Nunito", "sans", False),
-    ("fredoka", "Fredoka", "Fredoka.ttf", None, "fredoka-OFL.txt",
+    ("fredoka", "Fredoka", "Fredoka-Regular.ttf", "Fredoka-Bold.ttf", "fredoka-OFL.txt",
      "https://fonts.google.com/specimen/Fredoka", "display", False),
-    ("lora", "Lora", "Lora.ttf", None, "lora-OFL.txt",
+    ("lora", "Lora", "Lora-Regular.ttf", "Lora-Bold.ttf", "lora-OFL.txt",
      "https://fonts.google.com/specimen/Lora", "serif", False),
     ("atkinson", "Atkinson Hyperlegible", "AtkinsonHyperlegible-Regular.ttf", "AtkinsonHyperlegible-Bold.ttf",
      "atkinsonhyperlegible-OFL.txt", "https://fonts.google.com/specimen/Atkinson+Hyperlegible", "sans", False),
-    ("inter", "Inter", "Inter.ttf", None, "inter-OFL.txt",
+    ("inter", "Inter", "Inter-Regular.ttf", "Inter-Bold.ttf", "inter-OFL.txt",
      "https://fonts.google.com/specimen/Inter", "sans", False),
 ]
 

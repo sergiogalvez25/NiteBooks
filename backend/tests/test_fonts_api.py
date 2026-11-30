@@ -9,7 +9,7 @@ client = TestClient(create_app())
 
 
 def test_inspect_ofl_font():
-    r = client.post("/fonts/inspect", json={"path": str(FONTS / "Nunito.ttf")})
+    r = client.post("/fonts/inspect", json={"path": str(FONTS / "Nunito-Regular.ttf")})
     assert r.status_code == 200
     body = r.json()
     assert body["family"] == "Nunito"

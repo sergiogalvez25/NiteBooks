@@ -81,6 +81,13 @@ export class Resources {
         if (!ids.has(item.id) && !removed.includes(`${basename(dstFile)}:${item.id}`)) {
           dst.push(item)
           changed = true
+        } else if (item.builtin) {
+          // Bundled entries are refreshed from the app (files, metrics, licence).
+          const i = dst.findIndex((x: any) => x.id === item.id)
+          if (i >= 0 && JSON.stringify(dst[i]) !== JSON.stringify({ ...dst[i], ...item })) {
+            dst[i] = { ...dst[i], ...item }
+            changed = true
+          }
         }
       }
       if (changed) writeAtomic(dstFile, JSON.stringify(dst, null, 2))
