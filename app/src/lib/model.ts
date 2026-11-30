@@ -316,8 +316,9 @@ export function toLibraryEntry(b: Book, extra: { hasThumb: boolean }): LibraryEn
 /** Status derived from page progress unless the book was exported/completed. */
 export function deriveStatus(b: Book): BookStatus {
   if (b.status === 'exported' || b.status === 'complete') return b.status
-  if (b.pages.length === 0) return 'draft'
-  return b.pages.some((p) => p.status !== 'pending') ? 'in_progress' : 'draft'
+  const content = b.pages.filter((p) => p.role === 'content')
+  if (content.length === 0) return 'draft'
+  return content.some((p) => p.status !== 'pending') ? 'in_progress' : 'draft'
 }
 
 /** Deep clone a book for duplication, with fresh ids. */

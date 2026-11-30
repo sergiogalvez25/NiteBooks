@@ -1,0 +1,106 @@
+import { useMemo, useState } from 'react'
+import { Search, ArrowDownAZ, Clock, Trash2 } from 'lucide-react'
+import type { BookStatus, BookType, LibraryEntry } from '@/lib/model'
+import { STATUS_LABEL } from '@/lib/model'
+import { cn } from '@/lib/utils'
+import { useApp } from '@/store/app'
+import { BookCard, BookCardSkeleton } from './BookCard'
+import { BOOK_TYPES } from './bookTypes'
+import { Input } from './ui/primitives'
+import { Select } from './ui/select'
+import { Button } from './ui/button'
+import { TrashDialog } from './TrashDialog'
+
+type SortMode = 'date' | 'name'
+
+export function BookGrid({ books, fixedType, empty }: { books: LibraryEntry[]; fixedType?: BookType; empty: React.ReactNode }) {
+  const loaded = useApp((s) => s.booksLoaded)
+  const trashCount = useApp((s) => s.trash.length)
+  const [q, setQ] = useState('')
+  const [type, setType] = useState<BookType | 'all'>('all')
+  const [status, setStatus] = useState<BookStatus | 'all'>('all')
+  const [sort, setSort] = useState<SortMode>('date')
+  const [trashOpen, setTrashOpen] = useState(false)
+
+  const filtered = useMemo(() => {
+    const needle = q.trim().toLocaleLowerCase('es')
+    return books
+      .filter((b) => (fixedType ? b.type === fixedType : type === 'all' || b.type === type))
+      .filter((b) => status === 'all' || b.status === status)
+      .filter((b) => !needle || b.title.toLocaleLowerCase('es').includes(needle))
+      .sort((a, b) => (sort === 'name' ? a.title.localeCompare(b.title, 'es') : b.updatedAt.localeCompare(a.updatedAt)))
+  }, [books, q, type, status, sort, fixedType])
+
+  const total = books.filter((b) => !fixedType || b.type === fixedType).length
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="relative w-72">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input className="pl-9" placeholder="Buscar por título…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar libros" data-testid="book-search" />
+        </div>
+        {!fixedType && (
+          <div className="flex items-center gap-1 rounded-lg bg-muted p-1" role="group" aria-label="Filtrar por tipo">
+            {(['all', 'puzzles', 'handwriting', 'coloring'] as const).map((t) => (
+              <button
+                key={t}
+                onClick={() => setType(t)}
+                className={cn(
+                  'flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-medium transition-colors',
+                  type === t ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                {t !== 'all' && (() => {
+                  const M = BOOK_TYPES[t]
+                  return <M.icon className={cn('h-3.5 w-3.5', M.text)} />
+                })()}
+                {t === 'all' ? 'Todos' : BOOK_TYPES[t].label}
+              </button>
+            ))}
+          </div>
+        )}
+        <Select
+          className="w-40"
+          ariaLabel="Filtrar por estado"
+          value={status}
+          onValueChange={(v) => setStatus(v)}
+          options={[{ value: 'all', label: 'Todos los estados' }, ...(Object.keys(STATUS_LABEL) as BookStatus[]).map((s) => ({ value: s, label: STATUS_LABEL[s] }))]}
+        />
+        <Select
+          className="w-48"
+          ariaLabel="Ordenar"
+          value={sort}
+          onValueChange={(v) => setSort(v)}
+          options={[
+            { value: 'date', label: <span className="flex items-center gap-2"><Clock className="h-3.5 w-3.5" />Más recientes</span> },
+            { value: 'name', label: <span className="flex items-center gap-2"><ArrowDownAZ className="h-3.5 w-3.5" />Nombre (A–Z)</span> }
+          ]}
+        />
+        <div className="flex-1" />
+        <Button variant="ghost" size="sm" onClick={() => setTrashOpen(true)} data-testid="open-trash">
+          <Trash2 /> Papelera{trashCount ? ` (${trashCount})` : ''}
+        </Button>
+      </div>
+
+      {!loaded ? (
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <BookCardSkeleton key={i} />
+          ))}
+        </div>
+      ) : total === 0 ? (
+        empty
+      ) : filtered.length === 0 ? (
+        <div className="rounded-xl border border-dashed py-16 text-center text-sm text-muted-foreground">Ningún libro coincide con la búsqueda o los filtros.</div>
+      ) : (
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 animate-fade-in" data-testid="book-grid">
+          {filtered.map((b) => (
+            <BookCard key={b.id} entry={b} />
+          ))}
+        </div>
+      )}
+      <TrashDialog open={trashOpen} onOpenChange={setTrashOpen} />
+    </div>
+  )
+}
