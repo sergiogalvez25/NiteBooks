@@ -77,7 +77,7 @@
 - README con la instalación y el arranque en PowerShell, tests y problemas frecuentes.
 
 ## Fase 8: Empaquetado
-- `npm run dist` congela el backend con PyInstaller (`backend/freeze.py` + `estudio-backend.spec`, una carpeta de unos 160 MB) y genera con electron-builder el instalador NSIS x64 `app\dist\NiteBooks-Setup-0.1.0.exe`. La app instalada no necesita Node ni Python.
+- `npm run dist` congela el backend con PyInstaller (`backend/freeze.py` + `estudio-backend.spec`, una carpeta de unos 160 MB) y genera con electron-builder el instalador NSIS x64 `app\dist\NiteBooks-Setup-1.0.0.exe`. La app instalada no necesita Node ni Python.
 - `npm run test:packaged` prueba la app empaquetada (`app\dist\win-unpacked`).
 
 ---
