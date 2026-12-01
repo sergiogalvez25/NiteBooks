@@ -1,0 +1,52 @@
+# theme: campo | El campo y la granja | Naturaleza
+# palabra|nivel|pista corta (<=22)|pista larga
+granja|1|Hay animales|Finca con animales y cultivos
+huerta|1|Verduras plantadas|Terreno donde se cultivan hortalizas
+establo|1|Casa de vacas|Lugar cubierto donde se guarda el ganado
+corral|1|Patio de gallinas|Recinto descubierto para animales
+pajar|2|Almacén de heno|Lugar donde se guardan los tallos secos del cereal
+granero|2|Guarda grano|Edificio para almacenar cereales
+molino|1|Muele el trigo|Máquina que muele grano con agua o viento
+tractor|1|Ara la tierra|Vehículo agrícola
+arado|2|Abre surcos|Instrumento para labrar la tierra
+surco|2|Raya en la tierra|Hendidura que abre el arado
+cosecha|1|Recogida|Recolección de los frutos del campo
+siembra|1|Echar semillas|Acción de sembrar
+semilla|1|Germina|Grano que da origen a una planta
+trigo|1|Da harina|Cereal del pan
+maíz|1|Mazorca|Cereal de granos amarillos
+paja|1|Tallo seco|Tallo seco de los cereales
+heno|2|Hierba seca|Hierba segada y seca para el ganado
+espantapájaros|1|Asusta a los pájaros|Muñeco que se pone en el campo para ahuyentar aves
+rebaño|1|Grupo de ovejas|Conjunto de ganado que va junto
+pastor|1|Cuida ovejas|Persona que guarda el ganado
+cencerro|2|Campana del ganado|Campanilla que llevan las vacas
+ordeñar|2|Sacar leche|Extraer la leche de las ubres
+estiércol|3|Abono natural|Excremento de animales usado como abono
+abono|2|Alimenta la tierra|Sustancia que fertiliza el suelo
+riego|1|Dar agua|Acción de regar los cultivos
+pozo|1|Agujero con agua|Hoyo profundo de donde se saca agua
+acequia|3|Canal de riego|Zanja para conducir agua
+viñedo|2|Campo de vides|Terreno plantado de vides
+olivar|2|Da aceitunas|Terreno plantado de árboles de aceituna
+cortijo|3|Casa de campo|Finca con vivienda en el sur de España
+masía|3|Casa rural catalana|Casa de campo típica de Cataluña
+cabaña|1|Casa sencilla|Construcción rústica pequeña
+colmena|1|Casa de abejas|Lugar donde viven las abejas
+apicultor|2|Cría abejas|Persona que cuida colmenas
+huevo|1|De la gallina|Lo que pone la gallina
+leche|1|De la vaca|Bebida que da la vaca
+lana|1|De la oveja|Pelo de oveja
+queso|1|De leche cuajada|Alimento elaborado con leche
+mula|2|Animal de carga|Cruce de burro y yegua
+herradura|2|Hierro del casco|Pieza que se clava en el casco del caballo
+silla|2|Montura|Asiento para montar a caballo
+rienda|2|Guía al caballo|Correa para dirigir a la montura
+valla|1|Cerca|Cerco que rodea un terreno
+carretilla|2|Carro de mano|Carrito de una rueda
+horca|3|Para la paja|Herramienta de púas para mover paja
+hoz|3|Siega a mano|Herramienta curva para segar
+azada|2|Cava|Herramienta para remover la tierra
+rastrillo|2|Junta hojas|Herramienta con púas
+aldea|2|Pueblo pequeño|Población muy pequeña
+campesino|2|Vive en el campo|Persona que trabaja la tierra

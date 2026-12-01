@@ -1,0 +1,54 @@
+# theme: lengua | Lengua y literatura | Cultura
+# palabra|nivel|pista corta (<=22)|pista larga
+idioma|1|Lengua|Sistema de comunicación de un pueblo
+abecedario|1|Letras en orden|Serie ordenada de las letras
+vocal|1|A, e, i, o, u|Letra que suena sin ayuda de otra
+consonante|1|No es vocal|Letra que necesita una vocal para sonar
+sílaba|1|Golpe de voz|Grupo de sonidos que se pronuncian juntos
+acento|2|Tilde|Mayor fuerza de voz en una sílaba
+tilde|2|Rayita sobre vocal|Signo que marca el acento escrito
+coma|1|Pausa breve|Signo para separar partes de una frase
+punto|1|Fin de frase|Signo que cierra una oración
+sinónimo|2|Mismo significado|Palabra que significa lo mismo que otra
+antónimo|2|Significado opuesto|Palabra que significa lo contrario
+sustantivo|2|Nombre|Palabra que nombra personas, animales o cosas
+adjetivo|2|Califica|Palabra que expresa una cualidad
+verbo|1|Acción|Palabra que expresa acción o estado
+adverbio|3|Modifica al verbo|Palabra que indica modo, lugar o tiempo
+pronombre|3|Sustituye al nombre|Palabra que ocupa el lugar del nombre
+oración|2|Frase con verbo|Conjunto de palabras con sentido completo
+párrafo|2|Bloque de texto|Fragmento de texto separado por punto y aparte
+gramática|2|Reglas del idioma|Estudio de las reglas de una lengua
+ortografía|2|Escribir bien|Normas para escribir correctamente
+diccionario|1|Define palabras|Libro con palabras ordenadas y su significado
+libro|1|Se lee|Conjunto de hojas encuadernadas
+autor|1|Escribe la obra|Persona que crea una obra
+novela|1|Narración larga|Obra literaria extensa en prosa
+cuento|1|Relato breve|Narración corta
+poema|1|Obra en verso|Composición poética
+verso|2|Línea del poema|Cada línea de un poema
+estrofa|2|Grupo de versos|Conjunto de versos de un poema
+rima|1|Sonido final igual|Coincidencia de sonidos al final de los versos
+fábula|2|Cuento con moraleja|Relato breve con animales que deja una enseñanza
+moraleja|2|Enseñanza final|Lección que se saca de una historia
+refrán|2|Dicho popular|Frase breve que encierra un consejo
+adivinanza|1|Acertijo rimado|Juego de adivinar a partir de pistas
+trabalenguas|2|Difícil de decir|Frase difícil de pronunciar rápido
+personaje|1|Sale en la historia|Ser que actúa en una obra
+protagonista|2|Personaje principal|Personaje central de una historia
+narrador|2|Cuenta la historia|Quien relata los hechos de una obra
+capítulo|1|Parte del libro|Cada división de un libro
+título|1|Nombre de la obra|Nombre que identifica un libro o capítulo
+página|1|Hoja del libro|Cada cara de una hoja
+portada|1|Tapa del libro|Primera página o cubierta
+biblioteca|1|Presta libros|Lugar con muchos libros para leer
+lector|1|Lee libros|Persona que lee
+escritor|1|Escribe obras|Persona que escribe libros
+poeta|2|Escribe versos|Persona que compone poesía
+diálogo|2|Conversación|Conversación entre personajes
+carta|1|Se envía escrita|Papel escrito que se manda a alguien
+diario|1|Se escribe cada día|Cuaderno donde se anotan vivencias
+cómic|1|Historieta|Historia contada con viñetas
+viñeta|2|Cuadro del cómic|Cada recuadro de una historieta
+biografía|2|Historia de una vida|Relato de la vida de una persona
+leyenda|2|Relato popular|Narración tradicional de hechos fantásticos

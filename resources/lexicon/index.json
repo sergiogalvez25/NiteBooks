@@ -6,49 +6,49 @@
    "id": "acciones",
    "name": "Acciones (verbos)",
    "group": "Lenguaje",
-   "words": 63,
+   "words": 145,
    "levels": [
-    62,
-    1,
-    0
+    104,
+    39,
+    2
    ],
-   "clues": 126
+   "clues": 290
   },
   {
    "id": "animales",
    "name": "Animales",
    "group": "Naturaleza",
-   "words": 233,
+   "words": 283,
    "levels": [
-    92,
-    99,
-    42
+    94,
+    115,
+    74
    ],
-   "clues": 466
+   "clues": 599
   },
   {
-   "id": "calendario",
-   "name": "Días, meses y horas",
-   "group": "Básicos",
-   "words": 40,
+   "id": "ciencia",
+   "name": "Ciencia",
+   "group": "Ciencia",
+   "words": 64,
    "levels": [
-    37,
-    3,
+    36,
+    22,
+    6
+   ],
+   "clues": 128
+  },
+  {
+   "id": "cine-tv",
+   "name": "Cine, televisión y comunicación",
+   "group": "Cultura",
+   "words": 45,
+   "levels": [
+    33,
+    12,
     0
    ],
-   "clues": 80
-  },
-  {
-   "id": "casa",
-   "name": "La casa",
-   "group": "Hogar",
-   "words": 88,
-   "levels": [
-    66,
-    20,
-    2
-   ],
-   "clues": 176
+   "clues": 90
   },
   {
    "id": "colores-formas",
@@ -66,37 +66,37 @@
    "id": "comida",
    "name": "Comida y cocina",
    "group": "Alimentación",
-   "words": 102,
+   "words": 164,
    "levels": [
-    83,
-    19,
-    0
+    96,
+    57,
+    11
    ],
-   "clues": 204
+   "clues": 332
+  },
+  {
+   "id": "construccion",
+   "name": "Construcción y materiales",
+   "group": "Objetos",
+   "words": 44,
+   "levels": [
+    28,
+    15,
+    1
+   ],
+   "clues": 88
   },
   {
    "id": "cualidades",
    "name": "Cualidades (adjetivos)",
    "group": "Lenguaje",
-   "words": 54,
+   "words": 124,
    "levels": [
-    51,
-    3,
-    0
+    87,
+    32,
+    5
    ],
-   "clues": 108
-  },
-  {
-   "id": "cuerpo",
-   "name": "El cuerpo humano",
-   "group": "Personas",
-   "words": 70,
-   "levels": [
-    51,
-    16,
-    3
-   ],
-   "clues": 140
+   "clues": 255
   },
   {
    "id": "deportes",
@@ -111,28 +111,52 @@
    "clues": 100
   },
   {
-   "id": "emociones",
-   "name": "Emociones y valores",
-   "group": "Personas",
-   "words": 46,
+   "id": "calendario",
+   "name": "Días, meses y horas",
+   "group": "Básicos",
+   "words": 40,
    "levels": [
-    34,
-    12,
+    37,
+    3,
     0
    ],
-   "clues": 92
+   "clues": 80
   },
   {
-   "id": "escuela",
-   "name": "La escuela",
-   "group": "Educación",
-   "words": 53,
+   "id": "dinero-viajes",
+   "name": "Dinero, compras y viajes",
+   "group": "Ciudad",
+   "words": 49,
    "levels": [
-    47,
-    6,
-    0
+    38,
+    10,
+    1
    ],
-   "clues": 106
+   "clues": 100
+  },
+  {
+   "id": "campo",
+   "name": "El campo y la granja",
+   "group": "Naturaleza",
+   "words": 50,
+   "levels": [
+    24,
+    20,
+    6
+   ],
+   "clues": 100
+  },
+  {
+   "id": "cuerpo",
+   "name": "El cuerpo humano",
+   "group": "Personas",
+   "words": 70,
+   "levels": [
+    51,
+    16,
+    3
+   ],
+   "clues": 140
   },
   {
    "id": "espacio",
@@ -145,6 +169,42 @@
     4
    ],
    "clues": 74
+  },
+  {
+   "id": "mar",
+   "name": "El mar y la playa",
+   "group": "Naturaleza",
+   "words": 42,
+   "levels": [
+    26,
+    15,
+    1
+   ],
+   "clues": 84
+  },
+  {
+   "id": "tiempo-clima",
+   "name": "El tiempo y el clima",
+   "group": "Naturaleza",
+   "words": 43,
+   "levels": [
+    29,
+    11,
+    3
+   ],
+   "clues": 86
+  },
+  {
+   "id": "emociones",
+   "name": "Emociones y valores",
+   "group": "Personas",
+   "words": 46,
+   "levels": [
+    34,
+    12,
+    0
+   ],
+   "clues": 92
   },
   {
    "id": "familia-ciudad",
@@ -183,30 +243,6 @@
    "clues": 160
   },
   {
-   "id": "general",
-   "name": "Vocabulario general",
-   "group": "Lenguaje",
-   "words": 630,
-   "levels": [
-    474,
-    156,
-    0
-   ],
-   "clues": 701
-  },
-  {
-   "id": "geografia",
-   "name": "Países y capitales",
-   "group": "Geografía",
-   "words": 73,
-   "levels": [
-    46,
-    27,
-    0
-   ],
-   "clues": 148
-  },
-  {
    "id": "herramientas-tecnologia",
    "name": "Herramientas y tecnología",
    "group": "Objetos",
@@ -217,6 +253,18 @@
     2
    ],
    "clues": 108
+  },
+  {
+   "id": "historia",
+   "name": "Historia",
+   "group": "Cultura",
+   "words": 63,
+   "levels": [
+    27,
+    29,
+    7
+   ],
+   "clues": 126
   },
   {
    "id": "juegos-fiestas",
@@ -231,16 +279,40 @@
    "clues": 108
   },
   {
-   "id": "mar",
-   "name": "El mar y la playa",
-   "group": "Naturaleza",
-   "words": 42,
+   "id": "casa",
+   "name": "La casa",
+   "group": "Hogar",
+   "words": 88,
    "levels": [
-    26,
-    15,
-    1
+    66,
+    20,
+    2
    ],
-   "clues": 84
+   "clues": 176
+  },
+  {
+   "id": "escuela",
+   "name": "La escuela",
+   "group": "Educación",
+   "words": 53,
+   "levels": [
+    47,
+    6,
+    0
+   ],
+   "clues": 106
+  },
+  {
+   "id": "lengua",
+   "name": "Lengua y literatura",
+   "group": "Cultura",
+   "words": 52,
+   "levels": [
+    27,
+    23,
+    2
+   ],
+   "clues": 104
   },
   {
    "id": "musica-arte",
@@ -267,28 +339,40 @@
    "clues": 112
   },
   {
+   "id": "geografia",
+   "name": "Países y capitales",
+   "group": "Geografía",
+   "words": 142,
+   "levels": [
+    52,
+    65,
+    25
+   ],
+   "clues": 288
+  },
+  {
    "id": "plantas",
    "name": "Plantas, árboles y flores",
    "group": "Naturaleza",
-   "words": 64,
+   "words": 113,
    "levels": [
-    36,
-    28,
-    0
+    39,
+    55,
+    19
    ],
-   "clues": 128
+   "clues": 234
   },
   {
    "id": "profesiones",
    "name": "Profesiones",
    "group": "Personas y oficios",
-   "words": 119,
+   "words": 171,
    "levels": [
-    52,
-    46,
-    21
+    54,
+    68,
+    49
    ],
-   "clues": 242
+   "clues": 370
   },
   {
    "id": "ropa",
@@ -315,18 +399,6 @@
    "clues": 84
   },
   {
-   "id": "tiempo-clima",
-   "name": "El tiempo y el clima",
-   "group": "Naturaleza",
-   "words": 43,
-   "levels": [
-    29,
-    11,
-    3
-   ],
-   "clues": 86
-  },
-  {
    "id": "transporte",
    "name": "Transporte",
    "group": "Ciudad",
@@ -337,6 +409,18 @@
     0
    ],
    "clues": 116
+  },
+  {
+   "id": "general",
+   "name": "Vocabulario general",
+   "group": "Lenguaje",
+   "words": 662,
+   "levels": [
+    515,
+    144,
+    3
+   ],
+   "clues": 971
   }
  ]
 }

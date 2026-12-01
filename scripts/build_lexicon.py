@@ -44,10 +44,17 @@ def main() -> int:
     problems: list[str] = []
     index = []
     review = []
+    # A theme may be split across several files (e.g. animales.tsv + animales-2.tsv):
+    # files are merged by theme id; name/group come from the first file that has them.
+    themes: dict[str, dict] = {}
     for f in sorted(SRC.glob("*.tsv")):
         lines = f.read_text(encoding="utf-8").splitlines()
-        tid, name, group = [x.strip() for x in lines[0].split(":", 1)[1].split("|")]
-        words: dict[str, dict] = {}
+        head = [x.strip() for x in lines[0].split(":", 1)[1].split("|")]
+        tid = head[0]
+        th = themes.setdefault(tid, {"name": "", "group": "", "words": {}})
+        if len(head) >= 3 and not th["name"]:
+            th["name"], th["group"] = head[1], head[2]
+        words: dict[str, dict] = th["words"]
         for n, line in enumerate(lines, 1):
             if not line.strip() or line.startswith("#"):
                 continue
@@ -56,6 +63,8 @@ def main() -> int:
                 problems.append(f"{f.name}:{n} formato incorrecto")
                 continue
             w, lvl, short, *longs = parts
+            if not w.replace("ñ", "n").isalpha():
+                problems.append(f"{f.name}:{n} «{w}»: solo palabras sueltas (sin espacios ni guiones)")
             if len(short) > SHORT_MAX:
                 problems.append(f"{f.name}:{n} pista corta de {len(short)} car. «{short}»")
             for c in [short, *longs]:
@@ -68,7 +77,9 @@ def main() -> int:
             if short not in e["short"]:
                 e["short"].append(short)
             e["long"] += [c for c in longs if c not in e["long"]]
-        entries = sorted(words.values(), key=lambda e: (e["l"], norm(e["w"])))
+    for tid, th in sorted(themes.items(), key=lambda kv: norm(kv[1]["name"] or kv[0])):
+        name, group = th["name"] or tid, th["group"]
+        entries = sorted(th["words"].values(), key=lambda e: (e["l"], norm(e["w"])))
         theme = {"id": tid, "name": name, "group": group, "license": LICENSE, "words": entries}
         (OUT / f"{tid}.json").write_text(json.dumps(theme, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         levels = [sum(1 for e in entries if e["l"] == i) for i in (1, 2, 3)]

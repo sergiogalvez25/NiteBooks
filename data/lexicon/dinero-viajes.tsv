@@ -1,0 +1,52 @@
+# theme: dinero-viajes | Dinero, compras y viajes | Ciudad
+# palabra|nivel|pista corta (<=22)|pista larga
+dinero|1|Sirve para pagar|Monedas y billetes que se usan para comprar
+moneda|1|Dinero de metal|Pieza de metal con valor
+billete|1|Dinero de papel|Papel moneda
+euro|1|Moneda común|Moneda que usan España, Francia o Italia
+precio|1|Lo que cuesta|Valor en dinero de algo
+caro|1|Cuesta mucho|Que tiene un precio alto
+barato|1|Cuesta poco|Que tiene un precio bajo
+compra|1|Adquisición|Lo que se adquiere pagando
+venta|1|Se vende|Acción de vender
+tienda|1|Comercio|Local donde se vende
+mercado|1|Puestos|Lugar con puestos de venta
+supermercado|1|Tienda grande|Gran tienda de alimentos con carritos
+carrito|1|Lleva la compra|Carro para la compra
+cesta|1|Para la compra|Recipiente con asa
+cajero|2|Saca dinero|Máquina para sacar billetes
+tarjeta|1|Para pagar|Pieza de plástico con la que se paga
+ahorro|1|Guardar dinero|Dinero que se reserva
+hucha|1|Guarda monedas|Recipiente para ahorrar monedas
+banco|1|Guarda dinero|Entidad financiera
+sueldo|2|Pago del trabajo|Dinero que se cobra por trabajar
+factura|2|Cuenta a pagar|Documento con el importe de una compra
+recibo|2|Justificante|Papel que acredita un pago
+oferta|1|Rebaja|Precio reducido
+rebajas|1|Descuentos|Época de precios más bajos
+regalo|1|Obsequio|Cosa que se da gratis a alguien
+viaje|1|Desplazamiento|Traslado de un lugar a otro
+vacaciones|1|Días libres|Tiempo de descanso
+turista|1|Visita lugares|Persona que viaja por placer
+hotel|1|Para dormir fuera|Establecimiento donde alojarse
+maleta|1|Lleva la ropa|Caja con asa para viajar
+mochila|1|A la espalda|Bolsa para cargar a la espalda
+pasaporte|2|Documento de viaje|Documento para viajar a otros países
+mapa|1|Plano del lugar|Representación de un territorio
+guía|2|Enseña el camino|Persona o libro que orienta al viajero
+excursión|1|Salida corta|Viaje breve de ida y vuelta
+camping|2|Tiendas de campaña|Lugar para acampar
+tienda|2|De campaña|Refugio de tela para dormir al aire libre
+postal|1|Tarjeta de viaje|Tarjeta con una foto que se envía
+recuerdo|1|Souvenir|Objeto que se compra en un viaje
+foto|1|Imagen|Imagen tomada con una cámara
+aduana|3|Control de frontera|Oficina que controla mercancías en la frontera
+frontera|2|Límite entre países|Línea que separa dos países
+reserva|2|Plaza guardada|Plaza apartada de antemano
+equipaje|1|Maletas|Conjunto de cosas que se llevan de viaje
+avión|1|Vuela|Vehículo aéreo
+crucero|2|Barco de recreo|Gran barco turístico
+playa|1|Arena y mar|Orilla del mar con arena
+montaña|1|Para escalar|Elevación del terreno
+ciudad|1|Urbe|Población grande
+monumento|1|Obra histórica|Construcción de valor histórico o artístico

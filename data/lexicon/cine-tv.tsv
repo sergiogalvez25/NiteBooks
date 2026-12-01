@@ -1,0 +1,47 @@
+# theme: cine-tv | Cine, televisión y comunicación | Cultura
+# palabra|nivel|pista corta (<=22)|pista larga
+cine|1|Séptimo arte|Arte y sala de proyección de películas
+película|1|Se proyecta|Obra cinematográfica
+actor|1|Interpreta|Persona que actúa en una obra
+actriz|1|Interpreta|Mujer que actúa en una obra
+director|1|Dirige la película|Persona que dirige un rodaje
+guion|2|Texto de la película|Texto con los diálogos y escenas
+escena|1|Parte de la obra|Fragmento de una película u obra
+rodaje|2|Grabación|Acción de filmar una película
+cámara|1|Graba|Aparato que filma
+pantalla|1|Se proyecta en ella|Superficie donde se ve la imagen
+palomitas|1|Snack del cine|Maíz inflado que se come en el cine
+taquilla|2|Venta de entradas|Lugar donde se compran las entradas
+entrada|1|Ticket|Billete para un espectáculo
+estreno|1|Primera vez|Primera proyección de una película
+dibujos|1|Animados|Películas de animación
+animación|2|Imágenes animadas|Técnica que da movimiento a dibujos
+documental|2|Película real|Película sobre hechos reales
+comedia|1|Hace reír|Obra de tema divertido
+drama|2|Obra seria|Obra de tema triste o serio
+terror|1|Da miedo|Género que provoca miedo
+aventura|1|Emoción|Género de acción y peligros
+televisión|1|Tele|Aparato que muestra programas
+programa|1|Espacio de tele|Emisión de radio o televisión
+noticias|1|Informativo|Programa que cuenta lo que pasa
+serie|1|Por capítulos|Programa dividido en episodios
+episodio|2|Capítulo|Cada parte de una serie
+presentador|1|Conduce el programa|Persona que presenta un programa
+radio|1|Se escucha|Medio que emite sonido a distancia
+periódico|1|Diario impreso|Publicación diaria de noticias
+revista|1|Publicación ilustrada|Publicación periódica con artículos e imágenes
+noticia|1|Novedad|Información sobre algo reciente
+titular|2|Encabezado|Frase destacada que encabeza una noticia
+anuncio|1|Publicidad|Mensaje para vender algo
+entrevista|2|Preguntas|Conversación con preguntas a alguien
+reportaje|2|Trabajo periodístico|Información detallada sobre un tema
+micrófono|1|Capta la voz|Aparato que recoge el sonido
+altavoz|2|Amplifica|Aparato que emite sonido fuerte
+foto|1|Retrato|Imagen fija
+vídeo|1|Imagen en movimiento|Grabación de imágenes en movimiento
+premio|1|Galardón|Recompensa por un mérito
+estrella|1|Famoso|Artista muy conocido
+fama|1|Popularidad|Ser conocido por mucha gente
+aplauso|1|Palmas|Golpes de manos para felicitar
+escenario|1|Tablas|Lugar donde actúan los artistas
+butaca|2|Asiento del cine|Asiento de un teatro o cine

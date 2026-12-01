@@ -1,0 +1,46 @@
+# theme: construccion | Construcción y materiales | Objetos
+# palabra|nivel|pista corta (<=22)|pista larga
+ladrillo|1|Pieza de barro|Pieza de arcilla cocida para levantar muros
+cemento|1|Mezcla gris|Polvo que mezclado con agua se endurece
+hormigón|2|Cemento y grava|Mezcla de cemento, arena y piedras
+arena|1|Granos finos|Material de granos pequeños
+grava|2|Piedrecitas|Piedras pequeñas para construir
+madera|1|Del árbol|Material que se obtiene del tronco
+tabla|1|Madera plana|Pieza de madera larga y delgada
+viga|2|Soporta el techo|Pieza larga que sostiene una estructura
+columna|1|Pilar|Apoyo vertical de un edificio
+pilar|2|Columna|Elemento vertical que sostiene
+arco|1|Curva de piedra|Estructura curva sobre un hueco
+bóveda|3|Techo curvo|Techo con forma curva
+cúpula|2|Techo semiesférico|Bóveda en forma de media esfera
+teja|1|Pieza de la cubierta|Pieza curva de barro que cubre la casa
+azulejo|1|Baldosa de pared|Pieza de cerámica vidriada
+baldosa|2|Pieza del suelo|Pieza plana para cubrir el suelo
+mármol|2|Piedra noble|Piedra pulida muy usada en esculturas
+granito|2|Piedra dura|Roca muy dura y resistente
+cristal|1|Vidrio|Material transparente
+vidrio|1|Transparente|Material duro y frágil
+acero|2|Hierro aleado|Aleación muy resistente de hierro
+hierro|1|Metal gris|Metal muy usado en construcción
+yeso|2|Polvo blanco|Material blanco para enlucir paredes
+pintura|1|Da color|Sustancia para colorear superficies
+grúa|1|Levanta pesos|Máquina para elevar cargas
+andamio|2|Plataforma de obra|Armazón para trabajar en altura
+excavadora|1|Cava|Máquina que excava la tierra
+hormigonera|2|Mezcla cemento|Máquina que bate el hormigón
+casco|1|Protege la cabeza|Gorro duro de seguridad
+plano|1|Dibujo del edificio|Representación de una construcción
+arquitecto|1|Diseña edificios|Profesional que proyecta construcciones
+albañil|1|Levanta muros|Obrero de la construcción
+obra|1|Construcción|Edificio en construcción
+cimiento|2|Base del edificio|Base enterrada que sostiene una construcción
+fachada|1|Cara exterior|Parte delantera de un edificio
+ventanal|2|Gran cristalera|Abertura acristalada de gran tamaño
+escalón|1|Peldaño|Cada tramo horizontal donde se apoya el pie al subir
+barandilla|1|Para agarrarse|Antepecho de escaleras y balcones
+puente|1|Salva un río|Construcción para cruzar
+torre|1|Alta|Edificio alto y estrecho
+rascacielos|1|Muy alto|Edificio de gran altura
+túnel|1|Bajo la montaña|Paso subterráneo
+presa|2|Retiene el agua|Muro que embalsa un río
+faro|1|Luz de costa|Torre luminosa que guía a los barcos
