@@ -1,0 +1,65 @@
+# theme: acciones | Acciones (verbos) | Lenguaje
+# palabra|nivel|pista corta (<=22)|pista larga
+correr|1|Ir deprisa|Moverse con rapidez
+saltar|1|Elevarse del suelo|Separarse del suelo con un impulso
+nadar|1|Moverse en el agua|Avanzar en el agua con brazos y piernas
+volar|1|Ir por el aire|Moverse por el aire
+caminar|1|Andar|Ir de un sitio a otro a pie
+bailar|1|Moverse al ritmo|Mover el cuerpo al son de la música
+cantar|1|Usar la voz|Emitir sonidos musicales con la voz
+dormir|1|Descansar|Estar en reposo con los ojos cerrados
+comer|1|Tomar alimento|Masticar y tragar alimentos
+beber|1|Tomar líquido|Tragar un líquido
+leer|1|Mirar un libro|Pasar la vista por lo escrito entendiéndolo
+escribir|1|Usar el lápiz|Trazar letras sobre papel
+dibujar|1|Trazar|Representar algo con líneas
+pintar|1|Dar color|Cubrir de color una superficie
+jugar|1|Divertirse|Hacer algo para entretenerse
+reír|1|Carcajada|Mostrar alegría con la boca y la voz
+llorar|1|Echar lágrimas|Derramar lágrimas
+hablar|1|Decir palabras|Expresarse con palabras
+escuchar|1|Prestar oído|Atender a lo que se oye
+mirar|1|Usar la vista|Fijar la vista en algo
+oler|1|Usar la nariz|Percibir los olores
+tocar|1|Usar las manos|Poner la mano sobre algo
+abrir|1|Contrario de cerrar|Separar lo que estaba cerrado
+cerrar|1|Contrario de abrir|Juntar lo que estaba abierto
+subir|1|Ir hacia arriba|Pasar a un lugar más alto
+bajar|1|Ir hacia abajo|Pasar a un lugar más bajo
+entrar|1|Pasar dentro|Ir al interior de un lugar
+salir|1|Ir fuera|Pasar de dentro a fuera
+empujar|1|Hacer fuerza|Mover algo apretándolo hacia delante
+tirar|1|Lanzar|Arrojar algo
+coger|1|Agarrar|Tomar algo con la mano
+lanzar|1|Arrojar|Echar algo con fuerza
+atrapar|1|Pillar|Coger a quien huye
+esconder|1|Ocultar|Poner algo donde no se vea
+buscar|1|Intentar encontrar|Tratar de hallar algo
+encontrar|1|Hallar|Dar con algo o alguien
+ganar|1|Vencer|Obtener la victoria
+perder|1|No ganar|Dejar de tener algo o no vencer
+ayudar|1|Echar una mano|Colaborar con alguien
+compartir|1|Repartir|Dar parte de lo que se tiene
+regalar|1|Obsequiar|Dar algo sin pedir nada a cambio
+pensar|1|Usar la mente|Formar ideas en la mente
+soñar|1|Mientras se duerme|Imaginar cosas mientras se duerme
+recordar|1|Tener en la memoria|Traer algo a la memoria
+olvidar|1|No recordar|Dejar de tener algo en la memoria
+aprender|1|Saber algo nuevo|Adquirir conocimientos
+enseñar|1|Mostrar|Hacer que otro aprenda
+contar|1|Decir números|Enumerar o narrar
+cocinar|1|Preparar comida|Guisar alimentos
+limpiar|1|Quitar suciedad|Dejar algo sin manchas
+lavar|1|Con agua y jabón|Limpiar con agua
+plantar|1|Meter en tierra|Meter un esqueje o semilla en la tierra
+regar|1|Dar agua|Echar agua a las plantas
+construir|1|Edificar|Hacer una obra
+romper|1|Partir|Hacer pedazos algo
+arreglar|1|Reparar|Poner bien lo estropeado
+viajar|1|Ir lejos|Trasladarse a otro lugar
+esperar|1|Aguardar|Quedarse hasta que llegue alguien
+despertar|1|Dejar de dormir|Salir del sueño
+vestir|1|Ponerse ropa|Cubrir el cuerpo con ropa
+peinar|2|Ordenar el pelo|Arreglar el cabello
+saludar|1|Decir hola|Dirigir palabras amables al llegar
+abrazar|1|Rodear con brazos|Estrechar entre los brazos

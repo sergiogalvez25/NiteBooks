@@ -1,0 +1,76 @@
+# theme: geografia | Países y capitales | Geografía
+# palabra|nivel|pista corta (<=22)|pista larga
+españa|1|País de la paella|País del suroeste de Europa con capital en Madrid
+francia|1|Capital París|País europeo con capital en París
+italia|1|Tiene forma de bota|País europeo con capital en Roma
+portugal|1|Vecino de España|País ibérico con capital en Lisboa
+alemania|1|Capital Berlín|País del centro de Europa
+grecia|1|Cuna de los Juegos|País mediterráneo con capital en Atenas
+irlanda|2|Isla esmeralda|País insular con capital en Dublín
+noruega|2|Tierra de fiordos|País nórdico con capital en Oslo
+suecia|2|Capital Estocolmo|País nórdico de Escandinavia
+finlandia|2|Mil lagos|País nórdico con capital en Helsinki
+polonia|2|Capital Varsovia|País del centro de Europa
+austria|2|Capital Viena|País alpino de Europa central
+suiza|2|País de los Alpes|País europeo famoso por sus relojes y quesos
+bélgica|2|Capital Bruselas|País europeo entre Francia y los Países Bajos
+méxico|1|País de los mariachis|País norteamericano de los aztecas y los mariachis
+argentina|1|País del tango|País sudamericano con capital en Buenos Aires
+chile|1|País largo y estrecho|País sudamericano con capital en Santiago
+perú|1|Tierra de los incas|País andino con capital en Lima
+colombia|1|Capital Bogotá|País sudamericano del café
+venezuela|2|Capital Caracas|País del norte de Sudamérica
+uruguay|2|Capital Montevideo|País sudamericano a orillas del Río de la Plata
+paraguay|2|Capital Asunción|País sin costa de Sudamérica
+bolivia|2|Capital La Paz|País andino sin salida al mar
+ecuador|2|Capital Quito|País que atraviesa la línea ecuatorial
+cuba|1|Isla caribeña|Isla del Caribe con capital en La Habana
+brasil|1|País del samba|El mayor país de Sudamérica
+canadá|1|Hoja de arce|País norteamericano con capital en Ottawa
+egipto|1|País de las pirámides|País africano con capital en El Cairo
+marruecos|1|Vecino del sur|País africano con capital en Rabat
+japón|1|País del sol naciente|País insular asiático con capital en Tokio
+china|1|La Gran Muralla|País asiático más poblado con capital en Pekín
+india|1|Taj Mahal|País asiático con capital en Nueva Delhi
+australia|1|País de canguros|País continente de Oceanía
+rusia|1|El país más grande|País con capital en Moscú
+turquía|2|Entre dos continentes|País con capital en Ankara
+madrid|1|Capital de España|Capital española en el centro de la península
+parís|1|Capital de Francia|Ciudad de la torre Eiffel
+roma|1|Ciudad eterna|Capital de Italia
+lisboa|1|Capital lusa|Capital de Portugal
+londres|1|Capital inglesa|Capital del Reino Unido
+berlín|1|Capital alemana|Capital de Alemania
+atenas|2|Capital griega|Capital de Grecia
+viena|2|Ciudad del vals|Capital de Austria
+tokio|1|Capital nipona|Capital de Japón
+lima|2|Capital peruana|Capital de Perú
+quito|2|Capital ecuatoriana|Capital de Ecuador
+bogotá|2|Capital colombiana|Capital de Colombia
+caracas|2|Capital venezolana|Capital de Venezuela
+oslo|2|Capital noruega|Capital de Noruega
+dublín|2|Capital irlandesa|Capital de Irlanda
+europa|1|Viejo continente|Continente donde está España
+áfrica|1|Continente del Sáhara|Continente al sur del Mediterráneo
+asia|1|El mayor continente|Continente más grande y poblado
+américa|1|Nuevo continente|Continente que llega de polo a polo
+oceanía|1|Continente de islas|Continente formado por Australia e islas del Pacífico
+antártida|2|Continente helado|Continente cubierto de hielo del polo sur
+atlántico|1|Océano de Colón|Océano entre América, Europa y África
+pacífico|1|El mayor océano|Océano más grande del planeta
+mediterráneo|1|Mar interior|Mar entre Europa y África
+amazonas|1|Gran río|Río más caudaloso del mundo
+nilo|1|Río de Egipto|Gran río africano
+ebro|2|Río de Zaragoza|Río más caudaloso de España
+tajo|2|Río de Toledo|Río más largo de la península ibérica
+pirineos|2|Frontera con Francia|Cordillera entre España y Francia
+alpes|2|Cordillera europea|Montañas de Suiza, Francia e Italia
+andes|1|Cordillera americana|Cordillera que recorre Sudamérica
+everest|1|Techo del mundo|Montaña más alta de la Tierra
+sahara|1|Gran desierto|Desierto más grande de África
+ecuador|2|Línea imaginaria|Línea que divide la Tierra en dos hemisferios
+polo|1|Extremo del planeta|Cada extremo del eje de la Tierra
+norte|1|Punto cardinal|Punto cardinal donde está la estrella polar
+sur|1|Punto cardinal|Punto cardinal opuesto al norte
+este|1|Sale el sol|Punto cardinal por donde sale el sol
+oeste|1|Se pone el sol|Punto cardinal por donde se pone el sol

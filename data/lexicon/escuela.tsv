@@ -1,0 +1,55 @@
+# theme: escuela | La escuela | Educación
+# palabra|nivel|pista corta (<=22)|pista larga
+colegio|1|Lugar de estudio|Centro donde estudian los niños
+escuela|1|Colegio|Lugar donde se aprende
+clase|1|Aula|Sala donde se dan las lecciones
+aula|1|Sala de clase|Sala donde se imparten clases
+pizarra|1|Se escribe con tiza|Superficie donde escribe el profesor
+tiza|1|Escribe en pizarra|Barrita blanca para escribir en el encerado
+pupitre|1|Mesa del alumno|Mesa con asiento para los estudiantes
+mochila|1|Lleva los libros|Bolsa para la espalda
+estuche|1|Guarda lápices|Caja para los útiles de escritura
+lápiz|1|Escribe y se borra|Barra de madera con mina para escribir
+bolígrafo|1|Escribe con tinta|Útil de escritura con tinta
+goma|1|Borra|Pieza para borrar lo escrito a lápiz
+sacapuntas|1|Afila lápices|Utensilio para afilar la punta del lápiz
+regla|1|Mide y traza rectas|Instrumento para medir y trazar líneas
+compás|2|Traza círculos|Instrumento para dibujar circunferencias
+cuaderno|1|Libreta|Conjunto de hojas para escribir
+libro|1|Tiene páginas|Conjunto de hojas impresas encuadernadas
+tijeras|1|Para recortar|Instrumento de dos hojas para cortar
+pegamento|1|Une papeles|Sustancia para pegar
+cartulina|2|Papel grueso|Papel grueso para manualidades
+diccionario|1|Explica palabras|Libro con palabras y sus significados
+mapa|1|Dibujo de lugares|Representación de un territorio
+globo|2|Mapa redondo|Esfera con el mapa del mundo
+maestro|1|Enseña|Persona que enseña en el colegio
+alumno|1|Estudiante|Persona que aprende
+recreo|1|Rato de juego|Pausa entre clases para jugar
+examen|1|Prueba|Prueba para comprobar lo aprendido
+nota|1|Calificación|Puntuación de un examen
+deberes|1|Tarea para casa|Ejercicios que se hacen en casa
+lección|1|Lo que se aprende|Parte de una materia que se enseña
+biblioteca|1|Muchos libros|Lugar donde se leen y prestan libros
+matemáticas|1|Números y cuentas|Ciencia de los números y las formas
+lengua|1|Asignatura de idioma|Materia sobre el idioma y la gramática
+historia|1|Estudia el pasado|Materia que estudia hechos pasados
+ciencias|1|Experimentos|Materia sobre la naturaleza
+geografía|2|Estudia la Tierra|Materia sobre la superficie terrestre
+inglés|1|Idioma|Lengua que se estudia en el colegio
+dibujo|1|Plástica|Materia artística con lápices
+sumar|1|Añadir|Juntar cantidades
+restar|1|Quitar|Sacar una cantidad de otra
+multiplicar|1|Por|Sumar varias veces el mismo número
+dividir|1|Repartir|Partir una cantidad en partes iguales
+letra|1|Del abecedario|Signo de la escritura
+número|1|Cifra|Signo que expresa cantidad
+palabra|1|Grupo de letras|Conjunto de letras con significado
+frase|1|Grupo de palabras|Conjunto de palabras con sentido
+leer|1|Pasar la vista|Comprender un texto escrito
+escribir|1|Trazar letras|Representar palabras con letras
+aprender|1|Saber más|Adquirir conocimientos
+estudiar|1|Repasar lecciones|Esforzarse para aprender
+uniforme|2|Ropa del colegio|Ropa igual para todos los alumnos
+excursión|1|Salida escolar|Viaje corto con la clase
+graduación|2|Fin de estudios|Acto que celebra el final de una etapa

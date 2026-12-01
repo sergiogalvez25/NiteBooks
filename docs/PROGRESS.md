@@ -82,6 +82,12 @@
 
 ---
 
+## Mejoras posteriores
+- **Portada propia** como página extra opcional (importada desde el ordenador, a página completa o dentro de márgenes, con avisos de ppp y sangrado y declaración de IA).
+- **Léxico NiteBooks**: 28 temas, **2.420 palabras y 4.289 pistas originales** con nivel (fácil, medio o difícil). Los usan la sopa de letras, el crucigrama, el autodefinido y la caligrafía (palabras).
+- **Sin repetir entre libros**: registro de uso de la biblioteca e indicador de cobertura («N palabras · M sin usar»). Hay un e2e que lo verifica.
+- Pendiente: ampliar los temas con más palabras de nivel medio y difícil, y seleccionar frases de Tatoeba para caligrafía.
+
 # Informe final
 
 ## Qué funciona

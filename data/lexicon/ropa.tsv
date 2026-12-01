@@ -1,0 +1,68 @@
+# theme: ropa | Ropa y complementos | Hogar
+# palabra|nivel|pista corta (<=22)|pista larga
+camisa|1|Tiene botones|Prenda con cuello y botones para la parte de arriba
+camiseta|1|Prenda de manga corta|Prenda ligera sin botones para el torso
+pantalón|1|Cubre las piernas|Prenda que cubre desde la cintura a los pies
+falda|1|Prenda sin perneras|Prenda que cuelga desde la cintura
+vestido|1|Prenda de una pieza|Prenda que cubre del cuello a las piernas
+abrigo|1|Prenda de invierno|Prenda gruesa que se pone sobre la ropa
+chaqueta|1|Prenda con mangas|Prenda de abrigo que se abre por delante
+jersey|1|De lana|Prenda de punto para el frío
+bufanda|1|Abriga el cuello|Tira de tela para el cuello
+guante|1|Cubre la mano|Prenda con dedos para proteger la mano
+gorro|1|Abriga la cabeza|Prenda de punto para la cabeza
+sombrero|1|Tiene ala|Prenda para cubrir la cabeza del sol
+gorra|1|Tiene visera|Prenda para la cabeza con visera
+calcetín|1|Va en el pie|Prenda que cubre el pie y el tobillo
+zapato|1|Calzado|Calzado que cubre el pie
+bota|1|Calzado alto|Calzado que cubre el pie y parte de la pierna
+sandalia|1|Calzado abierto|Calzado de verano con tiras
+zapatilla|1|Calzado cómodo|Calzado ligero para estar en casa o hacer deporte
+pijama|1|Ropa de dormir|Conjunto de ropa para ir a la cama
+bañador|1|Para nadar|Prenda para bañarse en la playa o la piscina
+cinturón|1|Sujeta el pantalón|Tira de cuero con hebilla que sujeta la ropa
+corbata|1|Se anuda al cuello|Tira de tela que se lleva con camisa
+pañuelo|1|Para la nariz|Trozo de tela para sonarse o adornar
+chándal|1|Ropa de deporte|Conjunto de prendas para hacer ejercicio
+sudadera|1|Con capucha|Prenda de algodón para el ejercicio
+chaleco|2|Sin mangas|Prenda sin mangas que va sobre la camisa
+blusa|2|Camisa femenina|Prenda ligera para la parte de arriba
+uniforme|1|Ropa igual|Traje igual para un grupo o colegio
+traje|1|Chaqueta y pantalón|Conjunto de chaqueta y pantalón o falda
+botón|1|Cierra la camisa|Pieza que se mete en un ojal
+cremallera|1|Cierre dentado|Cierre de dientes que sube y baja
+bolsillo|1|Para guardar cosas|Saquito cosido a una prenda
+manga|1|Cubre el brazo|Parte de la prenda que cubre el brazo
+cuello|2|Rodea la garganta|Parte de la camisa bajo la barbilla
+capucha|1|Cubre la cabeza|Gorro unido a una prenda
+impermeable|1|Para la lluvia|Prenda que no deja pasar el agua
+paraguas|1|Protege de la lluvia|Objeto plegable que nos tapa de la lluvia
+mochila|1|Se lleva a la espalda|Bolsa con correas para la espalda
+bolso|1|Se cuelga al hombro|Complemento para llevar objetos personales
+cartera|2|Guarda el dinero|Bolsillo plegable para billetes
+gafas|1|Ayudan a ver|Lentes que se ponen delante de los ojos
+reloj|1|En la muñeca|Objeto que marca la hora
+anillo|1|Va en el dedo|Aro que se lleva en el dedo
+pulsera|1|Va en la muñeca|Adorno que rodea la muñeca
+collar|1|Va en el cuello|Adorno que se lleva alrededor del cuello
+pendiente|1|Va en la oreja|Adorno que cuelga de la oreja
+diadema|2|Sujeta el pelo|Arco que se pone en la cabeza
+coletero|2|Sujeta la coleta|Goma para recoger el pelo
+mallas|2|Pantalón ajustado|Prenda elástica muy pegada a las piernas
+vaqueros|1|Pantalón azul|Pantalones de tela tejana
+peto|2|Pantalón con tirantes|Prenda con pechera y tirantes
+tirantes|2|Sujetan el pantalón|Tiras que pasan por los hombros
+bata|2|Se pone en casa|Prenda larga que se lleva sobre el pijama
+zapatillas|1|Para correr|Calzado deportivo
+chanclas|1|Para la playa|Calzado abierto con una tira entre los dedos
+botas|1|Para la nieve|Calzado alto y resistente
+poncho|3|Manta con agujero|Prenda de lana con una abertura para la cabeza
+capa|2|Sin mangas|Prenda larga y suelta que cuelga de los hombros
+disfraz|1|Para carnaval|Ropa para parecer otra persona o personaje
+moda|1|Lo que se lleva|Forma de vestir de cada momento
+talla|1|Tamaño de la ropa|Medida de una prenda
+tela|1|Material de la ropa|Tejido con el que se hacen las prendas
+lana|1|Pelo de oveja|Fibra suave y caliente
+algodón|1|Fibra blanca|Fibra vegetal muy usada en prendas
+seda|2|Tela brillante|Tejido fino hecho por un gusano
+costura|2|Unión con hilo|Línea de puntadas que une dos telas

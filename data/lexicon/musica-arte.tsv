@@ -1,0 +1,53 @@
+# theme: musica-arte | Música y arte | Cultura
+# palabra|nivel|pista corta (<=22)|pista larga
+música|1|Arte de los sonidos|Arte de combinar sonidos de forma agradable
+canción|1|Se canta|Composición con letra y música
+melodía|2|Sucesión de notas|Serie de sonidos que forman una frase musical
+ritmo|1|Marca el compás|Orden en el tiempo de los sonidos
+nota|1|Do, re, mi...|Cada uno de los sonidos de la escala
+piano|1|Teclas y cuerdas|Instrumento de teclado con cuerdas
+guitarra|1|Seis cuerdas|Instrumento de cuerda que se toca rasgueando
+violín|1|Se toca con arco|Instrumento de cuerda pequeño
+flauta|1|Instrumento de viento|Tubo con agujeros que se toca soplando
+tambor|1|Se golpea|Instrumento de percusión con parche
+trompeta|1|Metal que se sopla|Instrumento de viento de metal
+batería|1|Platos y tambores|Conjunto de instrumentos de percusión
+arpa|2|Muchas cuerdas|Instrumento triangular de cuerdas pulsadas
+saxofón|2|Metal curvado|Instrumento de viento muy usado en el jazz
+acordeón|2|Fuelle y teclas|Instrumento con fuelle que se estira y encoge
+violonchelo|2|Violín grande|Instrumento de cuerda que se toca sentado
+clarinete|2|Viento de madera|Instrumento de viento con boquilla de caña
+xilófono|2|Láminas de madera|Instrumento de láminas que se golpean
+pandereta|1|Tiene sonajas|Aro con piel y sonajas metálicas
+maracas|1|Se agitan|Instrumento de percusión que suena al agitarlo
+castañuelas|2|Instrumento flamenco|Par de piezas de madera que se chocan
+triángulo|1|Varilla doblada|Varilla metálica de tres lados que se golpea
+órgano|2|Tubos y teclado|Instrumento de teclado y tubos de las iglesias
+orquesta|1|Muchos músicos|Conjunto grande de músicos
+coro|1|Grupo que canta|Conjunto de personas que cantan juntas
+concierto|1|Música en vivo|Actuación musical ante el público
+partitura|2|Música escrita|Papel donde se escriben las notas
+compás|2|Medida del ritmo|División del tiempo en música
+baile|1|Movimiento al ritmo|Movimiento del cuerpo al son de la música
+danza|1|Baile|Arte de bailar
+ópera|2|Teatro cantado|Obra dramática cantada con orquesta
+pintura|1|Arte del color|Arte de representar con colores
+cuadro|1|Obra pintada|Pintura enmarcada
+pincel|1|Para pintar|Mango con pelos para aplicar pintura
+lienzo|2|Tela para pintar|Tela sobre la que se pinta
+paleta|2|Mezcla colores|Tabla donde el pintor mezcla los colores
+acuarela|2|Pintura al agua|Pintura que se diluye en agua
+escultura|1|Figura tallada|Obra artística en tres dimensiones
+estatua|1|Figura de piedra|Escultura que representa a una persona
+museo|1|Guarda obras de arte|Edificio donde se exponen obras
+retrato|1|Imagen de alguien|Pintura o foto de una persona
+dibujo|1|Hecho con lápiz|Imagen trazada con líneas
+teatro|1|Obras en escena|Arte de representar obras ante el público
+cine|1|Películas|Sala donde se proyectan películas
+película|1|Se ve en el cine|Obra que se proyecta en una pantalla
+escenario|1|Donde se actúa|Lugar donde actúan los artistas
+telón|2|Se abre al empezar|Cortina grande de un escenario
+aplauso|1|Palmadas|Golpes con las manos en señal de aprobación
+poesía|1|Arte del verso|Arte de escribir en verso
+novela|1|Libro largo|Obra literaria en prosa
+cuento|1|Historia corta|Narración breve, a menudo para niños

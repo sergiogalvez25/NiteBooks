@@ -4,6 +4,7 @@ import { kindEditors } from '../kinds/registry'
 import { defaultParams } from '@/lib/kinds'
 import { computeContainsAI, newSeed, type Page } from '@/lib/model'
 import { kdpGeometry } from '@/lib/geometry'
+import { extractUsage } from '@/lib/lexicon'
 
 export function needsGeneration(page: Page): boolean {
   return page.role === 'content' && !!kindEditors[page.kind]?.generate
@@ -47,6 +48,9 @@ export async function generatePage(pageId: string, opts: { newSeed?: boolean; re
       if (ai !== st2.book!.containsAI) st2.updateBook((b) => ({ ...b, containsAI: ai }))
     }
     syncSolutionStatuses(pageId)
+    // Usage ledger: remember which words/clues this page uses (anti-repetition across books).
+    const used = extractUsage(page.kind, generated)
+    void window.api.usage.set(book.id, pageId, used.words, used.clues).catch(() => undefined)
     if (generated.warnings?.length) toast.warning(generated.warnings[0])
     return true
   } catch (e: any) {

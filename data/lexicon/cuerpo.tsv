@@ -1,0 +1,72 @@
+# theme: cuerpo | El cuerpo humano | Personas
+# palabra|nivel|pista corta (<=22)|pista larga
+cabeza|1|Lleva el pelo|Parte superior del cuerpo donde está la cara
+cara|1|Rostro|Parte delantera de la cabeza
+pelo|1|Crece en la cabeza|Conjunto de cabellos
+ojo|1|Sirve para ver|Órgano de la vista
+nariz|1|Sirve para oler|Órgano del olfato en medio de la cara
+boca|1|Sirve para comer|Abertura por donde comemos y hablamos
+oreja|1|Sirve para oír|Parte externa del órgano del oído
+diente|1|Muerde|Pieza dura de la boca para masticar
+lengua|1|Saborea|Órgano del gusto dentro de la boca
+labio|1|Borde de la boca|Cada uno de los bordes carnosos de la boca
+ceja|1|Sobre el ojo|Arco de pelos sobre el ojo
+pestaña|1|Borde del párpado|Pelo que crece en el borde del párpado
+mejilla|1|Moflete|Parte carnosa de la cara bajo los ojos
+frente|1|Sobre las cejas|Parte de la cara entre las cejas y el pelo
+barbilla|1|Mentón|Parte saliente de la cara bajo la boca
+cuello|1|Une cabeza y tronco|Parte que une la cabeza con el cuerpo
+hombro|1|Arriba del brazo|Parte donde se une el brazo al tronco
+brazo|1|Del hombro a la mano|Extremidad superior del cuerpo
+codo|1|Dobla el brazo|Articulación en mitad del brazo
+muñeca|1|Une mano y brazo|Articulación entre la mano y el brazo
+mano|1|Tiene cinco dedos|Parte final del brazo que sirve para coger
+dedo|1|Tiene uña|Cada una de las cinco prolongaciones de la mano
+uña|1|Crece en el dedo|Lámina dura en la punta de los dedos
+pulgar|1|Dedo gordo|Dedo más grueso de la mano
+pecho|1|Delante del tronco|Parte delantera del tronco
+espalda|1|Detrás del tronco|Parte posterior del cuerpo
+barriga|1|Tripa|Parte del cuerpo donde está el estómago
+ombligo|1|En la barriga|Cicatriz redonda en el vientre
+cintura|1|Talle|Parte estrecha del cuerpo sobre las caderas
+cadera|2|Bajo la cintura|Parte del cuerpo donde se une la pierna
+pierna|1|Sirve para andar|Extremidad inferior del cuerpo
+rodilla|1|Dobla la pierna|Articulación en mitad de la pierna
+tobillo|1|Une pie y pierna|Articulación entre la pierna y el pie
+pie|1|Sirve para andar|Extremo de la extremidad inferior
+talón|1|Parte de atrás del pie|Parte posterior del pie
+piel|1|Cubre el cuerpo|Capa que recubre todo el cuerpo
+hueso|1|Forma el esqueleto|Pieza dura del esqueleto
+esqueleto|1|Conjunto de huesos|Armazón de huesos del cuerpo
+músculo|1|Mueve el cuerpo|Órgano que se contrae para movernos
+corazón|1|Bombea sangre|Órgano que impulsa la sangre
+pulmón|1|Sirve para respirar|Órgano donde entra el aire
+estómago|1|Digiere|Órgano donde se digiere la comida
+cerebro|1|Piensa|Órgano que controla el cuerpo y el pensamiento
+sangre|1|Líquido rojo|Líquido rojo que recorre las venas
+vena|2|Lleva sangre|Conducto por el que vuelve la sangre al corazón
+riñón|2|Filtra la sangre|Órgano que limpia la sangre y produce la orina
+hígado|2|Órgano grande|Órgano que ayuda a la digestión
+intestino|2|Tubo digestivo|Conducto largo tras el estómago
+garganta|1|Detrás de la boca|Parte delantera del cuello por dentro
+lágrima|1|Sale al llorar|Gota que sale de los ojos
+sudor|1|Sale con calor|Líquido que expulsa la piel al acalorarse
+cráneo|2|Protege el cerebro|Conjunto de huesos de la cabeza
+costilla|2|Protege el pecho|Hueso curvo del tórax
+columna|2|Espina dorsal|Eje de vértebras que sostiene el cuerpo
+vértebra|3|Hueso de la espalda|Cada hueso de la columna
+tímpano|3|Membrana del oído|Membrana que vibra con el sonido
+pupila|2|Centro del ojo|Abertura negra del centro del ojo
+párpado|2|Cierra el ojo|Piel que cubre el ojo
+nuca|2|Detrás del cuello|Parte posterior del cuello
+axila|2|Bajo el brazo|Hueco bajo la unión del brazo
+palma|2|Dentro de la mano|Parte interior de la mano
+muslo|2|Parte de la pierna|Parte de la pierna entre cadera y rodilla
+pantorrilla|2|Detrás de la pierna|Parte carnosa de la pierna bajo la rodilla
+tendón|3|Une músculo y hueso|Cordón fibroso que sujeta el músculo
+nervio|2|Lleva señales|Cordón que transmite impulsos al cerebro
+olfato|1|Sentido de oler|Sentido que percibe los olores
+vista|1|Sentido de ver|Sentido que percibe la luz y los colores
+oído|1|Sentido de oír|Sentido que percibe los sonidos
+tacto|1|Sentido de tocar|Sentido que percibe lo que tocamos
+gusto|1|Sentido del sabor|Sentido que percibe los sabores

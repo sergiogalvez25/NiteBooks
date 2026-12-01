@@ -1,0 +1,52 @@
+# theme: deportes | Deportes | Ocio
+# palabra|nivel|pista corta (<=22)|pista larga
+fútbol|1|Once contra once|Deporte en el que se mete el balón con el pie
+baloncesto|1|Se encesta|Deporte en el que se lanza el balón a una canasta
+tenis|1|Raqueta y red|Deporte de raqueta sobre una pista con red
+natación|1|Deporte en piscina|Deporte que consiste en nadar
+ciclismo|1|En bicicleta|Deporte que se practica sobre dos ruedas
+atletismo|1|Correr y saltar|Conjunto de carreras, saltos y lanzamientos
+voleibol|2|Balón sobre la red|Deporte de equipo en el que se pasa el balón sobre una red
+balonmano|2|Gol con la mano|Deporte de equipo que se juega con las manos
+gimnasia|1|Saltos y piruetas|Ejercicios de agilidad y equilibrio
+judo|2|Arte marcial|Lucha japonesa con proyecciones
+kárate|2|Golpes y patadas|Arte marcial japonés de golpes
+esquí|1|Sobre la nieve|Deporte de deslizarse con tablas en la nieve
+patinaje|1|Sobre ruedas o hielo|Deporte de deslizarse con patines
+golf|2|Palo y hoyo|Deporte de meter una bola en hoyos con un palo
+rugby|2|Balón ovalado|Deporte de equipo con un balón ovalado
+béisbol|2|Bate y guante|Deporte de bate y pelota muy popular en América
+boxeo|2|Con guantes|Deporte de combate con los puños
+remo|2|En barca|Deporte de impulsar una embarcación
+vela|2|Navegar con viento|Deporte de navegar con velero
+escalada|2|Subir rocas|Deporte de subir paredes o montañas
+maratón|2|Carrera larga|Carrera de más de cuarenta kilómetros
+pádel|2|Pala y paredes|Deporte de pala en pista cerrada
+hockey|2|Palo y disco|Deporte con stick sobre hierba o hielo
+ajedrez|1|Rey y alfil|Juego de estrategia sobre un tablero
+surf|2|Sobre las olas|Deporte de deslizarse sobre las olas
+equitación|2|A caballo|Deporte de montar a caballo
+esgrima|3|Duelo con espada|Deporte de combate con espada o sable
+triatlón|3|Tres pruebas seguidas|Prueba de natación, ciclismo y carrera
+balón|1|Se patea|Pelota grande para jugar
+pelota|1|Bota y rueda|Bola para jugar
+raqueta|1|Golpea la pelota|Pala con cuerdas para el tenis
+portería|1|Ahí se marca|Marco por el que debe entrar el balón
+canasta|1|Aro con red|Aro del que cuelga una red en baloncesto
+gol|1|Tanto en fútbol|Tanto que se marca al entrar el balón
+árbitro|1|Pita faltas|Persona que dirige un partido
+equipo|1|Grupo de jugadores|Conjunto de deportistas que juegan juntos
+partido|1|Encuentro|Competición entre dos equipos
+campeón|1|El que gana|Ganador de una competición
+medalla|1|Premio de metal|Distintivo que se da a los ganadores
+trofeo|1|Copa|Premio para el vencedor
+estadio|1|Gran recinto|Recinto con gradas para competiciones
+piscina|1|Para nadar|Estanque artificial para bañarse
+gimnasio|1|Para entrenar|Lugar para hacer ejercicio
+entrenador|1|Dirige al equipo|Persona que prepara a los deportistas
+carrera|1|Prueba de velocidad|Competición de velocidad
+salto|1|En el aire|Movimiento de elevarse del suelo
+meta|1|Final de la carrera|Lugar donde termina una carrera
+podio|2|Tarima de campeones|Tarima donde suben los tres primeros
+olimpiada|2|Juegos mundiales|Competición deportiva internacional cada cuatro años
+deportista|1|Practica deporte|Persona que hace deporte

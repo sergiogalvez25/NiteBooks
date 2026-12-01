@@ -1,0 +1,45 @@
+# theme: tiempo-clima | El tiempo y el clima | Naturaleza
+# palabra|nivel|pista corta (<=22)|pista larga
+sol|1|Astro rey|Estrella que da luz y calor a la Tierra
+lluvia|1|Cae del cielo|Agua que cae de las nubes
+nube|1|Flota en el cielo|Masa de vapor de agua en el cielo
+viento|1|Aire en movimiento|Corriente de aire
+nieve|1|Copos blancos|Agua helada que cae en copos
+granizo|1|Bolas de hielo|Precipitación de bolitas de hielo
+tormenta|1|Truenos y rayos|Fenómeno con lluvia fuerte y descargas eléctricas
+trueno|1|Ruido del rayo|Estruendo que sigue al relámpago
+rayo|1|Chispa del cielo|Descarga eléctrica de una tormenta
+relámpago|1|Destello de luz|Resplandor de una descarga eléctrica
+niebla|1|Nube a ras de suelo|Nube baja que impide ver
+arcoíris|1|Siete colores|Arco de colores que aparece tras la lluvia
+escarcha|2|Hielo de la mañana|Rocío helado sobre las plantas
+rocío|2|Gotas del amanecer|Gotitas de agua que aparecen al amanecer
+helada|2|Hiela por la noche|Descenso de temperatura que congela el agua
+huracán|1|Viento muy fuerte|Tormenta tropical con vientos violentos
+tornado|1|Torbellino|Columna de viento que gira con violencia
+brisa|1|Viento suave|Viento ligero y agradable
+calor|1|Temperatura alta|Sensación de temperatura elevada
+frío|1|Temperatura baja|Sensación de temperatura baja
+humedad|2|Agua en el aire|Cantidad de vapor de agua en el aire
+sequía|2|Falta de lluvia|Largo periodo sin llover
+inundación|2|Agua desbordada|Cuando el agua cubre lo que suele estar seco
+nevada|1|Caída de nieve|Nieve caída de una vez
+chubasco|2|Lluvia breve|Lluvia fuerte y de poca duración
+llovizna|2|Lluvia fina|Lluvia menuda y suave
+temperatura|2|Grados|Nivel de calor o frío
+termómetro|1|Mide grados|Instrumento que mide la temperatura
+clima|1|Tiempo habitual|Condiciones del tiempo propias de un lugar
+estación|1|Primavera, por ejemplo|Cada una de las cuatro partes del año
+primavera|1|Florecen las plantas|Estación entre el invierno y el verano
+verano|1|Estación calurosa|Estación más cálida del año
+otoño|1|Caen las hojas|Estación entre el verano y el invierno
+invierno|1|Estación fría|Estación más fría del año
+cielo|1|Encima de nosotros|Espacio azul sobre la Tierra
+nublado|1|Cielo gris|Cubierto de nubes
+soleado|1|Con mucho sol|Día despejado y luminoso
+paraguas|1|Para la lluvia|Objeto que nos protege del agua
+pronóstico|2|Predicción|Previsión del tiempo
+ciclón|2|Gran tormenta|Viento fuerte que gira en espiral
+monzón|3|Viento de Asia|Viento estacional con grandes lluvias
+ventisca|3|Viento con nieve|Tormenta de viento y nieve
+bochorno|3|Calor pegajoso|Calor húmedo y sofocante

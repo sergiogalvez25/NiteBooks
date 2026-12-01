@@ -2,7 +2,7 @@ import { useFonts, fontFamily } from '@/render/fonts'
 import { Field, Input, Label, Switch, Textarea, Checkbox } from '@/components/ui/primitives'
 import { Select } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
-import { loadWordlist, useTextResources } from '@/lib/resources'
+import { themeName, useWordSourceOptions, wordsForPage } from './sources'
 import { STROKE_LABEL, type StrokePattern } from '@/lib/strokes'
 import { FieldRow, LengthField, NumberField, Segmented } from '../ui'
 import { generateViaBackend, registerKind, type KindFormProps } from './registry'
@@ -49,7 +49,7 @@ function FontPicker({ value, onChange }: { value: string; onChange: (id: string)
 
 function HandwritingForm({ page, setParams }: KindFormProps) {
   const p = page.params
-  const { items: lists } = useTextResources('wordlists')
+  const { options: listOptions } = useWordSourceOptions('wordlists')
   const strokes: string[] = p.strokes ?? []
   const showCase = ['letters', 'syllables', 'words'].includes(p.exercise)
   return (
@@ -83,8 +83,8 @@ function HandwritingForm({ page, setParams }: KindFormProps) {
             ariaLabel="Lista de palabras"
             value={p.wordlistId || ''}
             placeholder="Sin lista"
-            onValueChange={(v) => setParams({ wordlistId: v, theme: lists.find((l) => l.id === v)?.name ?? '' })}
-            options={lists.map((l) => ({ value: l.id, label: l.name }))}
+            onValueChange={async (v) => setParams({ wordlistId: v, theme: await themeName(v) })}
+            options={listOptions}
           />
         </Field>
       )}
@@ -155,7 +155,8 @@ registerKind('handwriting', {
   async generate(page) {
     const extra: Record<string, any> = { autoIndex: page.number ?? 1 }
     if (page.params.exercise === 'words' && page.params.wordlistId && !String(page.params.content ?? '').trim()) {
-      extra.words = await loadWordlist(page.params.wordlistId)
+      // Short, easy words first; least used in the library first.
+      extra.words = (await wordsForPage({ ...page, params: { ...page.params, level: page.params.level ?? 1 } }, 20, 10)).words
     }
     const out = await generateViaBackend('handwriting', page, extra)
     const it = out.items[0]

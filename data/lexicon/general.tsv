@@ -1,0 +1,662 @@
+# theme: general | Vocabulario general | Lenguaje
+# palabra|nivel|pista corta (<=22)|pista larga (opcional)
+al|2|Contracción de a y el
+de|2|Indica procedencia
+el|2|Artículo masculino
+en|2|Preposición de lugar
+es|2|Tercera persona de ser
+ha|2|Del verbo haber
+la|2|Nota musical
+le|2|Pronombre átono
+lo|2|Artículo neutro
+me|2|Pronombre de primera|Pronombre de primera persona
+mi|2|Nota musical
+no|2|Negación
+os|2|A vosotros
+se|2|Pronombre reflexivo
+si|2|Nota musical
+su|2|Posesivo de él
+te|2|Infusión
+tu|2|Posesivo de ti
+un|2|Artículo indeterminado
+ya|2|Ahora mismo
+yo|2|Pronombre personal
+va|2|Del verbo ir
+ve|2|Del verbo ver
+do|2|Primera nota musical
+re|2|Segunda nota musical
+fa|2|Cuarta nota musical
+as|2|Carta de valor uno
+oh|2|Interjección de|Interjección de asombro
+ah|2|Expresión de alivio
+eh|2|Sirve para llamar
+ay|2|Queja de dolor
+uf|2|Expresión de cansancio
+ni|2|Conjunción negativa
+id|2|Marchaos
+ea|2|Interjección para|Interjección para animar
+da|2|Del verbo dar
+di|2|Del verbo decir
+vi|2|Del verbo ver
+fe|2|Creencia
+pi|2|Número 3,1416…
+ce|2|Nombre de la letra C
+pe|2|Nombre de la letra P
+ja|2|Risa escrita
+sol|2|Astro rey
+mar|2|Gran masa de agua|Gran masa de agua salada
+pan|2|Se hornea con harina
+sal|2|Condimento blanco
+luz|2|Lo contrario de|Lo contrario de oscuridad
+oso|2|Animal que hiberna
+ave|2|Animal con plumas
+uva|2|Fruto de la vid
+ola|2|Onda en el mar
+rio|2|Corriente de agua
+mes|2|Treinta días
+dia|2|Veinticuatro horas
+asa|2|Mango de la taza
+aro|2|Anillo o argolla
+oro|2|Metal precioso
+oca|2|Ave parecida al ganso
+ojo|2|Órgano de la vista
+era|2|Período de la historia
+esa|2|Demostrativo femenino
+ese|2|Demostrativo masculino
+eso|2|Demostrativo neutro
+ala|2|Sirve para volar
+ama|2|Dueña de la casa
+amo|2|Dueño
+ajo|2|Bulbo de olor fuerte
+año|2|Doce meses
+ara|2|Del verbo arar
+aso|2|Del verbo asar
+ata|2|Del verbo atar
+aun|2|Incluso
+bar|2|Cafetería
+boa|2|Serpiente grande
+bol|2|Cuenco
+cal|2|Polvo blanco de obra
+can|2|Perro
+cae|2|Del verbo caer
+col|2|Verdura de hojas
+con|2|Preposición de|Preposición de compañía
+dar|2|Entregar
+dos|2|Número par
+ego|2|El yo
+eta|2|Letra griega
+fin|2|Término
+gas|2|Ni sólido ni líquido
+gol|2|Tanto en el fútbol
+hay|2|Del verbo haber
+hoy|2|Este día
+ida|2|Lo contrario de vuelta
+ira|2|Enfado grande
+las|2|Artículo plural
+los|2|Artículo plural
+ley|2|Norma legal
+leo|2|Del verbo leer
+lio|2|Embrollo
+mal|2|Lo contrario de bien
+mil|2|Diez veces cien
+mio|2|Posesivo de yo
+muy|2|En gran medida
+nos|2|Pronombre plural
+oda|2|Poema de alabanza
+oir|2|Percibir sonidos
+ole|2|Grito de ánimo
+osa|2|Hembra del oso
+par|2|Dos unidades
+paz|2|Ausencia de guerra
+pie|2|Tiene cinco dedos
+pez|2|Nada con aletas
+por|2|Preposición de causa
+que|2|Pronombre relativo
+red|2|Malla para pescar
+rey|2|Monarca
+ria|2|Entrada del mar en la|Entrada del mar en la costa
+roe|2|Del verbo roer
+rol|2|Papel que se|Papel que se interpreta
+ron|2|Licor de caña
+sed|2|Ganas de beber
+ser|2|Existir
+sin|2|Falto de
+son|2|Del verbo ser
+soy|2|Del verbo ser
+sur|2|Punto cardinal
+tal|2|Semejante
+tan|2|Apócope de tanto
+tea|2|Antorcha
+tia|2|Hermana del padre
+tio|2|Hermano de la madre
+tos|2|Expulsión brusca de|Expulsión brusca de aire
+tus|2|Posesivo plural
+una|2|Artículo femenino
+uno|2|Primer número
+uso|2|Empleo
+vas|2|Del verbo ir
+ver|2|Mirar
+vez|2|Ocasión
+via|2|Camino
+voz|2|Sonido al hablar
+zoo|2|Parque de animales
+eje|2|Barra sobre la que|Barra sobre la que gira algo
+eco|2|Repetición de un|Repetición de un sonido
+ole|2|Grito flamenco
+rol|2|Papel en una obra
+ala|2|Parte del avión
+ato|2|Del verbo atar
+oso|2|Animal de los bosques
+gen|2|Unidad de herencia
+nao|2|Barco antiguo
+res|2|Cabeza de ganado
+ene|2|Nombre de la letra N
+ese|2|Nombre de la letra S
+ele|2|Nombre de la letra L
+eme|2|Nombre de la letra M
+ere|2|Nombre de la letra R
+efe|2|Nombre de la letra F
+ama|2|Dueña
+ana|2|Medida antigua de|Medida antigua de longitud
+ser|2|Ente
+ras|2|A nivel de
+ron|2|Bebida de las Antillas
+tez|2|Piel de la cara
+mus|2|Juego de naipes
+nata|1|Crema de la leche
+nota|1|Calificación escolar
+nube|1|Vapor en el cielo
+nave|1|Barco o astronave
+nada|1|Ninguna cosa
+nido|1|Casa del pájaro
+rosa|1|Flor con espinas
+rata|1|Roedor grande
+rana|1|Anfibio saltador
+rama|1|Brazo del árbol
+rota|1|Partida
+roca|1|Piedra grande
+ruta|1|Itinerario
+seda|1|Tejido del gusano
+sopa|1|Plato con caldo
+sala|1|Habitación grande
+sapo|1|Anfibio verrugoso
+seco|1|Sin agua
+sano|1|Con buena salud
+soda|1|Agua con gas
+tapa|1|Cubre una caja
+tela|1|Tejido
+tira|1|Cinta estrecha
+toro|1|Animal con cuernos
+tina|1|Bañera
+topo|1|Excava galerías
+todo|1|La totalidad
+vaca|1|Da leche
+vela|1|Da luz con mecha
+vino|1|Bebida de uva
+vaso|1|Recipiente para beber
+voto|1|Papeleta electoral
+lana|1|Pelo de la oveja
+lata|1|Envase de metal
+lago|1|Agua rodeada de tierra
+lobo|1|Aúlla a la luna
+loro|1|Ave que habla
+luna|1|Satélite de la Tierra
+lupa|1|Lente de aumento
+lima|1|Fruta cítrica verde
+leon|1|Rey de la selva
+mapa|1|Dibujo de un|Dibujo de un territorio
+mesa|1|Mueble para comer
+mono|1|Primate
+moto|1|Vehículo de dos ruedas
+mula|1|Cruce de yegua y burro
+mano|1|Tiene cinco dedos
+miel|1|La fabrican las abejas
+malo|1|Lo contrario de bueno
+osar|1|Atreverse
+oler|1|Percibir aromas
+orar|1|Rezar
+pala|1|Sirve para cavar
+pato|1|Ave que dice cuac
+pera|1|Fruta de agua
+pelo|1|Crece en la cabeza
+pico|1|Boca del ave
+pipa|1|Semilla de girasol
+piso|1|Vivienda
+polo|1|Extremo de la Tierra
+puma|1|Felino americano
+rayo|1|Chispa de tormenta
+remo|1|Mueve la barca
+risa|1|Muestra de alegría
+rima|1|Igualdad de sonidos
+ropa|1|Prendas de vestir
+saco|1|Bolsa grande
+seta|1|Hongo
+solo|1|Sin compañía
+taco|1|Palabrota
+taza|1|Recipiente con asa
+tema|1|Asunto
+toga|1|Prenda del juez
+urna|1|Caja para votar
+velo|1|Tela que cubre
+vida|1|Existencia
+viga|1|Madero del techo
+yema|1|Parte amarilla del|Parte amarilla del huevo
+yate|1|Barco de recreo
+yoga|1|Disciplina de posturas
+zona|1|Área
+arco|1|Lanza flechas
+alma|1|Espíritu
+amor|1|Cariño profundo
+arpa|1|Instrumento de cuerdas
+asno|1|Burro
+aula|1|Clase del colegio
+aura|1|Halo
+baño|1|Cuarto de aseo
+boca|1|Sirve para comer
+bota|1|Calzado alto
+bola|1|Esfera
+buho|1|Ave nocturna
+cama|1|Mueble para dormir
+cara|1|Rostro
+casa|1|Hogar
+cena|1|Comida de la noche
+cero|1|Nada en números
+cima|1|Punto más alto
+cine|1|Sala de películas
+cola|1|Fila de gente
+copa|1|Trofeo
+cuna|1|Cama de bebé
+dado|1|Cubo con puntos
+dama|1|Señora
+duna|1|Monte de arena
+edad|1|Años vividos
+este|1|Punto cardinal
+faro|1|Guía a los barcos
+foca|1|Mamífero marino
+foto|1|Imagen
+gato|1|Felino doméstico
+gota|1|Pizca de líquido
+hada|1|Ser mágico con varita
+hilo|1|Hebra para coser
+hora|1|Sesenta minutos
+idea|1|Pensamiento
+isla|1|Tierra rodeada de agua
+joya|1|Adorno valioso
+kilo|1|Mil gramos
+lazo|1|Nudo decorativo
+leña|1|Madera para el fuego
+lira|1|Instrumento antiguo
+loma|1|Colina pequeña
+lodo|1|Barro
+masa|1|Mezcla de harina
+mina|1|Yacimiento
+moda|1|Tendencia
+mora|1|Fruto de la zarza
+musa|1|Inspiración
+oeste|1|Punto cardinal
+ocho|1|Número tras el siete
+onda|1|Ola
+oreja|1|Órgano del oído
+oveja|1|Da lana
+ojal|1|Agujero del botón
+olor|1|Aroma
+olmo|1|Árbol de sombra
+once|1|Diez más uno
+pena|1|Tristeza
+paso|1|Movimiento al andar
+pata|1|Pie de un animal
+puré|1|Crema de verduras
+rojo|1|Color de la sangre
+rueda|1|Gira en el coche
+sabio|1|Que sabe mucho
+silla|1|Asiento con respaldo
+selva|1|Bosque tropical
+suelo|1|Lo pisamos
+tarta|1|Pastel
+tigre|1|Felino rayado
+torre|1|Construcción alta
+trigo|1|Cereal del pan
+verde|1|Color de la hierba
+viaje|1|Desplazamiento
+zorro|1|Animal astuto
+arbol|1|Tiene tronco y ramas
+arena|1|Hay en la playa
+avion|1|Vuela con alas
+barco|1|Navega
+brazo|1|Parte del cuerpo
+campo|1|Terreno abierto
+canto|1|Arte de la voz
+cebra|1|Caballo rayado
+cielo|1|Está sobre nosotros
+clavo|1|Se martillea
+coche|1|Automóvil
+cueva|1|Gruta
+fresa|1|Fruta roja
+fuego|1|Llama
+globo|1|Se infla
+hielo|1|Agua congelada
+huevo|1|Lo pone la gallina
+lapiz|1|Sirve para escribir
+leche|1|Bebida blanca
+libro|1|Tiene páginas
+limon|1|Fruto ácido
+llave|1|Abre la puerta
+mango|1|Fruta tropical
+melon|1|Fruta de verano
+monte|1|Elevación del terreno
+mundo|1|Planeta Tierra
+nariz|1|Sirve para oler
+nieve|1|Agua helada que cae
+noche|1|Cuando sale la luna
+perro|1|Mejor amigo del hombre
+piano|1|Instrumento de teclas
+plato|1|Vajilla para comer
+playa|1|Orilla del mar
+queso|1|Derivado lácteo
+raton|1|Roedor pequeño
+reloj|1|Marca la hora
+dedo|1|Tiene uña
+cabra|1|Animal de monte
+camello|1|Tiene jorobas
+caballo|1|Animal que relincha
+conejo|1|Orejas largas
+gallina|1|Pone huevos
+jirafa|1|Cuello muy largo
+ballena|1|Mamífero enorme del|Mamífero enorme del mar
+delfin|1|Mamífero marino listo
+tortuga|1|Lleva su casa a|Lleva su casa a cuestas
+abeja|1|Hace miel
+hormiga|1|Insecto trabajador
+araña|1|Teje su tela
+pulpo|1|Tiene ocho brazos
+pajaro|1|Animal que vuela
+paloma|1|Ave mensajera
+sirena|1|Mitad mujer, mitad pez
+dragon|1|Monstruo que echa|Monstruo que echa fuego
+castillo|1|Fortaleza medieval
+princesa|1|Hija del rey
+escuela|1|Colegio
+maestro|1|Enseña en clase
+pizarra|1|Se escribe con tiza
+mochila|1|Se lleva a la espalda
+tijeras|1|Sirven para cortar
+cuaderno|1|Libreta
+bandera|1|Símbolo de un país
+puente|1|Cruza el río
+montaña|1|Monte alto
+volcan|1|Expulsa lava
+estrella|1|Brilla de noche
+planeta|1|Gira alrededor del Sol
+cometa|1|Vuela con el viento
+pelota|1|Balón
+muñeca|1|Juguete con forma|Juguete con forma humana
+cocina|1|Lugar para guisar
+ventana|1|Abertura en la pared
+puerta|1|Se abre para entrar
+espejo|1|Refleja la imagen
+sombrero|1|Se lleva en la cabeza
+zapato|1|Calzado
+camisa|1|Prenda con botones
+abrigo|1|Prenda de invierno
+bufanda|1|Abriga el cuello
+paraguas|1|Protege de la lluvia
+verano|1|Estación calurosa
+otoño|1|Caen las hojas
+invierno|1|Estación fría
+primavera|1|Florecen las plantas
+naranja|1|Fruta y color
+platano|1|Fruta amarilla
+manzana|1|Fruta del árbol|Fruta del árbol prohibido
+cereza|1|Fruta roja pequeña
+sandia|1|Fruta grande de verano
+tomate|1|Hortaliza roja
+patata|1|Tubérculo
+cebolla|1|Hace llorar al|Hace llorar al cortarla
+lechuga|1|Base de la ensalada
+zanahoria|1|Hortaliza naranja
+pimiento|1|Hortaliza verde o roja
+arroz|1|Grano de la paella
+harina|1|Polvo del trigo
+azucar|1|Endulza el café
+aceite|1|Líquido de oliva
+huerto|1|Se cultivan verduras
+jardin|1|Tiene flores
+bosque|1|Lugar con muchos|Lugar con muchos árboles
+desierto|1|Lugar muy seco
+oceano|1|Gran masa de agua
+nube|1|Trae la lluvia
+lluvia|1|Agua del cielo
+viento|1|Aire en movimiento
+trueno|1|Ruido de tormenta
+arcoiris|1|Siete colores
+musica|1|Arte de los sonidos
+guitarra|1|Instrumento de seis|Instrumento de seis cuerdas
+tambor|1|Instrumento de|Instrumento de percusión
+flauta|1|Instrumento de viento
+violin|1|Se toca con arco
+canción|1|Música con letra
+baile|1|Movimiento al ritmo
+fiesta|1|Celebración
+regalo|1|Obsequio
+amigo|1|Compañero querido
+familia|1|Padres e hijos
+abuelo|1|Padre del padre
+hermano|1|Hijo de los mismos|Hijo de los mismos padres
+bebe|1|Niño muy pequeño
+medico|1|Cura enfermos
+bombero|1|Apaga incendios
+policia|1|Agente del orden
+cartero|1|Reparte cartas
+pintor|1|Usa caballete
+cocinero|1|Prepara comidas
+granjero|1|Trabaja en la granja
+piloto|1|Conduce el avión
+tren|1|Va por las vías
+barca|1|Embarcación pequeña
+cohete|1|Viaja al espacio
+bici|1|Vehículo de pedales
+autobus|1|Transporte colectivo
+camion|1|Transporta mercancías
+calle|1|Vía urbana
+ciudad|1|Población grande
+pueblo|1|Población pequeña
+plaza|1|Espacio abierto urbano
+museo|1|Exposición de arte
+mercado|1|Lugar de compraventa
+tienda|1|Comercio
+dinero|1|Sirve para pagar
+moneda|1|Dinero de metal
+tesoro|1|Riqueza escondida
+mapa|1|Plano
+brujula|1|Señala el norte
+reina|1|Esposa del rey
+corona|1|Se lleva en la cabeza|Se lleva en la cabeza real
+espada|1|Arma de hoja larga
+escudo|1|Protege del golpe
+caballero|1|Hombre de armadura
+mago|1|Hace trucos
+circo|1|Espectáculo con|Espectáculo con payasos
+payaso|1|Hace reír
+teatro|1|Lugar de las obras
+cuento|1|Historia corta
+poema|1|Obra en verso
+letra|1|Signo del alfabeto
+numero|1|Cifra
+suma|1|Operación de añadir
+resta|1|Operación de quitar
+reloj|1|Da la hora
+minuto|1|Sesenta segundos
+semana|1|Siete días
+lunes|1|Primer día laboral
+domingo|1|Último día de la|Último día de la semana
+enero|1|Primer mes
+mayo|1|Quinto mes
+julio|1|Séptimo mes
+cumple|1|Aniversario coloquial
+tarta|1|Postre de cumpleaños
+helado|1|Postre frío
+galleta|1|Dulce crujiente
+chocolate|1|Se hace con cacao
+cafe|1|Bebida negra
+agua|1|Líquido vital
+zumo|1|Jugo de fruta
+sopa|1|Primer plato caliente
+salsa|1|Acompaña a la comida
+caldo|1|Líquido de cocer
+pollo|1|Cría de gallina
+pescado|1|Pez para comer
+carne|1|Alimento de origen|Alimento de origen animal
+mantel|1|Cubre la mesa
+cuchara|1|Sirve para la sopa
+tenedor|1|Tiene púas
+cuchillo|1|Sirve para cortar
+vaso|1|Se llena de agua
+botella|1|Envase de cuello|Envase de cuello estrecho
+cesta|1|Recipiente de mimbre
+caja|1|Recipiente con tapa
+bolsa|1|Sirve para llevar|Sirve para llevar cosas
+llave|1|Cierra la puerta
+cama|1|Para dormir
+sofa|1|Asiento mullido
+lampara|1|Da luz
+techo|1|Parte alta de la casa
+pared|1|Muro
+suelo|1|Piso
+escalera|1|Tiene peldaños
+balcon|1|Sale de la fachada
+tejado|1|Cubierta de la casa
+salon|1|Sala de estar
+hueso|1|Forma el esqueleto
+diente|1|Está en la boca
+lengua|1|Órgano del gusto
+pierna|1|Sirve para andar
+rodilla|1|Articulación de la|Articulación de la pierna
+codo|1|Articulación del brazo
+hombro|1|Une brazo y tronco
+cabeza|1|Parte superior del|Parte superior del cuerpo
+corazon|1|Bombea la sangre
+pulmon|1|Órgano de la|Órgano de la respiración
+sangre|1|Líquido rojo vital
+piel|1|Cubre el cuerpo
+uña|2|Crece en el dedo
+ceja|1|Pelo sobre el ojo
+labio|1|Borde de la boca
+alegria|1|Felicidad
+tristeza|1|Pena
+miedo|1|Temor
+calma|1|Tranquilidad
+sueño|1|Ganas de dormir
+juego|1|Diversión
+puzle|1|Rompecabezas
+ajedrez|1|Juego de reyes y|Juego de reyes y peones
+carta|1|Naipe o misiva
+dado|1|Se tira en el parchís
+meta|1|Final de la carrera
+equipo|1|Grupo de jugadores
+balon|1|Se usa en el fútbol
+red|2|Hay en la portería
+raqueta|1|Se usa en el tenis
+piscina|1|Para nadar
+nadar|1|Moverse en el agua
+correr|1|Ir deprisa
+saltar|1|Elevarse del suelo
+leer|1|Pasar la vista por un|Pasar la vista por un texto
+escribir|1|Trazar letras
+pintar|1|Dar color
+cantar|1|Emitir música con la|Emitir música con la voz
+bailar|1|Mover el cuerpo al|Mover el cuerpo al ritmo
+dormir|1|Descansar de noche
+comer|1|Tomar alimento
+beber|1|Tomar líquido
+reir|1|Mostrar alegría
+llorar|1|Derramar lágrimas
+mirar|1|Usar la vista
+oir|2|Usar el oído
+tocar|1|Usar el tacto
+abrir|1|Lo contrario de cerrar
+cerrar|1|Lo contrario de abrir
+subir|1|Ir hacia arriba
+bajar|1|Ir hacia abajo
+entrar|1|Pasar adentro
+salir|1|Ir afuera
+alto|1|De gran estatura
+bajo|1|De poca altura
+grande|1|Enorme
+nuevo|1|Recién hecho
+viejo|1|De mucha edad
+rapido|1|Veloz
+lento|1|Despacio
+feliz|1|Contento
+dulce|1|Sabor del azúcar
+amargo|1|Sabor del café solo
+salado|1|Con sal
+frio|1|Baja temperatura
+calor|1|Alta temperatura
+blanco|1|Color de la nieve
+negro|1|Color del carbón
+azul|1|Color del cielo
+gris|1|Color de la ceniza
+rosa|1|Color pálido rojizo
+marron|1|Color de la tierra
+morado|1|Color violeta
+ambar|1|Color de la miel
+oliva|1|Aceituna
+nuez|1|Fruto seco con cáscara
+almendra|1|Fruto seco alargado
+pino|1|Árbol de hoja perenne
+roble|1|Árbol de bellotas
+palmera|1|Árbol de los oasis
+cactus|1|Planta con espinas
+flor|1|Parte bonita de la|Parte bonita de la planta
+hoja|1|Verde en el árbol
+raiz|1|Parte bajo tierra
+tallo|1|Sostiene la flor
+semilla|1|Germina en la tierra
+fruto|1|Nace de la flor
+abeto|1|Árbol de Navidad
+hierba|1|Cubre el prado
+prado|1|Campo de hierba
+granja|1|Tiene animales
+cerdo|1|Animal que gruñe
+gallo|1|Canta al amanecer
+pavo|1|Ave de corral grande
+burro|1|Animal de carga
+oveja|1|Animal de rebaño
+cabra|1|Le gusta trepar
+vaca|1|Animal que muge
+pez|2|Vive en el agua
+rana|1|Croa en la charca
+lagarto|1|Reptil que toma el sol
+serpiente|1|Reptil sin patas
+cocodrilo|1|Reptil de gran boca
+koala|1|Come eucalipto
+panda|1|Oso blanco y negro
+canguro|1|Salta con bolsa
+pinguino|1|Ave que no vuela
+loro|1|Repite palabras
+aguila|1|Ave rapaz
+buitre|1|Ave carroñera
+cisne|1|Ave de cuello blanco
+grulla|1|Ave zancuda
+mosca|1|Insecto zumbón
+mariquita|1|Insecto con puntos
+grillo|1|Canta en verano
+caracol|1|Molusco con concha
+gusano|1|Animal sin patas
+erizo|1|Tiene púas
+ardilla|1|Come nueces
+castor|1|Construye presas
+nutria|1|Nada en el río
+liebre|1|Parecida al conejo
+ciervo|1|Tiene cornamenta
+alce|1|Ciervo grande del|Ciervo grande del norte
+lobo|1|Animal que aúlla
+zorro|1|Animal de cola tupida
+mapache|1|Lleva antifaz
+tigre|1|Gran felino de rayas
+leopardo|1|Felino con manchas
+elefante|1|Tiene trompa
+rinoceronte|1|Tiene cuerno en la|Tiene cuerno en la nariz
+hipopotamo|1|Vive en el río|Vive en el río africano
+gorila|1|Gran primate
+camaleon|1|Cambia de color

@@ -1,0 +1,90 @@
+# theme: casa | La casa | Hogar
+# palabra|nivel|pista corta (<=22)|pista larga
+casa|1|Hogar|Edificio donde vive una familia
+puerta|1|Se abre para entrar|Hueco con hoja que da paso a una habitación
+ventana|1|Deja pasar la luz|Abertura en la pared con cristales
+techo|1|Lo alto del cuarto|Parte superior que cubre una estancia
+suelo|1|Lo pisamos|Superficie sobre la que se camina
+pared|1|Muro de la casa|Obra vertical que separa habitaciones
+escalera|1|Tiene peldaños|Serie de escalones para subir o bajar
+tejado|1|Cubre la casa|Cubierta inclinada de la casa
+chimenea|1|Hogar de leña|Lugar donde se enciende el fuego en casa
+balcón|1|Asoma a la calle|Plataforma con barandilla en una fachada
+jardín|1|Tiene flores|Terreno con plantas junto a una casa
+salón|1|Sala de estar|Habitación principal donde se recibe a las visitas
+cocina|1|Ahí se guisa|Habitación donde se preparan las comidas
+dormitorio|1|Cuarto de dormir|Habitación con cama para descansar
+baño|1|Tiene ducha|Habitación con lavabo, retrete y ducha
+pasillo|1|Une habitaciones|Paso largo y estrecho dentro de la casa
+garaje|1|Guarda el coche|Lugar donde se aparca el automóvil
+desván|2|Bajo el tejado|Parte alta de la casa donde se guardan trastos
+sótano|2|Bajo tierra|Planta de la casa por debajo del suelo
+terraza|1|Al aire libre|Espacio abierto en lo alto o fuera de la casa
+patio|1|Espacio interior|Recinto descubierto dentro de un edificio
+cama|1|Para dormir|Mueble con colchón donde se duerme
+mesa|1|Para comer|Mueble con tablero sobre patas
+silla|1|Asiento con respaldo|Mueble para que se siente una persona
+sofá|1|Asiento mullido|Asiento blando y cómodo para varias personas
+sillón|1|Asiento con brazos|Asiento amplio y cómodo con brazos
+armario|1|Guarda la ropa|Mueble con puertas para guardar cosas
+estantería|1|Tiene baldas|Mueble con estantes para colocar libros
+cajón|1|Se abre tirando|Caja que entra y sale de un mueble
+lámpara|1|Da luz|Aparato que ilumina una habitación
+espejo|1|Refleja la imagen|Superficie de cristal en la que nos vemos
+alfombra|1|Cubre el suelo|Tejido grueso que se pone en el suelo
+cortina|1|Tapa la ventana|Tela que cuelga ante una ventana
+cojín|1|Almohadón|Funda rellena para apoyarse con comodidad
+almohada|1|Bajo la cabeza|Cojín sobre el que se apoya la cabeza al dormir
+manta|1|Abriga en la cama|Tela gruesa que da calor
+sábana|1|Tela de la cama|Pieza de tela que cubre el colchón
+colchón|1|Base blanda|Pieza mullida sobre la que se duerme
+cuna|1|Cama de bebé|Camita con barandillas para los bebés
+litera|2|Cama de dos pisos|Mueble con dos camas una encima de otra
+mesilla|2|Junto a la cama|Mueble pequeño al lado de la cama
+cómoda|2|Mueble con cajones|Mueble con cajones para guardar ropa
+aparador|3|Guarda la vajilla|Mueble del comedor para la vajilla
+taburete|2|Asiento sin respaldo|Asiento alto sin brazos ni respaldo
+perchero|2|Cuelga abrigos|Mueble con ganchos para colgar prendas
+percha|2|Colgador de ropa|Objeto para colgar la ropa en el armario
+estufa|1|Calienta la sala|Aparato que da calor
+radiador|2|Calefacción|Aparato por el que circula el agua caliente
+ventilador|1|Hace aire|Aparato con aspas que refresca
+lavadora|1|Lava la ropa|Electrodoméstico que lava la ropa
+nevera|1|Conserva frío|Electrodoméstico que mantiene fría la comida
+frigorífico|1|Nevera|Electrodoméstico para conservar alimentos
+horno|1|Para asar|Aparato cerrado para cocinar con calor
+microondas|1|Calienta rápido|Aparato que calienta la comida en poco tiempo
+aspiradora|1|Absorbe el polvo|Aparato que limpia aspirando la suciedad
+escoba|1|Para barrer|Utensilio con cerdas para barrer el suelo
+fregona|2|Friega el suelo|Utensilio con mango para limpiar el suelo
+cubo|1|Recipiente con asa|Recipiente para llevar agua
+plancha|1|Quita arrugas|Aparato que alisa la ropa con calor
+televisión|1|Pantalla en casa|Aparato que muestra programas e imágenes
+teléfono|1|Sirve para llamar|Aparato para hablar a distancia
+reloj|1|Da la hora|Aparato que marca la hora
+llave|1|Abre la puerta|Objeto de metal para abrir cerraduras
+timbre|1|Suena en la puerta|Aparato que avisa de que alguien llama
+buzón|1|Recibe cartas|Caja donde se deja el correo
+grifo|1|Da el agua|Llave por la que sale el agua
+ducha|1|Agua desde arriba|Chorro de agua para lavarse de pie
+bañera|1|Para bañarse|Recipiente grande lleno de agua para el baño
+lavabo|1|Pila del baño|Pila con grifo para el aseo de manos y cara
+toalla|1|Para secarse|Tela que absorbe el agua
+jabón|1|Hace espuma|Producto para lavar
+cepillo|1|Para peinar|Utensilio con cerdas para limpiar o peinar
+peine|1|Ordena el pelo|Utensilio con púas para ordenar el cabello
+enchufe|2|Conecta aparatos|Toma de corriente en la pared
+bombilla|1|Se enciende|Globo de cristal que da luz eléctrica
+interruptor|2|Enciende la luz|Mecanismo para encender y apagar
+persiana|2|Baja y sube|Cierre de láminas para una ventana
+cerradura|2|Se abre con llave|Mecanismo que cierra una puerta
+pomo|2|Tirador de puerta|Agarradero redondo de una puerta
+felpudo|2|Limpia los pies|Alfombrilla a la entrada de la casa
+jarrón|1|Lleva flores|Vasija decorativa para poner flores
+cuadro|1|Cuelga en la pared|Pintura enmarcada
+marco|2|Rodea el cuadro|Borde que encuadra una foto o pintura
+trastero|2|Guarda trastos|Cuarto para guardar cosas que no se usan
+buhardilla|3|Bajo el tejado|Habitación con techo inclinado en lo alto
+recibidor|2|Entrada de la casa|Estancia junto a la puerta principal
+vecino|1|Vive al lado|Persona que vive cerca de nosotros
+mudanza|2|Cambio de casa|Traslado de muebles a otra vivienda

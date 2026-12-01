@@ -37,6 +37,39 @@ export interface PrintReadyDTO {
   fonts: string[]
 }
 
+export interface LexiconEntry {
+  w: string
+  /** 1 easy · 2 medium · 3 hard */
+  l: 1 | 2 | 3
+  /** Short clues (<= 22 chars, arrowwords) */
+  short: string[]
+  /** Descriptive clues (crosswords) */
+  long: string[]
+}
+
+export interface LexiconThemeInfo {
+  id: string
+  name: string
+  group: string
+  words: number
+  levels: number[]
+  clues: number
+}
+
+export interface LexiconIndex {
+  version: number
+  license: string
+  themes: LexiconThemeInfo[]
+}
+
+export interface LexiconTheme {
+  id: string
+  name: string
+  group: string
+  license: string
+  words: LexiconEntry[]
+}
+
 export interface Api {
   app: { info(): Promise<{ version: string; e2e: boolean; platform: string }> }
   settings: {
@@ -92,6 +125,14 @@ export interface Api {
   print: {
     ready(payload: PrintReadyDTO): void
     error(message: string): void
+  }
+  lexicon: {
+    index(): Promise<LexiconIndex>
+    theme(id: string): Promise<LexiconTheme>
+  }
+  usage: {
+    set(bookId: string, pageId: string, words: string[], clues: string[]): Promise<void>
+    counts(excludeBookId?: string): Promise<{ words: Record<string, number>; clues: Record<string, number> }>
   }
   /** Only active when the app runs under e2e tests (ESTUDIO_E2E). */
   test: {

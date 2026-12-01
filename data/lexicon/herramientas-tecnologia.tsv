@@ -1,0 +1,56 @@
+# theme: herramientas-tecnologia | Herramientas y tecnología | Objetos
+# palabra|nivel|pista corta (<=22)|pista larga
+martillo|1|Clava clavos|Herramienta para golpear
+destornillador|1|Gira tornillos|Herramienta para apretar o aflojar tornillos
+llave|1|Abre cerraduras|Pieza de metal para abrir y cerrar
+sierra|1|Corta madera|Herramienta de hoja dentada
+serrucho|2|Sierra de mano|Sierra de hoja ancha con mango
+alicates|2|Pinzas de metal|Herramienta para sujetar y cortar alambre
+taladro|1|Hace agujeros|Herramienta que perfora
+tornillo|1|Se enrosca|Pieza con rosca para sujetar
+clavo|1|Se martillea|Pieza de metal con punta y cabeza
+tuerca|2|Para el tornillo|Pieza con agujero roscado
+pala|1|Cava hoyos|Herramienta para cavar
+rastrillo|2|Recoge hojas|Herramienta con púas para el jardín
+azada|2|Cava la tierra|Herramienta para remover la tierra
+hacha|1|Corta leña|Herramienta para partir madera
+lima|2|Desgasta|Herramienta para pulir
+metro|1|Mide|Cinta para medir longitudes
+nivel|3|Comprueba lo recto|Herramienta con una burbuja que indica lo horizontal
+pincel|1|Pinta|Utensilio para aplicar pintura
+brocha|2|Pincel grande|Pincel ancho para pintar paredes
+escalera|1|Para subir|Utensilio con peldaños
+linterna|1|Luz portátil|Lámpara que funciona con pilas
+pila|1|Da energía|Fuente de electricidad portátil
+cable|1|Lleva electricidad|Hilo metálico recubierto
+imán|1|Atrae el hierro|Objeto que atrae metales
+lupa|1|Aumenta lo pequeño|Lente que agranda lo que se mira
+balanza|1|Pesa|Instrumento para pesar
+brújula|1|Señala el norte|Instrumento de orientación
+ordenador|1|Computadora|Máquina electrónica que procesa información
+pantalla|1|Muestra imágenes|Superficie donde se ven las imágenes
+teclado|1|Para escribir|Periférico de botones con letras y números
+ratón|1|Mueve el cursor|Aparato que mueve el puntero
+impresora|1|Imprime|Máquina que pone en papel lo del ordenador
+móvil|1|Teléfono portátil|Teléfono que se lleva encima
+tableta|1|Pantalla táctil|Ordenador plano y portátil
+cámara|1|Hace fotos|Aparato para tomar imágenes
+internet|1|Red mundial|Red que conecta ordenadores del mundo
+robot|1|Máquina automática|Máquina que realiza tareas sola
+radio|1|Se escucha|Aparato que recibe sonidos a distancia
+altavoz|2|Suena fuerte|Aparato que amplifica el sonido
+auriculares|1|Para escuchar|Aparatos que se ponen en los oídos
+micrófono|1|Capta la voz|Aparato que recoge el sonido
+batería|2|Carga el móvil|Pila recargable
+cargador|1|Recarga|Aparato para recargar baterías
+videojuego|1|Juego en pantalla|Juego electrónico
+programa|2|Aplicación|Conjunto de instrucciones de un ordenador
+contraseña|1|Clave secreta|Palabra secreta para entrar
+correo|1|Mensaje electrónico|Mensaje que se envía por internet
+mensaje|1|Aviso escrito|Comunicación que se envía
+invento|1|Novedad creada|Cosa nueva creada por alguien
+máquina|1|Aparato|Conjunto de piezas que hace un trabajo
+motor|1|Da movimiento|Máquina que produce movimiento
+rueda|1|Gira|Pieza circular que gira sobre un eje
+palanca|2|Levanta pesos|Barra que ayuda a mover cargas
+polea|3|Rueda con cuerda|Rueda para levantar pesos con una cuerda

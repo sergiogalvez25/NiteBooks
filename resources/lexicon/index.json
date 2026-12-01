@@ -1,0 +1,342 @@
+{
+ "version": 1,
+ "license": "Selección y pistas originales de NiteBooks (CC0). Candidatos apoyados en MCR WordNet 3.0 (CC BY 3.0) y Wikidata (CC0).",
+ "themes": [
+  {
+   "id": "acciones",
+   "name": "Acciones (verbos)",
+   "group": "Lenguaje",
+   "words": 63,
+   "levels": [
+    62,
+    1,
+    0
+   ],
+   "clues": 126
+  },
+  {
+   "id": "animales",
+   "name": "Animales",
+   "group": "Naturaleza",
+   "words": 233,
+   "levels": [
+    92,
+    99,
+    42
+   ],
+   "clues": 466
+  },
+  {
+   "id": "calendario",
+   "name": "Días, meses y horas",
+   "group": "Básicos",
+   "words": 40,
+   "levels": [
+    37,
+    3,
+    0
+   ],
+   "clues": 80
+  },
+  {
+   "id": "casa",
+   "name": "La casa",
+   "group": "Hogar",
+   "words": 88,
+   "levels": [
+    66,
+    20,
+    2
+   ],
+   "clues": 176
+  },
+  {
+   "id": "colores-formas",
+   "name": "Colores, formas y números",
+   "group": "Básicos",
+   "words": 51,
+   "levels": [
+    40,
+    9,
+    2
+   ],
+   "clues": 102
+  },
+  {
+   "id": "comida",
+   "name": "Comida y cocina",
+   "group": "Alimentación",
+   "words": 102,
+   "levels": [
+    83,
+    19,
+    0
+   ],
+   "clues": 204
+  },
+  {
+   "id": "cualidades",
+   "name": "Cualidades (adjetivos)",
+   "group": "Lenguaje",
+   "words": 54,
+   "levels": [
+    51,
+    3,
+    0
+   ],
+   "clues": 108
+  },
+  {
+   "id": "cuerpo",
+   "name": "El cuerpo humano",
+   "group": "Personas",
+   "words": 70,
+   "levels": [
+    51,
+    16,
+    3
+   ],
+   "clues": 140
+  },
+  {
+   "id": "deportes",
+   "name": "Deportes",
+   "group": "Ocio",
+   "words": 50,
+   "levels": [
+    30,
+    18,
+    2
+   ],
+   "clues": 100
+  },
+  {
+   "id": "emociones",
+   "name": "Emociones y valores",
+   "group": "Personas",
+   "words": 46,
+   "levels": [
+    34,
+    12,
+    0
+   ],
+   "clues": 92
+  },
+  {
+   "id": "escuela",
+   "name": "La escuela",
+   "group": "Educación",
+   "words": 53,
+   "levels": [
+    47,
+    6,
+    0
+   ],
+   "clues": 106
+  },
+  {
+   "id": "espacio",
+   "name": "El espacio",
+   "group": "Ciencia",
+   "words": 37,
+   "levels": [
+    18,
+    15,
+    4
+   ],
+   "clues": 74
+  },
+  {
+   "id": "familia-ciudad",
+   "name": "Familia, pueblo y ciudad",
+   "group": "Personas",
+   "words": 54,
+   "levels": [
+    49,
+    5,
+    0
+   ],
+   "clues": 110
+  },
+  {
+   "id": "fantasia",
+   "name": "Fantasía y cuentos",
+   "group": "Cultura",
+   "words": 47,
+   "levels": [
+    32,
+    12,
+    3
+   ],
+   "clues": 94
+  },
+  {
+   "id": "frutas-verduras",
+   "name": "Frutas y verduras",
+   "group": "Alimentación",
+   "words": 80,
+   "levels": [
+    34,
+    33,
+    13
+   ],
+   "clues": 160
+  },
+  {
+   "id": "general",
+   "name": "Vocabulario general",
+   "group": "Lenguaje",
+   "words": 630,
+   "levels": [
+    474,
+    156,
+    0
+   ],
+   "clues": 701
+  },
+  {
+   "id": "geografia",
+   "name": "Países y capitales",
+   "group": "Geografía",
+   "words": 73,
+   "levels": [
+    46,
+    27,
+    0
+   ],
+   "clues": 148
+  },
+  {
+   "id": "herramientas-tecnologia",
+   "name": "Herramientas y tecnología",
+   "group": "Objetos",
+   "words": 54,
+   "levels": [
+    41,
+    11,
+    2
+   ],
+   "clues": 108
+  },
+  {
+   "id": "juegos-fiestas",
+   "name": "Juegos, juguetes y fiestas",
+   "group": "Ocio",
+   "words": 54,
+   "levels": [
+    38,
+    16,
+    0
+   ],
+   "clues": 108
+  },
+  {
+   "id": "mar",
+   "name": "El mar y la playa",
+   "group": "Naturaleza",
+   "words": 42,
+   "levels": [
+    26,
+    15,
+    1
+   ],
+   "clues": 84
+  },
+  {
+   "id": "musica-arte",
+   "name": "Música y arte",
+   "group": "Cultura",
+   "words": 51,
+   "levels": [
+    35,
+    16,
+    0
+   ],
+   "clues": 102
+  },
+  {
+   "id": "naturaleza",
+   "name": "Naturaleza y paisajes",
+   "group": "Naturaleza",
+   "words": 56,
+   "levels": [
+    36,
+    17,
+    3
+   ],
+   "clues": 112
+  },
+  {
+   "id": "plantas",
+   "name": "Plantas, árboles y flores",
+   "group": "Naturaleza",
+   "words": 64,
+   "levels": [
+    36,
+    28,
+    0
+   ],
+   "clues": 128
+  },
+  {
+   "id": "profesiones",
+   "name": "Profesiones",
+   "group": "Personas y oficios",
+   "words": 119,
+   "levels": [
+    52,
+    46,
+    21
+   ],
+   "clues": 242
+  },
+  {
+   "id": "ropa",
+   "name": "Ropa y complementos",
+   "group": "Hogar",
+   "words": 66,
+   "levels": [
+    52,
+    13,
+    1
+   ],
+   "clues": 132
+  },
+  {
+   "id": "salud",
+   "name": "Salud y bienestar",
+   "group": "Personas",
+   "words": 42,
+   "levels": [
+    29,
+    11,
+    2
+   ],
+   "clues": 84
+  },
+  {
+   "id": "tiempo-clima",
+   "name": "El tiempo y el clima",
+   "group": "Naturaleza",
+   "words": 43,
+   "levels": [
+    29,
+    11,
+    3
+   ],
+   "clues": 86
+  },
+  {
+   "id": "transporte",
+   "name": "Transporte",
+   "group": "Ciudad",
+   "words": 58,
+   "levels": [
+    44,
+    14,
+    0
+   ],
+   "clues": 116
+  }
+ ]
+}

@@ -55,6 +55,14 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **El resultado de la importación** se guarda en `books/<id>/assets/` (SVG o PNG) junto al original; «Regenerar» vuelve a procesar el original con los parámetros actuales.
 - **Costura de pruebas**: con `ESTUDIO_E2E`, el IPC `test:setNextOpenFile` permite a los e2e responder al diálogo nativo «Abrir archivo». No existe fuera de las pruebas.
 
+## Léxico (palabras y pistas)
+- **Fuentes revisadas**: Wikidata y Wikidata Lexemes (CC0), WordNet MCR 3.0 (CC BY 3.0), Hunspell RLA-ES y frecuencias de FrequencyWords (solo como herramientas internas), Tatoeba (CC BY 2.0 FR). **Descartadas**: Wikcionario (CC BY-SA obligaría a licenciar el libro igual), EsPal, SUBTLEX, PAROLE y la RAE.
+- **Curación manual**: los datos en bruto traían ruido (polisemia, palabras en inglés, vulgarismos, pistas torpes traducidas a máquina). Las fuentes se usan para proponer candidatos; la selección final y **todas las pistas son originales** (CC0 de NiteBooks).
+- **Origen editable**: `data/lexicon/*.tsv` (`palabra|nivel|pista corta|pista larga…`). `scripts/build_lexicon.py` valida (longitudes, pista que contiene la raíz de la respuesta) y genera `resources/lexicon/*.json`. El léxico es de solo lectura y se actualiza con la app; las listas propias del usuario siguen en Recursos.
+- **Niveles**: 1 fácil (vocabulario común, apto para niños), 2 medio, 3 difícil. Pista corta ≤ 22 caracteres (autodefinidos) y pista larga ≤ 60 (crucigramas).
+- **Sin repeticiones**: `<biblioteca>/usage.json` registra las palabras y pistas que usa cada página. Los generadores eligen primero lo no usado (por tramos de uso; el orden dentro de cada tramo depende de la semilla). Cuenta también el propio libro, para que no se repita a sí mismo. Al borrar un libro definitivamente, se elimina su uso.
+- **Autodefinidos**: se rellenan siempre con todo el léxico (necesitan muchas palabras cortas); el tema elegido solo se suma.
+
 ## Exportación
 - **PDF por ventana oculta + `printToPDF`** con `preferCSSPageSize` y `@page { size: W pt H pt; margin: 0 }`. La ventana avisa con `print:ready` cuando las fuentes (`document.fonts.load`) y los recursos (contador de cargas pendientes) están listos.
 - **Imprimible A4/Carta**: la página de diseño (tamaño trim, sin sangrado) se reescala de manera uniforme (≤ 100 %) y se centra en el papel. Los márgenes se vuelven simétricos manteniendo el mismo ancho y alto de área útil, así la maquetación es idéntica. La numeración se recalcula según las páginas incluidas.

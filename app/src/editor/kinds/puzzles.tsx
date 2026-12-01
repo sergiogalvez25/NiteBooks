@@ -3,7 +3,9 @@ import { Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox, Field, Input, Label, Switch, Textarea } from '@/components/ui/primitives'
 import { Select } from '@/components/ui/select'
-import { listTextResources, loadClues, loadWordlist, useTextResources, type ClueEntry } from '@/lib/resources'
+import type { ClueEntry } from '@/lib/resources'
+import { LEX_ALL, isLexId } from '@/lib/lexicon'
+import { Coverage, LevelSelect, cluesForPage, resolveWordSource, themeName, useWordSourceOptions, wordsForPage } from './sources'
 import type { Book, Page } from '@/lib/model'
 import { FieldRow, NumberField, Segmented } from '../ui'
 import { generateViaBackend, registerKind, type KindFormProps } from './registry'
@@ -23,41 +25,29 @@ function LargePrint({ page, setParams, onToggle }: KindFormProps & { onToggle?: 
   )
 }
 
-/** Pick a resource for a page: explicit id, or rotate through the list by puzzle number for variety. */
-async function resolveResource(kind: 'wordlists' | 'clues', id: string, page: Page, fallback?: string): Promise<{ id: string; name: string } | null> {
-  const all = await listTextResources(kind)
-  if (id) {
-    const f = all.find((x) => x.id === id)
-    if (f) return f
-  }
-  if (fallback) {
-    const f = all.find((x) => x.id === fallback)
-    if (f) return f
-  }
-  if (!all.length) return null
-  return all[((page.number ?? 1) - 1) % all.length]
-}
-
 // ---------------------------------------------------------------- wordsearch
 function WordSearchForm(props: KindFormProps) {
   const { page, setParams } = props
   const p = page.params
-  const { items: lists } = useTextResources('wordlists')
+  const { options } = useWordSourceOptions('wordlists')
   const dirs = p.directions ?? {}
+  const [effective, setEffective] = useState('')
+  useEffect(() => {
+    void resolveWordSource(p.wordlistId, page).then(setEffective)
+  }, [p.wordlistId, page.number]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="space-y-3.5">
-      <Field label="Tema (lista de palabras)" hint="Si no eliges, se va rotando por las listas para dar variedad.">
+      <Field label="Tema" hint="★ = léxico NiteBooks. Si no eliges, se rota entre los temas para dar variedad.">
         <Select
           ariaLabel="Lista de palabras"
           value={p.wordlistId || ''}
-          placeholder="Automático (rotar listas)"
-          onValueChange={(v) => {
-            const l = lists.find((x) => x.id === v)
-            setParams({ wordlistId: v, theme: l?.name ?? '' })
-          }}
-          options={lists.map((l) => ({ value: l.id, label: `${l.name} (${l.count})` }))}
+          placeholder="Automático (rotar temas)"
+          onValueChange={async (v) => setParams({ wordlistId: v, theme: await themeName(v) })}
+          options={options}
         />
+        <Coverage listId={effective} />
       </Field>
+      {isLexId(effective) && <LevelSelect value={p.level} onChange={(v) => setParams({ level: v })} />}
       <Field label="Palabras de esta página" hint="Una por línea. Si escribes palabras aquí, se usan en lugar de la lista.">
         <Textarea
           rows={5}
@@ -71,8 +61,8 @@ function WordSearchForm(props: KindFormProps) {
           variant="ghost"
           className="mt-1"
           onClick={async () => {
-            const r = await resolveResource('wordlists', p.wordlistId, page)
-            if (r) setParams({ words: await loadWordlist(r.id), theme: p.theme || r.name })
+            const r = await wordsForPage(page, p.wordCount * 2, Math.max(p.rows, p.cols))
+            setParams({ words: r.words, theme: p.theme || r.theme })
           }}
         >
           <Download /> Copiar la lista para editarla
@@ -130,10 +120,11 @@ registerKind('wordsearch', {
     let words: string[] = page.params.words ?? []
     let theme = page.params.theme
     if (!words.length) {
-      const r = await resolveResource('wordlists', page.params.wordlistId, page)
-      if (!r) throw new Error('No hay listas de palabras en Recursos.')
-      words = await loadWordlist(r.id)
-      theme = theme || r.name
+      const p = page.params
+      const r = await wordsForPage(page, p.wordCount ?? 15, Math.max(p.rows ?? 15, p.cols ?? 15))
+      if (!r.words.length) throw new Error('No hay palabras disponibles para este tema.')
+      words = r.words
+      theme = theme || r.theme
     }
     const out = await generateViaBackend('wordsearch', page, { words })
     return theme && theme !== page.params.theme ? { ...out, paramsPatch: { theme } } : out
@@ -200,37 +191,48 @@ registerKind('maze', { Form: MazeForm, generate: (page) => generateViaBackend('m
 
 // ---------------------------------------------------------------- crossword & arrowword
 function ClueListSelect({ page, setParams, hint }: KindFormProps & { hint?: string }) {
-  const { items } = useTextResources('clues')
+  const { options } = useWordSourceOptions('clues')
+  const listId = page.params.clueListId || LEX_ALL
   return (
-    <Field label="Diccionario de pistas" hint={hint}>
-      <Select
-        ariaLabel="Diccionario de pistas"
-        value={page.params.clueListId || ''}
-        placeholder="Diccionario general"
-        onValueChange={(v) => {
-          const l = items.find((x) => x.id === v)
-          setParams({ clueListId: v, theme: l && l.id !== 'general' ? l.name : '' })
-        }}
-        options={items.map((l) => ({ value: l.id, label: `${l.name} (${l.count})` }))}
-      />
-    </Field>
+    <>
+      <Field label="Diccionario de pistas" hint={hint}>
+        <Select
+          ariaLabel="Diccionario de pistas"
+          value={listId}
+          onValueChange={async (v) => setParams({ clueListId: v, theme: await themeName(v) })}
+          options={options}
+        />
+        <Coverage listId={listId} />
+      </Field>
+      {isLexId(listId) && <LevelSelect value={page.params.level} onChange={(v) => setParams({ level: v })} />}
+    </>
   )
 }
 
-async function cluesFor(page: Page): Promise<ClueEntry[]> {
-  const extra = String(page.params.extraEntries ?? '')
+function ownEntries(page: Page): ClueEntry[] {
+  return String(page.params.extraEntries ?? '')
     .split(/\r?\n/)
     .map((l) => {
       const i = l.indexOf(';')
       return i > 0 ? { word: l.slice(0, i).trim(), clue: l.slice(i + 1).trim() } : null
     })
     .filter((x): x is ClueEntry => !!x && !!x.clue)
-  if (extra.length >= 3 && page.kind === 'crossword') return extra
-  const r = await resolveResource('clues', page.params.clueListId, page, 'general')
-  const base = r ? await loadClues(r.id) : []
-  return [...extra, ...base]
 }
 
+/** Crossword: long clues of the chosen dictionary (least used first). */
+async function crosswordClues(page: Page): Promise<ClueEntry[]> {
+  const extra = ownEntries(page)
+  if (extra.length >= 3) return extra
+  return [...extra, ...(await cluesForPage(page, 'long'))]
+}
+
+/** Arrowword: short clues; needs many short words, so the whole lexicon backs any theme. */
+async function arrowwordClues(page: Page): Promise<ClueEntry[]> {
+  const chosen = await cluesForPage(page, 'short')
+  if ((page.params.clueListId || LEX_ALL) === LEX_ALL) return chosen
+  const all = await cluesForPage({ ...page, params: { ...page.params, clueListId: LEX_ALL } }, 'short')
+  return [...chosen, ...all]
+}
 function CrosswordForm(props: KindFormProps) {
   const { page, setParams } = props
   const p = page.params
@@ -260,7 +262,7 @@ function CrosswordForm(props: KindFormProps) {
 registerKind('crossword', {
   Form: CrosswordForm,
   async generate(page) {
-    return generateViaBackend('crossword', page, { entries: await cluesFor(page) })
+    return generateViaBackend('crossword', page, { entries: await crosswordClues(page) })
   }
 })
 
@@ -268,7 +270,7 @@ function ArrowwordForm(props: KindFormProps) {
   const { page, setParams } = props
   return (
     <div className="space-y-3.5">
-      <ClueListSelect {...props} hint="Necesita un diccionario amplio con muchas palabras cortas de 2-4 letras; el general funciona bien." />
+      <ClueListSelect {...props} hint="Se usan las pistas cortas. El tema elegido se completa con todo el léxico para poder rellenar la rejilla." />
       <div className="grid grid-cols-2 gap-2">
         <div className="space-y-1">
           <Label className="text-[11px]">Filas</Label>
@@ -286,7 +288,7 @@ function ArrowwordForm(props: KindFormProps) {
 registerKind('arrowword', {
   Form: ArrowwordForm,
   async generate(page) {
-    return generateViaBackend('arrowword', page, { entries: await cluesFor(page) })
+    return generateViaBackend('arrowword', page, { entries: await arrowwordClues(page) })
   }
 })
 

@@ -1,0 +1,48 @@
+# theme: emociones | Emociones y valores | Personas
+# palabra|nivel|pista corta (<=22)|pista larga
+alegría|1|Felicidad|Sentimiento de satisfacción y buen humor
+tristeza|1|Pena|Sentimiento de dolor o desánimo
+miedo|1|Temor|Sensación de angustia ante un peligro
+enfado|1|Enojo|Sentimiento de disgusto contra algo o alguien
+sorpresa|1|Asombro|Emoción ante algo inesperado
+amor|1|Cariño profundo|Sentimiento intenso de afecto
+cariño|1|Afecto|Sentimiento de amor y ternura
+ternura|1|Dulzura|Sentimiento de afecto delicado
+calma|1|Tranquilidad|Estado de paz y serenidad
+nervios|1|Inquietud|Estado de intranquilidad
+vergüenza|1|Sonrojo|Sentimiento de apuro ante los demás
+orgullo|1|Satisfacción propia|Sentimiento de valorar lo que uno hace
+envidia|1|Querer lo ajeno|Tristeza por el bien de otro
+celos|2|Temor a perder|Miedo a que otro nos quite el afecto
+ilusión|1|Esperanza alegre|Emoción ante algo que deseamos
+esperanza|1|Confianza en el futuro|Sentimiento de que algo bueno llegará
+nostalgia|2|Echar de menos|Tristeza por algo que ya pasó
+gratitud|2|Agradecimiento|Sentimiento de valorar un favor
+paciencia|1|Saber esperar|Capacidad de esperar sin enfadarse
+valentía|1|Coraje|Capacidad de enfrentarse al miedo
+amistad|1|Relación de amigos|Afecto entre personas que se aprecian
+confianza|1|Fe en alguien|Seguridad que se tiene en alguien
+respeto|1|Consideración|Trato atento hacia los demás
+empatía|2|Ponerse en otro lugar|Capacidad de comprender lo que otro siente
+generosidad|1|Dar sin esperar|Virtud de compartir con los demás
+honestidad|2|Decir la verdad|Cualidad de quien es sincero y justo
+humildad|2|Sin presumir|Virtud de no creerse más que nadie
+bondad|1|Ser bueno|Cualidad de quien hace el bien
+curiosidad|1|Ganas de saber|Deseo de conocer cosas nuevas
+entusiasmo|2|Ánimo intenso|Gran interés y alegría por algo
+serenidad|2|Calma|Tranquilidad de ánimo
+aburrimiento|1|Desgana|Cansancio por falta de interés
+soledad|1|Estar solo|Sentimiento de no tener compañía
+preocupación|2|Inquietud|Intranquilidad por algo que puede pasar
+risa|1|Carcajada|Expresión de alegría con la boca
+llanto|1|Lágrimas|Acción de llorar
+sonrisa|1|Gesto alegre|Gesto de los labios que expresa alegría
+abrazo|1|Rodear con los brazos|Gesto de cariño con los brazos
+beso|1|Con los labios|Gesto de cariño con los labios
+paz|1|Sin guerra|Estado de tranquilidad y armonía
+felicidad|1|Estar contento|Estado de satisfacción plena
+dolor|1|Daño|Sensación de sufrimiento
+susto|1|Sobresalto|Impresión repentina de miedo
+asco|2|Repugnancia|Rechazo hacia algo desagradable
+timidez|2|Vergüenza|Dificultad para relacionarse por miedo
+alivio|2|Desahogo|Sensación de quitarse un peso de encima

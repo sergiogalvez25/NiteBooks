@@ -1,0 +1,235 @@
+# theme: animales | Animales | Naturaleza
+# palabra|nivel|pista corta (<=22)|pista larga
+perro|1|Ladra en casa|Mamífero doméstico, fiel compañero del ser humano
+gato|1|Felino que maúlla|Mascota que caza ratones y ronronea
+vaca|1|Da leche y muge|Hembra del toro, criada en granjas
+caballo|1|Relincha y galopa|Animal de silla que trota y galopa
+cerdo|1|Animal que gruñe|Mamífero de granja con hocico y cola rizada
+oveja|1|Nos da lana|Rumiante de rebaño cubierto de lana
+cabra|1|Trepa por las rocas|Rumiante con cuernos y barbilla que bala
+gallina|1|Pone huevos|Ave de corral que cacarea
+gallo|1|Canta al amanecer|Ave de corral con cresta roja que despierta al alba
+pato|1|Ave que hace cuac|Ave acuática de pico ancho y patas palmeadas
+conejo|1|Orejas largas|Pequeño mamífero saltarín que vive en madrigueras
+ratón|1|Roedor pequeño|Pequeño roedor que se esconde en agujeros
+león|1|Rey de la selva|Gran felino africano con melena
+tigre|1|Felino a rayas|Gran felino asiático de piel anaranjada y rayas negras
+elefante|1|Tiene trompa|El mayor animal terrestre, con colmillos de marfil
+jirafa|1|Cuello muy largo|Animal africano más alto, come hojas de acacia
+cebra|1|Caballo a rayas|Équido africano de rayas blancas y negras
+mono|1|Primate juguetón|Primate ágil que trepa por los árboles
+oso|1|Hiberna en invierno|Gran mamífero peludo al que le gusta la miel
+lobo|1|Aúlla a la luna|Cánido salvaje que caza en manada
+zorro|1|Animal astuto|Cánido de cola tupida famoso por su astucia
+rana|1|Croa en la charca|Anfibio saltador de piel húmeda
+tortuga|1|Lleva su caparazón|Reptil lento que se protege dentro de su concha
+serpiente|1|Reptil sin patas|Reptil alargado que se arrastra y sisea
+ballena|1|Gigante del mar|El mayor mamífero que existe, vive en el océano
+delfín|1|Mamífero marino listo|Cetáceo inteligente que salta entre las olas
+tiburón|1|Pez con aleta dorsal|Pez cartilaginoso de dientes afilados
+pulpo|1|Tiene ocho brazos|Molusco marino con ventosas y tinta
+abeja|1|Fabrica miel|Insecto que vive en colmenas y poliniza flores
+hormiga|1|Insecto trabajador|Insecto pequeño que vive en colonias organizadas
+mariposa|1|Alas de colores|Insecto que antes fue oruga
+araña|1|Teje su tela|Arácnido de ocho patas que caza con redes de seda
+caracol|1|Lleva su casa|Molusco lento con concha en espiral
+búho|1|Ave nocturna|Rapaz de grandes ojos que gira mucho la cabeza
+águila|1|Gran ave rapaz|Rapaz de vista aguda que anida en las alturas
+loro|1|Repite palabras|Ave tropical de colores capaz de imitar la voz
+paloma|1|Ave de las plazas|Ave que zurea, símbolo de la paz
+pingüino|1|Ave que no vuela|Ave marina del frío que nada con sus alas
+camello|1|Tiene dos jorobas|Animal del desierto que aguanta mucho sin beber
+burro|1|Animal de carga|Équido de orejas largas que rebuzna
+canguro|1|Salta con su cría|Marsupial australiano que lleva la cría en una bolsa
+koala|1|Come eucalipto|Marsupial australiano que vive en los árboles
+panda|1|Oso blanco y negro|Oso chino que se alimenta de bambú
+ardilla|1|Guarda nueces|Roedor de cola peluda que vive en los árboles
+erizo|1|Tiene púas|Pequeño mamífero que se hace una bola espinosa
+cocodrilo|1|Reptil del río|Gran reptil de mandíbulas potentes que vive en ríos
+foca|1|Mamífero con aletas|Mamífero marino de bigotes que descansa en el hielo
+pájaro|1|Animal con plumas|Ave pequeña que vuela y canta
+mosca|1|Insecto zumbón|Insecto volador que zumba alrededor de la comida
+grillo|1|Canta en verano|Insecto que chirría frotando sus alas
+lagarto|1|Toma el sol|Reptil de cola larga que se calienta al sol
+cisne|1|Ave de cuello largo|Ave acuática elegante, blanca o negra
+toro|1|Macho de la vaca|Bóvido macho de cuernos fuertes
+ciervo|1|Tiene cornamenta|Rumiante del bosque cuyos cuernos se ramifican
+hipopótamo|1|Vive en el río|Gran mamífero africano que pasa el día en el agua
+rinoceronte|1|Cuerno en la nariz|Gran herbívoro de piel gruesa con uno o dos cuernos
+cangrejo|1|Camina de lado|Crustáceo con pinzas que anda de lado
+medusa|1|Animal gelatinoso|Animal marino transparente que puede picar
+pollito|1|Cría de la gallina|Ave recién nacida cubierta de plumón amarillo
+cordero|1|Cría de la oveja|Oveja joven que todavía mama
+cachorro|1|Cría de perro|Cría pequeña de perro u otros mamíferos
+gaviota|1|Ave del puerto|Ave marina que grazna en las costas
+flamenco|1|Ave rosa|Ave zancuda rosada que duerme sobre una pata
+avestruz|1|Ave que corre|La mayor de las aves, no vuela pero corre veloz
+mariquita|1|Insecto con puntos|Pequeño escarabajo rojo con lunares negros
+saltamontes|1|Insecto saltarín|Insecto de patas traseras largas que salta lejos
+murciélago|1|Vuela de noche|Único mamífero volador, se orienta por el eco
+castor|1|Construye presas|Roedor que roe troncos y levanta diques
+gorila|1|Gran primate|El mayor de los simios, vive en África
+cuervo|1|Ave negra|Ave de plumaje negro muy inteligente
+hámster|1|Roedor de jaula|Pequeño roedor doméstico que guarda comida en sus mofletes
+canario|1|Pájaro amarillo|Pájaro cantor de jaula, de plumaje amarillo
+gorrión|1|Pájaro de ciudad|Pájaro pardo y pequeño muy común en las ciudades
+golondrina|1|Ave migratoria|Ave de cola en tijera que anuncia la primavera
+cigüeña|1|Anida en campanarios|Ave zancuda que hace grandes nidos en lo alto
+lechuza|1|Rapaz de cara blanca|Ave nocturna de cara redonda y vuelo silencioso
+colibrí|1|Ave diminuta|Pajarito que aletea muy rápido y liba néctar
+dinosaurio|1|Reptil extinguido|Gran reptil que vivió hace millones de años
+gusano|1|Se arrastra|Animal blando y alargado sin patas
+caballito|2|Potro pequeño|Caballo joven o de poca alzada
+ternero|1|Cría de la vaca|Bóvido joven que aún mama
+yegua|2|Hembra del caballo|Equino hembra adulta
+potro|2|Caballo joven|Cría del caballo hasta que muda los dientes
+mula|2|Cruce de burro|Híbrido estéril de asno y yegua
+llama|2|Camélido andino|Animal andino de lana usado como animal de carga
+alpaca|2|Lana de los Andes|Camélido andino de pelo fino y suave
+vicuña|3|Camélido salvaje|Camélido andino de la lana más fina
+guanaco|3|Camélido patagónico|Camélido salvaje de Sudamérica
+dromedario|2|Una sola joroba|Camélido de una joroba del norte de África
+puma|2|Felino americano|Gran felino de América también llamado león de montaña
+jaguar|2|Felino con manchas|El mayor felino de América, de piel moteada
+leopardo|2|Felino moteado|Felino africano y asiático que sube presas a los árboles
+pantera|2|Felino negro|Leopardo o jaguar de pelaje negro
+guepardo|2|El más veloz|Felino africano capaz de correr a gran velocidad
+lince|2|Felino de orejas|Felino de mechones en las orejas y vista aguda
+chimpancé|2|Primate africano|Simio muy inteligente que usa herramientas
+orangután|2|Simio pelirrojo|Gran simio de Borneo y Sumatra
+mapache|2|Lleva antifaz|Mamífero americano de cara enmascarada que lava la comida
+nutria|2|Nada en el río|Mamífero acuático de pelo denso que juega en el agua
+morsa|2|Tiene colmillos|Mamífero marino del Ártico con grandes colmillos
+orca|2|Delfín gigante|Cetáceo blanco y negro gran cazador marino
+cachalote|3|Cetáceo dentado|El mayor cetáceo con dientes, de enorme cabeza
+narval|3|Unicornio del mar|Cetáceo ártico con un largo colmillo en espiral
+manatí|3|Vaca marina|Mamífero acuático herbívoro de aguas cálidas
+marsopa|3|Pariente del delfín|Pequeño cetáceo de hocico chato
+pangolín|3|Mamífero con escamas|Mamífero cubierto de escamas que come hormigas
+armadillo|2|Lleva coraza|Mamífero americano protegido por placas
+perezoso|2|Muy lento|Mamífero tropical que cuelga boca abajo de las ramas
+tapir|3|Hocico de trompa|Mamífero de selva con el hocico alargado
+ornitorrinco|3|Pico de pato|Mamífero australiano que pone huevos
+equidna|3|Pone huevos|Mamífero australiano con púas que come hormigas
+ajolote|3|Anfibio mexicano|Salamandra mexicana que conserva sus branquias
+chinchilla|3|Pelo muy suave|Roedor andino de pelaje denso y sedoso
+cobaya|2|Conejillo de Indias|Roedor doméstico sin cola originario de los Andes
+liebre|2|Prima del conejo|Mamífero de orejas largas que corre muy deprisa
+jabalí|2|Cerdo salvaje|Mamífero del monte con colmillos curvados
+gacela|2|Rumiante veloz|Antílope esbelto de la sabana
+antílope|2|Rumiante africano|Rumiante de cuernos huecos y patas finas
+bisonte|2|Bóvido de las praderas|Gran bóvido de pelo lanudo y joroba
+búfalo|2|Bóvido salvaje|Bóvido de cuernos curvos que vive en manadas
+reno|2|Tira del trineo|Ciervo del norte con grandes astas
+alce|2|Gran ciervo|El mayor de los ciervos, de astas en forma de pala
+gamo|3|Ciervo moteado|Ciervo de astas aplanadas y piel con manchas
+corzo|3|Ciervo pequeño|Cérvido pequeño de los bosques europeos
+rebeco|3|Cabra de montaña|Rumiante ágil de los Pirineos y los Alpes
+muflón|3|Oveja salvaje|Carnero salvaje de cuernos enrollados
+chacal|2|Cánido africano|Cánido carroñero de orejas grandes
+hiena|2|Parece que ríe|Carroñero africano de risa característica
+coyote|2|Cánido americano|Cánido de las praderas de Norteamérica
+mangosta|3|Caza serpientes|Pequeño mamífero ágil inmune a algunos venenos
+comadreja|2|Pequeña y ágil|Mustélido pequeño de cuerpo alargado
+tejón|2|Cava madrigueras|Mamífero de franjas blancas en la cara
+hurón|2|Caza conejos|Mustélido usado tradicionalmente para cazar conejos
+armiño|3|Pelaje blanco|Mustélido cuyo pelaje se vuelve blanco en invierno
+marmota|2|Duerme mucho|Roedor de montaña que hiberna en madrigueras
+musaraña|3|Diminuta e insectívora|Pequeño mamífero de hocico puntiagudo
+lirón|3|Gran dormilón|Roedor que pasa el invierno dormido
+coatí|3|Hocico alargado|Mamífero americano de cola anillada
+ñu|3|Antílope barbudo|Antílope africano que migra en grandes manadas
+iguana|2|Reptil con cresta|Gran lagarto verde de las zonas tropicales
+camaleón|2|Cambia de color|Reptil que mueve los ojos por separado
+salamandra|2|Anfibio con manchas|Anfibio de cola larga y piel húmeda
+tritón|3|Anfibio de charca|Pequeño anfibio de cola aplanada
+renacuajo|2|Cría de rana|Larva de anfibio que nada con la cola
+sapo|1|Rana verrugosa|Anfibio de piel rugosa que vive en tierra
+víbora|2|Serpiente venenosa|Serpiente de cabeza triangular
+cobra|2|Serpiente de capucha|Serpiente venenosa que despliega el cuello
+boa|2|Serpiente que asfixia|Gran serpiente que mata apretando a sus presas
+anaconda|2|Serpiente gigante|Enorme serpiente acuática de Sudamérica
+caimán|2|Cocodrilo americano|Reptil de ríos americanos de hocico ancho
+salamanquesa|3|Lagartija de pared|Pequeño reptil que trepa por las paredes
+lagartija|1|Reptil pequeño|Pequeño reptil que corre entre las piedras
+avispa|1|Pica y zumba|Insecto de cintura estrecha con aguijón
+abejorro|2|Abeja grande|Insecto peludo y zumbador que poliniza
+libélula|2|Alas transparentes|Insecto volador de cuerpo largo que vive junto al agua
+luciérnaga|2|Brilla de noche|Insecto que emite luz en la oscuridad
+escarabajo|2|Tiene caparazón|Insecto de alas duras y brillantes
+polilla|2|Busca la luz|Mariposa nocturna que vuela hacia la luz
+pulga|2|Salta mucho|Insecto diminuto que vive en el pelo de los animales
+termita|2|Come madera|Insecto social que devora la madera
+cucaracha|2|Insecto de cocina|Insecto nocturno de cuerpo aplanado
+alacrán|2|Pica con la cola|Arácnido con pinzas y aguijón venenoso
+ciempiés|2|Muchas patas|Animal alargado con numerosas patas
+garrapata|2|Chupa sangre|Pequeño arácnido parásito de perros y personas
+lombriz|1|Vive en la tierra|Gusano que airea y fertiliza el suelo
+mosquito|1|Pica de noche|Insecto pequeño que zumba y pica
+cigarra|2|Canta con calor|Insecto que chirría en los días de verano
+mantis|3|Reza con las patas|Insecto depredador de patas delanteras plegadas
+tarántula|2|Araña peluda|Gran araña de cuerpo velludo
+oruga|1|Futura mariposa|Larva que se convertirá en mariposa
+sanguijuela|3|Chupa sangre|Gusano acuático con ventosas
+anguila|2|Pez serpiente|Pez alargado y resbaladizo
+sardina|1|Pez pequeño en lata|Pez pequeño y plateado que se come asado
+trucha|2|Pez de río|Pez de agua dulce muy apreciado en la cocina
+salmón|1|Remonta los ríos|Pez de carne rosada que nada contracorriente
+atún|1|Pez en lata|Gran pez marino de carne roja
+merluza|2|Pescado blanco|Pez marino muy consumido en España
+bacalao|2|Se come salado|Pez de mares fríos que se conserva en salazón
+calamar|2|Tiene tinta|Molusco de diez tentáculos que se come rebozado
+langosta|2|Crustáceo de lujo|Crustáceo marino de largas antenas
+langostino|2|Gamba grande|Crustáceo de cola larga muy apreciado
+gamba|2|Crustáceo rosado|Pequeño crustáceo que se come a la plancha
+mejillón|2|Molusco negro|Molusco de concha negra que vive en las rocas
+almeja|2|Molusco de arena|Molusco de dos conchas que vive enterrado
+centolla|3|Cangrejo grande|Crustáceo de patas largas y caparazón espinoso
+bogavante|3|Langosta con pinzas|Crustáceo azul oscuro de grandes pinzas
+percebe|3|Crece en las rocas|Crustáceo que vive pegado a las rocas batidas
+sepia|2|Molusco con tinta|Molusco parecido al calamar de cuerpo ancho
+esturión|3|Da el caviar|Pez cuyas huevas son el caviar
+lenguado|2|Pez plano|Pez aplanado que vive en el fondo del mar
+mero|2|Pez de roca|Gran pez de carne muy sabrosa
+boquerón|2|Pez del Cantábrico|Pequeño pez que se come en vinagre
+piraña|2|Pez de dientes|Pez carnívoro de los ríos de Sudamérica
+hipocampo|3|Caballito de mar|Pez que nada en posición vertical
+pez|1|Nada con aletas|Animal acuático que respira por branquias
+cormorán|3|Ave pescadora|Ave marina negra que bucea para pescar
+garza|2|Ave de patas largas|Ave zancuda que pesca en aguas poco profundas
+grulla|2|Ave migratoria|Ave zancuda de vuelo elegante
+pelícano|2|Pico con bolsa|Ave acuática que guarda peces en su pico
+albatros|3|Gran ave marina|Ave de enormes alas que planea sobre el océano
+buitre|2|Ave carroñera|Rapaz que se alimenta de animales muertos
+cóndor|2|Rapaz de los Andes|Gran ave carroñera de Sudamérica
+halcón|2|Rapaz veloz|Rapaz que caza en picado a gran velocidad
+gavilán|2|Pequeña rapaz|Ave rapaz que caza pájaros en el bosque
+milano|3|Cola en horquilla|Ave rapaz de cola ahorquillada
+cernícalo|3|Se cierne en el aire|Pequeña rapaz que se queda quieta volando
+azor|3|Rapaz del bosque|Ave rapaz de ojos anaranjados
+urraca|2|Ave blanca y negra|Ave que se lleva objetos brillantes
+mirlo|2|Pájaro negro|Pájaro de plumaje negro y pico amarillo
+ruiseñor|2|Canta de noche|Pájaro famoso por su bello canto
+jilguero|2|Pájaro cantor|Pequeño pájaro de cara roja
+petirrojo|2|Pecho rojo|Pajarito de pecho anaranjado
+alondra|3|Canta al alba|Pájaro de campo que canta en vuelo
+codorniz|2|Ave de campo|Pequeña ave galliforme del campo
+perdiz|2|Ave de caza|Ave terrestre de patas rojas
+faisán|2|Cola larga|Ave de caza de plumaje vistoso
+pavo|1|Ave de fiesta|Gran ave de corral que se asa en Navidad
+cuco|2|Pone en nidos ajenos|Ave que deja sus huevos en nidos de otros
+abubilla|3|Ave con cresta|Ave de cresta en abanico y pico curvo
+vencejo|3|Vuela sin parar|Ave que pasa casi toda su vida en el aire
+tórtola|2|Paloma pequeña|Ave parecida a la paloma, símbolo de cariño
+periquito|1|Loro pequeño|Pequeño loro doméstico de colores
+cacatúa|2|Loro con cresta|Loro blanco con penacho de plumas
+guacamayo|2|Loro de colores|Gran loro tropical de colores vivos
+tucán|2|Pico enorme|Ave tropical de pico grande y colorido
+quetzal|3|Ave de Guatemala|Ave centroamericana de largas plumas verdes
+ñandú|3|Avestruz americano|Ave corredora de Sudamérica
+mamut|2|Elefante peludo|Elefante prehistórico cubierto de pelo
+oca|2|Ganso doméstico|Ave acuática de granja parecida al pato
+ganso|2|Ave de granja|Ave acuática de cuello largo que grazna
+cabrito|2|Cría de cabra|Cabra joven que todavía mama
+lechón|2|Cría del cerdo|Cerdo pequeño que aún mama
+borrego|3|Cordero mayor|Cordero de uno o dos años

@@ -1,0 +1,66 @@
+# theme: plantas | Plantas, árboles y flores | Naturaleza
+# palabra|nivel|pista corta (<=22)|pista larga
+árbol|1|Tiene tronco y ramas|Planta grande con tronco leñoso
+flor|1|Tiene pétalos|Parte colorida de la planta que da semillas
+hoja|1|Verde en la rama|Parte plana y verde de las plantas
+raíz|1|Bajo tierra|Parte de la planta que absorbe agua del suelo
+tallo|1|Sostiene la flor|Parte de la planta que sostiene hojas y flores
+semilla|1|Germina|Grano del que nace una planta nueva
+rama|1|Sale del tronco|Parte del árbol que nace del tronco
+tronco|1|Cuerpo del árbol|Parte gruesa del árbol entre raíz y ramas
+pétalo|1|Hoja de la flor|Cada pieza coloreada de una flor
+espina|1|Pincha|Púa dura de algunas plantas
+fruto|1|Nace de la flor|Parte de la planta que contiene las semillas
+musgo|2|Verde en las piedras|Planta pequeña que forma alfombras en lugares húmedos
+helecho|2|Planta sin flores|Planta de hojas divididas que vive en la sombra
+hierba|1|Verde del prado|Planta pequeña de tallo tierno
+césped|1|Hierba cortada|Hierba corta que cubre un jardín
+rosa|1|Flor con espinas|Flor muy apreciada de tallo espinoso
+margarita|1|Pétalos blancos|Flor de centro amarillo y pétalos blancos
+girasol|1|Mira al sol|Flor grande y amarilla que gira hacia el sol
+tulipán|1|Flor de Holanda|Flor de bulbo en forma de copa
+clavel|1|Flor perfumada|Flor de pétalos dentados
+amapola|1|Flor roja|Flor roja silvestre de los campos de trigo
+lirio|2|Flor elegante|Flor de grandes pétalos, blanca o morada
+violeta|2|Flor pequeña|Planta de flores moradas y perfumadas
+orquídea|2|Flor exótica|Flor tropical muy apreciada
+jazmín|2|Flor olorosa|Arbusto de flores blancas muy perfumadas
+lavanda|2|Flor aromática|Planta de flores moradas y olor intenso
+romero|2|Hierba aromática|Arbusto aromático usado en la cocina
+tomillo|2|Planta del monte|Hierba aromática de flores pequeñas
+menta|1|Planta fresca|Hierba de sabor y olor refrescantes
+cactus|1|Planta con pinchos|Planta del desierto que acumula agua
+palmera|1|Árbol de playa|Árbol de tronco alto con hojas en lo alto
+pino|1|Tiene piñas|Árbol de hojas en aguja que da piñas
+roble|1|Da bellotas|Árbol de madera dura que da bellotas
+olivo|1|Da aceitunas|Árbol del que se obtiene el aceite
+encina|2|Árbol de dehesa|Árbol de hoja perenne que da bellotas
+abeto|1|Árbol de Navidad|Conífera que se adorna en Navidad
+sauce|2|Árbol llorón|Árbol de ramas colgantes junto al agua
+chopo|2|Árbol de ribera|Árbol alto y esbelto junto a los ríos
+almendro|2|Florece en invierno|Árbol de flor blanca que da un fruto seco
+castaño|2|Su fruto se asa|Árbol cuyo fruto con erizo se asa en otoño
+cerezo|2|Flores rosadas|Árbol frutal de flores rosadas en primavera
+naranjo|2|Da azahar|Árbol de flor blanca llamada azahar
+manzano|2|Frutal de huerta|Árbol frutal de flores blancas
+higuera|2|Da higos|Árbol de hojas grandes que da higos
+bambú|2|Caña gigante|Planta de tallo hueco y muy rápido crecimiento
+hiedra|2|Trepa por muros|Planta trepadora de hojas perennes
+enredadera|2|Planta trepadora|Planta que sube enroscándose
+arbusto|1|Árbol bajo|Planta leñosa de poca altura y muchas ramas
+seta|1|Hongo|Parte visible de algunos hongos
+hongo|2|Seta|Ser vivo que no es planta ni animal y crece en la humedad
+alga|1|Planta del mar|Vegetal que vive en el agua
+trigo|1|Da la harina|Cereal con el que se hace el pan
+cebada|2|Cereal para cerveza|Cereal parecido al trigo
+avena|2|Copos de cereal|Cereal muy nutritivo para el desayuno
+polen|2|Polvo de flor|Polvillo de las flores que llevan las abejas
+néctar|2|Líquido de flor|Líquido dulce que liban las abejas
+maceta|1|Tiesto|Recipiente de barro donde se cultiva una planta
+jardín|1|Lugar con flores|Terreno donde se cultivan plantas de adorno
+huerto|1|Se cultivan verduras|Terreno donde se plantan hortalizas
+regar|1|Echar agua|Dar agua a las plantas
+sembrar|1|Echar semillas|Poner semillas en la tierra
+cosecha|1|Recogida|Conjunto de frutos que se recogen del campo
+brote|2|Planta que nace|Tallo nuevo que sale de una planta
+capullo|2|Flor cerrada|Flor que todavía no se ha abierto

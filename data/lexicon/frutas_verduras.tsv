@@ -1,0 +1,82 @@
+# theme: frutas-verduras | Frutas y verduras | Alimentación
+# palabra|nivel|pista corta (<=22)|pista larga
+manzana|1|Fruta roja o verde|Fruta de piel brillante, roja, verde o amarilla
+pera|1|Fruta jugosa|Fruta acuosa con forma de gota
+plátano|1|Fruta amarilla|Fruta alargada que se pela con la mano
+naranja|1|Fruta cítrica|Fruta cítrica que da un zumo muy popular
+limón|1|Fruta ácida|Cítrico amarillo de sabor muy ácido
+fresa|1|Fruta roja pequeña|Fruta roja con semillitas por fuera
+uva|1|Da el vino|Fruto de la vid que crece en racimos
+sandía|1|Roja por dentro|Fruta grande de corteza verde y pulpa roja
+melón|1|Fruta de verano|Fruta grande y dulce de corteza rugosa
+piña|1|Fruta con corona|Fruta tropical de piel escamosa
+cereza|1|Fruta con hueso|Pequeña fruta roja que cuelga de un rabillo
+ciruela|1|Fruta morada|Fruta de hueso que seca se llama pasa
+melocotón|1|Piel aterciopelada|Fruta de hueso de piel suave y pulpa dulce
+albaricoque|2|Fruta naranja|Fruta de hueso pequeña y anaranjada
+kiwi|1|Peludo por fuera|Fruta de piel marrón y pulpa verde
+mango|1|Fruta tropical|Fruta tropical de pulpa amarilla y jugosa
+papaya|2|Fruta anaranjada|Fruta tropical de pulpa naranja y semillas negras
+coco|1|Fruta con agua|Fruto de la palmera de cáscara dura
+higo|2|Fruto de la higuera|Fruta dulce y blanda llena de semillas
+granada|2|Granos rojos|Fruta llena de granos rojos y jugosos
+mandarina|1|Naranja pequeña|Cítrico pequeño y fácil de pelar
+pomelo|2|Cítrico amargo|Cítrico grande de sabor ligeramente amargo
+lima|2|Limón verde|Cítrico verde muy usado en bebidas
+frambuesa|2|Baya roja|Pequeña fruta roja formada por bolitas
+mora|2|Fruta de la zarza|Pequeña fruta negra de las zarzas
+arándano|2|Baya azulada|Pequeña baya azul oscuro rica en vitaminas
+grosella|3|Baya ácida|Pequeña baya roja o negra en racimos
+dátil|2|Fruto de palmera|Fruta dulce y alargada de cierta palmera
+chirimoya|3|Pulpa blanca|Fruta de piel verde y pulpa blanca cremosa
+guayaba|3|Fruta aromática|Fruta tropical muy aromática
+maracuyá|3|Fruta de la pasión|Fruta tropical ácida llena de semillas
+nectarina|2|Melocotón liso|Variedad de melocotón de piel lisa
+níspero|3|Fruta de primavera|Fruta pequeña y anaranjada con grandes huesos
+membrillo|3|Se hace en dulce|Fruta dura y aromática que se toma en dulce
+caqui|3|Fruta otoñal|Fruta anaranjada y muy blanda en otoño
+breva|3|Primer higo|Primer fruto de la higuera del año
+aguacate|1|Fruto verde cremoso|Fruto de pulpa verde con el que se hace guacamole
+aceituna|1|Fruto del olivo|Fruto pequeño del que se saca el aceite
+tomate|1|Rojo en la ensalada|Hortaliza roja base de muchas salsas
+lechuga|1|Hoja de ensalada|Hortaliza de hojas verdes que se come cruda
+zanahoria|1|Hortaliza naranja|Raíz anaranjada que comen los conejos
+patata|1|Tubérculo|Tubérculo con el que se hacen las tortillas
+cebolla|1|Hace llorar|Bulbo de sabor fuerte que pica al cortarlo
+ajo|1|Diente de sabor fuerte|Bulbo formado por dientes de sabor intenso
+pimiento|1|Rojo o verde|Hortaliza hueca de color rojo, verde o amarillo
+pepino|1|Verde y alargado|Hortaliza fresca que se usa en el gazpacho
+calabacín|2|Verde y alargado|Hortaliza de piel verde parecida al pepino
+berenjena|2|Hortaliza morada|Hortaliza de piel morada y brillante
+calabaza|1|Naranja y redonda|Fruto grande y anaranjado típico de otoño
+espinaca|2|Hoja verde|Verdura de hojas verdes rica en hierro
+acelga|2|Verdura de hoja|Verdura de hojas grandes y tallo blanco
+col|2|Hojas apretadas|Hortaliza de hojas superpuestas formando una bola
+coliflor|2|Pella blanca|Hortaliza de cabeza blanca y compacta
+brócoli|2|Arbolito verde|Hortaliza verde con forma de pequeño árbol
+repollo|2|Col de bola|Col de hojas muy apretadas
+lombarda|3|Col morada|Variedad de col de color morado
+puerro|2|Tallo blanco|Hortaliza alargada de sabor suave parecida a la cebolla
+apio|2|Tallo crujiente|Hortaliza de tallos largos y aromáticos
+rábano|2|Raíz picante|Raíz pequeña y roja de sabor picante
+nabo|2|Raíz blanca|Raíz comestible blanca y redonda
+remolacha|2|Raíz morada|Raíz roja oscura de la que se extrae azúcar
+alcachofa|2|Hojas en capas|Hortaliza formada por hojas superpuestas
+espárrago|2|Tallo tierno|Brote alargado y tierno, blanco o verde
+judía|2|Vaina verde|Legumbre que se come con su vaina
+guisante|1|Bolita verde|Legumbre pequeña y redonda dentro de una vaina
+haba|2|Legumbre grande|Legumbre de semilla grande y aplanada
+garbanzo|1|Legumbre del cocido|Legumbre redonda y amarillenta
+lenteja|1|Legumbre pequeña|Legumbre pequeña y plana muy nutritiva
+maíz|1|Granos amarillos|Cereal de granos amarillos en mazorca
+champiñón|2|Hongo blanco|Hongo comestible de sombrero blanco
+boniato|2|Patata dulce|Tubérculo de sabor dulce
+batata|2|Patata dulce|Tubérculo dulce, también llamado camote
+berro|3|Planta de arroyo|Planta de hojas picantes que crece en el agua
+rúcula|2|Hoja picante|Hoja verde de sabor picante para ensaladas
+escarola|2|Hoja rizada|Lechuga de hojas rizadas y algo amargas
+endibia|3|Cogollo amargo|Hortaliza de hojas blancas y alargadas
+cardo|3|Tallo de invierno|Verdura de pencas que se come en invierno
+chirivía|3|Zanahoria blanca|Raíz blanca parecida a la zanahoria
+fruta|1|Postre natural|Alimento dulce que dan muchas plantas
+verdura|1|Hortaliza verde|Hortaliza, sobre todo la de hojas verdes

@@ -1,0 +1,104 @@
+# theme: comida | Comida y cocina | Alimentación
+# palabra|nivel|pista corta (<=22)|pista larga
+pan|1|Se hace con harina|Alimento horneado hecho con masa de harina
+leche|1|Bebida blanca|Líquido blanco que dan las vacas
+queso|1|Derivado lácteo|Alimento que se hace cuajando la leche
+huevo|1|Lo pone la gallina|Alimento de cáscara con clara y yema
+arroz|1|Base de la paella|Cereal de grano pequeño muy cultivado en Asia
+pasta|1|Masa italiana|Masa de harina con formas variadas
+sopa|1|Plato caliente|Plato líquido que se come con cuchara
+ensalada|1|Plato de lechuga|Plato frío de verduras aliñadas
+tortilla|1|De patatas|Plato de huevos batidos cuajados en sartén
+paella|1|Plato valenciano|Arroz guisado en una sartén ancha
+gazpacho|2|Sopa fría andaluza|Sopa fría de tomate, pepino y pimiento
+cocido|2|Guiso de garbanzos|Plato de garbanzos con carne y verduras
+croqueta|1|Frita y rebozada|Bolita de bechamel rebozada y frita
+empanada|2|Masa rellena|Masa horneada rellena de carne o pescado
+bocadillo|1|Pan relleno|Pan partido con algo dentro
+hamburguesa|1|Carne en bollo|Filete redondo de carne picada en pan
+pizza|1|Masa con tomate|Masa redonda horneada con queso y tomate
+salchicha|1|Embutido alargado|Embutido de carne picada que se come cocido
+jamón|1|Pata curada|Pierna del cerdo salada y curada
+chorizo|1|Embutido rojo|Embutido de cerdo con pimentón
+filete|1|Loncha de carne|Trozo delgado de carne o pescado
+pollo|1|Carne de ave|Carne de gallina joven
+pescado|1|Del mar al plato|Pez preparado para comer
+marisco|2|Gambas y almejas|Animales marinos comestibles con concha o caparazón
+carne|1|De ternera o cerdo|Parte muscular de los animales que se come
+legumbre|2|Garbanzo o lenteja|Semilla que crece en vainas
+cereal|1|Trigo o avena|Planta cuyos granos se usan como alimento
+harina|1|Polvo blanco|Polvo que resulta de moler cereales
+azúcar|1|Endulza|Sustancia dulce que se saca de la caña o la remolacha
+sal|1|Da sabor|Condimento blanco que se saca del mar
+aceite|1|De oliva|Líquido graso para cocinar
+vinagre|2|Aliño ácido|Líquido ácido que se usa para aliñar
+mantequilla|1|Se unta en el pan|Grasa sacada de la nata de la leche
+mermelada|1|Dulce de fruta|Fruta cocida con azúcar para untar
+miel|1|Hecha por abejas|Sustancia dulce que fabrican las abejas
+chocolate|1|Hecho con cacao|Dulce elaborado con cacao y azúcar
+galleta|1|Dulce crujiente|Pasta dulce horneada, pequeña y seca
+pastel|1|Dulce de fiesta|Dulce de masa con crema o fruta
+tarta|1|Pastel grande|Dulce grande que se reparte en las fiestas
+helado|1|Postre frío|Postre congelado de leche o fruta
+flan|1|Postre con caramelo|Postre cuajado de huevo y leche
+natillas|2|Crema dulce|Postre de leche, huevo y azúcar
+yogur|1|Leche fermentada|Producto lácteo cremoso y algo ácido
+magdalena|1|Bollo pequeño|Bizcocho pequeño en molde de papel
+bizcocho|1|Masa esponjosa|Dulce de harina, huevo y azúcar
+churro|1|Con chocolate|Masa frita alargada que se moja en chocolate
+caramelo|1|Golosina|Dulce de azúcar fundido
+golosina|1|Chuchería|Dulce pequeño que se come por gusto
+palomitas|1|Maíz que estalla|Granos de maíz hinchados al calor
+patatas|1|Fritas o asadas|Tubérculos que se comen de mil formas
+salsa|1|Acompaña la comida|Mezcla líquida que da sabor a los platos
+mayonesa|1|Salsa blanca|Salsa de huevo y aceite batidos
+ketchup|2|Salsa de tomate|Salsa dulce de tomate para patatas
+especia|2|Da aroma|Sustancia vegetal que condimenta
+pimienta|2|Pica un poco|Especia de granos negros que se muele
+canela|2|Especia en rama|Corteza aromática que se usa en postres
+orégano|2|Hierba de pizza|Hierba aromática seca
+perejil|2|Hierba verde|Hierba aromática para adornar platos
+zumo|1|Jugo de fruta|Líquido que se saca exprimiendo fruta
+agua|1|Bebida vital|Líquido sin sabor ni color que bebemos
+batido|1|Leche con fruta|Bebida de leche mezclada con fruta
+café|1|Bebida negra|Bebida caliente que quita el sueño
+té|1|Infusión|Bebida que se prepara con hojas
+infusión|2|Agua con hierbas|Bebida de hierbas en agua caliente
+desayuno|1|Primera comida|Comida que se toma por la mañana
+almuerzo|1|Comida del mediodía|Comida que se toma a media jornada
+merienda|1|Comida de la tarde|Comida ligera que se toma por la tarde
+cena|1|Comida nocturna|Última comida del día
+postre|1|Al final de comer|Dulce o fruta que se toma tras la comida
+receta|1|Pasos para cocinar|Instrucciones para preparar un plato
+cocinar|1|Preparar comida|Guisar los alimentos
+hervir|1|Cocer en agua|Calentar un líquido hasta que burbujee
+freír|1|Cocinar en aceite|Cocinar un alimento en aceite caliente
+asar|1|Al horno o brasa|Cocinar a fuego directo o en el horno
+hornear|1|Meter al horno|Cocinar algo dentro del horno
+batir|1|Remover rápido|Mezclar con fuerza, como los huevos
+pelar|1|Quitar la piel|Quitar la cáscara o la piel a algo
+sartén|1|Para freír|Recipiente plano con mango para freír
+olla|1|Para guisar|Recipiente hondo para cocer
+cazo|1|Olla pequeña|Recipiente con mango para calentar
+plato|1|Se come en él|Recipiente donde se sirve la comida
+vaso|1|Para beber|Recipiente para tomar líquidos
+taza|1|Tiene asa|Recipiente con asa para bebidas calientes
+cuchara|1|Para la sopa|Cubierto con forma de pala pequeña
+tenedor|1|Tiene púas|Cubierto con dientes para pinchar
+cuchillo|1|Corta|Cubierto con hoja afilada
+servilleta|1|Limpia la boca|Paño o papel para limpiarse al comer
+mantel|1|Cubre la mesa|Tela que se pone sobre la mesa
+jarra|1|Sirve agua|Recipiente con asa y pico para servir
+botella|1|Cuello estrecho|Recipiente alargado para líquidos
+bandeja|2|Lleva platos|Pieza plana para llevar cosas
+colador|2|Separa líquidos|Utensilio con agujeros para colar
+rallador|2|Ralla queso|Utensilio para desmenuzar alimentos
+batidora|1|Tritura|Aparato que mezcla y tritura
+tostadora|1|Tuesta pan|Aparato que dora las rebanadas de pan
+delantal|1|Protege la ropa|Prenda que se pone al cocinar
+cucharón|2|Sirve la sopa|Cubierto grande para servir caldos
+rodillo|2|Estira la masa|Cilindro para extender masa
+tostada|1|Pan crujiente|Rebanada de pan dorada al calor
+lentejas|1|Plato de cuchara|Guiso de una legumbre pequeña y plana
+macarrones|1|Pasta en tubo|Pasta en forma de canutillo
+espaguetis|1|Pasta larga|Pasta en forma de hilo largo

@@ -1,0 +1,44 @@
+# theme: mar | El mar y la playa | Naturaleza
+# palabra|nivel|pista corta (<=22)|pista larga
+mar|1|Agua salada|Gran extensión de agua salada
+océano|1|Mar inmenso|Gran masa de agua que separa continentes
+ola|1|Onda del mar|Movimiento del agua que rompe en la orilla
+marea|2|Sube y baja|Subida y bajada del nivel del mar
+arena|1|En la playa|Granitos que cubren la playa
+concha|1|Casa de molusco|Cubierta dura de algunos animales marinos
+caracola|2|Concha en espiral|Concha grande en la que se oye el mar
+coral|2|Arrecife vivo|Animal marino que forma arrecifes
+arrecife|2|Bajo de coral|Banco de rocas o coral cerca de la superficie
+faro|1|Guía a los barcos|Torre con luz junto a la costa
+ancla|1|Sujeta el barco|Pieza de hierro que se echa al fondo
+vela|1|Empuja el barco|Tela que recoge el viento en un barco
+remo|1|Mueve la barca|Pala larga para avanzar en una barca
+timón|2|Dirige el barco|Pieza que sirve para gobernar la nave
+mástil|2|Palo del barco|Palo vertical que sostiene las velas
+puerto|1|Amarran barcos|Lugar resguardado donde atracan los barcos
+muelle|2|Embarcadero|Obra junto al agua para embarcar
+pirata|1|Asalta barcos|Ladrón que robaba en el mar
+tesoro|1|Cofre de oro|Conjunto de riquezas escondidas
+isla|1|Tierra rodeada|Tierra rodeada de agua por todas partes
+sombrilla|1|Da sombra|Quitasol que se clava en la arena
+toalla|1|Se tiende en la arena|Tela para secarse tras el baño
+cubo|1|Para la arena|Recipiente para jugar en la playa
+pala|1|Cava la arena|Herramienta para cavar
+castillo|1|De arena|Construcción de arena en la playa
+flotador|1|Para no hundirse|Aro hinchable para flotar
+bañador|1|Para nadar|Prenda para bañarse
+crema|1|Protege del sol|Loción contra las quemaduras del sol
+nadar|1|Moverse en el agua|Avanzar en el agua con brazos y piernas
+bucear|2|Nadar sumergido|Nadar bajo el agua
+buzo|2|Trabaja bajo el agua|Persona que se sumerge con equipo
+surf|2|Deporte con tabla|Deporte en el que se monta sobre las olas
+espuma|1|Blanca en la ola|Burbujas blancas sobre el agua
+salitre|3|Sal del mar|Sal que deja el agua del mar
+socorrista|2|Vigila a bañistas|Persona que salva a quien se ahoga
+gaviota|1|Ave de la costa|Ave blanca que vive junto al mar
+estrella|2|De mar|Animal marino con cinco brazos
+naufragio|2|Hundimiento|Pérdida de un barco en el mar
+náufrago|2|Perdido en el mar|Persona que sobrevive a un hundimiento
+brújula|2|Señala el norte|Instrumento para orientarse
+marinero|1|Trabaja en barcos|Persona que navega
+capitán|1|Manda en el barco|Persona al mando de un barco

@@ -1,0 +1,60 @@
+# theme: transporte | Transporte | Ciudad
+# palabra|nivel|pista corta (<=22)|pista larga
+coche|1|Tiene cuatro ruedas|Vehículo de motor para pocas personas
+autobús|1|Transporte público|Vehículo grande con paradas fijas
+tren|1|Va por las vías|Vehículo formado por vagones sobre raíles
+metro|1|Tren subterráneo|Tren que circula bajo la ciudad
+tranvía|2|Tren por la calle|Vehículo eléctrico sobre raíles en la ciudad
+avión|1|Vuela con alas|Vehículo que vuela con motores
+helicóptero|1|Tiene hélices arriba|Aeronave con aspas giratorias
+barco|1|Navega|Vehículo que flota y navega por el agua
+velero|2|Navega con viento|Barco que se mueve con velas
+canoa|2|Barca alargada|Embarcación estrecha que se mueve con remos
+barca|1|Bote pequeño|Embarcación pequeña de remos
+submarino|1|Navega bajo el agua|Barco que se sumerge
+bicicleta|1|Tiene pedales|Vehículo de dos ruedas movido con los pies
+moto|1|Dos ruedas y casco|Vehículo de dos ruedas que va por carretera
+patinete|1|Se empuja con el pie|Tabla con ruedas y manillar
+camión|1|Lleva mercancías|Vehículo grande para transportar carga
+furgoneta|1|Coche de reparto|Vehículo mediano para llevar mercancía
+taxi|1|Coche de alquiler|Coche con conductor que se paga por trayecto
+ambulancia|1|Lleva enfermos|Vehículo para el traslado de heridos
+tractor|1|Ara el campo|Vehículo agrícola con grandes ruedas
+cohete|1|Viaja al espacio|Vehículo que despega hacia el espacio
+globo|1|Sube con aire caliente|Aeronave que flota con gas o aire caliente
+trineo|1|Se desliza en nieve|Vehículo sin ruedas para la nieve
+caravana|2|Casa con ruedas|Remolque habitable para viajar
+remolque|2|Va enganchado|Vehículo sin motor arrastrado por otro
+grúa|1|Lleva coches|Vehículo que retira coches mal aparcados
+ferry|2|Barco de pasajeros|Barco que transporta personas y coches
+crucero|2|Barco de vacaciones|Gran barco de recreo
+yate|2|Barco de lujo|Embarcación de recreo
+carro|1|Tirado por caballos|Vehículo de dos ruedas con tiro animal
+carroza|2|Coche de reyes|Coche de caballos lujoso
+autopista|2|Carretera rápida|Vía de varios carriles sin cruces
+carretera|1|Une ciudades|Vía para la circulación de vehículos
+semáforo|1|Rojo, ámbar y verde|Señal luminosa que regula el tráfico
+estación|1|Para el tren|Lugar donde paran trenes o autobuses
+aeropuerto|1|Despegan aviones|Lugar donde aterrizan y despegan aviones
+puerto|1|Atracan barcos|Lugar de la costa donde amarran los barcos
+parada|1|Espera del autobús|Lugar donde se detiene el autobús
+billete|1|Se compra para viajar|Papel que permite subir a un transporte
+volante|1|Se gira para guiar|Rueda con la que se dirige el coche
+rueda|1|Gira|Pieza redonda que permite rodar
+motor|1|Mueve el vehículo|Máquina que produce movimiento
+gasolina|2|Combustible|Líquido que usan muchos motores
+freno|1|Detiene|Mecanismo para parar un vehículo
+claxon|2|Pita|Bocina del coche
+maletero|2|Para el equipaje|Parte del coche donde se guardan las maletas
+piloto|1|Conduce el avión|Persona que gobierna un avión
+conductor|1|Conduce|Persona que maneja un vehículo
+pasajero|1|Viaja sentado|Persona que viaja en un vehículo sin conducirlo
+viaje|1|Ir lejos|Traslado de un lugar a otro
+equipaje|1|Maletas|Conjunto de maletas de un viaje
+maleta|1|Se lleva de viaje|Caja con asa para llevar ropa al viajar
+vía|2|Camino del tren|Raíles por donde circula el tren
+vagón|1|Coche del tren|Cada coche de un tren
+túnel|1|Pasa bajo el monte|Paso subterráneo
+puente|1|Cruza el río|Construcción que salva un río o valle
+gasolinera|1|Donde se reposta|Lugar donde se pone combustible
+aparcamiento|1|Para dejar el coche|Lugar para estacionar vehículos

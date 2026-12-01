@@ -1,0 +1,39 @@
+# theme: espacio | El espacio | Ciencia
+# palabra|nivel|pista corta (<=22)|pista larga
+estrella|1|Brilla de noche|Astro con luz propia
+planeta|1|Gira alrededor del Sol|Cuerpo celeste que orbita una estrella
+luna|1|Satélite terrestre|Satélite natural de la Tierra
+sol|1|Nuestra estrella|Estrella central de nuestro sistema planetario
+tierra|1|Nuestro planeta|Planeta en el que vivimos
+marte|1|Planeta rojo|Cuarto planeta, de color rojizo
+venus|2|Lucero del alba|Segundo planeta, el más brillante del cielo
+júpiter|2|Planeta gigante|El mayor planeta del sistema solar
+saturno|1|Planeta con anillos|Sexto planeta, famoso por sus anillos
+mercurio|2|Planeta más cercano|Planeta más próximo al Sol
+urano|3|Planeta tumbado|Séptimo planeta, gira de lado
+neptuno|3|Planeta azul lejano|Octavo planeta del sistema solar
+cometa|1|Tiene cola brillante|Astro helado con una cola luminosa
+asteroide|2|Roca espacial|Cuerpo rocoso que orbita el Sol
+meteorito|2|Cae del espacio|Fragmento que llega a la superficie terrestre
+galaxia|1|Millones de estrellas|Gran conjunto de estrellas, gas y polvo
+universo|1|Todo lo que existe|Conjunto de todo lo que existe
+órbita|2|Camino alrededor|Trayectoria de un astro alrededor de otro
+satélite|1|Gira alrededor|Cuerpo que orbita alrededor de un planeta
+cohete|1|Despega al espacio|Vehículo propulsado para viajar al espacio
+astronauta|1|Viaja en cohete|Persona que viaja al espacio
+telescopio|1|Mira las estrellas|Instrumento para observar objetos lejanos
+eclipse|2|Sombra en el cielo|Ocultación de un astro por otro
+constelación|2|Grupo de estrellas|Conjunto de estrellas que forman una figura
+nebulosa|3|Nube espacial|Nube de gas y polvo en el espacio
+cráter|2|Hoyo lunar|Hueco producido por un impacto
+gravedad|2|Nos atrae al suelo|Fuerza que atrae los cuerpos entre sí
+estación|2|Base espacial|Instalación habitada que orbita la Tierra
+alienígena|1|Ser de otro planeta|Ser que vendría de fuera de la Tierra
+ovni|2|Objeto no identificado|Objeto volador de origen desconocido
+luz|1|Ilumina|Lo que permite ver las cosas
+año|1|Doce meses|Tiempo que tarda la Tierra en rodear el Sol
+espacio|1|Más allá del cielo|Zona que está fuera de la atmósfera
+atmósfera|2|Capa de aire|Capa de gases que rodea la Tierra
+astronomía|2|Ciencia de los astros|Ciencia que estudia el universo
+lucero|3|Estrella brillante|Astro muy brillante en el cielo
+cosmos|2|Universo|Conjunto ordenado de todo lo creado

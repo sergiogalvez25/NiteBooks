@@ -1,0 +1,56 @@
+# theme: cualidades | Cualidades (adjetivos) | Lenguaje
+# palabra|nivel|pista corta (<=22)|pista larga
+grande|1|De mucho tamaño|Que supera el tamaño normal
+pequeño|1|De poco tamaño|Que tiene poco tamaño
+alto|1|De gran estatura|Que tiene mucha altura
+bajo|1|De poca estatura|Que tiene poca altura
+largo|1|Mucha longitud|Que tiene mucha longitud
+corto|1|Poca longitud|Que tiene poca longitud
+ancho|1|Amplio|Que ocupa mucho de lado a lado
+estrecho|1|Angosto|Que tiene poca anchura
+rápido|1|Veloz|Que se mueve con prisa
+lento|1|Despacio|Que tarda mucho
+fuerte|1|Robusto|Que levanta mucho peso sin esfuerzo
+débil|1|Sin fuerza|Que tiene poca fuerza
+nuevo|1|Recién hecho|Que se ha hecho o comprado hace poco
+viejo|1|Antiguo|Que tiene muchos años
+joven|1|De poca edad|Que tiene pocos años
+caliente|1|Quema|Que tiene una temperatura alta
+frío|1|Helado|Que tiene una temperatura baja
+dulce|1|Como el azúcar|Que tiene sabor de azúcar
+salado|1|Con sal|Que tiene sal
+amargo|2|Como el café solo|Que tiene sabor desagradable y fuerte
+ácido|2|Como el limón|Que tiene sabor agrio
+duro|1|Resistente|Que no se deja rayar ni doblar
+blando|1|Suave|Que cede al tocarlo
+suave|1|Liso|Agradable al tacto
+áspero|2|Rugoso|Que no es suave al tacto
+limpio|1|Sin manchas|Que no tiene suciedad
+sucio|1|Con manchas|Que está lleno de manchas
+lleno|1|Repleto|Que no admite más
+vacío|1|Sin nada|Que no tiene contenido
+feliz|1|Contento|Que siente alegría
+triste|1|Apenado|Que siente pena
+alegre|1|Animado|Que está de buen humor
+valiente|1|Atrevido|Que no tiene miedo
+miedoso|1|Asustadizo|Que se asusta con facilidad
+amable|1|Cariñoso|Que trata bien a los demás
+simpático|1|Agradable|Que cae bien
+generoso|1|Desprendido|Que comparte lo que tiene
+listo|1|Inteligente|Que entiende rápido
+curioso|1|Preguntón|Que quiere saberlo todo
+tranquilo|1|Sereno|Que está en calma
+nervioso|1|Inquieto|Que no puede estarse quieto
+ruidoso|1|Escandaloso|Que arma mucho jaleo
+silencioso|1|Callado|Que no hace ruido
+bonito|1|Bello|Agradable a la vista
+feo|1|Poco agraciado|Que no es bonito
+oscuro|1|Sin luz|Que tiene poca luz
+claro|1|Con luz|Que tiene mucha luz
+fácil|1|Sencillo|Que cuesta poco
+difícil|1|Complicado|Que cuesta mucho
+cerca|1|A poca distancia|En un lugar próximo
+lejos|1|A mucha distancia|En un lugar distante
+redondo|1|Como una pelota|Que tiene forma de círculo
+mojado|1|Con agua|Que está empapado
+seco|1|Sin agua|Que no tiene humedad

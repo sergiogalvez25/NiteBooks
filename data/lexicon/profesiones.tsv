@@ -1,0 +1,123 @@
+# theme: profesiones | Profesiones | Personas y oficios
+# palabra|nivel|pista corta (<=22)|pista larga
+médico|1|Cura enfermos|Profesional que diagnostica y trata enfermedades
+enfermero|1|Cuida pacientes|Profesional sanitario que atiende a los enfermos
+maestro|1|Enseña en la escuela|Persona que enseña a los niños
+profesor|1|Da clases|Persona que se dedica a la enseñanza
+bombero|1|Apaga incendios|Persona que apaga fuegos y rescata personas
+policía|1|Agente del orden|Agente que vela por la seguridad ciudadana
+cartero|1|Reparte cartas|Persona que lleva el correo a las casas
+cocinero|1|Prepara comidas|Persona que trabaja en la cocina
+panadero|1|Hace el pan|Persona que amasa y hornea el pan
+pastelero|1|Hace tartas|Persona que elabora dulces y tartas
+carnicero|1|Vende carne|Persona que corta y vende carne
+pescadero|2|Vende pescado|Persona que vende pescado y marisco
+frutero|2|Vende fruta|Persona que vende manzanas, peras y naranjas
+carpintero|1|Trabaja la madera|Persona que construye muebles y objetos de madera
+fontanero|1|Arregla tuberías|Persona que instala y repara tuberías
+electricista|1|Arregla la luz|Persona que instala y repara la electricidad
+albañil|1|Levanta paredes|Obrero que construye con ladrillos y cemento
+pintor|1|Usa pinceles|Persona que da color a paredes o lienzos
+mecánico|1|Repara coches|Persona que arregla motores y máquinas
+peluquero|1|Corta el pelo|Persona que corta y peina el cabello
+barbero|2|Afeita barbas|Persona que corta el pelo y arregla la barba
+dentista|1|Cuida los dientes|Médico especialista en la boca y los dientes
+veterinario|1|Cura animales|Médico que atiende a los animales
+farmacéutico|2|Vende medicinas|Profesional que prepara y dispensa medicamentos
+abogado|2|Defiende en juicio|Profesional que asesora y defiende ante los tribunales
+juez|2|Dicta sentencias|Persona que juzga y decide en los tribunales
+notario|3|Da fe pública|Funcionario que certifica documentos y contratos
+arquitecto|2|Diseña edificios|Profesional que proyecta y dirige construcciones
+ingeniero|2|Diseña máquinas|Profesional que aplica la ciencia y la técnica
+científico|1|Investiga|Persona que investiga para descubrir cosas nuevas
+astronauta|1|Viaja al espacio|Persona que tripula naves espaciales
+piloto|1|Conduce aviones|Persona que gobierna un avión o una nave
+azafata|2|Atiende en el avión|Persona que atiende a los pasajeros de un vuelo
+marinero|1|Trabaja en barcos|Persona que trabaja en un barco
+pescador|1|Pesca en el mar|Persona que vive de la pesca
+granjero|1|Cuida la granja|Persona que trabaja en una granja con animales
+agricultor|2|Cultiva la tierra|Persona que siembra y cosecha el campo
+jardinero|1|Cuida plantas|Persona que cuida parques y plantas
+bibliotecario|2|Ordena libros|Persona que trabaja en una biblioteca
+periodista|2|Da noticias|Profesional que informa en prensa, radio o televisión
+fotógrafo|1|Hace fotos|Persona que retrata con su cámara
+escritor|1|Escribe libros|Persona que escribe obras literarias
+poeta|2|Escribe versos|Persona que compone poesía
+actor|1|Interpreta papeles|Persona que actúa en teatro o cine
+cantante|1|Canta canciones|Persona que se dedica a cantar
+músico|1|Toca un instrumento|Persona que toca un instrumento o compone
+bailarín|1|Baila|Persona que se dedica al baile
+payaso|1|Hace reír|Artista de circo con nariz roja
+mago|1|Hace trucos|Artista que hace juegos de magia
+escultor|2|Talla la piedra|Artista que modela o talla figuras
+alfarero|3|Moldea barro|Artesano que fabrica vasijas de barro
+herrero|2|Forja el hierro|Artesano que trabaja el hierro en la fragua
+relojero|2|Oficio de las horas|Persona que repara mecanismos que dan la hora
+joyero|2|Hace joyas|Persona que fabrica o vende joyas
+sastre|2|Hace trajes|Persona que confecciona trajes a medida
+costurero|3|Cose prendas|Persona que se dedica a coser
+zapatero|1|Arregla zapatos|Persona que hace o repara calzado
+tapicero|3|Forra sillones|Persona que tapiza muebles
+cerrajero|2|Abre cerraduras|Persona que hace llaves y arregla cerraduras
+camarero|1|Sirve mesas|Persona que atiende en un bar o restaurante
+recepcionista|2|Atiende la entrada|Persona que recibe a los clientes
+conductor|1|Conduce vehículos|Persona que maneja un vehículo
+taxista|1|Conduce un taxi|Persona que lleva pasajeros en su taxi
+camionero|1|Lleva mercancías|Persona que transporta mercancías en camión
+socorrista|2|Vigila la playa|Persona que rescata a los bañistas
+soldado|1|Sirve en el ejército|Miembro del ejército sin graduación
+detective|1|Investiga casos|Persona que investiga misterios y delitos
+vigilante|2|Guarda un lugar|Persona encargada de vigilar
+guardabosques|2|Cuida el bosque|Persona que protege los montes
+leñador|1|Corta árboles|Persona que corta leña en el bosque
+minero|2|Trabaja en la mina|Persona que trabaja bajo tierra sacando carbón o metales
+pastor|1|Cuida el rebaño|Persona que guía y cuida el ganado
+apicultor|2|Cría abejas|Persona que cuida colmenas y recoge miel
+florista|2|Vende flores|Persona que prepara y vende ramos
+librero|2|Vende libros|Persona que tiene una tienda de libros
+dependiente|2|Atiende la tienda|Persona que atiende a los clientes en una tienda
+cajero|2|Cobra en caja|Persona que cobra a los clientes
+contable|3|Lleva las cuentas|Persona que lleva las finanzas de una empresa
+economista|3|Estudia la economía|Experto en economía y finanzas
+traductor|2|Pasa a otro idioma|Persona que traduce textos
+intérprete|3|Traduce hablando|Persona que traduce oralmente
+programador|2|Escribe código|Persona que crea programas informáticos
+diseñador|2|Crea diseños|Persona que idea la forma de objetos o imágenes
+psicólogo|2|Cuida la mente|Profesional de la salud mental
+pediatra|2|Médico de niños|Médico especialista en la infancia
+cirujano|2|Opera|Médico que realiza operaciones
+óptico|2|Hace gafas|Profesional que gradúa la vista y vende gafas
+fisioterapeuta|3|Trata lesiones|Profesional que cura con ejercicios y masajes
+matrona|3|Ayuda en partos|Profesional que asiste a las embarazadas en el parto
+niñera|1|Cuida niños|Persona que cuida a los niños de otros
+chef|1|Jefe de cocina|Cocinero principal de un restaurante
+ebanista|3|Hace muebles finos|Carpintero especializado en muebles de calidad
+cantero|3|Labra piedra|Persona que corta y labra piedras
+soldador|2|Une metales|Persona que une piezas de metal con calor
+deshollinador|3|Limpia chimeneas|Persona que quita el hollín de las chimeneas
+barrendero|1|Barre la calle|Persona que limpia las calles
+repartidor|1|Lleva pedidos|Persona que entrega paquetes o comida
+mensajero|2|Lleva recados|Persona que entrega avisos o paquetes
+árbitro|1|Pita el partido|Persona que hace cumplir el reglamento
+entrenador|1|Prepara al equipo|Persona que dirige la preparación deportiva
+impresor|3|Imprime libros|Persona que trabaja en una imprenta
+geólogo|3|Estudia rocas|Científico que estudia la Tierra
+biólogo|2|Estudia la vida|Científico que estudia los seres vivos
+químico|2|Estudia sustancias|Científico que estudia la materia
+astrónomo|2|Estudia los astros|Científico que observa el universo
+arqueólogo|2|Excava ruinas|Persona que estudia restos del pasado
+historiador|2|Estudia el pasado|Persona que investiga la historia
+matemático|2|Hace cálculos|Persona experta en números y cálculos
+meteorólogo|3|Predice el tiempo|Científico que estudia la atmósfera
+alcalde|2|Gobierna el pueblo|Persona que preside el ayuntamiento
+embajador|3|Representa a un país|Diplomático que representa a su país en otro
+diplomático|3|Negocia entre países|Persona dedicada a las relaciones internacionales
+capitán|1|Manda el barco|Persona al mando de un barco o equipo
+cocinero|1|Guisa|Persona que guisa en una cocina
+vendedor|1|Vende productos|Persona que se dedica a vender
+granadero|3|Soldado antiguo|Soldado de élite de los antiguos ejércitos
+pregonero|3|Anunciaba noticias|Persona que proclamaba avisos en voz alta
+tornero|3|Trabaja el torno|Persona que da forma a piezas en un torno
+herrador|3|Calza a los caballos|Persona que hierra a los caballos
+ganadero|2|Cría ganado|Persona que cría animales de granja
+pintor|2|Usa caballete|Artista que plasma imágenes en un lienzo

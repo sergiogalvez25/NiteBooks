@@ -62,6 +62,14 @@ const api: Api = {
     ready: (p) => ipcRenderer.send('print:ready', p),
     error: (m) => ipcRenderer.send('print:error', m)
   },
+  lexicon: {
+    index: inv('lexicon:index') as any,
+    theme: inv('lexicon:theme') as any
+  },
+  usage: {
+    set: inv('usage:set') as any,
+    counts: inv('usage:counts') as any
+  },
   test: {
     setNextOpenFile: inv('test:setNextOpenFile') as any
   }

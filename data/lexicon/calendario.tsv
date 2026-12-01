@@ -1,0 +1,42 @@
+# theme: calendario | Días, meses y horas | Básicos
+# palabra|nivel|pista corta (<=22)|pista larga
+lunes|1|Primer día laboral|Día que sigue al domingo
+martes|1|Segundo día|Día entre el lunes y el miércoles
+miércoles|1|Mitad de semana|Día entre el martes y el jueves
+jueves|1|Antes del viernes|Día entre el miércoles y el viernes
+viernes|1|Fin de semana cerca|Último día laboral de la semana
+sábado|1|Fin de semana|Día que sigue al viernes
+domingo|1|Día de descanso|Último día de la semana
+enero|1|Primer mes|Mes en que empieza el año
+febrero|1|Mes más corto|Segundo mes del año
+marzo|1|Llega la primavera|Tercer mes del año
+abril|1|Lluvias mil|Cuarto mes del año
+mayo|1|Mes de las flores|Quinto mes del año
+junio|1|Empieza el verano|Sexto mes del año
+julio|1|Mes de vacaciones|Séptimo mes del año
+agosto|1|Mes caluroso|Octavo mes del año
+septiembre|1|Vuelta al cole|Noveno mes del año
+octubre|1|Pleno otoño|Décimo mes del año
+noviembre|1|Penúltimo mes|Undécimo mes del año
+diciembre|1|Mes de Navidad|Último mes del año
+día|1|Veinticuatro horas|Tiempo que tarda la Tierra en girar sobre sí
+noche|1|Sale la luna|Tiempo en que no hay luz del sol
+mañana|1|Antes del mediodía|Parte del día desde el amanecer
+tarde|1|Después de comer|Parte del día entre el mediodía y la noche
+semana|1|Siete días|Periodo de siete días
+mes|1|Unos treinta días|Cada una de las doce partes del año
+año|1|Doce meses|Periodo de trescientos sesenta y cinco días
+siglo|1|Cien años|Periodo de cien años
+hora|1|Sesenta minutos|Cada una de las veinticuatro partes del día
+minuto|1|Sesenta segundos|Sesenta segundos
+segundo|1|Instante|Unidad de tiempo muy breve
+reloj|1|Marca la hora|Instrumento que mide el tiempo
+calendario|1|Muestra los días|Hoja o libro con los días del año
+agenda|2|Para apuntar citas|Libreta para anotar lo que hay que hacer
+fecha|1|Día y mes|Indicación del día, el mes y el año
+ayer|1|Día anterior|El día antes de hoy
+hoy|1|Este día|El día presente
+madrugada|2|Antes del alba|Horas tras la medianoche
+mediodía|1|Las doce|Hora en la que el sol está más alto
+aniversario|2|Se celebra cada año|Fecha en que se cumplen años de algo
+vacaciones|1|Sin colegio|Días de descanso

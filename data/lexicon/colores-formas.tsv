@@ -1,0 +1,53 @@
+# theme: colores-formas | Colores, formas y números | Básicos
+# palabra|nivel|pista corta (<=22)|pista larga
+rojo|1|Color de la sangre|Color de la sangre y de las fresas
+azul|1|Color del cielo|Color del cielo despejado y del mar
+verde|1|Color de la hierba|Color de las hojas y la hierba
+amarillo|1|Color del sol|Color del limón y del oro
+naranja|1|Color y fruta|Color entre el rojo y el amarillo
+morado|1|Color violeta|Color entre el rojo y el azul
+rosa|1|Color suave|Color rojo muy claro
+blanco|1|Color de la nieve|Color de la leche y la nieve
+negro|1|Color de la noche|Color del carbón
+gris|1|Color de la ceniza|Color entre el blanco y el negro
+marrón|1|Color del chocolate|Color de la tierra y la madera
+dorado|1|Como el oro|Color brillante del oro
+plateado|1|Como la plata|Color brillante de la plata
+celeste|1|Azul claro|Azul del cielo de día
+turquesa|2|Azul verdoso|Color entre el azul y el verde
+granate|2|Rojo oscuro|Color rojo muy oscuro
+beis|2|Marrón claro|Color arena claro
+lila|2|Morado claro|Color violeta pálido
+fucsia|2|Rosa intenso|Rosa muy fuerte
+añil|3|Azul oscuro|Color azul oscuro del arcoíris
+carmesí|3|Rojo vivo|Color rojo muy intenso
+círculo|1|Redondo|Figura redonda
+cuadrado|1|Cuatro lados iguales|Figura de cuatro lados iguales y cuatro ángulos rectos
+triángulo|1|Tres lados|Figura de tres lados
+rectángulo|1|Cuatro ángulos rectos|Figura de cuatro lados iguales dos a dos
+rombo|1|Diamante|Figura de cuatro lados iguales inclinada
+óvalo|2|Forma de huevo|Figura redonda y alargada
+estrella|1|Tiene puntas|Figura con varias puntas
+corazón|1|Forma de amor|Figura con dos lóbulos y una punta
+cubo|1|Seis caras|Cuerpo con seis caras cuadradas
+esfera|2|Como una pelota|Cuerpo redondo en todas direcciones
+pirámide|1|Base y vértice|Cuerpo con base y caras triangulares
+cilindro|2|Como un tubo|Cuerpo redondo y alargado
+cono|1|Como un helado|Cuerpo con base redonda y punta
+línea|1|Raya|Trazo continuo
+ángulo|2|Esquina|Abertura entre dos líneas que se cortan
+uno|1|El primero|Primer número natural
+dos|1|Un par|Número que sigue al uno
+tres|1|Un trío|Número que sigue al dos
+cuatro|1|Patas de la mesa|Número que sigue al tres
+cinco|1|Dedos de la mano|Número que sigue al cuatro
+seis|1|Caras del dado|Número que sigue al cinco
+siete|1|Colores del arcoíris|Número que sigue al seis
+ocho|1|Brazos del pulpo|Número que sigue al siete
+nueve|1|Antes del diez|Número que sigue al ocho
+diez|1|Una decena|Número que sigue al nueve
+cien|1|Una centena|Diez veces diez
+mil|1|Diez centenas|Número formado por diez veces cien
+docena|1|Huevera completa|Conjunto de tantas unidades como meses tiene el año
+mitad|1|La parte media|Cada una de dos partes iguales
+cero|1|Nada|Número que indica ausencia de cantidad

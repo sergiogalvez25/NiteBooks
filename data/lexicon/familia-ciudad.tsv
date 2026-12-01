@@ -1,0 +1,57 @@
+# theme: familia-ciudad | Familia, pueblo y ciudad | Personas
+# palabra|nivel|pista corta (<=22)|pista larga
+familia|1|Padres e hijos|Grupo de personas emparentadas
+padre|1|Papá|Hombre que tiene hijos
+madre|1|Mamá|Mujer que tiene hijos
+hijo|1|Descendiente|Persona respecto de sus padres
+hermano|1|Mismos padres|Persona con los mismos padres que otra
+abuelo|1|Padre del padre|Padre del padre o de la madre
+abuela|1|Madre de la madre|Madre del padre o de la madre
+tío|1|Hermano del padre|Hermano del padre o de la madre
+primo|1|Hijo del tío|Hijo de un tío o de una tía
+sobrino|2|Hijo del hermano|Hijo de un hermano o hermana
+nieto|1|Hijo del hijo|Hijo de un hijo o de una hija
+bebé|1|Recién nacido|Niño muy pequeño
+niño|1|Pequeño|Persona en la infancia
+adulto|1|Mayor de edad|Persona que ha terminado de crecer
+amigo|1|Compañero querido|Persona con la que se tiene amistad
+vecino|1|Vive cerca|Persona que vive en la misma calle o edificio
+boda|1|Casamiento|Ceremonia en la que se casan dos personas
+cumpleaños|1|Aniversario|Día en que se cumplen años
+ciudad|1|Población grande|Población con muchos habitantes y edificios
+pueblo|1|Población pequeña|Población pequeña, a menudo rural
+calle|1|Vía urbana|Vía entre casas en una población
+plaza|1|Espacio abierto|Lugar ancho y abierto en una población
+parque|1|Zona verde|Terreno con árboles para pasear y jugar
+barrio|1|Parte de la ciudad|Cada zona en que se divide una ciudad
+avenida|2|Calle ancha|Calle amplia con árboles
+acera|1|Para peatones|Orilla de la calle por donde se anda
+edificio|1|Construcción|Construcción con varias plantas
+rascacielos|1|Muy alto|Edificio de enorme altura
+ayuntamiento|1|Gobierna el pueblo|Edificio donde trabaja el alcalde
+hospital|1|Atiende enfermos|Centro donde se cura a los enfermos
+farmacia|1|Vende medicinas|Tienda de medicamentos
+mercado|1|Puestos de comida|Lugar con puestos para comprar alimentos
+tienda|1|Se compra|Local donde se venden cosas
+panadería|1|Venden pan|Tienda donde se hace y vende pan
+restaurante|1|Comer fuera|Local donde se sirven comidas
+cafetería|1|Café y bollos|Local donde se toman bebidas y algo de comer
+banco|1|Guarda el dinero|Entidad donde se guarda dinero
+correos|2|Envía cartas|Oficina donde se envían cartas y paquetes
+iglesia|1|Templo cristiano|Edificio donde se celebran misas
+castillo|1|Fortaleza|Edificio fortificado con murallas
+museo|1|Exposiciones|Edificio donde se exponen obras
+zoo|1|Animales exóticos|Parque donde se pueden ver animales
+cine|1|Ver películas|Sala de proyección
+teatro|1|Obras en vivo|Edificio para las representaciones
+estación|1|Trenes|Lugar donde paran trenes o autobuses
+fuente|1|Echa agua|Construcción por la que sale agua en la plaza
+farola|1|Alumbra la calle|Poste con luz en la vía pública
+banco|2|Asiento del parque|Asiento largo para varias personas
+semáforo|1|Regula el tráfico|Señal de luces en los cruces
+paso|1|De cebra|Lugar marcado para cruzar
+puente|1|Sobre el río|Construcción para cruzar un río
+policía|1|Agente|Agente que mantiene el orden
+bomberos|1|Apagan fuegos|Cuerpo que extingue incendios
+tráfico|2|Circulación|Movimiento de vehículos por las calles
+vecindario|2|Conjunto de vecinos|Personas que viven en un mismo lugar

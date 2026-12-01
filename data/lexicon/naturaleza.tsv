@@ -1,0 +1,58 @@
+# theme: naturaleza | Naturaleza y paisajes | Naturaleza
+# palabra|nivel|pista corta (<=22)|pista larga
+montaña|1|Elevación alta|Gran elevación natural del terreno
+monte|1|Cerro alto|Elevación del terreno cubierta de vegetación
+colina|1|Cerro pequeño|Elevación suave del terreno
+valle|1|Entre montañas|Llanura entre montañas por donde suele pasar un río
+río|1|Agua que corre|Corriente de agua que desemboca en el mar
+lago|1|Agua rodeada de tierra|Gran masa de agua dulce en el interior
+laguna|2|Lago pequeño|Depósito natural de agua más pequeño que un lago
+arroyo|1|Río pequeño|Corriente de agua de poco caudal
+cascada|1|Salto de agua|Caída de agua desde cierta altura
+fuente|1|Mana agua|Lugar por donde brota el agua
+bosque|1|Muchos árboles|Terreno poblado de árboles
+selva|1|Bosque tropical|Bosque espeso y húmedo de las zonas cálidas
+desierto|1|Arena y sequía|Terreno seco y arenoso con poca vida
+playa|1|Arena junto al mar|Orilla de arena o piedras junto al mar
+costa|1|Orilla del mar|Tierra que limita con el mar
+isla|1|Rodeada de agua|Tierra rodeada de agua por todas partes
+península|2|Casi una isla|Tierra rodeada de agua salvo por un lado
+cabo|2|Punta de tierra|Punta de tierra que entra en el mar
+golfo|2|Entrante de mar|Gran porción de mar que entra en la tierra
+bahía|2|Entrada del mar|Entrada de mar en la costa, menor que el golfo
+acantilado|2|Costa cortada|Corte vertical de la costa sobre el mar
+cueva|1|Hueco en la roca|Cavidad natural bajo tierra o en una montaña
+gruta|2|Cueva|Cavidad subterránea natural
+volcán|1|Expulsa lava|Montaña que expulsa lava y cenizas
+lava|1|Roca fundida|Materia ardiente que sale de un volcán
+glaciar|2|Río de hielo|Gran masa de hielo que se desliza lentamente
+pradera|1|Campo de hierba|Terreno llano cubierto de hierba
+prado|1|Hierba verde|Terreno húmedo donde pasta el ganado
+llanura|1|Terreno llano|Gran extensión de tierra sin relieve
+meseta|2|Llanura alta|Terreno llano situado a cierta altura
+sierra|2|Cordillera pequeña|Conjunto de montañas en línea
+cordillera|2|Cadena de montes|Serie de montañas enlazadas
+cumbre|1|Lo más alto|Punto más alto de una montaña
+cima|1|Cumbre|Parte más alta de un monte
+ladera|2|Falda del monte|Pendiente de una montaña
+roca|1|Piedra grande|Piedra dura y de gran tamaño
+piedra|1|Canto|Materia mineral dura
+arena|1|Granos de playa|Conjunto de granitos de roca
+barro|1|Tierra mojada|Mezcla de tierra y agua
+tierra|1|Suelo del campo|Materia del suelo donde crecen las plantas
+charco|1|Agua en el suelo|Agua detenida en un hoyo del suelo
+pantano|2|Agua estancada|Zona de agua poco profunda y fangosa
+oasis|2|Agua en el desierto|Lugar con agua y palmeras en el desierto
+duna|2|Monte de arena|Colina de arena formada por el viento
+estrecho|3|Paso de mar|Paso marítimo entre dos tierras
+delta|3|Desembocadura|Tierra en forma de triángulo en la boca de un río
+desfiladero|3|Paso estrecho|Paso estrecho entre montañas
+manantial|2|Nace el agua|Lugar donde brota el agua de la tierra
+orilla|1|Borde del agua|Límite entre la tierra y el agua
+horizonte|1|Donde cielo y tierra|Línea en la que parece juntarse el cielo con la tierra
+paisaje|1|Vista del campo|Extensión de terreno que se ve desde un lugar
+naturaleza|1|Todo lo natural|Conjunto de seres y cosas que no ha hecho el ser humano
+ecología|2|Cuida el planeta|Ciencia que estudia los seres vivos y su entorno
+reciclar|1|Reutilizar|Transformar residuos en algo útil
+amanecer|1|Sale el sol|Momento en que aparece el sol
+atardecer|1|Se pone el sol|Momento en que el sol se oculta

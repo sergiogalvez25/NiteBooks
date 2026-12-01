@@ -1,0 +1,44 @@
+# theme: salud | Salud y bienestar | Personas
+# palabra|nivel|pista corta (<=22)|pista larga
+salud|1|Estar bien|Estado de quien no tiene enfermedad
+fiebre|1|Temperatura alta|Subida de la temperatura del cuerpo
+tos|1|Molesta la garganta|Expulsión brusca de aire
+resfriado|1|Catarro|Enfermedad leve con mocos y tos
+gripe|1|Virus de invierno|Enfermedad contagiosa con fiebre
+estornudo|1|Achís|Expulsión ruidosa de aire por la nariz
+herida|1|Corte|Lesión en la piel
+tirita|1|Tapa la herida|Pequeño apósito adhesivo
+venda|1|Envuelve|Tira de tela para cubrir heridas
+jarabe|1|Medicina líquida|Medicamento espeso y dulce
+pastilla|1|Se traga|Medicamento en forma de comprimido
+vacuna|1|Previene|Preparado que protege contra enfermedades
+termómetro|1|Mide la fiebre|Instrumento que mide la temperatura
+médico|1|Doctor|Persona que cura enfermedades
+consulta|2|Cita médica|Lugar donde el médico atiende
+hospital|1|Clínica|Centro donde se cura a los enfermos
+ambulancia|1|Sirena|Vehículo para trasladar enfermos
+receta|2|Orden del médico|Papel con el medicamento que hay que tomar
+dieta|2|Alimentación|Conjunto de alimentos que se toman
+deporte|1|Ejercicio|Actividad física
+descanso|1|Reposo|Pausa para recuperar fuerzas
+sueño|1|Ganas de dormir|Necesidad de dormir
+higiene|2|Limpieza|Cuidado y aseo del cuerpo
+vitamina|2|En la fruta|Sustancia necesaria para la salud
+proteína|3|En la carne|Nutriente que forma los músculos
+alergia|2|Reacción|Reacción del cuerpo ante ciertas sustancias
+dolor|1|Daño|Sensación que hace sufrir
+moratón|1|Golpe morado|Marca morada por un golpe
+chichón|1|Bulto en la cabeza|Bulto que sale tras un golpe
+escayola|2|Inmoviliza|Molde duro para un hueso roto
+muleta|2|Ayuda a andar|Apoyo para caminar con una lesión
+silla|2|De ruedas|Asiento con ruedas
+pulso|2|Latidos|Latido de las arterias
+latido|1|Golpe del corazón|Movimiento rítmico del corazón
+respirar|1|Tomar aire|Meter y sacar aire de los pulmones
+sano|1|Con salud|Que no está enfermo
+enfermo|1|Malito|Que no se encuentra bien de salud
+curar|1|Sanar|Hacer que alguien recupere la salud
+hospitalizar|3|Ingresar|Ingresar en un hospital
+dentista|1|Cuida los dientes|Médico de la boca
+gafas|1|Mejoran la vista|Lentes para ver mejor
+caries|2|Agujero en el diente|Daño en un diente
