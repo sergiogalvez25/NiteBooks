@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CheckCircle2, AlertTriangle, XCircle, Download, FolderOpen, FileText, Loader2, FileCheck2, History } from 'lucide-react'
+import { CheckCircle2, AlertTriangle, XCircle, Download, FolderOpen, FileText, Loader2, FileCheck2, History, Save } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useEditor } from '@/store/editor'
 import { useFonts } from '@/render/fonts'
@@ -22,7 +23,17 @@ const TARGET_LABEL = { kdp: 'Interior KDP', cover: 'Portada KDP', a4: 'Imprimibl
 
 export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
   const book = useEditor((s) => s.book)!
-  const { setPage, saveNow } = useEditor()
+  const { setPage, saveNow, updateBook } = useEditor()
+  const navigate = useNavigate()
+  const allConfirmed = book.pages.every((p) => p.status === 'confirmed')
+
+  /** Save the reviewed book and go back to the library; it can be exported later from there. */
+  const saveAndClose = async () => {
+    if (allConfirmed && book.status !== 'exported') updateBook((b) => ({ ...b, status: 'complete' }))
+    await saveNow()
+    toast.success(allConfirmed ? 'Libro guardado como completo. Puedes exportarlo desde el Dashboard.' : 'Libro guardado.')
+    navigate('/')
+  }
   const fonts = useFonts((s) => s.fonts)
   const checks = useMemo(() => preflight(book, fonts), [book, fonts])
   const [targets, setTargets] = useState({ kdp: true, cover: !!book.cover.generator?.enabled, a4: false, letter: false })
@@ -143,6 +154,10 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
             <Button className="w-full" size="lg" disabled={running} onClick={() => (errors.length ? setConfirmAnyway(true) : run())} data-testid="export-run">
               {running ? <Loader2 className="animate-spin" /> : <Download />} {running ? progress || 'Exportando…' : 'Exportar'}
             </Button>
+            <Button className="w-full" variant="outline" disabled={running} onClick={() => void saveAndClose()} data-testid="save-no-export">
+              <Save /> Guardar sin exportar
+            </Button>
+            <p className="text-center text-[11px] text-muted-foreground">Podrás exportarlo cuando quieras desde el Dashboard («Exportar» en la tarjeta del libro).</p>
           </div>
         </Panel>
 

@@ -11,6 +11,7 @@ import { Badge, Progress } from './ui/primitives'
 import { Button } from './ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from './ui/dropdown'
 import { ConfirmDialog } from './ui/dialog'
+import { ExportDialog } from './ExportDialog'
 
 const STATUS_VARIANT = { draft: 'secondary', in_progress: 'default', complete: 'success', exported: 'success' } as const
 
@@ -25,6 +26,7 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
   const meta = BOOK_TYPES[entry.type]
   const { duplicateBook, trashBook } = useApp()
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [exporting, setExporting] = useState(false)
   const [imgError, setImgError] = useState(false)
   const thumb = bookThumbUrl(entry)
   const pct = entry.total ? Math.round((entry.confirmed / entry.total) * 100) : 0
@@ -79,7 +81,7 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
               >
                 <Copy /> Duplicar
               </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => open(6)}>
+              <DropdownMenuItem onSelect={() => setExporting(true)}>
                 <Download /> Exportar
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -90,8 +92,13 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
           </DropdownMenu>
         </div>
         <div className="mt-auto space-y-2">
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex items-center justify-between gap-2 text-xs">
             <Badge variant={STATUS_VARIANT[entry.status]}>{STATUS_LABEL[entry.status]}</Badge>
+            {(entry.status === 'complete' || entry.status === 'exported') && (
+              <Button variant="outline" size="sm" className="ml-auto h-7 px-2.5 text-xs" onClick={() => setExporting(true)} data-testid="book-export">
+                <Download className="h-3.5 w-3.5" /> Exportar
+              </Button>
+            )}
             <span className="tabular-nums text-muted-foreground">
               {entry.confirmed}/{entry.total} páginas
             </span>
@@ -99,6 +106,7 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
           <Progress value={pct} barClassName={meta.bg} />
         </div>
       </div>
+      {exporting && <ExportDialog bookId={entry.id} open={exporting} onOpenChange={setExporting} />}
       <ConfirmDialog
         open={confirmDelete}
         onOpenChange={setConfirmDelete}
