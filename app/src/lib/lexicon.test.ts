@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { normKey, pickWords, pickClues, extractUsage } from './lexicon'
+import { normKey, pickWords, pickClues, pickPhrases, extractUsage } from './lexicon'
 import type { LexiconEntry } from '@/shared/api'
 
 const E = (w: string, l: 1 | 2 | 3 = 1, short = [`corta ${w}`], long = [`larga ${w}`]): LexiconEntry => ({ w, l, short, long })
@@ -41,5 +41,20 @@ describe('lexicon helpers', () => {
     expect(extractUsage('wordsearch', { items: [{ words: ['LEÓN', 'GATO'] }] }).words).toEqual(['LEON', 'GATO'])
     const cw = extractUsage('crossword', { items: [{ across: [{ word: 'SOL', clue: 'Astro' }], down: [{ word: 'MAR', clue: 'Agua' }] }] })
     expect(cw).toEqual({ words: ['SOL', 'MAR'], clues: ['Astro', 'Agua'] })
+  })
+
+  it('picks least-used phrases of the chosen length and records them', () => {
+    const bank = [
+      { id: 1, t: 'El sol brilla.', l: 1 },
+      { id: 2, t: 'La luna sale.', l: 1 },
+      { id: 3, t: 'Hay muchos pájaros en el parque.', l: 3 },
+      { id: 4, t: 'Me gusta el pan.', l: 1 }
+    ]
+    const a = pickPhrases(bank, { want: 2, level: 1, usage: { 'El sol brilla.': 1 }, seed: 5 })
+    expect(a).toHaveLength(2)
+    expect(a.every((p) => p.l === 1)).toBe(true)
+    expect(a.map((p) => p.t)).not.toContain('El sol brilla.')
+    expect(pickPhrases(bank, { want: 2, level: 1, usage: {}, seed: 5 })).toEqual(pickPhrases(bank, { want: 2, level: 1, usage: {}, seed: 5 }))
+    expect(extractUsage('handwriting', { items: [{ exercise: 'phrases', entries: ['El sol brilla.'] }] }).clues).toEqual(['El sol brilla.'])
   })
 })

@@ -4,7 +4,7 @@ import { Resources, type TextResourceKind, type FileResourceKind, type JsonResou
 import { getSettings, updateSettings } from './settings'
 import { backend } from './backend'
 import { exportBook, type ExportOptions } from './exporter'
-import { UsageLedger, lexiconIndex, lexiconTheme } from './lexicon'
+import { UsageLedger, lexiconIndex, lexiconPhrases, lexiconTheme } from './lexicon'
 import type { Book, BookType } from '../../src/lib/model'
 import type { AppSettings } from '../../src/shared/settings'
 
@@ -54,6 +54,7 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
   // Lexicon (bundled) and usage ledger
   h('lexicon:index', () => lexiconIndex())
   h('lexicon:theme', (id: string) => lexiconTheme(id))
+  h('lexicon:phrases', () => lexiconPhrases())
   h('usage:set', (bookId: string, pageId: string, words: string[], clues: string[]) => usage.set(bookId, pageId, words, clues))
   h('usage:counts', (excludeBookId?: string) => usage.counts(excludeBookId))
   h('library:saveThumb', (id: string, dataUrl: string) => library.saveThumb(id, dataUrl))

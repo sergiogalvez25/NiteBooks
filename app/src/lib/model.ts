@@ -319,6 +319,11 @@ export function computeContainsAI(b: Book): boolean {
   return b.pages.some((p) => p.generated?.containsAI === true || (p.kind === 'cover_image' && p.params?.aiGenerated === true))
 }
 
+/** True when some page uses phrases from the Tatoeba bank (needs a credit line). */
+export function usesTatoeba(b: Book): boolean {
+  return b.pages.some((p) => (p.generated?.items ?? []).some((it: any) => it?.source === 'tatoeba'))
+}
+
 /** Status derived from page progress unless the book was exported/completed. */
 export function deriveStatus(b: Book): BookStatus {
   if (b.status === 'exported' || b.status === 'complete') return b.status

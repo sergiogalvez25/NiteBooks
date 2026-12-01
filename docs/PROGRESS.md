@@ -84,9 +84,11 @@
 
 ## Mejoras posteriores
 - **Portada propia** como página extra opcional (importada desde el ordenador, a página completa o dentro de márgenes, con avisos de ppp y sangrado y declaración de IA).
-- **Léxico NiteBooks**: 28 temas, **2.420 palabras y 4.289 pistas originales** con nivel (fácil, medio o difícil). Los usan la sopa de letras, el crucigrama, el autodefinido y la caligrafía (palabras).
-- **Sin repetir entre libros**: registro de uso de la biblioteca e indicador de cobertura («N palabras · M sin usar»). Hay un e2e que lo verifica.
-- Pendiente: ampliar los temas con más palabras de nivel medio y difícil, y seleccionar frases de Tatoeba para caligrafía.
+- **Léxico NiteBooks**: 35 temas, **3.253 palabras y 6.241 pistas originales** con nivel (fácil, medio o difícil). Temas nuevos: historia, ciencia, lengua, campo, dinero y viajes, cine y televisión, construcción. Más palabras cortas para autodefinidos. Los usan la sopa de letras, el crucigrama, el autodefinido y la caligrafía (palabras).
+- **Frases de caligrafía**: 2.690 frases de Tatoeba (CC BY 2.0 FR) filtradas y revisadas, en tres longitudes. Si el ejercicio «Frases» se deja vacío, se eligen solas (las menos usadas en la biblioteca) y la página de copyright añade la atribución.
+- **Sin repetir entre libros**: registro de uso de la biblioteca (palabras, pistas y frases) e indicador de cobertura («N palabras · M sin usar»). Hay e2e que lo verifican.
+- Tests tras estas mejoras: 322 pytest, 65 Vitest y 12 e2e en verde.
+- Posible siguiente paso: seguir ampliando el léxico (objetivo de 6.000 a 8.000 palabras) por tandas revisadas.
 
 # Informe final
 

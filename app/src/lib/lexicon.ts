@@ -2,7 +2,7 @@
  * Bundled lexicon (themes with levels and clues) + anti-repetition helpers.
  * Usage keys are normalized like the generators do (uppercase, no accents, Ñ kept).
  */
-import type { LexiconEntry, LexiconIndex, LexiconTheme } from '@/shared/api'
+import type { LexiconEntry, LexiconIndex, LexiconTheme, PhraseBank, PhraseEntry } from '@/shared/api'
 
 export const LEX_PREFIX = 'lex:'
 export const LEX_ALL = 'lex:*'
@@ -51,6 +51,16 @@ export function pickWords(entries: LexiconEntry[], opts: { want: number; maxLeve
   return sorted.filter((x) => x.u <= limitUsage).map((x) => x.w)
 }
 
+/** `want` phrases of one length level, least used first (usage keyed by text), seeded tie-break. */
+export function pickPhrases(phrases: PhraseEntry[], opts: { want: number; level: number; usage: Usage; seed: number }): PhraseEntry[] {
+  const pool = phrases.filter((p) => p.l === opts.level)
+  return (pool.length ? pool : phrases)
+    .map((p) => ({ p, u: opts.usage[p.t] ?? 0, h: hash(p.t, opts.seed) }))
+    .sort((a, b) => a.u - b.u || a.h - b.h)
+    .slice(0, opts.want)
+    .map((x) => x.p)
+}
+
 export interface ClueChoice {
   word: string
   clue: string
@@ -90,6 +100,8 @@ export function extractUsage(kind: string, generated: any): { words: string[]; c
         clues.push(c.text)
       }
     } else if (kind === 'handwriting' && it.exercise === 'words') words.push(...(it.entries ?? []))
+    // Phrases are tracked by their text in the "clues" bucket of the ledger.
+    else if (kind === 'handwriting' && it.exercise === 'phrases') clues.push(...(it.entries ?? []))
   }
   return { words: words.map(normKey), clues }
 }
@@ -97,6 +109,16 @@ export function extractUsage(kind: string, generated: any): { words: string[]; c
 // ----------------------------------------------------------------- loading (renderer)
 let indexCache: LexiconIndex | null = null
 const themeCache = new Map<string, LexiconTheme>()
+
+let phraseCache: PhraseBank | null = null
+
+export async function lexiconPhrases(): Promise<PhraseBank> {
+  if (!phraseCache) phraseCache = await window.api.lexicon.phrases()
+  return phraseCache
+}
+
+/** Credit line required by Tatoeba's CC BY 2.0 FR licence. */
+export const TATOEBA_ATTRIBUTION = 'Algunas frases proceden de Tatoeba (tatoeba.org), licencia CC BY 2.0 FR.'
 
 export async function lexiconIndex(): Promise<LexiconIndex> {
   if (!indexCache) indexCache = await window.api.lexicon.index()

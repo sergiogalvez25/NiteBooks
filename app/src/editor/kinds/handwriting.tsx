@@ -2,7 +2,7 @@ import { useFonts, fontFamily } from '@/render/fonts'
 import { Field, Input, Label, Switch, Textarea, Checkbox } from '@/components/ui/primitives'
 import { Select } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
-import { themeName, useWordSourceOptions, wordsForPage } from './sources'
+import { phrasesForPage, themeName, useWordSourceOptions, wordsForPage } from './sources'
 import { STROKE_LABEL, type StrokePattern } from '@/lib/strokes'
 import { FieldRow, LengthField, NumberField, Segmented } from '../ui'
 import { generateViaBackend, registerKind, type KindFormProps } from './registry'
@@ -20,7 +20,7 @@ const PLACEHOLDER: Record<string, string> = {
   letters: 'Vacío = una letra por ficha siguiendo el abecedario.\nO escribe letras separadas por espacios: a e i o u',
   syllables: 'Vacío = sílabas automáticas (ma me mi mo mu…)\nO escribe: pa pe pi po pu',
   words: 'Una palabra por línea (o elige una lista abajo)',
-  phrases: 'Una frase por línea:\nMi mamá me mima.\nEl sol sale por el este.',
+  phrases: 'Vacío = frases elegidas automáticamente (sin repetir entre libros).\nO escribe una frase por línea:\nMi mamá me mima.',
   numbers: 'Vacío = del 0 al 9\nO escribe: 1 2 3 10 20'
 }
 
@@ -87,6 +87,25 @@ function HandwritingForm({ page, setParams }: KindFormProps) {
             options={listOptions}
           />
         </Field>
+      )}
+      {p.exercise === 'phrases' && !String(p.content ?? '').trim() && (
+        <div className="space-y-3 rounded-lg bg-muted/50 p-3" data-testid="hw-auto-phrases">
+          <FieldRow label="Frases por ficha">
+            <NumberField value={p.phraseCount ?? 2} min={1} max={6} onChange={(v) => setParams({ phraseCount: v })} ariaLabel="Frases por ficha" />
+          </FieldRow>
+          <FieldRow label="Longitud">
+            <Segmented
+              value={String(p.phraseLevel ?? 1)}
+              onChange={(v) => setParams({ phraseLevel: Number(v) })}
+              options={[
+                { value: '1', label: 'Cortas' },
+                { value: '2', label: 'Medias' },
+                { value: '3', label: 'Largas' }
+              ]}
+            />
+          </FieldRow>
+          <p className="text-[11px] text-muted-foreground">Frases de Tatoeba (CC BY 2.0 FR). La página de copyright incluirá la atribución automáticamente.</p>
+        </div>
       )}
       {showCase && (
         <Field label="Letra">
@@ -158,8 +177,14 @@ registerKind('handwriting', {
       // Short, easy words first; least used in the library first.
       extra.words = (await wordsForPage({ ...page, params: { ...page.params, level: page.params.level ?? 1 } }, 20, 10)).words
     }
+    const autoPhrases = page.params.exercise === 'phrases' && !String(page.params.content ?? '').trim()
+    if (autoPhrases) {
+      extra.phrases = await phrasesForPage(page, Math.max(1, Math.min(6, Number(page.params.phraseCount ?? 2))))
+      extra.maxItems = extra.phrases.length
+    }
     const out = await generateViaBackend('handwriting', page, extra)
     const it = out.items[0]
+    if (autoPhrases && it) it.source = 'tatoeba'
     const theme =
       it?.exercise === 'letters' && it.entries.length <= 2
         ? `Letra ${it.entries.join(' ')}`

@@ -35,6 +35,26 @@ def test_phrases_and_numbers():
         generate({"exercise": "phrases", "content": ""}, 1)
 
 
+def test_phrases_from_bank_and_typed_win():
+    bank = ["El gato duerme.", "Las abejas hacen miel.", "Hoy hace sol."]
+    assert generate({"exercise": "phrases", "content": "", "phrases": bank, "maxItems": 2}, 1)["entries"] == bank[:2]
+    assert generate({"exercise": "phrases", "content": "Mi frase.", "phrases": bank}, 1)["entries"] == ["Mi frase."]
+
+
+def test_bundled_phrase_bank_is_clean():
+    import json
+    from pathlib import Path
+
+    doc = json.loads((Path(__file__).resolve().parents[2] / "resources" / "phrases" / "tatoeba-es.json").read_text("utf-8"))
+    assert doc["license"] == "CC BY 2.0 FR" and "Tatoeba" in doc["attribution"]
+    phrases = doc["phrases"]
+    assert len(phrases) >= 2000
+    assert len({p["id"] for p in phrases}) == len(phrases)
+    assert {p["l"] for p in phrases} == {1, 2, 3}
+    for p in phrases:
+        assert 6 <= len(p["t"]) <= 38 and p["t"][-1] in ".!?" and not any(c.isdigit() for c in p["t"])
+
+
 def test_prewriting():
     out = generate({"exercise": "prewriting", "strokes": ["waves", "loops", "nope"]}, 1)
     assert out["strokes"] == ["waves", "loops"]

@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react'
 import { Select } from '@/components/ui/select'
 import { Field } from '@/components/ui/primitives'
 import { listTextResources, loadClues, loadWordlist, useTextResources, type ClueEntry } from '@/lib/resources'
-import { LEX_ALL, LEX_PREFIX, isLexId, lexiconEntries, lexiconIndex, normKey, pickClues, pickWords } from '@/lib/lexicon'
+import { LEX_ALL, LEX_PREFIX, isLexId, lexiconEntries, lexiconIndex, lexiconPhrases, normKey, pickClues, pickPhrases, pickWords } from '@/lib/lexicon'
 import type { LexiconThemeInfo } from '@/shared/api'
 import type { Page } from '@/lib/model'
 
@@ -61,6 +61,13 @@ export async function wordsForPage(page: Page, want: number, maxLen: number): Pr
   const entries = await lexiconEntries(listId)
   const u = await counts()
   return { words: pickWords(entries, { want, maxLevel: Number(page.params.level ?? 3), usage: u.words, seed: page.seed, maxLen }), theme }
+}
+
+/** Tatoeba phrases for a handwriting page: chosen length level, least used in the library first. */
+export async function phrasesForPage(page: Page, want: number): Promise<string[]> {
+  const bank = await lexiconPhrases()
+  const u = await counts()
+  return pickPhrases(bank.phrases, { want, level: Number(page.params.phraseLevel ?? 1), usage: u.clues, seed: page.seed }).map((p) => p.t)
 }
 
 /** word;clue entries for crosswords (long clues) and arrowwords (short clues). */

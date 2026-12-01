@@ -64,7 +64,8 @@ const api: Api = {
   },
   lexicon: {
     index: inv('lexicon:index') as any,
-    theme: inv('lexicon:theme') as any
+    theme: inv('lexicon:theme') as any,
+    phrases: inv('lexicon:phrases') as any
   },
   usage: {
     set: inv('usage:set') as any,

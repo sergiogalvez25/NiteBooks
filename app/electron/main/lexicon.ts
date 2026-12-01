@@ -14,6 +14,12 @@ export function lexiconTheme(id: string): unknown {
   return JSON.parse(readFileSync(join(bundledResourcesDir(), 'lexicon', `${id}.json`), 'utf-8'))
 }
 
+/** Bundled phrases for handwriting practice (resources/phrases, Tatoeba CC BY 2.0 FR). */
+export function lexiconPhrases(): unknown {
+  const f = join(bundledResourcesDir(), 'phrases', 'tatoeba-es.json')
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf-8')) : { phrases: [] }
+}
+
 /**
  * Library-wide usage ledger (<library>/usage.json): which words and clues each page
  * uses, so generators can prefer what has not been used in other books.

@@ -70,6 +70,19 @@ export interface LexiconTheme {
   words: LexiconEntry[]
 }
 
+/** Phrase for handwriting practice: Tatoeba sentence id, text and level (1 short … 3 long). */
+export interface PhraseEntry {
+  id: number
+  t: string
+  l: number
+}
+
+export interface PhraseBank {
+  license?: string
+  attribution?: string
+  phrases: PhraseEntry[]
+}
+
 export interface Api {
   app: { info(): Promise<{ version: string; e2e: boolean; platform: string }> }
   settings: {
@@ -129,6 +142,7 @@ export interface Api {
   lexicon: {
     index(): Promise<LexiconIndex>
     theme(id: string): Promise<LexiconTheme>
+    phrases(): Promise<PhraseBank>
   }
   usage: {
     set(bookId: string, pageId: string, words: string[], clues: string[]): Promise<void>

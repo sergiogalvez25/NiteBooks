@@ -3,7 +3,8 @@ import { INK, lw } from '../context'
 import { fontFamily } from '../fonts'
 import { TextBlock } from '../TextBlock'
 import { fitFontSize } from '../text'
-import { bookTitle } from '@/lib/model'
+import { bookTitle, usesTatoeba } from '@/lib/model'
+import { TATOEBA_ATTRIBUTION } from '@/lib/lexicon'
 
 function fill(text: string, ctx: ContentProps['ctx']): string {
   const m = ctx.book.metadata.kdp
@@ -38,7 +39,8 @@ export function TitlePage({ ctx, rect }: ContentProps) {
 export function CopyrightPage({ ctx, rect }: ContentProps) {
   const text = fill(ctx.page.params.text ?? '', ctx)
   const bf = fontFamily(ctx.format.fonts.body)
-  const extra = ctx.book.containsAI ? '\n\nAlgunas ilustraciones de este libro se han creado con ayuda de herramientas de inteligencia artificial.' : ''
+  let extra = ctx.book.containsAI ? '\n\nAlgunas ilustraciones de este libro se han creado con ayuda de herramientas de inteligencia artificial.' : ''
+  if (usesTatoeba(ctx.book)) extra += `\n\n${TATOEBA_ATTRIBUTION}`
   return <TextBlock x={rect.x} y={rect.y} w={rect.w} h={rect.h} valign="bottom" text={text + extra} family={bf} size={9} lineHeight={1.45} color="#222" />
 }
 

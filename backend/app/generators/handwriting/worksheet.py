@@ -77,9 +77,11 @@ def generate(params: dict, seed: int) -> dict:
             entries = pool[:max_items]
         entries = _case(entries, case if case != "both" else "lower")
     elif exercise == "phrases":
-        if not content:
+        # Typed phrases win; otherwise the phrases chosen by the app (phrase bank).
+        pool = content or [p.strip() for p in params.get("phrases", []) if isinstance(p, str) and p.strip()]
+        if not pool:
             raise GenerationError("Escribe al menos una frase (una por línea).")
-        entries = content[:max_items]
+        entries = pool[:max_items]
     elif exercise == "numbers":
         entries = [s for line in content for s in line.replace(",", " ").split()] or [str(n) for n in range(10)]
 
