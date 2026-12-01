@@ -1,7 +1,7 @@
 {
   "name": "nitebooks-monorepo",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "NiteBooks: monorepo (Electron app + Python backend)",
   "scripts": {
     "setup": "node scripts/setup.mjs",
