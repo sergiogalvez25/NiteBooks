@@ -14,6 +14,8 @@ import { useFonts } from '@/render/fonts'
 import { useApp } from '@/store/app'
 import { runFastBook, type FastProgress, type FastRunResult } from '@/fastbooks/runner'
 import { Catalog } from '@/fastbooks/Catalog'
+import { useFastCatalog } from '@/fastbooks/catalogStore'
+import { parseCatalogUpload, type CatalogItem } from '@/lib/fastbookCatalog'
 import guide from '../../../resources/fastbooks/guia-fastbook.md?raw'
 import exPuzzles from '../../../resources/fastbooks/ejemplos/pasatiempos-animales.json?raw'
 import exHandwriting from '../../../resources/fastbooks/ejemplos/caligrafia-primeras-letras.json?raw'
@@ -149,7 +151,13 @@ export default function FastBooksPage() {
   const [done, setDone] = useState<FastRunResult | null>(null)
   const [guideOpen, setGuideOpen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
+  const uploadRef = useRef<HTMLInputElement>(null)
   const cancelRef = useRef(false)
+  // Catalogue entry loaded in the editor box (archived after generating it).
+  const [catalogId, setCatalogId] = useState<string | null>(null)
+  const [tab, setTab] = useState('catalog')
+  const [uploadErrors, setUploadErrors] = useState<string[]>([])
+  const catalog = useFastCatalog()
 
   const result = useMemo(() => (ctx && text.trim() ? parseFastBook(text, ctx) : null), [ctx, text])
 
@@ -158,7 +166,31 @@ export default function FastBooksPage() {
     if (f.size > 2_000_000) return toast.error('El archivo es demasiado grande (máximo 2 MB).')
     setText(await f.text())
     setFileName(f.name)
+    setCatalogId(null)
     setDone(null)
+  }
+
+  /** Adds the Fast Books of one or more JSON files to the user's catalogue. */
+  const uploadToCatalog = async (files: FileList | null) => {
+    if (!files?.length || !ctx) return
+    if (!catalog.loaded) await catalog.load()
+    const added: CatalogItem[] = []
+    const errors: string[] = []
+    for (const f of Array.from(files)) {
+      if (f.size > 5_000_000) {
+        errors.push(`${f.name}: demasiado grande (máximo 5 MB).`)
+        continue
+      }
+      const r = parseCatalogUpload(await f.text(), ctx, [...useFastCatalog.getState().books.map((b) => b.id), ...added.map((b) => b.id)])
+      added.push(...r.added)
+      errors.push(...r.errors.map((e) => (files.length > 1 ? `${f.name} · ${e}` : e)))
+    }
+    if (added.length) await catalog.addBooks(added)
+    setTab('catalog')
+    setUploadErrors(errors)
+    if (added.length) toast.success(`${added.length} libro(s) añadidos al catálogo`, { description: errors.length ? `${errors.length} con errores (no añadidos).` : undefined })
+    else if (!errors.length) toast.error('El archivo no contiene libros.')
+    if (uploadRef.current) uploadRef.current.value = ''
   }
 
   const run = async () => {
@@ -169,6 +201,10 @@ export default function FastBooksPage() {
     try {
       const r = await runFastBook(result.spec, setProgress, () => cancelRef.current)
       setDone(r)
+      if (catalogId) {
+        await catalog.archive([catalogId])
+        setCatalogId(null)
+      }
       await refreshBooks()
       if (r.failures.length) toast.warning(`Libro creado con ${r.failures.length} página(s) sin generar`)
       else toast.success('Libro generado. Ya puedes revisarlo.')
@@ -233,6 +269,7 @@ export default function FastBooksPage() {
             onChange={(e) => {
               setText(e.target.value)
               setFileName('')
+              setCatalogId(null)
               setDone(null)
             }}
             data-testid="fast-text"
@@ -247,6 +284,7 @@ export default function FastBooksPage() {
                 onClick={() => {
                   setText(x.text)
                   setFileName(`Ejemplo: ${x.label}`)
+                  setCatalogId(null)
                   setDone(null)
                 }}
                 data-testid={`fast-example-${x.id}`}
@@ -304,17 +342,40 @@ export default function FastBooksPage() {
         </aside>
       </div>
 
-      <Tabs defaultValue="catalog">
-        <TabsList>
-          <TabsTrigger value="catalog">Catálogo</TabsTrigger>
-          <TabsTrigger value="ref">Referencia rápida</TabsTrigger>
-        </TabsList>
+      <Tabs value={tab} onValueChange={setTab}>
+        <div className="flex items-center gap-3">
+          <TabsList>
+            <TabsTrigger value="catalog">Catálogo</TabsTrigger>
+            <TabsTrigger value="ref">Referencia rápida</TabsTrigger>
+          </TabsList>
+          <input ref={uploadRef} type="file" accept=".json,.txt" multiple className="hidden" onChange={(e) => void uploadToCatalog(e.target.files)} data-testid="catalog-upload-input" />
+          <Button variant="outline" size="sm" disabled={!ctx} onClick={() => uploadRef.current?.click()} data-testid="catalog-upload">
+            <Upload /> Subir JSON al catálogo
+          </Button>
+          <span className="text-xs text-muted-foreground">Uno o varios archivos con un libro, una lista [ … ] o {'{ "books": [ … ] }'}.</span>
+        </div>
+        {uploadErrors.length > 0 && (
+          <div className="mt-3 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive" data-testid="catalog-upload-errors">
+            <div className="mb-1 flex items-center justify-between font-medium">
+              No se añadieron {uploadErrors.length} libro(s):
+              <Button variant="ghost" size="sm" onClick={() => setUploadErrors([])}>
+                Cerrar
+              </Button>
+            </div>
+            <ul className="list-disc space-y-0.5 pl-5">
+              {uploadErrors.map((e, i) => (
+                <li key={i}>{e}</li>
+              ))}
+            </ul>
+          </div>
+        )}
         <TabsContent value="catalog" className="rounded-xl border bg-card/50 p-5">
           <Catalog
             ctx={ctx}
-            onLoad={(t, label) => {
+            onLoad={(t, label, id) => {
               setText(t)
               setFileName(`Catálogo: ${label}`)
+              setCatalogId(id)
               setDone(null)
               window.scrollTo({ top: 0, behavior: 'smooth' })
               document.querySelector('[data-testid="fast-books"]')?.parentElement?.scrollTo({ top: 0, behavior: 'smooth' })

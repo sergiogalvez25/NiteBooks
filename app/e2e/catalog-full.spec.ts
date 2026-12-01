@@ -23,7 +23,8 @@ test('catálogo completo: generar y exportar los 30 libros', async ({ page }) =>
     for (let i = 0; i < n; i++) {
       await page.evaluate(() => (window.location.hash = '#/fast'))
       await page.getByTestId(`catalog-tab-${type}`).click()
-      const btn = page.locator('[data-testid^="catalog-load-"]').nth(i)
+      // Generated books are archived and leave the list: always take the first remaining one.
+      const btn = page.locator('[data-testid^="catalog-load-"]').first()
       const id = (await btn.getAttribute('data-testid'))!.replace('catalog-load-', '')
       const before: string[] = await page.evaluate(async () => (await window.api.library.list()).map((b: any) => b.id))
       const t0 = Date.now()

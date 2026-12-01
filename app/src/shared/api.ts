@@ -3,7 +3,7 @@ import type { AppSettings, BackendStatus } from './settings'
 
 export type TextResourceKind = 'wordlists' | 'clues'
 export type FileResourceKind = 'fonts' | 'svg-assets'
-export type JsonResource = 'fonts/fonts.json' | 'svg-assets/assets.json' | 'palettes.json' | 'templates.json'
+export type JsonResource = 'fonts/fonts.json' | 'svg-assets/assets.json' | 'palettes.json' | 'templates.json' | 'fastbooks.json'
 
 export interface FileFilter {
   name: string

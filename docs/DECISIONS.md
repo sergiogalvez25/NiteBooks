@@ -91,6 +91,8 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Sin repeticiones**: el generador de sopas y el de caligrafía respetan el orden de las palabras que envía la app (`ordered`); antes las barajaban y podían usar palabras ya gastadas habiendo otras libres.
 - **Semilla opcional** (`seed`): misma semilla, mismos rompecabezas.
 - **Secuencias automáticas por sección**: en caligrafía, las letras y sílabas automáticas empiezan de nuevo en cada sección (`params.autoIndex`), para que el abecedario empiece por la «a» aunque antes haya fichas de trazos.
+- **Catálogo del usuario y archivados**: se guardan en `<biblioteca>/resources/fastbooks.json` (`{archived, books}`), junto a los demás recursos, así se copian con la biblioteca. Al generar un libro del catálogo (en lote o desde el panel) se archiva solo; archivar es reversible («Mostrar archivados» → Restaurar). Al eliminar un libro subido no se borran los libros ya generados con él.
+- **Subida de JSON**: acepta un libro, una lista o `{books: […]}`. Cada libro se valida por separado: los válidos se añaden y los demás se listan con su error.
 - **Catálogo de ejemplo**: se genera desde `scripts/build_catalog.py`, que comprueba los límites de KDP (7 palabras clave de ≤ 50 caracteres) y de Etsy (13 etiquetas de ≤ 20). Se deja el autor vacío para que el usuario ponga su marca. Los libros de Navidad usan listas de palabras y frases escritas para ellos, porque el léxico no tiene tema navideño. Colorear se limita a mandalas y patrones (sin ilustraciones), con enfoques concretos para no competir con el «mandala genérico».
 
 ## Exportación

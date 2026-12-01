@@ -132,6 +132,14 @@ Por defecto se genera con la composición de la plantilla. `"cover": false` la d
 ## Plantillas
 Los ids empiezan por `tpl-` (también vale el nombre). Para pasatiempos: clasico-elegante, sopa-de-colores, cuaderno-de-viaje, mente-zen, letra-grande, retro-70, noche-estrellada, jardin-ingles, marino, detective, fiesta-pop, navidad, otono, minimal-moderno, geometrico, musica, cuaderno-clasico, granja, art-deco y vintage. Para caligrafía: arcoiris-escolar, pizarra-azul, animalitos, jardin-de-letras, montessori-natural, espacio, oceano, dulce, caligrafia-elegante, cuaderno-clasico, sol-y-verano, invierno, granja, notas-musicales, cuaderno-de-viaje, fiesta-pop, navidad, minimal-moderno, kawaii y arcoiris. Para colorear: mandala-zen, bosque-magico, kawaii, mar-profundo, flores-silvestres, galaxia, amigos-del-bosque, solo-dibujo, art-deco, verano-feliz, vintage, arcoiris, primavera, ritmo, mente-zen, noche-estrellada, navidad, musica, animalitos, espacio, oceano, dulce, sol-y-verano, invierno y minimal-moderno. La lista exacta está en la sección Fast Books → Referencia.
 
+## Subir varios libros al catálogo
+En Fast Books → «Subir JSON al catálogo» se pueden añadir uno o varios archivos. Cada archivo puede tener:
+- un libro;
+- una lista `[ {libro}, {libro} ]`;
+- un objeto `{ "books": [ … ] }`.
+
+Cada libro puede llevar además `"nota"` (texto corto que se muestra en su tarjeta: público, por qué vende…). Los libros con errores no se añaden y la app explica por qué.
+
 ## Ejemplo mínimo
 ```json
 {
