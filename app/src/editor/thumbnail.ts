@@ -4,6 +4,7 @@ import { useEditor } from '@/store/editor'
 import { kdpGeometry } from '@/lib/geometry'
 import type { Book } from '@/lib/model'
 import { PageSvg } from '@/render/PageSvg'
+import { CoverSvg } from '@/render/cover'
 
 /** Pick the most representative page for the dashboard thumbnail. */
 function thumbPage(book: Book) {
@@ -11,11 +12,20 @@ function thumbPage(book: Book) {
 }
 
 export async function renderThumbnail(book: Book, widthPx = 420): Promise<string | null> {
+  // A generated cover is the best thumbnail; otherwise the first generated page.
+  const useCover = !!book.cover.generator?.enabled
   const page = thumbPage(book)
-  if (!page) return null
-  const geom = kdpGeometry(book.format, book.pages.length, page.index)
-  const markup = renderToStaticMarkup(createElement(PageSvg, { book, page, geom, physicalIndex: page.index, mode: 'thumb', pixelWidth: widthPx }))
-  const h = Math.round((widthPx * geom.height) / geom.width)
+  if (!page && !useCover) return null
+  let markup: string
+  let h: number
+  if (useCover) {
+    markup = renderToStaticMarkup(createElement(CoverSvg, { book, mode: 'thumb', part: 'front', pixelWidth: widthPx }))
+    h = Math.round((widthPx * book.format.trimHeightPt) / book.format.trimWidthPt)
+  } else {
+    const geom = kdpGeometry(book.format, book.pages.length, page!.index)
+    markup = renderToStaticMarkup(createElement(PageSvg, { book, page: page!, geom, physicalIndex: page!.index, mode: 'thumb', pixelWidth: widthPx }))
+    h = Math.round((widthPx * geom.height) / geom.width)
+  }
   const url = URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml' }))
   try {
     const img = new Image()

@@ -7,12 +7,15 @@ import { PageSvg } from '@/render/PageSvg'
 import { ensureFontsLoaded, useFonts } from '@/render/fonts'
 import { whenAssetsSettled } from '@/render/assets'
 import type { PrintableSizeId } from '@/lib/kdpSpecs'
+import { coverGeometry } from '@/lib/cover'
+import { CoverSvg } from '@/render/cover'
 
-export type PrintTarget = 'kdp' | 'a4' | 'letter'
+export type PrintTarget = 'kdp' | 'cover' | 'a4' | 'letter'
 
-/** Pages included in an export target. */
+/** Pages included in an export target (the cover is a single sheet, drawn apart). */
 export function pagesForTarget(book: Book, target: PrintTarget, includeSolutions: boolean, singleSided: boolean): Page[] {
   if (target === 'kdp') return book.pages
+  if (target === 'cover') return book.pages.slice(0, 1)
   return book.pages
     .filter((p) => includeSolutions || p.role !== 'solution')
     .filter((p) => !singleSided || (p.kind !== 'coloring_back' && p.kind !== 'blank'))
@@ -42,16 +45,22 @@ export default function PrintPage() {
   }, [q])
 
   const pages = useMemo(() => (book ? pagesForTarget(book, target, q.get('solutions') !== '0', q.get('single') === '1') : []), [book, target, q])
+  // Spine width uses the page count of the exported interior (falls back to the book).
+  const coverPageCount = Number(q.get('pages')) || book?.pages.length || 0
 
   const size = useMemo(() => {
     if (!book) return null
+    if (target === 'cover') {
+      const g = coverGeometry(book, coverPageCount)
+      return { w: g.width, h: g.height }
+    }
     if (target === 'kdp') {
       const g = kdpGeometry(book.format, pages.length, 1)
       return { w: g.width, h: g.height }
     }
     const pl = printablePlacement(book.format, target as PrintableSizeId)
     return { w: pl.paper.widthPt, h: pl.paper.heightPt }
-  }, [book, target, pages.length])
+  }, [book, target, pages.length, coverPageCount])
 
   // 1) load the fonts BEFORE laying out (text is measured with canvas), 2) render, 3) wait for assets.
   const [families, setFamilies] = useState<string[] | null>(null)
@@ -90,13 +99,19 @@ export default function PrintPage() {
   if (!book || !size || !families) return null
 
   const css = `@page { size: ${size.w}pt ${size.h}pt; margin: 0; } html, body { margin: 0 !important; padding: 0 !important; }`
-  const design = target === 'kdp' ? null : printableDesignGeometry(book.format, book.pages.length)
-  const pl = target === 'kdp' ? null : printablePlacement(book.format, target as PrintableSizeId)
+  const printable = target === 'a4' || target === 'letter'
+  const design = printable ? printableDesignGeometry(book.format, book.pages.length) : null
+  const pl = printable ? printablePlacement(book.format, target as PrintableSizeId) : null
 
   return (
     <div className="print-root" data-testid="print-root">
       <style>{css}</style>
-      {pages.map((p) => {
+      {target === 'cover' && (
+        <div className="print-page" style={{ width: `${size.w}pt`, height: `${size.h}pt` }}>
+          <CoverSvg book={book} mode="print" pageCount={coverPageCount} />
+        </div>
+      )}
+      {target !== 'cover' && pages.map((p) => {
         if (target === 'kdp') {
           const g = kdpGeometry(book.format, pages.length, p.index)
           return (

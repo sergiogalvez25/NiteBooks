@@ -8,7 +8,8 @@ import { kdpGeometry } from '@/lib/geometry'
 import { BOOK_TYPE_LABEL, type Book, type BookFormat, type BookType, type Page } from '@/lib/model'
 import { defaultParams } from '@/lib/kinds'
 import { contentElement } from '@/lib/plan'
-import { applyTemplate, loadTemplates, templatesFor, type DesignTemplate } from '@/lib/templates'
+import { applyTemplate, applyTemplateCover, loadTemplates, templatesFor, type DesignTemplate } from '@/lib/templates'
+import { CoverSvg } from '@/render/cover'
 import { PageSvg } from '@/render/PageSvg'
 import { generateViaBackend } from '../kinds/registry'
 import { Segmented } from '../ui'
@@ -71,10 +72,18 @@ const TITLE_SAMPLE: Record<BookType, string> = {
 // ------------------------------------------------------------------ card
 const TemplateCard = memo(function TemplateCard({ book, template, colorMode, content, active, onPick }: { book: Book; template: DesignTemplate; colorMode: BookFormat['colorMode']; content: Page | null; active: boolean; onPick: () => void }) {
   const format = useMemo(() => applyTemplate(book.format, template, colorMode, book.type), [book.format, template, colorMode, book.type])
-  const title = useMemo(() => samplePage('title_page', 'extra', 1, { title: TITLE_SAMPLE[book.type], subtitle: template.name }), [book.type, template.name])
-  const sampleBook = useMemo<Book>(() => ({ ...book, format, pages: [] }), [book, format])
+  // Sample book: this template's format and cover, the generated sample page and a sample title.
+  const sampleBook = useMemo<Book>(
+    () => ({
+      ...book,
+      format,
+      cover: applyTemplateCover({ ...book.cover, generator: null }, template),
+      pages: content ? [content] : [],
+      metadata: { ...book.metadata, kdp: { ...book.metadata.kdp, title: TITLE_SAMPLE[book.type], subtitle: '', author: '' } }
+    }),
+    [book, format, template, content]
+  )
   const total = Math.max(book.pages.length, KDP.minPages)
-  const g1 = kdpGeometry(format, total, 1)
   const g3 = kdpGeometry(format, total, 3)
   const pw = 118
   return (
@@ -85,8 +94,8 @@ const TemplateCard = memo(function TemplateCard({ book, template, colorMode, con
       className={cn('group flex flex-col gap-2 rounded-xl border-2 bg-card p-2.5 text-left transition-colors hover:border-primary/60', active ? 'border-primary' : 'border-transparent shadow-sm')}
     >
       <div className="flex justify-center gap-1.5 rounded-lg bg-muted/60 p-2">
-        <div className="page-shadow">
-          <PageSvg book={sampleBook} page={title} geom={g1} physicalIndex={1} mode="thumb" pixelWidth={pw} />
+        <div className="page-shadow" title="Portada">
+          <CoverSvg book={sampleBook} mode="thumb" part="front" pixelWidth={pw} />
         </div>
         <div className="page-shadow">{content && <PageSvg book={sampleBook} page={content} geom={g3} physicalIndex={3} mode="thumb" pixelWidth={pw} />}</div>
       </div>
@@ -148,7 +157,7 @@ export function TemplateGallery({ open, onOpenChange, book, onApply }: { open: b
       <DialogContent className="flex h-[88vh] max-w-[1180px] flex-col gap-4" data-testid="template-gallery">
         <DialogHeader>
           <DialogTitle>Plantillas de diseño</DialogTitle>
-          <DialogDescription>Colores, tipografías, marcos y adornos listos para usar. No cambian el tamaño, el sangrado ni los márgenes, y puedes retocarlo todo después.</DialogDescription>
+          <DialogDescription>Colores, tipografías, marcos, adornos y portada listos para usar. No cambian el tamaño, el sangrado ni los márgenes, y puedes retocarlo todo después.</DialogDescription>
         </DialogHeader>
         <div className="flex flex-wrap items-center gap-3">
           <Segmented

@@ -119,6 +119,7 @@ registerKind('wordsearch', {
   async generate(page: Page) {
     let words: string[] = page.params.words ?? []
     let theme = page.params.theme
+    const ordered = !words.length // lexicon picks come least-used first
     if (!words.length) {
       const p = page.params
       const r = await wordsForPage(page, p.wordCount ?? 15, Math.max(p.rows ?? 15, p.cols ?? 15))
@@ -126,7 +127,7 @@ registerKind('wordsearch', {
       words = r.words
       theme = theme || r.theme
     }
-    const out = await generateViaBackend('wordsearch', page, { words })
+    const out = await generateViaBackend('wordsearch', page, { words, ordered })
     return theme && theme !== page.params.theme ? { ...out, paramsPatch: { theme } } : out
   }
 })

@@ -28,6 +28,7 @@ export default defineConfig({
       outDir: 'out/renderer',
       rollupOptions: { input: { index: resolve(__dirname, 'index.html') } }
     },
-    server: { port: 5199, strictPort: false }
+    // resources/ (Fast Books guide and examples) lives next to app/.
+    server: { port: 5199, strictPort: false, fs: { allow: [resolve(__dirname, '..')] } }
   }
 })

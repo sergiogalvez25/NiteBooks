@@ -18,14 +18,14 @@ const ICON: Record<CheckLevel, React.ReactNode> = {
   error: <XCircle className="h-4 w-4 text-destructive" />
 }
 
-const TARGET_LABEL = { kdp: 'Interior KDP', a4: 'Imprimible A4', letter: 'Imprimible Carta', metadata: 'Ficha (txt + json)' } as const
+const TARGET_LABEL = { kdp: 'Interior KDP', cover: 'Portada KDP', a4: 'Imprimible A4', letter: 'Imprimible Carta', metadata: 'Ficha (txt + json)' } as const
 
 export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
   const book = useEditor((s) => s.book)!
   const { setPage, saveNow } = useEditor()
   const fonts = useFonts((s) => s.fonts)
   const checks = useMemo(() => preflight(book, fonts), [book, fonts])
-  const [targets, setTargets] = useState({ kdp: true, a4: false, letter: false })
+  const [targets, setTargets] = useState({ kdp: true, cover: !!book.cover.generator?.enabled, a4: false, letter: false })
   const [includeSolutions, setIncludeSolutions] = useState(true)
   const [singleSided, setSingleSided] = useState(false)
   const [metadata, setMetadata] = useState(true)
@@ -38,7 +38,7 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
   useEffect(() => window.api.exporter.onProgress(setProgress), [])
 
   const run = async () => {
-    const t = (Object.keys(targets) as (keyof typeof targets)[]).filter((k) => targets[k])
+    const t = (Object.keys(targets) as (keyof typeof targets)[]).filter((k) => targets[k] && (k !== 'cover' || !!book.cover.generator?.enabled))
     if (!t.length && !metadata) return toast.error('Elige al menos un formato de exportación.')
     setRunning(true)
     setResult(null)
@@ -117,10 +117,10 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
 
         <Panel title="Exportar">
           <div className="space-y-3">
-            {(['kdp', 'a4', 'letter'] as const).map((t) => (
+            {(['kdp', 'cover', 'a4', 'letter'] as const).filter((t) => t !== 'cover' || book.cover.generator?.enabled).map((t) => (
               <label key={t} className="flex items-center gap-2.5 text-sm">
                 <Checkbox checked={targets[t]} onCheckedChange={(v) => setTargets({ ...targets, [t]: v === true })} data-testid={`export-${t}`} />
-                {t === 'kdp' ? 'PDF interior KDP (tamaño exacto, medianil alterno)' : t === 'a4' ? 'PDF imprimible A4' : 'PDF imprimible Carta'}
+                {t === 'kdp' ? 'PDF interior KDP (tamaño exacto, medianil alterno)' : t === 'cover' ? 'PDF de portada KDP (contraportada, lomo y portada)' : t === 'a4' ? 'PDF imprimible A4' : 'PDF imprimible Carta'}
               </label>
             ))}
             <label className="flex items-center gap-2.5 text-sm">

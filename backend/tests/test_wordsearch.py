@@ -18,6 +18,12 @@ def test_normalize():
     assert normalize_word(" ca-sa ") == "CASA"
 
 
+def test_ordered_prefers_the_first_candidates():
+    # The app sends least-used words first: with "ordered" those are the ones used.
+    out = generate({"rows": 15, "cols": 15, "wordCount": 6, "words": WORDS, "ordered": True}, 3)
+    assert set(out["items"][0]["words"] if "items" in out else out["words"]) == {normalize_word(w) for w in WORDS[:6]}
+
+
 @pytest.mark.parametrize("seed", range(1, 41))
 def test_all_words_placed_once(seed):
     dirs = {"horizontal": True, "vertical": True, "diagonal": seed % 2 == 0, "reversed": seed % 3 == 0}

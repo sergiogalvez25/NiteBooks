@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Save, FolderOpen, AlertTriangle, Eye, EyeOff, Trash2, LayoutTemplate } from 'lucide-react'
 import { TemplateGallery } from '../templates/TemplateGallery'
-import type { DesignTemplate } from '@/lib/templates'
+import { applyTemplateCover, type DesignTemplate } from '@/lib/templates'
 import { toast } from 'sonner'
 import { useEditor } from '@/store/editor'
 import { Button } from '@/components/ui/button'
@@ -180,7 +180,7 @@ export function FormatStep({ onNext }: { onNext: () => void }) {
           onOpenChange={setGalleryOpen}
           book={book}
           onApply={(next, t) => {
-            set(next)
+            updateBook((b) => ({ ...b, format: next, cover: applyTemplateCover(b.cover, t) }))
             setGalleryOpen(false)
             toast.success(`Plantilla «${t.name}» aplicada`)
           }}

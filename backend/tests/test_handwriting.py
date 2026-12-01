@@ -35,6 +35,11 @@ def test_phrases_and_numbers():
         generate({"exercise": "phrases", "content": ""}, 1)
 
 
+def test_ordered_words_keep_the_app_order():
+    words = ["sol", "luna", "mar", "flor", "casa", "gato"]
+    assert generate({"exercise": "words", "words": words, "ordered": True, "maxItems": 3}, 5)["entries"] == ["sol", "luna", "mar"]
+
+
 def test_phrases_from_bank_and_typed_win():
     bank = ["El gato duerme.", "Las abejas hacen miel.", "Hoy hace sol."]
     assert generate({"exercise": "phrases", "content": "", "phrases": bank, "maxItems": 2}, 1)["entries"] == bank[:2]

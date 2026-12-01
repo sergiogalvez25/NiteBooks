@@ -60,14 +60,16 @@ def find_occurrences(grid: list[list[str]], word: str) -> list[frozenset]:
     return list(found)
 
 
-def _select_words(candidates: list[str], count: int, max_len: int, rng: random.Random, reversed_ok: bool):
+def _select_words(candidates: list[str], count: int, max_len: int, rng: random.Random, reversed_ok: bool, ordered: bool = False):
     seen: dict[str, str] = {}
     for raw in candidates:
         w = normalize_word(raw)
         if 3 <= len(w) <= max_len and w not in seen:
             seen[w] = raw.strip()
     pool = list(seen.items())
-    rng.shuffle(pool)
+    # ordered: the app sends the least-used words first (anti-repetition across books).
+    if not ordered:
+        rng.shuffle(pool)
     chosen: list[tuple[str, str]] = []
     skipped: list[str] = []
     for w, raw in pool:
@@ -127,7 +129,7 @@ def generate(params: dict, seed: int) -> dict:
     if not candidates:
         raise GenerationError("No hay palabras: elige una lista de palabras o escribe algunas.")
 
-    chosen, skipped = _select_words(candidates, count, max(rows, cols), rng, reversed_ok)
+    chosen, skipped = _select_words(candidates, count, max(rows, cols), rng, reversed_ok, bool(params.get("ordered")))
     if not chosen:
         raise GenerationError("Ninguna palabra cabe en la rejilla (mínimo 3 letras).")
     warnings: list[str] = []

@@ -46,6 +46,15 @@ export const KDP = {
   paperThicknessIn: { white: 0.002252, cream: 0.0025, color: 0.002347 } as Record<'white' | 'cream' | 'color', number>,
   /** Cover bleed on each outer edge (inches). VERIFICAR. */
   coverBleedIn: 0.125,
+  /** Cover: text kept this far inside the trim (inches). VERIFICAR. */
+  coverSafeIn: 0.125,
+  /** Spine text only from this page count; and this far from the folds (inches). VERIFICAR. */
+  spineTextMinPages: 100,
+  spineMarginIn: 0.0625,
+  /** Barcode area KDP prints on the back cover, bottom right (inches). VERIFICAR. */
+  barcodeWIn: 2,
+  barcodeHIn: 1.2,
+  barcodeMarginIn: 0.25,
   /** Custom trim limits (inches). VERIFICAR. */
   customMinIn: { w: 4, h: 6 },
   customMaxIn: { w: 8.5, h: 11.69 }

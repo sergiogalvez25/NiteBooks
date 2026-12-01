@@ -1,0 +1,22 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Mis primeras letras",
+    "subtitle": "Cuaderno de caligrafía para aprender a escribir",
+    "author": "NiteBooks",
+    "description": "Cuaderno para practicar trazos, letras, sílabas, palabras y frases con pauta Montessori y modelos para repasar.",
+    "keywords": ["caligrafía infantil", "aprender a escribir", "cuaderno de letras", "pauta montessori", "preescritura", "lectoescritura", "actividades 4 años"],
+    "ageRange": "4-6 años"
+  },
+  "format": { "trim": "8.5x11", "template": "tpl-arcoiris-escolar", "colorMode": "bw" },
+  "plan": { "extras": ["belongs_to", "title_page", "copyright", "blank_to_even"] },
+  "sections": [
+    { "kind": "handwriting", "count": 2, "params": { "exercise": "prewriting", "strokes": ["lines", "waves", "loops", "zigzag"] } },
+    { "kind": "handwriting", "count": 10, "params": { "exercise": "letters", "case": "both", "guide": "montessori" } },
+    { "kind": "handwriting", "count": 5, "params": { "exercise": "syllables" } },
+    { "kind": "handwriting", "count": 5, "params": { "exercise": "words", "source": { "cycle": ["animales", "frutas-verduras", "casa"] }, "level": 1 } },
+    { "kind": "handwriting", "count": 4, "params": { "exercise": "phrases", "phraseCount": 2, "phraseLevel": 1 } }
+  ],
+  "cover": { "layout": "band", "backText": "Un cuaderno alegre para practicar la escritura paso a paso: primero trazos, luego letras y sílabas, y por último palabras y frases cortas." }
+}

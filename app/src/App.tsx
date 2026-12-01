@@ -12,6 +12,7 @@ import PrintPage from './pages/PrintPage'
 import { FontFaces } from './render/fonts'
 
 const EditorPage = lazy(() => import('./editor/EditorPage'))
+const FastBooksPage = lazy(() => import('./pages/FastBooks'))
 
 export default function App() {
   const init = useApp((s) => s.init)
@@ -61,6 +62,20 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/section/:type" element={<SectionPage />} />
+          <Route
+            path="/fast"
+            element={
+              <Suspense
+                fallback={
+                  <div className="flex h-full items-center justify-center">
+                    <Spinner />
+                  </div>
+                }
+              >
+                <FastBooksPage />
+              </Suspense>
+            }
+          />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Route>

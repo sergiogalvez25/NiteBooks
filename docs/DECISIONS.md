@@ -75,6 +75,22 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Galería con vista previa real**: genera una sola página de muestra por tipo (sopa de letras, ficha de palabras y mandala) y dibuja con ella la portadilla y una página de cada plantilla. Tiene un conmutador Color / Blanco y negro, y el modo elegido es el que se aplica.
 - **12 fuentes nuevas** (OFL, Google Fonts): Baloo 2, Comfortaa, Quicksand, Playfair Display, Caveat, Cinzel, Amatic SC, Patrick Hand, Pacifico, Righteous, Sniglet y Bubblegum Sans. Las variables se instancian a Regular y Bold estáticas (`scripts/add_template_fonts.py`) para que el PDF no use Type 3. Todas tienen ñ, tildes y ¿¡.
 
+## Portada generada (KDP)
+- **Portada completa en un solo PDF** (destino de exportación `cover`): sangrado + contraportada + lomo + portada + sangrado, con el ancho de lomo de `coverDimensions` (páginas × grosor del papel). Se exporta después del interior, para usar el número final de páginas.
+- **Siempre a color**: KDP imprime las portadas en color, así que usan la paleta real aunque el interior sea en B/N.
+- **Cifras nuevas en `kdpSpecs`/`kdp_specs.py`** (con test de sincronía; VERIFICAR): zona segura 0,125", texto en el lomo desde 100 páginas y a 0,0625" de los pliegues, zona de código de barras de 2 × 1,2" a 0,25" de los bordes, abajo a la derecha de la contraportada. Esa zona queda en blanco.
+- **6 composiciones** (banda, marco, diagonal, medallón, franjas, arco) × 3 fondos (claro, color, oscuro). Cada plantilla trae la suya (`cover` en `templates.json`). La imagen de portada es una vista previa real del interior: el contenido se maqueta a su tamaño real y se reduce a escala, como se imprime. También puede usarse una imagen importada, o solo adornos.
+- **Textos automáticos**: distintivo («22 pasatiempos»), puntos de la contraportada (contenido, soluciones, letra grande, formato) y texto (la descripción KDP), todo editable.
+- Si la portada está activada, la miniatura del libro en la biblioteca es su portada.
+
+## Fast Books
+- **Formato JSON `fastbook/1`** (guía en `resources/fastbooks/guia-fastbook.md`): JSON para que lo escriba un asistente sin ambigüedad; se tolera un bloque ```json pegado de un chat.
+- **Mismo camino que el editor**: el libro se crea con el plan y `buildPages`, y cada página se genera con los generadores registrados de `editor/kinds`. Así un Fast Book es un libro normal (páginas «generadas», sin confirmar) que se revisa en el editor.
+- **Variación por página** con `{cycle}` y `{progression}` en cualquier parámetro, también anidado. Las secciones del mismo tipo se encadenan en orden (por ejemplo, letras y después sílabas).
+- **Validación en español** con errores (bloquean) y avisos: tamaño, plantilla, temas, valores de cada parámetro, `perPage` coherente, mínimo de 24 páginas, temas que se quedarían sin palabras.
+- **Sin repeticiones**: el generador de sopas y el de caligrafía respetan el orden de las palabras que envía la app (`ordered`); antes las barajaban y podían usar palabras ya gastadas habiendo otras libres.
+- **Semilla opcional** (`seed`): misma semilla, mismos rompecabezas.
+
 ## Exportación
 - **PDF por ventana oculta + `printToPDF`** con `preferCSSPageSize` y `@page { size: W pt H pt; margin: 0 }`. La ventana avisa con `print:ready` cuando las fuentes (`document.fonts.load`) y los recursos (contador de cargas pendientes) están listos.
 - **Imprimible A4/Carta**: la página de diseño (tamaño trim, sin sangrado) se reescala de manera uniforme (≤ 100 %) y se centra en el papel. Los márgenes se vuelven simétricos manteniendo el mismo ancho y alto de área útil, así la maquetación es idéntica. La numeración se recalcula según las páginas incluidas.

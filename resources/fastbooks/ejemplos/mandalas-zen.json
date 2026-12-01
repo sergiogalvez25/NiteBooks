@@ -1,0 +1,29 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "book": {
+    "title": "Mandalas zen",
+    "subtitle": "Para colorear y relajarse",
+    "author": "NiteBooks",
+    "description": "Mandalas y patrones originales para colorear con calma. Cada dibujo va impreso a una cara para que no traspase.",
+    "keywords": ["mandalas para colorear", "colorear adultos", "antiestrés", "libro relajante", "mandalas zen", "regalo adultos", "dibujos para colorear"]
+  },
+  "format": { "trim": "8.5x11", "template": "Mandala zen", "colorMode": "bw" },
+  "plan": { "singleSided": true, "extras": ["title_page", "copyright", "blank_to_even"] },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 10,
+      "params": {
+        "source": "mandala",
+        "mandala": { "axes": { "cycle": [8, 10, 12, 16] }, "layers": { "progression": [4, 6, 8] }, "motifs": ["petal", "leaf", "drop", "arc", "dots"], "complexity": { "progression": [2, 3, 4] } }
+      }
+    },
+    {
+      "kind": "coloring",
+      "count": 2,
+      "params": { "source": "pattern", "pattern": { "tiling": { "cycle": ["hexagon", "scales"] }, "shape": "circle", "density": 3 } }
+    }
+  ],
+  "cover": { "layout": "centered", "background": "dark" }
+}

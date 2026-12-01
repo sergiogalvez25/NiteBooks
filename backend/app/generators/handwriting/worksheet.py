@@ -73,7 +73,8 @@ def generate(params: dict, seed: int) -> dict:
             entries = content[:max_items]
         else:
             pool = [w for w in dict.fromkeys(pool) if 2 <= len(w) <= 10]
-            rng.shuffle(pool)
+            if not params.get("ordered"):  # the app sends least-used words first
+                rng.shuffle(pool)
             entries = pool[:max_items]
         entries = _case(entries, case if case != "both" else "lower")
     elif exercise == "phrases":

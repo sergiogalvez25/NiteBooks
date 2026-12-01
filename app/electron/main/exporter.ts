@@ -7,7 +7,14 @@ import { backend } from './backend'
 import { exportFileNames, metadataJson, metadataText } from '../../src/lib/metadataExport'
 import { uid, type ExportRecord } from '../../src/lib/model'
 
-export type ExportTarget = 'kdp' | 'a4' | 'letter'
+export type ExportTarget = 'kdp' | 'cover' | 'a4' | 'letter'
+
+const PROGRESS: Record<ExportTarget, string> = {
+  kdp: 'Maquetando el interior KDP…',
+  cover: 'Maquetando la portada KDP…',
+  a4: 'Maquetando el imprimible A4…',
+  letter: 'Maquetando el imprimible Carta…'
+}
 
 export interface ExportOptions {
   targets: ExportTarget[]
@@ -43,7 +50,7 @@ export interface ExportResult {
   ok: boolean
 }
 
-async function renderPdf(bookId: string, target: ExportTarget, opts: ExportOptions): Promise<{ pdf: Buffer; ready: PrintReady }> {
+async function renderPdf(bookId: string, target: ExportTarget, opts: ExportOptions & { coverPages?: number }): Promise<{ pdf: Buffer; ready: PrintReady }> {
   const win = new BrowserWindow({
     show: false,
     width: 1200,
@@ -79,7 +86,8 @@ async function renderPdf(bookId: string, target: ExportTarget, opts: ExportOptio
         book: bookId,
         target,
         solutions: opts.includeSolutions ? '1' : '0',
-        single: opts.singleSided ? '1' : '0'
+        single: opts.singleSided ? '1' : '0',
+        pages: String(opts.coverPages ?? 0)
       })
       loadRenderer(win, `/print?${q.toString()}`).catch((err) => {
         cleanup()
@@ -123,9 +131,12 @@ export async function exportBook(bookId: string, opts: ExportOptions, progress: 
   const records: ExportRecord[] = []
   let kdpPages = book.pages.length
 
-  for (const target of opts.targets) {
-    progress(target === 'kdp' ? 'Maquetando el interior KDP…' : `Maquetando el imprimible ${target === 'a4' ? 'A4' : 'Carta'}…`)
-    const { pdf, ready } = await renderPdf(bookId, target, opts)
+  // The interior goes first: the cover's spine depends on the final page count.
+  const targets = [...opts.targets].sort((a, b) => Number(a === 'cover') - Number(b === 'cover'))
+  for (const target of targets) {
+    if (target === 'cover' && !book.cover.generator?.enabled) continue
+    progress(PROGRESS[target])
+    const { pdf, ready } = await renderPdf(bookId, target, { ...opts, coverPages: kdpPages })
     const file = join(outDir, names[target])
     writeFileSync(file, pdf)
     progress('Validando el PDF…')

@@ -17,6 +17,13 @@ def test_scalars_match_frontend():
     assert f"outsideMinBleedIn: {k.OUTSIDE_MIN_BLEED_IN}" in TS
     for paper, v in k.PAPER_THICKNESS_IN.items():
         assert f"{paper}: {v}" in TS
+    assert f"coverBleedIn: {k.COVER_BLEED_IN}" in TS
+    assert f"coverSafeIn: {k.COVER_SAFE_IN}" in TS
+    assert f"spineTextMinPages: {k.SPINE_TEXT_MIN_PAGES}" in TS
+    assert f"spineMarginIn: {k.SPINE_MARGIN_IN}" in TS
+    assert f"barcodeWIn: {k.BARCODE_W_IN}" in TS
+    assert f"barcodeHIn: {k.BARCODE_H_IN}" in TS
+    assert f"barcodeMarginIn: {k.BARCODE_MARGIN_IN}" in TS
 
 
 def test_gutter():

@@ -1,4 +1,4 @@
-import { SCHEMA_VERSION, defaultFormat, defaultMetadata, defaultPlan, type Book, type BookType } from './model'
+import { SCHEMA_VERSION, defaultCoverDesign, defaultFormat, defaultMetadata, defaultPlan, type Book, type BookType } from './model'
 
 type Migration = (raw: any) => any
 
@@ -62,6 +62,8 @@ export function migrateBook(raw: any): Book {
   doc.metadata = deepMerge(defaultMetadata(doc.metadata?.kdp?.title ?? ''), doc.metadata)
   doc.exports = doc.exports ?? []
   doc.wizardStep = doc.wizardStep ?? 1
+  doc.cover = { file: null, notes: '', generator: null, ...(doc.cover ?? {}) }
+  if (doc.cover.generator) doc.cover.generator = { ...defaultCoverDesign(), ...doc.cover.generator }
   return doc as Book
 }
 

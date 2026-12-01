@@ -88,7 +88,9 @@
 - **Frases de caligrafía**: 2.690 frases de Tatoeba (CC BY 2.0 FR) filtradas y revisadas, en tres longitudes. Si el ejercicio «Frases» se deja vacío, se eligen solas (las menos usadas en la biblioteca) y la página de copyright añade la atribución.
 - **Sin repetir entre libros**: registro de uso de la biblioteca (palabras, pistas y frases) e indicador de cobertura («N palabras · M sin usar»). Hay e2e que lo verifican.
 - **Plantillas de diseño**: 44 plantillas listas (20 para pasatiempos, 20 para caligrafía y 25 para colorear) con paleta, tipografías, marco, estilo de título, adornos y número de página. Se eligen en el paso «Formato» con «Elegir plantilla», en una galería con vista previa real, en color o en blanco y negro. Motor de diseño nuevo: 12 marcos, 7 estilos de título, 11 adornos, fondos suaves y números en píldora o círculo de color. 12 fuentes OFL nuevas (20 en total) y 44 paletas nuevas en Recursos.
-- Tests tras estas mejoras: 322 pytest, 71 Vitest y 14 e2e en verde.
+- **Portada y contraportada generadas** para KDP (con lomo, sangrado y zona de código de barras): cada plantilla trae su composición. Se editan en «Ficha → Portada» y se exportan como «PDF de portada KDP» (validado por tamaño).
+- **Fast Books**: sección nueva que lee un archivo `fastbook/1` (ficha, formato, plantilla, plan, secciones con parámetros por página, extras y portada), lo valida y genera el libro completo, que queda en la biblioteca para revisarlo. Incluye guía copiable para pedírselo a Claude, 3 ejemplos y referencia de plantillas y temas.
+- Tests tras estas mejoras: 324 pytest, 78 Vitest y 16 e2e en verde.
 - Posible siguiente paso: seguir ampliando el léxico (objetivo de 6.000 a 8.000 palabras) por tandas revisadas.
 
 # Informe final

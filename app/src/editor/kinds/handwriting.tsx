@@ -173,9 +173,13 @@ registerKind('handwriting', {
   validate: (page) => (page.params.exercise === 'prewriting' && !(page.params.strokes ?? []).length ? 'Elige al menos un trazo.' : null),
   async generate(page) {
     const extra: Record<string, any> = { autoIndex: page.number ?? 1 }
-    if (page.params.exercise === 'words' && page.params.wordlistId && !String(page.params.content ?? '').trim()) {
-      // Short, easy words first; least used in the library first.
-      extra.words = (await wordsForPage({ ...page, params: { ...page.params, level: page.params.level ?? 1 } }, 20, 10)).words
+    let listTheme = ''
+    if (page.params.exercise === 'words' && !String(page.params.content ?? '').trim()) {
+      // Short, easy words first; least used in the library first. No list = rotate lexicon themes.
+      const r = await wordsForPage({ ...page, params: { ...page.params, level: page.params.level ?? 1 } }, 20, 10)
+      extra.words = r.words
+      extra.ordered = true
+      listTheme = r.theme
     }
     const autoPhrases = page.params.exercise === 'phrases' && !String(page.params.content ?? '').trim()
     if (autoPhrases) {
@@ -190,7 +194,7 @@ registerKind('handwriting', {
         ? `Letra ${it.entries.join(' ')}`
         : it?.exercise === 'syllables'
           ? it.entries.slice(0, 5).join(' · ')
-          : page.params.theme || ''
+          : page.params.theme || listTheme || ''
     return theme !== page.params.theme ? { ...out, paramsPatch: { theme } } : out
   }
 })

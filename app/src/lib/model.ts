@@ -97,6 +97,31 @@ export interface BookFormat {
   design: BookDesign
 }
 
+/** Composition of the generated KDP cover (front). */
+export type CoverLayout = 'band' | 'frame' | 'split' | 'centered' | 'stripes' | 'arch'
+
+/** Generated wraparound cover (back + spine + front) drawn with the book's palette and fonts. */
+export interface CoverDesign {
+  enabled: boolean
+  layout: CoverLayout
+  /** Main background: light tint, accent colour or dark ink. */
+  background: 'light' | 'accent' | 'dark'
+  /** Front art: preview of the first generated page, the imported cover image, or nothing. */
+  art: 'content' | 'image' | 'none'
+  /** Badge on the front ("100 sopas de letras"). Empty = automatic from the plan. */
+  tagline: string
+  /** Back cover text. Empty = the KDP description. */
+  backText: string
+  /** Bullet points on the back. Empty = automatic from the plan. */
+  backPoints: string[]
+  /** Title and author on the spine (only with enough pages). */
+  spineText: boolean
+}
+
+export function defaultCoverDesign(): CoverDesign {
+  return { enabled: true, layout: 'band', background: 'light', art: 'content', tagline: '', backText: '', backPoints: [], spineText: true }
+}
+
 export interface PageElement {
   id: string
   type: ElementType
@@ -146,7 +171,7 @@ export interface Page {
 export interface ExportRecord {
   id: string
   at: string
-  target: 'kdp' | 'a4' | 'letter' | 'metadata'
+  target: 'kdp' | 'cover' | 'a4' | 'letter' | 'metadata'
   file: string
   pages: number
   ok: boolean
@@ -183,7 +208,7 @@ export interface Book {
   format: BookFormat
   pages: Page[]
   metadata: BookMetadata
-  cover: { file: string | null; notes: string; generator: null }
+  cover: { file: string | null; notes: string; generator: CoverDesign | null }
   containsAI: boolean
   exports: ExportRecord[]
   /** Wizard step last visited (1–6). */

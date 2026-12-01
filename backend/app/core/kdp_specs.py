@@ -25,6 +25,15 @@ OUTSIDE_MIN_BLEED_IN = 0.375
 
 PAPER_THICKNESS_IN = {"white": 0.002252, "cream": 0.0025, "color": 0.002347}
 
+# Cover (wraparound): bleed, safe zone, spine text and barcode area
+COVER_BLEED_IN = 0.125
+COVER_SAFE_IN = 0.125
+SPINE_TEXT_MIN_PAGES = 100
+SPINE_MARGIN_IN = 0.0625
+BARCODE_W_IN = 2
+BARCODE_H_IN = 1.2
+BARCODE_MARGIN_IN = 0.25
+
 # Print quality minimums (briefing §15)
 MIN_LINE_PT = 0.5
 MIN_TEXT_PT = 7

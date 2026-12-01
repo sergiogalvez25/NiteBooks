@@ -24,6 +24,7 @@ export function exportFileNames(b: Book) {
   const t = safeFileName(b.metadata.kdp.title || 'libro')
   return {
     kdp: `${t}_KDP_interior_${trimLabel(b)}.pdf`,
+    cover: `${t}_KDP_portada_${trimLabel(b)}.pdf`,
     a4: `${t}_imprimible_A4.pdf`,
     letter: `${t}_imprimible_Carta.pdf`,
     metaTxt: `${t}_metadatos.txt`,

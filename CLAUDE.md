@@ -21,6 +21,9 @@ App: **NiteBooks** (constante `APP_NAME`), una app de escritorio local (Electron
 - Recordar la declaración de contenido con IA en KDP (`containsAI`).
 - Mínimos de impresión: líneas ≥ 0,5 pt, texto ≥ 7 pt e imágenes ≥ 300 ppp.
 
+## Fast Books
+Si el usuario pide un libro «para Fast Books», escribe un JSON `fastbook/1` siguiendo [resources/fastbooks/guia-fastbook.md](resources/fastbooks/guia-fastbook.md). Usa solo ids de plantillas y temas que existan (`resources/templates.json` y `resources/lexicon/index.json`) y comprueba que el total sea de 24 páginas o más. Puedes validarlo con los tests de `app/src/lib/fastbook.test.ts` como modelo.
+
 ## Comandos (desde la raíz del repo, en PowerShell)
 - `npm run setup`: instala las dependencias de Node y crea `backend/.venv` con las de Python.
 - `npm run dev`: arranca la app en modo desarrollo.

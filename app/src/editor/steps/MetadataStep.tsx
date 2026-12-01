@@ -11,6 +11,7 @@ import { bookAssetUrl } from '@/render/assets'
 import type { BookMetadata } from '@/lib/model'
 import { Panel, Segmented } from '../ui'
 import { cn } from '@/lib/utils'
+import { CoverDesigner } from './CoverDesigner'
 
 function Counter({ n, max }: { n: number; max: number }) {
   return <span className={cn('text-[11px] tabular-nums', n > max ? 'text-destructive' : 'text-muted-foreground')}>{n}/{max}</span>
@@ -170,8 +171,9 @@ export function MetadataStep({ onNext }: { onNext: () => void }) {
           </TabsContent>
 
           <TabsContent value="cover" className="space-y-5">
+            <CoverDesigner />
             <div className="grid grid-cols-[280px_1fr] gap-5">
-              <Panel title="Archivo de portada" description="Se diseña fuera de la app. Impórtala para usarla como miniatura y tenerla junto al libro.">
+              <Panel title="Imagen de portada propia" description="Si diseñas la portada fuera de la app, impórtala aquí. También puedes usarla como imagen dentro de la portada generada.">
                 <div className="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg border bg-muted">
                   {book.cover.file ? <img src={bookAssetUrl(book.id, book.cover.file)} alt="Portada" className="h-full w-full object-contain" /> : <ImageOff className="h-10 w-10 text-muted-foreground/50" />}
                 </div>
@@ -200,9 +202,6 @@ export function MetadataStep({ onNext }: { onNext: () => void }) {
                 <Panel title="Notas de portada">
                   <Textarea rows={3} value={book.cover.notes} onChange={(ev) => updateBook((b) => ({ ...b, cover: { ...b.cover, notes: ev.target.value } }))} />
                 </Panel>
-                <div className="flex items-center gap-3 rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
-                  <Sparkles className="h-5 w-5 text-coloring" /> Generador de portadas <Badge variant="secondary">Próximamente</Badge>
-                </div>
               </div>
             </div>
           </TabsContent>

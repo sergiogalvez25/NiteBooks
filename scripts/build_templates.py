@@ -66,6 +66,15 @@ T = [
 ]
 
 
+# Cover (front composition) follows the header style unless overridden; background per mood.
+COVER_BY_HEADER = {"banner": "band", "ribbon": "stripes", "pill": "arch", "tab": "split", "flourish": "frame", "underline": "centered", "plain": "band"}
+COVER_LAYOUT = {"letra-grande": "band", "minimal-moderno": "split", "solo-dibujo": "frame", "mente-zen": "centered", "mandala-zen": "centered", "galaxia": "centered", "noche-estrellada": "centered"}
+COVER_BG = {
+    "clasico-elegante": "dark", "detective": "dark", "noche-estrellada": "dark", "galaxia": "dark", "espacio": "dark", "art-deco": "dark",
+    "mandala-zen": "dark", "fiesta-pop": "accent", "retro-70": "accent", "sol-y-verano": "accent", "verano-feliz": "accent", "dulce": "accent",
+}
+
+
 def build():
     templates, palettes, seen = [], [], set()
     for (tid, name, desc, types, pal, tf, bf, frame, header, orn, backdrop, title_color, number, tags) in T:
@@ -79,6 +88,7 @@ def build():
             "bookTypes": types,
             "tags": tags,
             "builtin": True,
+            "cover": {"layout": COVER_LAYOUT.get(tid, COVER_BY_HEADER[hstyle]), "background": COVER_BG.get(tid, "light")},
             "format": {
                 "frame": {"style": fstyle, "widthPt": fwidth, "color": pal[fcolor_role], "paddingPt": fpad},
                 "palette": pal,

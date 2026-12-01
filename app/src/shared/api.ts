@@ -11,7 +11,7 @@ export interface FileFilter {
 }
 
 export interface ExportOptionsDTO {
-  targets: ('kdp' | 'a4' | 'letter')[]
+  targets: ('kdp' | 'cover' | 'a4' | 'letter')[]
   includeSolutions: boolean
   singleSided: boolean
   metadata: boolean
@@ -28,7 +28,7 @@ export interface ValidationReportDTO {
 
 export interface ExportResultDTO {
   ok: boolean
-  files: { target: 'kdp' | 'a4' | 'letter' | 'metadata'; file: string; pageCount: number; validation: ValidationReportDTO | null }[]
+  files: { target: 'kdp' | 'cover' | 'a4' | 'letter' | 'metadata'; file: string; pageCount: number; validation: ValidationReportDTO | null }[]
 }
 
 export interface PrintReadyDTO {

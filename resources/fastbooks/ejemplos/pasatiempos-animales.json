@@ -1,0 +1,64 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 2026,
+  "book": {
+    "title": "Pasatiempos de animales",
+    "subtitle": "Sopas de letras, sudokus y laberintos para toda la familia",
+    "author": "NiteBooks",
+    "description": "Un libro de pasatiempos variados con animales de la granja, del mar y de la selva: sopas de letras temáticas, sudokus de dificultad creciente y laberintos. Incluye las soluciones al final.",
+    "keywords": ["sopa de letras animales", "pasatiempos familia", "sudoku fácil", "laberintos", "libro de actividades", "regalo niños", "pasatiempos en español"],
+    "categories": "Libros > Pasatiempos y juegos > Sopas de letras",
+    "language": "Español",
+    "ageRange": "8-99 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Pasatiempos de animales imprimibles: sopas de letras, sudokus y laberintos",
+      "tags": ["sopa de letras", "pasatiempos", "sudoku", "laberintos", "animales", "imprimible"]
+    }
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "tpl-sopa-de-colores",
+    "colorMode": "bw"
+  },
+  "plan": {
+    "order": "blocks",
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": ["title_page", "copyright", "instructions", "blank_to_even"]
+  },
+  "sections": [
+    {
+      "kind": "wordsearch",
+      "count": 12,
+      "params": {
+        "source": "animales",
+        "level": { "progression": [1, 2, 3] },
+        "wordCount": 15,
+        "directions": { "horizontal": true, "vertical": true, "diagonal": true, "reversed": false }
+      }
+    },
+    {
+      "kind": "sudoku",
+      "count": 6,
+      "params": { "size": 9, "difficulty": { "progression": ["easy", "medium", "hard"] } }
+    },
+    {
+      "kind": "maze",
+      "count": 4,
+      "params": { "difficulty": "medium", "shape": { "cycle": ["rect", "circular"] } }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo se juega",
+      "text": "Sopas de letras: busca las palabras de la lista en todas las direcciones.\n\nSudokus: completa cada fila, columna y bloque con los números del 1 al 9 sin repetir.\n\nLaberintos: encuentra el camino de la entrada a la salida.\n\nLas soluciones están al final del libro."
+    }
+  },
+  "cover": {
+    "tagline": "22 pasatiempos de animales",
+    "backPoints": ["12 sopas de letras temáticas", "6 sudokus de dificultad creciente", "4 laberintos", "Soluciones incluidas"]
+  }
+}
