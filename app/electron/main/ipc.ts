@@ -1,4 +1,5 @@
 import { ipcMain, dialog, shell, BrowserWindow, app } from 'electron'
+import { mkdirSync } from 'node:fs'
 import { Library } from './library'
 import { Resources, type TextResourceKind, type FileResourceKind, type JsonResource } from './resources'
 import { getSettings, updateSettings } from './settings'
@@ -64,6 +65,12 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
   )
   h('library:absPath', (id: string, rel: string) => library.absPath(id, rel))
   h('library:openFolder', (id?: string, sub?: string) => {
+    // "exports": the readable export folder (of the book, or the whole Exportados folder).
+    if (sub === 'exports') {
+      const dir = id ? library.exportDirFor(id) : library.exportsRoot
+      mkdirSync(dir, { recursive: true })
+      return shell.openPath(dir)
+    }
     const p = id ? library.absPath(id, sub ?? '.') : library.root
     return shell.openPath(p)
   })

@@ -125,8 +125,8 @@ async function validate(file: string, ready: PrintReady): Promise<ValidationRepo
 export async function exportBook(bookId: string, opts: ExportOptions, progress: (msg: string) => void): Promise<ExportResult> {
   const book = library.get(bookId)
   const names = exportFileNames(book)
-  const outDir = join(library.bookDir(bookId), 'exports')
-  mkdirSync(outDir, { recursive: true })
+  // Readable location: <library>/Exportados/<title>/
+  const outDir = library.exportDir(book)
   const files: ExportFileResult[] = []
   const records: ExportRecord[] = []
   let kdpPages = book.pages.length

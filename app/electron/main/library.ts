@@ -1,4 +1,4 @@
-import { join, basename, extname, resolve, sep } from 'node:path'
+import { join, basename, dirname, extname, resolve, sep } from 'node:path'
 import {
   existsSync,
   mkdirSync,
@@ -12,6 +12,7 @@ import {
   statSync
 } from 'node:fs'
 import { migrateBook } from '../../src/lib/migrations'
+import { exportFolderName } from '../../src/lib/metadataExport'
 import { buildPages } from '../../src/lib/plan'
 import {
   createBook,
@@ -51,6 +52,41 @@ export class Library {
   get indexFile(): string {
     return join(this.root, 'library.json')
   }
+  /** Readable export folder: <library>/Exportados. */
+  get exportsRoot(): string {
+    return join(this.root, 'Exportados')
+  }
+
+  /**
+   * Export folder of a book: <library>/Exportados/<title>. A small marker file remembers which
+   * book owns the folder, so two books with the same title never overwrite each other.
+   */
+  exportDir(book: Book): string {
+    const base = exportFolderName(book.metadata?.kdp?.title || 'Libro sin título')
+    for (let n = 1; ; n++) {
+      const dir = join(this.exportsRoot, n === 1 ? base : `${base} (${n})`)
+      const marker = join(dir, '.nitebooks-libro.json')
+      let owner: string | null = null
+      try {
+        owner = JSON.parse(readFileSync(marker, 'utf-8')).bookId
+      } catch {
+        owner = existsSync(dir) ? 'otro' : null
+      }
+      if (owner === null || owner === book.id) {
+        mkdirSync(dir, { recursive: true })
+        if (owner === null) writeFileSync(marker, JSON.stringify({ bookId: book.id }))
+        return dir
+      }
+    }
+  }
+
+  /** Folder of the book's latest export (or where the next one will go). */
+  exportDirFor(id: string): string {
+    const book = this.get(id)
+    const last = book.exports?.find((x) => x.file && existsSync(x.file))
+    return last ? dirname(last.file) : this.exportDir(book)
+  }
+
   bookDir(id: string, trashed = false): string {
     if (!/^[A-Za-z0-9-]+$/.test(id)) throw new Error('Identificador de libro no válido')
     return join(trashed ? this.trashDir : this.booksDir, id)
@@ -124,7 +160,6 @@ export class Library {
   private write(book: Book): void {
     const dir = this.bookDir(book.id)
     mkdirSync(join(dir, 'assets'), { recursive: true })
-    mkdirSync(join(dir, 'exports'), { recursive: true })
     writeAtomic(join(dir, 'book.json'), JSON.stringify(book, null, 2))
     this.upsertEntry(toLibraryEntry(book, { hasThumb: existsSync(join(dir, 'thumb.png')) }))
   }

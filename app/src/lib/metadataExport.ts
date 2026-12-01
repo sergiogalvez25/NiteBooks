@@ -20,15 +20,26 @@ export function safeFileName(s: string): string {
   )
 }
 
+/** Windows-safe but readable name (keeps spaces and accents): "Mandalas zen". */
+export function exportFolderName(title: string): string {
+  const clean = title
+    .replace(/[<>:"/\\|?*\u0000-\u001f]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 70)
+    .replace(/[. ]+$/, '')
+  return /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(clean) || !clean ? 'Libro' : clean
+}
+
 export function exportFileNames(b: Book) {
-  const t = safeFileName(b.metadata.kdp.title || 'libro')
+  const t = exportFolderName(b.metadata.kdp.title || 'Libro sin título')
   return {
-    kdp: `${t}_KDP_interior_${trimLabel(b)}.pdf`,
-    cover: `${t}_KDP_portada_${trimLabel(b)}.pdf`,
-    a4: `${t}_imprimible_A4.pdf`,
-    letter: `${t}_imprimible_Carta.pdf`,
-    metaTxt: `${t}_metadatos.txt`,
-    metaJson: `${t}_metadatos.json`
+    kdp: `${t} - Interior KDP (${trimLabel(b)}).pdf`,
+    cover: `${t} - Portada KDP (${trimLabel(b)}).pdf`,
+    a4: `${t} - Imprimible A4.pdf`,
+    letter: `${t} - Imprimible Carta.pdf`,
+    metaTxt: `${t} - Ficha.txt`,
+    metaJson: `${t} - Ficha.json`
   }
 }
 

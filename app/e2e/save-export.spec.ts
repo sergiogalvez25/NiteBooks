@@ -35,5 +35,12 @@ test('guardar sin exportar y exportar después desde el dashboard', async ({ pag
   await expect(page.getByTestId('export-dialog-result').locator('[data-target="kdp"]')).toHaveAttribute('data-ok', 'true', { timeout: 180_000 })
   const after = await page.evaluate((b) => window.api.library.get(b), id)
   expect(after.status).toBe('exported')
-  expect(after.exports.some((x: any) => x.target === 'kdp' && x.ok)).toBe(true)
+  const kdp = after.exports.find((x: any) => x.target === 'kdp' && x.ok)
+  // Readable location: <library>/Exportados/<title>/<title> - Interior KDP (…).pdf
+  expect(kdp.file).toMatch(/[\\/]Exportados[\\/]Guardar y exportar luego[\\/]Guardar y exportar luego - Interior KDP \(8\.5x11\)\.pdf$/)
+
+  // Another book with the same title gets its own folder ("… (2)") instead of overwriting.
+  const twin = await page.evaluate(async () => (await window.api.library.create('handwriting', 'Guardar y exportar luego')).id)
+  const r = await page.evaluate((b) => window.api.exporter.run(b, { targets: [], includeSolutions: true, singleSided: false, metadata: true }), twin)
+  expect(r.files[0].file).toMatch(/[\\/]Exportados[\\/]Guardar y exportar luego \(2\)[\\/]/)
 })

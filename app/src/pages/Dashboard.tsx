@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus, BookOpen, Sparkles } from 'lucide-react'
+import { Plus, BookOpen, Sparkles, FolderOpen } from 'lucide-react'
 import { useApp } from '@/store/app'
 import { Button } from '@/components/ui/button'
 import { BookGrid } from '@/components/BookGrid'
@@ -23,9 +23,14 @@ export default function Dashboard() {
           <h1 className="text-[28px] font-semibold tracking-tight">Tus libros</h1>
           <p className="mt-1 text-sm text-muted-foreground">Diseña, genera y exporta libros de actividades para KDP, Etsy y Gumroad.</p>
         </div>
-        <Button size="lg" onClick={() => setOpen(true)} data-testid="new-book" className="shadow-md">
-          <Plus /> Nuevo libro
-        </Button>
+        <div className="flex gap-2">
+          <Button size="lg" variant="outline" onClick={() => void window.api.library.openFolder(undefined, 'exports')} data-testid="open-exports">
+            <FolderOpen /> Carpeta de exportados
+          </Button>
+          <Button size="lg" onClick={() => setOpen(true)} data-testid="new-book" className="shadow-md">
+            <Plus /> Nuevo libro
+          </Button>
+        </div>
       </header>
 
       {books.length > 0 && (

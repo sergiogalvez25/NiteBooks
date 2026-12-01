@@ -33,7 +33,7 @@ test('exportar un libro de prueba de 24 páginas y validar tamaños y número de
   expect(book.status).toBe('exported')
   const kdp = book.exports.find((x: any) => x.target === 'kdp')
   expect(kdp.pages).toBe(24)
-  expect(kdp.file).toMatch(/Libro_de_exportacion_KDP_interior_8\.5x11\.pdf$/)
+  expect(kdp.file).toMatch(/[\\/]Exportados[\\/]Libro de exportación[\\/]Libro de exportación - Interior KDP \(8\.5x11\)\.pdf$/)
   expect(existsSync(kdp.file)).toBe(true)
 
   // Independent check through the validator.
