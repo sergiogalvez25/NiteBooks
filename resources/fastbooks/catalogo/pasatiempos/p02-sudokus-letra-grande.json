@@ -1,0 +1,90 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 102,
+  "book": {
+    "title": "Sudokus con letra grande",
+    "subtitle": "120 sudokus de fácil a difícil, uno por página",
+    "author": "",
+    "description": "120 sudokus 9 × 9 con números grandes y una cuadrícula amplia en la que se escribe con comodidad. La dificultad sube poco a poco: los primeros son perfectos para empezar y los últimos piden concentración.\n\nTodos tienen solución única y se han graduado por las técnicas necesarias para resolverlos, no solo por el número de pistas.\n\n• 120 sudokus, uno por página\n• 40 fáciles, 40 medios y 40 difíciles\n• Letra grande\n• Soluciones al final",
+    "keywords": [
+      "sudoku letra grande",
+      "sudokus para mayores",
+      "sudoku fácil a difícil",
+      "libro de sudokus adultos",
+      "pasatiempos de números",
+      "sudoku 9x9",
+      "regalo para abuelos"
+    ],
+    "categories": "Libros > Pasatiempos y juegos > Sudoku",
+    "language": "Español",
+    "ageRange": "Adultos y mayores",
+    "paperType": "white",
+    "etsy": {
+      "title": "Sudokus letra grande – 120 sudokus de fácil a difícil, uno por página (PDF imprimible)",
+      "tags": [
+        "sudoku",
+        "letra grande",
+        "sudokus",
+        "pasatiempos",
+        "mayores",
+        "imprimible",
+        "juegos de logica",
+        "numeros",
+        "pdf español",
+        "regalo abuelos",
+        "mente activa",
+        "sudoku facil",
+        "sudoku dificil"
+      ],
+      "description": "120 sudokus 9 × 9 con números grandes y una cuadrícula amplia en la que se escribe con comodidad. La dificultad sube poco a poco: los primeros son perfectos para empezar y los últimos piden concentración.\n\nTodos tienen solución única y se han graduado por las técnicas necesarias para resolverlos, no solo por el número de pistas.\n\n• 120 sudokus, uno por página\n• 40 fáciles, 40 medios y 40 difíciles\n• Letra grande\n• Soluciones al final"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "letra-grande"
+  },
+  "plan": {
+    "solutions": "end",
+    "solutionsPerPage": 6,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "sudoku",
+      "count": 120,
+      "params": {
+        "size": 9,
+        "largePrint": true,
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        }
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo se juega",
+      "text": "Completa la cuadrícula para que cada fila, cada columna y cada bloque contengan todos los números sin repetir ninguno. Cada sudoku tiene una única solución.\n\nEmpieza por los primeros: la dificultad aumenta a lo largo del libro.\n\nLas soluciones están al final del libro."
+    }
+  },
+  "cover": {
+    "tagline": "120 sudokus",
+    "backPoints": [
+      "120 sudokus de 9 × 9",
+      "De fácil a difícil",
+      "Números grandes",
+      "Soluciones incluidas"
+    ]
+  }
+}

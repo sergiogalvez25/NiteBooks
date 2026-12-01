@@ -1,0 +1,153 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Caligrafía de Navidad",
+    "subtitle": "Escribe y repasa palabras y frases navideñas · 5 a 7 años",
+    "author": "",
+    "description": "Un cuaderno de caligrafía con todo el espíritu de la Navidad: palabras de dulces, decoración, invierno y tradiciones, y frases cortas para escribir con buena letra durante las vacaciones.\n\nUn regalo útil y diferente para el calcetín o los Reyes Magos.\n\n• 12 fichas de palabras navideñas\n• 8 fichas de frases\n• Pauta Montessori\n• Para 5 a 7 años",
+    "keywords": [
+      "caligrafía navidad",
+      "cuaderno de vacaciones navidad",
+      "regalo navidad niños",
+      "actividades navidad niños",
+      "caligrafía 6 años",
+      "fichas navidad",
+      "lectoescritura"
+    ],
+    "categories": "Libros > Infantil > Actividades, juegos y pasatiempos",
+    "language": "Español",
+    "ageRange": "5-7 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Caligrafía de Navidad – palabras y frases navideñas para niños de 5 a 7 años",
+      "tags": [
+        "navidad",
+        "caligrafia",
+        "niños",
+        "vacaciones",
+        "5 años",
+        "6 años",
+        "7 años",
+        "imprimible",
+        "fichas",
+        "regalo navidad",
+        "invierno",
+        "actividades",
+        "pdf"
+      ],
+      "description": "Un cuaderno de caligrafía con todo el espíritu de la Navidad: palabras de dulces, decoración, invierno y tradiciones, y frases cortas para escribir con buena letra durante las vacaciones.\n\nUn regalo útil y diferente para el calcetín o los Reyes Magos.\n\n• 12 fichas de palabras navideñas\n• 8 fichas de frases\n• Pauta Montessori\n• Para 5 a 7 años"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "navidad"
+  },
+  "plan": {
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "handwriting",
+      "count": 12,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "words",
+        "rowHeightPt": 52,
+        "title": "Palabras de Navidad"
+      },
+      "pages": [
+        {
+          "content": "nieve\nreno\nvela\nregalo\nabeto\ngorro"
+        },
+        {
+          "content": "turrón\nestrella\nbola\nlazo\ncarta\nfrío"
+        },
+        {
+          "content": "campana\nluces\ncena\nuvas\ncoro\ntrineo"
+        },
+        {
+          "content": "bufanda\nguantes\nhielo\ncopo\nmanta\ncaja"
+        },
+        {
+          "content": "familia\ndeseo\ncinta\npapel\nfiesta\nbaile"
+        },
+        {
+          "content": "chimenea\ncorona\nacebo\nángel\ncamello\npastor"
+        },
+        {
+          "content": "polvorón\nmazapán\nroscón\ngalleta\nnuez\nbombón"
+        },
+        {
+          "content": "invierno\nabrigo\nesquí\nmontaña\nfrío\nsol"
+        },
+        {
+          "content": "villancico\nzambomba\npandereta\ncanción\nbelén\nestablo"
+        },
+        {
+          "content": "sorpresa\njuguete\ncalcetín\ntarjeta\nilusión\nalegría"
+        },
+        {
+          "content": "nochebuena\nnochevieja\ncampanadas\nbrindis\nconfeti\nmesa"
+        },
+        {
+          "content": "guirnalda\nmuérdago\nespumillón\nestrella\nvela\nluces"
+        }
+      ]
+    },
+    {
+      "kind": "handwriting",
+      "count": 8,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "phrases",
+        "rowHeightPt": 50,
+        "copies": 2,
+        "title": "Frases de Navidad"
+      },
+      "pages": [
+        {
+          "content": "Nieva en la montaña.\nEl abeto tiene luces."
+        },
+        {
+          "content": "Escribo mi carta.\nCantamos villancicos."
+        },
+        {
+          "content": "Comemos turrón.\nMi gorro es rojo."
+        },
+        {
+          "content": "Hace mucho frío.\nAbro un regalo."
+        },
+        {
+          "content": "La estrella brilla.\nFeliz año nuevo."
+        },
+        {
+          "content": "La familia cena junta.\nHacemos un muñeco."
+        },
+        {
+          "content": "El reno corre rápido.\nSuena la campana."
+        },
+        {
+          "content": "Me pongo la bufanda.\nCae un copo de nieve."
+        }
+      ]
+    }
+  ],
+  "cover": {
+    "tagline": "Escribe la Navidad",
+    "backPoints": [
+      "Palabras navideñas",
+      "Frases cortas",
+      "Pauta Montessori",
+      "Para 5 a 7 años"
+    ]
+  }
+}

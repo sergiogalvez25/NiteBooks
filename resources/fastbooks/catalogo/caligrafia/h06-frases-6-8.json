@@ -1,0 +1,84 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Frases para practicar",
+    "subtitle": "Caligrafía de frases cortas para niños de 6 a 8 años",
+    "author": "",
+    "description": "Cuando ya se escriben palabras, toca unirlas en frases. Este cuaderno tiene frases cortas y cotidianas para copiar con buena letra, con un modelo, copias para repasar y una línea para escribir solo.\n\nLas frases empiezan muy cortas y se alargan poco a poco.\n\n• 30 fichas de frases\n• De cortas a medias\n• Pauta Montessori\n• Para 6 a 8 años",
+    "keywords": [
+      "caligrafía frases",
+      "cuaderno caligrafía primaria",
+      "caligrafía 7 años",
+      "mejorar la letra niños",
+      "fichas de caligrafía",
+      "escritura primaria",
+      "lectoescritura"
+    ],
+    "categories": "Libros > Infantil > Aprendizaje temprano > Escritura",
+    "language": "Español",
+    "ageRange": "6-8 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Frases para practicar – caligrafía de frases cortas para niños de 6 a 8 años",
+      "tags": [
+        "caligrafia",
+        "frases",
+        "primaria",
+        "6 años",
+        "7 años",
+        "8 años",
+        "escritura",
+        "imprimible",
+        "fichas",
+        "buena letra",
+        "montessori",
+        "repaso",
+        "pdf"
+      ],
+      "description": "Cuando ya se escriben palabras, toca unirlas en frases. Este cuaderno tiene frases cortas y cotidianas para copiar con buena letra, con un modelo, copias para repasar y una línea para escribir solo.\n\nLas frases empiezan muy cortas y se alargan poco a poco.\n\n• 30 fichas de frases\n• De cortas a medias\n• Pauta Montessori\n• Para 6 a 8 años"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "montessori-natural"
+  },
+  "plan": {
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "handwriting",
+      "count": 30,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "phrases",
+        "rowHeightPt": 48,
+        "copies": 2,
+        "phraseCount": 2,
+        "phraseLevel": {
+          "progression": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "30 fichas de frases",
+    "backPoints": [
+      "Frases cortas y cotidianas",
+      "De cortas a medias",
+      "Pauta Montessori",
+      "Para 6 a 8 años"
+    ]
+  }
+}

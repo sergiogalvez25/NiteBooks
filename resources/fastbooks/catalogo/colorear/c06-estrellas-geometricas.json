@@ -1,0 +1,99 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 306,
+  "book": {
+    "title": "Estrellas y círculos para colorear",
+    "subtitle": "Patrones geométricos para relajarse",
+    "author": "",
+    "description": "Mosaicos geométricos encerrados en estrellas y círculos: un libro para colorear diferente, ordenado y muy relajante. Combina hexágonos, escamas, triángulos y círculos entrelazados con rellenos zentangle.\n\nLa geometría invita a jugar con el color: degradados, colores fríos y cálidos, o una sola gama por diseño. Los primeros son amplios y sencillos; los últimos, más densos y detallados.\n\n• 40 diseños geométricos\n• Estrellas y círculos\n• Dificultad creciente\n• Impresos a una cara",
+    "keywords": [
+      "patrones geométricos colorear",
+      "libro para colorear adultos",
+      "colorear relajante",
+      "zentangle",
+      "mandalas geométricos",
+      "libro antiestrés",
+      "regalo adultos"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Estrellas y círculos – 40 patrones geométricos para colorear (PDF imprimible)",
+      "tags": [
+        "geometrico",
+        "patrones",
+        "estrellas",
+        "colorear",
+        "adultos",
+        "zentangle",
+        "antiestres",
+        "imprimible",
+        "relajacion",
+        "mosaicos",
+        "pdf",
+        "regalo",
+        "geometria"
+      ],
+      "description": "Mosaicos geométricos encerrados en estrellas y círculos: un libro para colorear diferente, ordenado y muy relajante. Combina hexágonos, escamas, triángulos y círculos entrelazados con rellenos zentangle.\n\nLa geometría invita a jugar con el color: degradados, colores fríos y cálidos, o una sola gama por diseño. Los primeros son amplios y sencillos; los últimos, más densos y detallados.\n\n• 40 diseños geométricos\n• Estrellas y círculos\n• Dificultad creciente\n• Impresos a una cara"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "galaxia"
+  },
+  "plan": {
+    "singleSided": true,
+    "extras": [
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 40,
+      "params": {
+        "source": "pattern",
+        "lineWidthPt": 1.1,
+        "pattern": {
+          "shape": {
+            "cycle": [
+              "star",
+              "circle"
+            ]
+          },
+          "fill": "zentangle",
+          "tiling": {
+            "cycle": [
+              "triangle",
+              "hexagon",
+              "circles",
+              "scales"
+            ]
+          },
+          "density": {
+            "progression": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "40 diseños geométricos",
+    "backPoints": [
+      "Estrellas y círculos",
+      "Dificultad creciente",
+      "Impresos a una cara"
+    ]
+  }
+}

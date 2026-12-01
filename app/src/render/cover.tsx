@@ -184,7 +184,7 @@ function Front({ ctx }: { ctx: Ctx }) {
           <rect x={F.x} y={top} width={right - F.x} height={bandB} fill={shape} />
           <TitleBlock ctx={ctx} box={{ x: F.x + s, y: F.y + s, w: F.w - 2 * s, h: F.h * 0.4 - s - F.h * 0.08 }} color={onShape} />
           <ArtCard ctx={ctx} page={hero} rect={{ x: F.x + F.w * 0.18, y: bandB - F.h * 0.06, w: F.w * 0.64, h: F.h * 0.44 }} />
-          <Badge ctx={ctx} x={F.x + F.w * 0.8} y={bandB - F.h * 0.04} r={F.w * 0.11} />
+          <Badge ctx={ctx} x={F.x + F.w * 0.82} y={bandB + F.h * 0.03} r={F.w * 0.105} />
           <OrnRow ctx={ctx} cx={cxF} y={F.y + F.h * 0.88} n={5} size={F.w * 0.035} />
           <Author ctx={ctx} front={F} color={onBg} />
         </g>
@@ -201,7 +201,7 @@ function Front({ ctx }: { ctx: Ctx }) {
           <TitleBlock ctx={ctx} box={{ x: F.x + s * 1.8, y: F.y + s * 2, w: F.w - 3.6 * s, h: F.h * 0.24 }} color={inkOn(bg, [shape, c[0], INK])} />
           <OrnRow ctx={ctx} cx={cxF} y={F.y + s * 2 + F.h * 0.27} n={3} size={F.w * 0.035} />
           <ArtCard ctx={ctx} page={hero} rect={{ x: F.x + F.w * 0.17, y: F.y + F.h * 0.36, w: F.w * 0.66, h: F.h * 0.42 }} />
-          <Badge ctx={ctx} x={F.x + F.w * 0.8} y={F.y + F.h * 0.36} r={F.w * 0.1} />
+          <Badge ctx={ctx} x={F.x + F.w * 0.83} y={F.y + F.h * 0.42} r={F.w * 0.1} />
           <Author ctx={ctx} front={{ ...F, h: F.h - s * 0.8 }} color={onBg} />
         </g>
       )

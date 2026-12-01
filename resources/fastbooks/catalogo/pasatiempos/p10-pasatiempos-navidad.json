@@ -1,0 +1,215 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 110,
+  "book": {
+    "title": "Pasatiempos de Navidad",
+    "subtitle": "Sopas de letras navideñas, sudokus y laberintos para toda la familia",
+    "author": "",
+    "description": "Un libro de pasatiempos para disfrutar en familia durante las fiestas: sopas de letras con palabras de Navidad (dulces, decoración, invierno, tradiciones…), sudokus para todos los niveles y laberintos.\n\nUn detalle perfecto para el amigo invisible, el calcetín o las tardes de vacaciones.\n\n• 6 sopas de letras navideñas\n• 12 sudokus de fácil a difícil\n• 10 laberintos\n• Soluciones al final",
+    "keywords": [
+      "pasatiempos de navidad",
+      "sopa de letras navidad",
+      "regalo amigo invisible",
+      "libro de actividades navidad",
+      "pasatiempos en familia",
+      "regalo de navidad barato",
+      "sudokus navidad"
+    ],
+    "categories": "Libros > Pasatiempos y juegos",
+    "language": "Español",
+    "ageRange": "Toda la familia",
+    "paperType": "white",
+    "etsy": {
+      "title": "Pasatiempos de Navidad – sopas de letras navideñas, sudokus y laberintos (PDF imprimible)",
+      "tags": [
+        "navidad",
+        "pasatiempos",
+        "sopa de letras",
+        "amigo invisible",
+        "familia",
+        "sudoku",
+        "laberintos",
+        "imprimible",
+        "fiestas",
+        "regalo navidad",
+        "invierno",
+        "actividades",
+        "pdf"
+      ],
+      "description": "Un libro de pasatiempos para disfrutar en familia durante las fiestas: sopas de letras con palabras de Navidad (dulces, decoración, invierno, tradiciones…), sudokus para todos los niveles y laberintos.\n\nUn detalle perfecto para el amigo invisible, el calcetín o las tardes de vacaciones.\n\n• 6 sopas de letras navideñas\n• 12 sudokus de fácil a difícil\n• 10 laberintos\n• Soluciones al final"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "navidad"
+  },
+  "plan": {
+    "order": "interleaved",
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "wordsearch",
+      "count": 6,
+      "params": {
+        "rows": 14,
+        "cols": 14,
+        "wordCount": 12
+      },
+      "pages": [
+        {
+          "theme": "Decoración",
+          "words": [
+            "ABETO",
+            "GUIRNALDA",
+            "ESPUMILLON",
+            "ESTRELLA",
+            "BOLA",
+            "CAMPANA",
+            "LAZO",
+            "VELA",
+            "CORONA",
+            "LUCES",
+            "ACEBO",
+            "MUERDAGO"
+          ]
+        },
+        {
+          "theme": "Dulces navideños",
+          "words": [
+            "TURRON",
+            "POLVORON",
+            "MAZAPAN",
+            "ROSCON",
+            "MANTECADO",
+            "PESTIÑO",
+            "BOMBON",
+            "CHOCOLATE",
+            "BARQUILLO",
+            "GALLETA",
+            "ALMENDRA",
+            "NUEZ"
+          ]
+        },
+        {
+          "theme": "Invierno",
+          "words": [
+            "NIEVE",
+            "COPO",
+            "FRIO",
+            "BUFANDA",
+            "GUANTES",
+            "GORRO",
+            "HIELO",
+            "TRINEO",
+            "ESQUI",
+            "ABRIGO",
+            "CHIMENEA",
+            "MANTA"
+          ]
+        },
+        {
+          "theme": "Fiesta",
+          "words": [
+            "NOCHEBUENA",
+            "NOCHEVIEJA",
+            "UVAS",
+            "CAMPANADAS",
+            "BRINDIS",
+            "COTILLON",
+            "FAMILIA",
+            "CENA",
+            "MESA",
+            "ALEGRIA",
+            "BAILE",
+            "CONFETI"
+          ]
+        },
+        {
+          "theme": "Regalos",
+          "words": [
+            "REGALO",
+            "PAQUETE",
+            "CARTA",
+            "DESEO",
+            "SORPRESA",
+            "JUGUETE",
+            "CALCETIN",
+            "PAPEL",
+            "CINTA",
+            "CAJA",
+            "TARJETA",
+            "ILUSION"
+          ]
+        },
+        {
+          "theme": "Tradiciones",
+          "words": [
+            "VILLANCICO",
+            "ZAMBOMBA",
+            "PANDERETA",
+            "CORO",
+            "CANCION",
+            "BELEN",
+            "PASTOR",
+            "ESTABLO",
+            "CAMELLO",
+            "RENO",
+            "ANGEL",
+            "LUCERO"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "sudoku",
+      "count": 12,
+      "params": {
+        "size": 9,
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "maze",
+      "count": 10,
+      "params": {
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium"
+          ]
+        },
+        "shape": {
+          "cycle": [
+            "circular",
+            "rect"
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "Pasatiempos para toda la familia",
+    "backPoints": [
+      "Sopas de letras navideñas",
+      "Sudokus de fácil a difícil",
+      "Laberintos",
+      "Soluciones incluidas"
+    ]
+  }
+}

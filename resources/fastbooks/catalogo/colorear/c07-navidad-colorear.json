@@ -1,0 +1,123 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 307,
+  "book": {
+    "title": "Navidad para colorear",
+    "subtitle": "Mandalas y estrellas navideñas para relajarse en las fiestas",
+    "author": "",
+    "description": "Un libro para colorear en las fiestas: mandalas festivos y estrellas con patrones, para relajarse junto a la chimenea o regalar en el amigo invisible.\n\nPrueba con rojos, verdes y dorados, o crea tu propia paleta navideña. Los diseños alternan mandalas y estrellas para que cada página sea distinta, y van impresos a una cara para que los rotuladores no traspasen.\n\n• 24 mandalas\n• 10 estrellas con patrones\n• Dificultad media\n• Impresos a una cara",
+    "keywords": [
+      "libro para colorear navidad",
+      "mandalas navidad",
+      "regalo amigo invisible",
+      "colorear adultos navidad",
+      "regalo navidad barato",
+      "actividades navidad",
+      "libro antiestrés"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "language": "Español",
+    "ageRange": "Adultos y familia",
+    "paperType": "white",
+    "etsy": {
+      "title": "Navidad para colorear – mandalas y estrellas navideñas (PDF imprimible)",
+      "tags": [
+        "navidad",
+        "colorear",
+        "mandalas",
+        "estrellas",
+        "amigo invisible",
+        "regalo navidad",
+        "adultos",
+        "familia",
+        "imprimible",
+        "fiestas",
+        "invierno",
+        "pdf",
+        "relajacion"
+      ],
+      "description": "Un libro para colorear en las fiestas: mandalas festivos y estrellas con patrones, para relajarse junto a la chimenea o regalar en el amigo invisible.\n\nPrueba con rojos, verdes y dorados, o crea tu propia paleta navideña. Los diseños alternan mandalas y estrellas para que cada página sea distinta, y van impresos a una cara para que los rotuladores no traspasen.\n\n• 24 mandalas\n• 10 estrellas con patrones\n• Dificultad media\n• Impresos a una cara"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "navidad"
+  },
+  "plan": {
+    "singleSided": true,
+    "order": "interleaved",
+    "extras": [
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 24,
+      "params": {
+        "source": "mandala",
+        "lineWidthPt": 1.3,
+        "mandala": {
+          "axes": {
+            "cycle": [
+              8,
+              12,
+              16
+            ]
+          },
+          "layers": {
+            "cycle": [
+              5,
+              6
+            ]
+          },
+          "complexity": {
+            "cycle": [
+              2,
+              3
+            ]
+          },
+          "motifs": [
+            "petal",
+            "leaf",
+            "drop",
+            "arc",
+            "dots"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "coloring",
+      "count": 10,
+      "params": {
+        "source": "pattern",
+        "lineWidthPt": 1.2,
+        "pattern": {
+          "shape": "star",
+          "fill": "zentangle",
+          "tiling": {
+            "cycle": [
+              "hexagon",
+              "triangle",
+              "scales"
+            ]
+          },
+          "density": 3
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "Colorea la Navidad",
+    "backPoints": [
+      "24 mandalas festivos",
+      "10 estrellas con patrones",
+      "Impresos a una cara"
+    ]
+  }
+}

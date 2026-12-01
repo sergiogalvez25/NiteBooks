@@ -1,0 +1,113 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Mejora tu letra",
+    "subtitle": "Cuaderno de caligrafía para adultos y adolescentes",
+    "author": "",
+    "description": "Una letra bonita y legible se puede entrenar a cualquier edad. Este cuaderno propone práctica guiada con pauta doble: primero palabras y después frases, con modelos para repasar y líneas para escribir solo.\n\nDedica diez minutos al día y notarás la diferencia: más regularidad, mejor inclinación y una escritura más relajada.\n\n• 15 fichas de palabras\n• 25 fichas de frases\n• Pauta doble\n• Para adolescentes y adultos",
+    "keywords": [
+      "mejorar la letra adultos",
+      "caligrafía para adultos",
+      "cuaderno de caligrafía adultos",
+      "letra bonita",
+      "ejercicios de caligrafía",
+      "aprender caligrafía",
+      "regalo para adultos"
+    ],
+    "categories": "Libros > Arte > Caligrafía",
+    "language": "Español",
+    "ageRange": "Adolescentes y adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mejora tu letra – cuaderno de caligrafía para adultos (PDF imprimible)",
+      "tags": [
+        "caligrafia",
+        "adultos",
+        "mejorar letra",
+        "letra bonita",
+        "escritura",
+        "imprimible",
+        "fichas",
+        "pauta",
+        "practica diaria",
+        "adolescentes",
+        "lettering",
+        "cuaderno",
+        "pdf"
+      ],
+      "description": "Una letra bonita y legible se puede entrenar a cualquier edad. Este cuaderno propone práctica guiada con pauta doble: primero palabras y después frases, con modelos para repasar y líneas para escribir solo.\n\nDedica diez minutos al día y notarás la diferencia: más regularidad, mejor inclinación y una escritura más relajada.\n\n• 15 fichas de palabras\n• 25 fichas de frases\n• Pauta doble\n• Para adolescentes y adultos"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "caligrafia-elegante"
+  },
+  "plan": {
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "handwriting",
+      "count": 15,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "double",
+        "exercise": "words",
+        "level": 3,
+        "rowHeightPt": 38,
+        "rowGapPt": 10,
+        "copies": 3,
+        "source": {
+          "cycle": [
+            "naturaleza",
+            "plantas",
+            "emociones",
+            "musica-arte",
+            "geografia"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "handwriting",
+      "count": 25,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "double",
+        "exercise": "phrases",
+        "rowHeightPt": 36,
+        "rowGapPt": 10,
+        "copies": 2,
+        "phraseCount": 3,
+        "phraseLevel": {
+          "progression": [
+            2,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo practicar",
+      "text": "Siéntate con la espalda recta y apoya bien el antebrazo. Repasa primero el modelo despacio y después escribe sin guía.\n\nMejor diez minutos cada día que una hora a la semana."
+    }
+  },
+  "cover": {
+    "tagline": "40 fichas de práctica",
+    "backPoints": [
+      "Palabras y frases",
+      "Pauta doble",
+      "Práctica guiada",
+      "Para adolescentes y adultos"
+    ]
+  }
+}

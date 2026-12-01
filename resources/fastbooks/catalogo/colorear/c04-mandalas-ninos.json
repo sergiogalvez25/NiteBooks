@@ -1,0 +1,117 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 304,
+  "book": {
+    "title": "Mandalas para niños",
+    "subtitle": "40 mandalas divertidos para colorear · de 6 a 10 años",
+    "author": "",
+    "description": "Mandalas con formas claras y espacios grandes para que los niños coloreen a gusto, se concentren y se relajen. La dificultad sube poco a poco: los primeros son muy sencillos y los últimos tienen un poco más de detalle.\n\nFormato cuadrado y dibujos a una cara.\n\n• 40 mandalas\n• De sencillos a medios\n• Líneas gruesas\n• Para 6 a 10 años",
+    "keywords": [
+      "mandalas para niños",
+      "libro para colorear niños",
+      "colorear 6 años",
+      "actividades niños",
+      "mandalas infantiles",
+      "dibujos para colorear",
+      "regalo niños"
+    ],
+    "categories": "Libros > Infantil > Actividades, juegos y pasatiempos > Libros para colorear",
+    "language": "Español",
+    "ageRange": "6-10 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mandalas para niños de 6 a 10 años – 40 dibujos para colorear (PDF imprimible)",
+      "tags": [
+        "mandalas",
+        "niños",
+        "colorear",
+        "infantil",
+        "6 años",
+        "8 años",
+        "10 años",
+        "imprimible",
+        "actividades",
+        "relajacion",
+        "pdf",
+        "dibujos",
+        "regalo niños"
+      ],
+      "description": "Mandalas con formas claras y espacios grandes para que los niños coloreen a gusto, se concentren y se relajen. La dificultad sube poco a poco: los primeros son muy sencillos y los últimos tienen un poco más de detalle.\n\nFormato cuadrado y dibujos a una cara.\n\n• 40 mandalas\n• De sencillos a medios\n• Líneas gruesas\n• Para 6 a 10 años"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x8.5",
+    "template": "kawaii"
+  },
+  "plan": {
+    "singleSided": true,
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 40,
+      "params": {
+        "source": "mandala",
+        "lineWidthPt": 2.0,
+        "mandala": {
+          "axes": {
+            "cycle": [
+              6,
+              8,
+              10
+            ]
+          },
+          "layers": {
+            "progression": [
+              3,
+              4,
+              5
+            ]
+          },
+          "complexity": {
+            "progression": [
+              1,
+              2,
+              3
+            ]
+          },
+          "motifs": {
+            "cycle": [
+              [
+                "petal",
+                "dots"
+              ],
+              [
+                "leaf",
+                "drop"
+              ],
+              [
+                "petal",
+                "leaf",
+                "drop",
+                "arc",
+                "dots"
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "40 mandalas para niños",
+    "backPoints": [
+      "De sencillos a medios",
+      "Líneas gruesas",
+      "Impresos a una cara"
+    ]
+  }
+}

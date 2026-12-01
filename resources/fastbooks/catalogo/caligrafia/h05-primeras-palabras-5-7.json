@@ -1,0 +1,91 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Mis primeras palabras",
+    "subtitle": "Caligrafía de palabras por temas: animales, casa, comida, ropa y más · 5 a 7 años",
+    "author": "",
+    "description": "Un cuaderno para escribir palabras de verdad: animales, cosas de casa, frutas, ropa, el cuerpo, los transportes… Cada ficha tiene palabras de un tema con modelo, copias para repasar y espacio libre.\n\nUna forma divertida de ampliar vocabulario mientras se mejora la letra.\n\n• 30 fichas de palabras\n• 10 temas de la vida diaria\n• Vocabulario fácil\n• Pauta Montessori",
+    "keywords": [
+      "caligrafía palabras niños",
+      "cuaderno de caligrafía 6 años",
+      "vocabulario infantil",
+      "lectoescritura",
+      "aprender a escribir palabras",
+      "caligrafía primaria",
+      "fichas de caligrafía"
+    ],
+    "categories": "Libros > Infantil > Aprendizaje temprano > Lectura",
+    "language": "Español",
+    "ageRange": "5-7 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mis primeras palabras – caligrafía de palabras por temas para niños de 5 a 7 años",
+      "tags": [
+        "caligrafia",
+        "palabras",
+        "vocabulario",
+        "5 años",
+        "6 años",
+        "7 años",
+        "lectoescritura",
+        "imprimible",
+        "fichas",
+        "primaria",
+        "montessori",
+        "infantil",
+        "pdf"
+      ],
+      "description": "Un cuaderno para escribir palabras de verdad: animales, cosas de casa, frutas, ropa, el cuerpo, los transportes… Cada ficha tiene palabras de un tema con modelo, copias para repasar y espacio libre.\n\nUna forma divertida de ampliar vocabulario mientras se mejora la letra.\n\n• 30 fichas de palabras\n• 10 temas de la vida diaria\n• Vocabulario fácil\n• Pauta Montessori"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "pizarra-azul"
+  },
+  "plan": {
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "handwriting",
+      "count": 30,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "words",
+        "rowHeightPt": 52,
+        "level": 1,
+        "source": {
+          "cycle": [
+            "animales",
+            "casa",
+            "comida",
+            "frutas-verduras",
+            "ropa",
+            "cuerpo",
+            "transporte",
+            "familia-ciudad",
+            "escuela",
+            "colores-formas"
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "30 fichas de palabras",
+    "backPoints": [
+      "10 temas de la vida diaria",
+      "Vocabulario fácil",
+      "Pauta Montessori",
+      "Para 5 a 7 años"
+    ]
+  }
+}

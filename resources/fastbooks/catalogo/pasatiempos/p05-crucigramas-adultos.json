@@ -1,0 +1,90 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 105,
+  "book": {
+    "title": "Crucigramas para adultos",
+    "subtitle": "70 crucigramas en español con definiciones originales",
+    "author": "",
+    "description": "70 crucigramas de tamaño cómodo con definiciones claras y originales, escritas en español de España. Cada crucigrama mezcla vocabulario de muchos temas, de la cocina a la ciencia, y el nivel va subiendo a lo largo del libro.\n\nUn pasatiempo clásico para relajarse, aprender palabras nuevas y mantener la mente en forma.\n\n• 70 crucigramas\n• Definiciones originales\n• Nivel medio a avanzado\n• Soluciones al final",
+    "keywords": [
+      "crucigramas en español",
+      "crucigramas para adultos",
+      "libro de crucigramas",
+      "pasatiempos de palabras",
+      "crucigramas con soluciones",
+      "juegos de palabras adultos",
+      "regalo para adultos"
+    ],
+    "categories": "Libros > Pasatiempos y juegos > Crucigramas",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Crucigramas en español para adultos – 70 crucigramas con soluciones (PDF imprimible)",
+      "tags": [
+        "crucigramas",
+        "español",
+        "adultos",
+        "pasatiempos",
+        "imprimible",
+        "definiciones",
+        "juegos palabras",
+        "vocabulario",
+        "pdf",
+        "regalo",
+        "mente activa",
+        "con soluciones",
+        "palabras cruzadas"
+      ],
+      "description": "70 crucigramas de tamaño cómodo con definiciones claras y originales, escritas en español de España. Cada crucigrama mezcla vocabulario de muchos temas, de la cocina a la ciencia, y el nivel va subiendo a lo largo del libro.\n\nUn pasatiempo clásico para relajarse, aprender palabras nuevas y mantener la mente en forma.\n\n• 70 crucigramas\n• Definiciones originales\n• Nivel medio a avanzado\n• Soluciones al final"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "geometrico"
+  },
+  "plan": {
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "crossword",
+      "count": 70,
+      "params": {
+        "source": "*",
+        "level": {
+          "progression": [
+            2,
+            3
+          ]
+        },
+        "maxSize": 13,
+        "wordCount": 12
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo se juega",
+      "text": "Escribe en las casillas las palabras que responden a cada definición, en horizontal y en vertical.\n\nLas soluciones están al final del libro."
+    }
+  },
+  "cover": {
+    "tagline": "70 crucigramas",
+    "backPoints": [
+      "70 crucigramas en español",
+      "Definiciones originales",
+      "Nivel medio a avanzado",
+      "Soluciones incluidas"
+    ]
+  }
+}

@@ -172,7 +172,8 @@ registerKind('handwriting', {
   Form: HandwritingForm,
   validate: (page) => (page.params.exercise === 'prewriting' && !(page.params.strokes ?? []).length ? 'Elige al menos un trazo.' : null),
   async generate(page) {
-    const extra: Record<string, any> = { autoIndex: page.number ?? 1 }
+    // autoIndex: position in the automatic sequence (letters, syllables). Fast Books restarts it per section.
+    const extra: Record<string, any> = { autoIndex: page.params.autoIndex ?? page.number ?? 1 }
     let listTheme = ''
     if (page.params.exercise === 'words' && !String(page.params.content ?? '').trim()) {
       // Short, easy words first; least used in the library first. No list = rotate lexicon themes.

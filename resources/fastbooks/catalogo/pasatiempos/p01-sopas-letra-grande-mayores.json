@@ -1,0 +1,95 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 101,
+  "book": {
+    "title": "Sopas de letras con letra grande para mayores",
+    "subtitle": "100 sopas de letras temáticas fáciles de leer · Volumen 1",
+    "author": "",
+    "description": "Un libro pensado para leer sin esfuerzo: 100 sopas de letras con letra extragrande, cuadrículas despejadas y solo 10 palabras por página. Cada sopa tiene un tema distinto (animales, cocina, viajes, oficios, naturaleza, música…) y el vocabulario va de lo más sencillo a lo un poco más retador.\n\nIdeal para mantener la mente activa, entretener las tardes y regalar a padres, abuelos y personas con vista cansada. Las soluciones están al final.\n\n• 100 sopas de letras de 12 × 12\n• Letra grande y alto contraste\n• Una sopa por página\n• Soluciones incluidas",
+    "keywords": [
+      "sopa de letras letra grande",
+      "pasatiempos para mayores",
+      "sopas de letras adultos mayores",
+      "libro de pasatiempos abuelos",
+      "estimulación cognitiva mayores",
+      "sopa de letras fácil",
+      "regalo para abuelos"
+    ],
+    "categories": "Libros > Pasatiempos y juegos > Sopas de letras",
+    "language": "Español",
+    "ageRange": "Adultos y mayores",
+    "paperType": "white",
+    "etsy": {
+      "title": "Sopas de letras letra grande para mayores – 100 pasatiempos imprimibles en español",
+      "tags": [
+        "sopa de letras",
+        "letra grande",
+        "pasatiempos",
+        "mayores",
+        "abuelos",
+        "imprimible",
+        "estimulacion",
+        "juegos de palabras",
+        "pdf español",
+        "regalo abuelos",
+        "actividades mayores",
+        "busca palabras",
+        "memoria"
+      ],
+      "description": "Un libro pensado para leer sin esfuerzo: 100 sopas de letras con letra extragrande, cuadrículas despejadas y solo 10 palabras por página. Cada sopa tiene un tema distinto (animales, cocina, viajes, oficios, naturaleza, música…) y el vocabulario va de lo más sencillo a lo un poco más retador.\n\nIdeal para mantener la mente activa, entretener las tardes y regalar a padres, abuelos y personas con vista cansada. Las soluciones están al final.\n\n• 100 sopas de letras de 12 × 12\n• Letra grande y alto contraste\n• Una sopa por página\n• Soluciones incluidas"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "letra-grande"
+  },
+  "plan": {
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "wordsearch",
+      "count": 100,
+      "params": {
+        "source": "*",
+        "largePrint": true,
+        "level": {
+          "progression": [
+            1,
+            2
+          ]
+        },
+        "directions": {
+          "horizontal": true,
+          "vertical": true,
+          "diagonal": false,
+          "reversed": false
+        }
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo se juega",
+      "text": "Busca las palabras de la lista en la sopa de letras. Pueden estar en horizontal, en vertical o en diagonal. Tacha cada palabra en la lista cuando la encuentres.\n\nLas palabras solo van de izquierda a derecha y de arriba abajo, para que sean más fáciles de encontrar.\n\nLas soluciones están al final del libro."
+    }
+  },
+  "cover": {
+    "tagline": "100 sopas de letras",
+    "backPoints": [
+      "100 sopas de letras temáticas",
+      "Letra grande, fácil de leer",
+      "Solo horizontal y vertical",
+      "Soluciones incluidas"
+    ]
+  }
+}

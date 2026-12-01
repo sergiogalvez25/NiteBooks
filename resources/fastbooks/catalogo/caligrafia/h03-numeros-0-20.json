@@ -1,0 +1,177 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Aprendo los números",
+    "subtitle": "Caligrafía de números del 0 al 20 para niños de 3 a 5 años",
+    "author": "",
+    "description": "Un cuaderno para aprender a escribir los números del 0 al 20. Cada número tiene su página con un modelo grande, copias para repasar y espacio para practicar, y antes hay unas fichas de trazos para soltar la mano.\n\nPerfecto para infantil y para reforzar en casa.\n\n• 21 fichas, del 0 al 20\n• 3 fichas de trazos\n• Pauta Montessori\n• Copias que se desvanecen",
+    "keywords": [
+      "aprender los números",
+      "caligrafía de números",
+      "números para niños",
+      "cuaderno infantil 4 años",
+      "números del 0 al 20",
+      "matemáticas infantil",
+      "aprender a escribir números"
+    ],
+    "categories": "Libros > Infantil > Aprendizaje temprano > Números",
+    "language": "Español",
+    "ageRange": "3-5 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Aprendo los números del 0 al 20 – caligrafía de números para niños (PDF imprimible)",
+      "tags": [
+        "numeros",
+        "caligrafia",
+        "infantil",
+        "3 años",
+        "4 años",
+        "5 años",
+        "montessori",
+        "imprimible",
+        "matematicas",
+        "fichas",
+        "aprender",
+        "repasar",
+        "pdf infantil"
+      ],
+      "description": "Un cuaderno para aprender a escribir los números del 0 al 20. Cada número tiene su página con un modelo grande, copias para repasar y espacio para practicar, y antes hay unas fichas de trazos para soltar la mano.\n\nPerfecto para infantil y para reforzar en casa.\n\n• 21 fichas, del 0 al 20\n• 3 fichas de trazos\n• Pauta Montessori\n• Copias que se desvanecen"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "fiesta-pop"
+  },
+  "plan": {
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "handwriting",
+      "count": 3,
+      "params": {
+        "exercise": "prewriting",
+        "rowHeightPt": 64,
+        "strokes": [
+          "lines",
+          "arcs",
+          "loops",
+          "zigzag"
+        ]
+      }
+    },
+    {
+      "kind": "handwriting",
+      "count": 21,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "numbers",
+        "rowHeightPt": 64,
+        "copies": 5
+      },
+      "pages": [
+        {
+          "content": "0",
+          "title": "El número 0"
+        },
+        {
+          "content": "1",
+          "title": "El número 1"
+        },
+        {
+          "content": "2",
+          "title": "El número 2"
+        },
+        {
+          "content": "3",
+          "title": "El número 3"
+        },
+        {
+          "content": "4",
+          "title": "El número 4"
+        },
+        {
+          "content": "5",
+          "title": "El número 5"
+        },
+        {
+          "content": "6",
+          "title": "El número 6"
+        },
+        {
+          "content": "7",
+          "title": "El número 7"
+        },
+        {
+          "content": "8",
+          "title": "El número 8"
+        },
+        {
+          "content": "9",
+          "title": "El número 9"
+        },
+        {
+          "content": "10",
+          "title": "El número 10"
+        },
+        {
+          "content": "11",
+          "title": "El número 11"
+        },
+        {
+          "content": "12",
+          "title": "El número 12"
+        },
+        {
+          "content": "13",
+          "title": "El número 13"
+        },
+        {
+          "content": "14",
+          "title": "El número 14"
+        },
+        {
+          "content": "15",
+          "title": "El número 15"
+        },
+        {
+          "content": "16",
+          "title": "El número 16"
+        },
+        {
+          "content": "17",
+          "title": "El número 17"
+        },
+        {
+          "content": "18",
+          "title": "El número 18"
+        },
+        {
+          "content": "19",
+          "title": "El número 19"
+        },
+        {
+          "content": "20",
+          "title": "El número 20"
+        }
+      ]
+    }
+  ],
+  "cover": {
+    "tagline": "Del 0 al 20",
+    "backPoints": [
+      "Una página por número",
+      "Fichas de trazos",
+      "Pauta Montessori",
+      "Para 3 a 5 años"
+    ]
+  }
+}

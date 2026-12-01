@@ -1,0 +1,164 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Cuaderno de verano de caligrafía",
+    "subtitle": "Repaso de letras, sílabas, palabras y frases para niños de 6 y 7 años",
+    "author": "",
+    "description": "Un cuaderno de vacaciones para no perder la buena letra en verano: un repaso ordenado del abecedario, las sílabas, las palabras y las frases, con fichas cortas que se hacen en pocos minutos al día.\n\n• 14 fichas de letras\n• 8 fichas de sílabas\n• 10 fichas de palabras\n• 8 fichas de frases\n• Pauta Montessori",
+    "keywords": [
+      "cuaderno de vacaciones",
+      "cuaderno de verano caligrafía",
+      "repaso verano 1 primaria",
+      "caligrafía 6 años",
+      "actividades verano niños",
+      "fichas de repaso",
+      "lectoescritura"
+    ],
+    "categories": "Libros > Infantil > Actividades, juegos y pasatiempos",
+    "language": "Español",
+    "ageRange": "6-7 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Cuaderno de verano de caligrafía – repaso para niños de 6 y 7 años (PDF imprimible)",
+      "tags": [
+        "cuaderno verano",
+        "vacaciones",
+        "caligrafia",
+        "repaso",
+        "6 años",
+        "7 años",
+        "primaria",
+        "imprimible",
+        "fichas",
+        "letras",
+        "silabas",
+        "frases",
+        "pdf"
+      ],
+      "description": "Un cuaderno de vacaciones para no perder la buena letra en verano: un repaso ordenado del abecedario, las sílabas, las palabras y las frases, con fichas cortas que se hacen en pocos minutos al día.\n\n• 14 fichas de letras\n• 8 fichas de sílabas\n• 10 fichas de palabras\n• 8 fichas de frases\n• Pauta Montessori"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "sol-y-verano"
+  },
+  "plan": {
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "handwriting",
+      "count": 14,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "letters",
+        "case": "lower",
+        "rowHeightPt": 52
+      },
+      "pages": [
+        {
+          "content": "a b"
+        },
+        {
+          "content": "c d"
+        },
+        {
+          "content": "e f"
+        },
+        {
+          "content": "g h"
+        },
+        {
+          "content": "i j"
+        },
+        {
+          "content": "k l"
+        },
+        {
+          "content": "m n"
+        },
+        {
+          "content": "ñ o"
+        },
+        {
+          "content": "p q"
+        },
+        {
+          "content": "r s"
+        },
+        {
+          "content": "t u"
+        },
+        {
+          "content": "v w"
+        },
+        {
+          "content": "x y"
+        },
+        {
+          "content": "z"
+        }
+      ]
+    },
+    {
+      "kind": "handwriting",
+      "count": 8,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "syllables",
+        "rowHeightPt": 50
+      }
+    },
+    {
+      "kind": "handwriting",
+      "count": 10,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "words",
+        "level": 1,
+        "rowHeightPt": 48,
+        "source": {
+          "cycle": [
+            "mar",
+            "tiempo-clima",
+            "deportes",
+            "juegos-fiestas",
+            "naturaleza"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "handwriting",
+      "count": 8,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "phrases",
+        "rowHeightPt": 46,
+        "copies": 2,
+        "phraseCount": 2,
+        "phraseLevel": 1
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "40 fichas de repaso",
+    "backPoints": [
+      "Letras, sílabas, palabras y frases",
+      "Fichas cortas",
+      "Pauta Montessori",
+      "Para 6 y 7 años"
+    ]
+  }
+}

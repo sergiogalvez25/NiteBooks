@@ -1,0 +1,97 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Escribo en mayúsculas",
+    "subtitle": "Caligrafía de letras y palabras en mayúscula para 4 a 6 años",
+    "author": "",
+    "description": "Un cuaderno para aprender las letras en MAYÚSCULA, ideal para los colegios que empiezan la lectoescritura con letra de palo. Primero cada letra del abecedario, con la Ñ, y después palabras sencillas en mayúscula.\n\nModelo, copias que se desvanecen y espacio libre en cada ficha.\n\n• 27 fichas de letras mayúsculas\n• 6 fichas de palabras\n• Punto de inicio del trazo\n• Para 4 a 6 años",
+    "keywords": [
+      "letras mayúsculas niños",
+      "caligrafía mayúsculas",
+      "letra de palo",
+      "aprender a escribir 4 años",
+      "abecedario mayúsculas",
+      "lectoescritura infantil",
+      "cuaderno de letras"
+    ],
+    "categories": "Libros > Infantil > Aprendizaje temprano > Abecedario",
+    "language": "Español",
+    "ageRange": "4-6 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Escribo en mayúsculas – caligrafía de letras y palabras en mayúscula (4-6 años)",
+      "tags": [
+        "mayusculas",
+        "caligrafia",
+        "letra de palo",
+        "abecedario",
+        "4 años",
+        "5 años",
+        "6 años",
+        "imprimible",
+        "infantil",
+        "fichas",
+        "lectoescritura",
+        "aprender",
+        "pdf"
+      ],
+      "description": "Un cuaderno para aprender las letras en MAYÚSCULA, ideal para los colegios que empiezan la lectoescritura con letra de palo. Primero cada letra del abecedario, con la Ñ, y después palabras sencillas en mayúscula.\n\nModelo, copias que se desvanecen y espacio libre en cada ficha.\n\n• 27 fichas de letras mayúsculas\n• 6 fichas de palabras\n• Punto de inicio del trazo\n• Para 4 a 6 años"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "granja"
+  },
+  "plan": {
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "handwriting",
+      "count": 27,
+      "params": {
+        "fontId": "andika",
+        "guide": "montessori",
+        "exercise": "letters",
+        "case": "upper",
+        "rowHeightPt": 62,
+        "startDot": true
+      }
+    },
+    {
+      "kind": "handwriting",
+      "count": 6,
+      "params": {
+        "fontId": "andika",
+        "guide": "montessori",
+        "exercise": "words",
+        "case": "upper",
+        "level": 1,
+        "rowHeightPt": 54,
+        "source": {
+          "cycle": [
+            "animales",
+            "campo",
+            "comida"
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "De la A a la Z",
+    "backPoints": [
+      "27 letras en mayúscula",
+      "Palabras sencillas",
+      "Punto de inicio del trazo",
+      "Para 4 a 6 años"
+    ]
+  }
+}

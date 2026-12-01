@@ -1,0 +1,97 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Sílabas directas",
+    "subtitle": "Lectoescritura paso a paso: sílabas y primeras palabras · 5 y 6 años",
+    "author": "",
+    "description": "El paso siguiente después de las letras: escribir y leer sílabas. Cada ficha trabaja una consonante con las cinco vocales (ma, me, mi, mo, mu…) y al final del cuaderno se practican palabras sencillas.\n\nCon pauta Montessori y modelos para repasar.\n\n• 15 fichas de sílabas directas\n• 10 fichas de palabras fáciles\n• Pauta Montessori\n• Para 5 y 6 años",
+    "keywords": [
+      "sílabas para niños",
+      "lectoescritura 5 años",
+      "caligrafía sílabas",
+      "aprender a leer y escribir",
+      "cuaderno de sílabas",
+      "caligrafía 6 años",
+      "método silábico"
+    ],
+    "categories": "Libros > Infantil > Aprendizaje temprano > Lectura",
+    "language": "Español",
+    "ageRange": "5-6 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Sílabas directas – lectoescritura y caligrafía para 5 y 6 años (PDF imprimible)",
+      "tags": [
+        "silabas",
+        "lectoescritura",
+        "caligrafia",
+        "5 años",
+        "6 años",
+        "leer",
+        "escribir",
+        "montessori",
+        "imprimible",
+        "fichas",
+        "primaria",
+        "infantil",
+        "pdf"
+      ],
+      "description": "El paso siguiente después de las letras: escribir y leer sílabas. Cada ficha trabaja una consonante con las cinco vocales (ma, me, mi, mo, mu…) y al final del cuaderno se practican palabras sencillas.\n\nCon pauta Montessori y modelos para repasar.\n\n• 15 fichas de sílabas directas\n• 10 fichas de palabras fáciles\n• Pauta Montessori\n• Para 5 y 6 años"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "jardin-de-letras"
+  },
+  "plan": {
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "handwriting",
+      "count": 15,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "syllables",
+        "rowHeightPt": 58,
+        "copies": 4
+      }
+    },
+    {
+      "kind": "handwriting",
+      "count": 10,
+      "params": {
+        "fontId": "playwrite-es",
+        "guide": "montessori",
+        "exercise": "words",
+        "rowHeightPt": 54,
+        "level": 1,
+        "source": {
+          "cycle": [
+            "animales",
+            "casa",
+            "comida",
+            "frutas-verduras",
+            "familia-ciudad"
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "Paso a paso",
+    "backPoints": [
+      "15 fichas de sílabas",
+      "10 fichas de palabras",
+      "Pauta Montessori",
+      "Para 5 y 6 años"
+    ]
+  }
+}

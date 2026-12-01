@@ -1,0 +1,302 @@
+[
+  {
+    "id": "p01-sopas-letra-grande-mayores",
+    "type": "puzzles",
+    "file": "pasatiempos/p01-sopas-letra-grande-mayores.json",
+    "title": "Sopas de letras con letra grande para mayores",
+    "subtitle": "100 sopas de letras temáticas fáciles de leer · Volumen 1",
+    "age": "Adultos y mayores",
+    "template": "letra-grande",
+    "nota": "Nicho con más demanda en pasatiempos: letra grande para mayores (cuadrícula 12×12, 10 palabras, vocabulario fácil). Planteado como volumen 1 de una serie."
+  },
+  {
+    "id": "p02-sudokus-letra-grande",
+    "type": "puzzles",
+    "file": "pasatiempos/p02-sudokus-letra-grande.json",
+    "title": "Sudokus con letra grande",
+    "subtitle": "120 sudokus de fácil a difícil, uno por página",
+    "age": "Adultos y mayores",
+    "template": "letra-grande",
+    "nota": "Sudoku en letra grande es uno de los superventas para mayores; uno por página y dificultad creciente para que sirva de fácil a difícil."
+  },
+  {
+    "id": "p03-gimnasia-mental-mayores",
+    "type": "puzzles",
+    "file": "pasatiempos/p03-gimnasia-mental-mayores.json",
+    "title": "Gimnasia mental para mayores",
+    "subtitle": "Pasatiempos variados con letra grande: sopas de letras, sudokus, laberintos y crucigramas",
+    "age": "Adultos y mayores",
+    "template": "mente-zen",
+    "nota": "«Estimulación cognitiva» y pasatiempos variados para mayores: mezcla alternada para que no aburra; letra grande."
+  },
+  {
+    "id": "p04-autodefinidos",
+    "type": "puzzles",
+    "file": "pasatiempos/p04-autodefinidos.json",
+    "title": "Autodefinidos",
+    "subtitle": "80 autodefinidos de dificultad media y alta para adultos",
+    "age": "Adultos",
+    "template": "vintage",
+    "nota": "El autodefinido es un clásico de quiosco en España con poca oferta en KDP; nivel medio-alto para adultos."
+  },
+  {
+    "id": "p05-crucigramas-adultos",
+    "type": "puzzles",
+    "file": "pasatiempos/p05-crucigramas-adultos.json",
+    "title": "Crucigramas para adultos",
+    "subtitle": "70 crucigramas en español con definiciones originales",
+    "age": "Adultos",
+    "template": "geometrico",
+    "nota": "Crucigramas en español para adultos: menos competencia que en inglés; definiciones propias y variedad temática."
+  },
+  {
+    "id": "p06-sudoku-experto",
+    "type": "puzzles",
+    "file": "pasatiempos/p06-sudoku-experto.json",
+    "title": "Sudoku experto",
+    "subtitle": "150 sudokus difíciles y diabólicos para jugadores avanzados",
+    "age": "Adultos",
+    "template": "detective",
+    "nota": "Público fiel de sudoku avanzado: dificultad difícil y experta, dos por página para ofrecer 150 en un libro manejable."
+  },
+  {
+    "id": "p07-kakuro-y-sudoku",
+    "type": "puzzles",
+    "file": "pasatiempos/p07-kakuro-y-sudoku.json",
+    "title": "Kakuro y sudoku",
+    "subtitle": "100 retos de lógica numérica: 50 kakuros y 50 sudokus",
+    "age": "Adultos",
+    "template": "art-deco",
+    "nota": "Lógica numérica para quien ya domina el sudoku: el kakuro tiene poca oferta en español."
+  },
+  {
+    "id": "p08-laberintos-ninos-6-8",
+    "type": "puzzles",
+    "file": "pasatiempos/p08-laberintos-ninos-6-8.json",
+    "title": "Laberintos para niños de 6 a 8 años",
+    "subtitle": "80 laberintos divertidos de fácil a difícil",
+    "age": "6-8 años",
+    "template": "marino",
+    "nota": "Actividades infantiles por franja de edad (6-8 años): laberintos rectangulares y circulares de dificultad creciente."
+  },
+  {
+    "id": "p09-pasatiempos-de-viaje",
+    "type": "puzzles",
+    "file": "pasatiempos/p09-pasatiempos-de-viaje.json",
+    "title": "Pasatiempos de viaje",
+    "subtitle": "Libro de bolsillo con sopas de letras, sudokus, laberintos y crucigramas",
+    "age": "Adultos",
+    "template": "cuaderno-de-viaje",
+    "nota": "Formato bolsillo 6×9 para viajes y vacaciones (regalo de verano); mezcla de cuatro pasatiempos."
+  },
+  {
+    "id": "p10-pasatiempos-navidad",
+    "type": "puzzles",
+    "file": "pasatiempos/p10-pasatiempos-navidad.json",
+    "title": "Pasatiempos de Navidad",
+    "subtitle": "Sopas de letras navideñas, sudokus y laberintos para toda la familia",
+    "age": "Toda la familia",
+    "template": "navidad",
+    "nota": "Temporada de Navidad (publicar 6-8 semanas antes): sopas temáticas con vocabulario navideño propio + sudokus y laberintos."
+  },
+  {
+    "id": "h01-trazos-3-4-anos",
+    "type": "handwriting",
+    "file": "caligrafia/h01-trazos-3-4-anos.json",
+    "title": "Mi primer cuaderno de trazos",
+    "subtitle": "Preescritura para niños de 3 y 4 años",
+    "age": "3-4 años",
+    "template": "animalitos",
+    "nota": "Preescritura (3-4 años): el primer escalón de la lectoescritura; una sola franja de edad, filas grandes."
+  },
+  {
+    "id": "h02-abecedario-montessori-4-5",
+    "type": "handwriting",
+    "file": "caligrafia/h02-abecedario-montessori-4-5.json",
+    "title": "Aprendo las letras",
+    "subtitle": "El abecedario en minúscula y mayúscula con pauta Montessori · 4 y 5 años",
+    "age": "4-5 años",
+    "template": "arcoiris-escolar",
+    "nota": "Abecedario con pauta Montessori (4-5 años), el formato más buscado en caligrafía infantil; incluye la ñ."
+  },
+  {
+    "id": "h03-numeros-0-20",
+    "type": "handwriting",
+    "file": "caligrafia/h03-numeros-0-20.json",
+    "title": "Aprendo los números",
+    "subtitle": "Caligrafía de números del 0 al 20 para niños de 3 a 5 años",
+    "age": "3-5 años",
+    "template": "fiesta-pop",
+    "nota": "Números (3-5 años): complemento natural del abecedario, muy buscado junto a él; una página por número."
+  },
+  {
+    "id": "h04-silabas-5-6",
+    "type": "handwriting",
+    "file": "caligrafia/h04-silabas-5-6.json",
+    "title": "Sílabas directas",
+    "subtitle": "Lectoescritura paso a paso: sílabas y primeras palabras · 5 y 6 años",
+    "age": "5-6 años",
+    "template": "jardin-de-letras",
+    "nota": "Lectoescritura por sílabas (5-6 años): sigue al abecedario en la progresión escolar."
+  },
+  {
+    "id": "h05-primeras-palabras-5-7",
+    "type": "handwriting",
+    "file": "caligrafia/h05-primeras-palabras-5-7.json",
+    "title": "Mis primeras palabras",
+    "subtitle": "Caligrafía de palabras por temas: animales, casa, comida, ropa y más · 5 a 7 años",
+    "age": "5-7 años",
+    "template": "pizarra-azul",
+    "nota": "Vocabulario temático para escribir (5-7 años): 30 fichas con palabras de la vida diaria por temas."
+  },
+  {
+    "id": "h06-frases-6-8",
+    "type": "handwriting",
+    "file": "caligrafia/h06-frases-6-8.json",
+    "title": "Frases para practicar",
+    "subtitle": "Caligrafía de frases cortas para niños de 6 a 8 años",
+    "age": "6-8 años",
+    "template": "montessori-natural",
+    "nota": "Frases cortas (6-8 años): consolidación de la escritura en primaria; frases variadas sin repetir entre libros."
+  },
+  {
+    "id": "h07-mayusculas-4-6",
+    "type": "handwriting",
+    "file": "caligrafia/h07-mayusculas-4-6.json",
+    "title": "Escribo en mayúsculas",
+    "subtitle": "Caligrafía de letras y palabras en mayúscula para 4 a 6 años",
+    "age": "4-6 años",
+    "template": "granja",
+    "nota": "Mayúsculas (4-6 años): muchos colegios empiezan por la mayúscula; nicho específico con poca oferta."
+  },
+  {
+    "id": "h08-mejora-tu-letra-adultos",
+    "type": "handwriting",
+    "file": "caligrafia/h08-mejora-tu-letra-adultos.json",
+    "title": "Mejora tu letra",
+    "subtitle": "Cuaderno de caligrafía para adultos y adolescentes",
+    "age": "Adolescentes y adultos",
+    "template": "caligrafia-elegante",
+    "nota": "Caligrafía para adultos («mejora tu letra»): micro-nicho en crecimiento; pauta doble más pequeña y frases largas."
+  },
+  {
+    "id": "h09-caligrafia-navidad",
+    "type": "handwriting",
+    "file": "caligrafia/h09-caligrafia-navidad.json",
+    "title": "Caligrafía de Navidad",
+    "subtitle": "Escribe y repasa palabras y frases navideñas · 5 a 7 años",
+    "age": "5-7 años",
+    "template": "navidad",
+    "nota": "Estacional de Navidad (5-7 años): vocabulario y frases navideñas escritas para el libro; publicar en octubre-noviembre."
+  },
+  {
+    "id": "h10-cuaderno-verano-6-7",
+    "type": "handwriting",
+    "file": "caligrafia/h10-cuaderno-verano-6-7.json",
+    "title": "Cuaderno de verano de caligrafía",
+    "subtitle": "Repaso de letras, sílabas, palabras y frases para niños de 6 y 7 años",
+    "age": "6-7 años",
+    "template": "sol-y-verano",
+    "nota": "Cuaderno de vacaciones de verano (6-7 años): producto estacional fuerte en España; repaso completo en orden."
+  },
+  {
+    "id": "c01-mandalas-bold-easy",
+    "type": "coloring",
+    "file": "colorear/c01-mandalas-bold-easy.json",
+    "title": "Mandalas Bold & Easy",
+    "subtitle": "Diseños grandes y sencillos con líneas gruesas para colorear sin estrés",
+    "age": "Adultos",
+    "template": "arcoiris",
+    "nota": "Tendencia «Bold & Easy» (líneas gruesas, formas grandes): la más citada para colorear en 2026; a una cara."
+  },
+  {
+    "id": "c02-mandalas-mayores",
+    "type": "coloring",
+    "file": "colorear/c02-mandalas-mayores.json",
+    "title": "Mandalas para mayores",
+    "subtitle": "Dibujos sencillos para colorear, relajarse y ejercitar la mente",
+    "age": "Mayores",
+    "template": "mente-zen",
+    "nota": "Colorear para mayores (estimulación y motricidad): trazo grueso, complejidad baja-media; nicho complementario de los pasatiempos letra grande."
+  },
+  {
+    "id": "c03-mandalas-experto",
+    "type": "coloring",
+    "file": "colorear/c03-mandalas-experto.json",
+    "title": "Mandalas para expertos",
+    "subtitle": "50 mandalas muy detallados para colorear con calma",
+    "age": "Adultos",
+    "template": "mandala-zen",
+    "nota": "Mandalas para expertos (alta complejidad, línea fina): público adulto exigente; diferenciado del mandala genérico."
+  },
+  {
+    "id": "c04-mandalas-ninos",
+    "type": "coloring",
+    "file": "colorear/c04-mandalas-ninos.json",
+    "title": "Mandalas para niños",
+    "subtitle": "40 mandalas divertidos para colorear · de 6 a 10 años",
+    "age": "6-10 años",
+    "template": "kawaii",
+    "nota": "Infantil por franja de edad (6-10 años), formato cuadrado 8,5×8,5 típico de libros para niños."
+  },
+  {
+    "id": "c05-corazones-zen",
+    "type": "coloring",
+    "file": "colorear/c05-corazones-zen.json",
+    "title": "Corazones para colorear",
+    "subtitle": "Patrones zen en forma de corazón para regalar y relajarse",
+    "age": "Adultos",
+    "template": "dulce",
+    "nota": "Regalo (San Valentín, Día de la Madre): patrones zen dentro de corazones; tema concreto y vendible."
+  },
+  {
+    "id": "c06-estrellas-geometricas",
+    "type": "coloring",
+    "file": "colorear/c06-estrellas-geometricas.json",
+    "title": "Estrellas y círculos para colorear",
+    "subtitle": "Patrones geométricos para relajarse",
+    "age": "Adultos",
+    "template": "galaxia",
+    "nota": "Patrones geométricos en estrellas y círculos: variante «celestial» honesta con lo que generamos (geometría, no ilustración)."
+  },
+  {
+    "id": "c07-navidad-colorear",
+    "type": "coloring",
+    "file": "colorear/c07-navidad-colorear.json",
+    "title": "Navidad para colorear",
+    "subtitle": "Mandalas y estrellas navideñas para relajarse en las fiestas",
+    "age": "Adultos y familia",
+    "template": "navidad",
+    "nota": "Navidad (temporada fuerte): mandalas y estrellas con plantilla navideña; sin personajes con derechos."
+  },
+  {
+    "id": "c08-un-mandala-al-dia",
+    "type": "coloring",
+    "file": "colorear/c08-un-mandala-al-dia.json",
+    "title": "Un mandala al día",
+    "subtitle": "60 mandalas para dos meses de calma",
+    "age": "Adultos",
+    "template": "bosque-magico",
+    "nota": "Formato «reto diario» (60 días): concepto de hábito, más valor percibido; complejidad creciente."
+  },
+  {
+    "id": "c09-mandalas-bolsillo",
+    "type": "coloring",
+    "file": "colorear/c09-mandalas-bolsillo.json",
+    "title": "Mandalas de bolsillo",
+    "subtitle": "Libro para colorear pequeño para llevar a todas partes",
+    "age": "Adultos",
+    "template": "verano-feliz",
+    "nota": "Bolsillo 6×9 para viajes: formato pequeño poco cubierto en colorear; dificultad media."
+  },
+  {
+    "id": "c10-patrones-zentangle",
+    "type": "coloring",
+    "file": "colorear/c10-patrones-zentangle.json",
+    "title": "Patrones zentangle",
+    "subtitle": "50 mosaicos geométricos a página completa para colorear",
+    "age": "Adultos",
+    "template": "art-deco",
+    "nota": "Patrones zentangle a página completa: alternativa al mandala para adultos que buscan algo distinto."
+  }
+]

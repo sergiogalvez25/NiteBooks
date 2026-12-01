@@ -1,0 +1,94 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 305,
+  "book": {
+    "title": "Corazones para colorear",
+    "subtitle": "Patrones zen en forma de corazón para regalar y relajarse",
+    "author": "",
+    "description": "40 corazones llenos de patrones geométricos y zentangle para colorear con calma. Un regalo bonito para San Valentín, el Día de la Madre o simplemente para alguien especial.\n\nCada diseño combina un mosaico distinto (hexágonos, escamas, triángulos, círculos…) y va impreso a una cara.\n\n• 40 corazones con patrones\n• Dificultad creciente\n• Impresos a una cara\n• Ideal para regalar",
+    "keywords": [
+      "libro para colorear corazones",
+      "regalo día de la madre",
+      "regalo san valentín",
+      "colorear adultos relajante",
+      "patrones zentangle",
+      "libro antiestrés",
+      "regalo para mujer"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Corazones para colorear – 40 patrones zen en forma de corazón (PDF imprimible)",
+      "tags": [
+        "corazones",
+        "colorear",
+        "san valentin",
+        "dia de la madre",
+        "regalo",
+        "zentangle",
+        "patrones",
+        "adultos",
+        "antiestres",
+        "imprimible",
+        "amor",
+        "relajacion",
+        "pdf"
+      ],
+      "description": "40 corazones llenos de patrones geométricos y zentangle para colorear con calma. Un regalo bonito para San Valentín, el Día de la Madre o simplemente para alguien especial.\n\nCada diseño combina un mosaico distinto (hexágonos, escamas, triángulos, círculos…) y va impreso a una cara.\n\n• 40 corazones con patrones\n• Dificultad creciente\n• Impresos a una cara\n• Ideal para regalar"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "dulce"
+  },
+  "plan": {
+    "singleSided": true,
+    "extras": [
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 40,
+      "params": {
+        "source": "pattern",
+        "lineWidthPt": 1.2,
+        "pattern": {
+          "shape": "heart",
+          "fill": "zentangle",
+          "tiling": {
+            "cycle": [
+              "hexagon",
+              "scales",
+              "triangle",
+              "circles",
+              "square"
+            ]
+          },
+          "density": {
+            "progression": [
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "40 corazones para colorear",
+    "backPoints": [
+      "Patrones zen y geométricos",
+      "Dificultad creciente",
+      "Impresos a una cara"
+    ]
+  }
+}

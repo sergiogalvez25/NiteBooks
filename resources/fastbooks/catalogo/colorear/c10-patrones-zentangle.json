@@ -1,0 +1,95 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 310,
+  "book": {
+    "title": "Patrones zentangle",
+    "subtitle": "50 mosaicos geométricos a página completa para colorear",
+    "author": "",
+    "description": "50 diseños de patrones repetitivos a página completa: hexágonos, escamas, triángulos, cuadrados y círculos entrelazados, rellenos con motivos zentangle. Colorear patrones es especialmente relajante: no hay que decidir nada, solo dejarse llevar.\n\n• 50 patrones a página completa\n• 5 tipos de mosaico\n• Dificultad creciente\n• Impresos a una cara",
+    "keywords": [
+      "patrones para colorear",
+      "zentangle",
+      "libro para colorear adultos",
+      "mosaicos para colorear",
+      "colorear relajante",
+      "libro antiestrés",
+      "geometría para colorear"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Patrones zentangle – 50 mosaicos geométricos para colorear (PDF imprimible)",
+      "tags": [
+        "zentangle",
+        "patrones",
+        "mosaicos",
+        "colorear",
+        "adultos",
+        "geometrico",
+        "antiestres",
+        "imprimible",
+        "relajacion",
+        "pdf",
+        "regalo",
+        "teselados",
+        "zen"
+      ],
+      "description": "50 diseños de patrones repetitivos a página completa: hexágonos, escamas, triángulos, cuadrados y círculos entrelazados, rellenos con motivos zentangle. Colorear patrones es especialmente relajante: no hay que decidir nada, solo dejarse llevar.\n\n• 50 patrones a página completa\n• 5 tipos de mosaico\n• Dificultad creciente\n• Impresos a una cara"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "art-deco"
+  },
+  "plan": {
+    "singleSided": true,
+    "extras": [
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 50,
+      "params": {
+        "source": "pattern",
+        "lineWidthPt": 1.0,
+        "pattern": {
+          "shape": "none",
+          "fill": "zentangle",
+          "tiling": {
+            "cycle": [
+              "hexagon",
+              "scales",
+              "triangle",
+              "square",
+              "circles"
+            ]
+          },
+          "density": {
+            "progression": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "50 patrones zen",
+    "backPoints": [
+      "Mosaicos a página completa",
+      "5 tipos de mosaico",
+      "Impresos a una cara"
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 301,
+  "book": {
+    "title": "Mandalas Bold & Easy",
+    "subtitle": "Diseños grandes y sencillos con líneas gruesas para colorear sin estrés",
+    "author": "",
+    "description": "Mandalas con formas grandes y líneas gruesas, pensados para colorear rápido y sin agobios con rotuladores, ceras o lápices. Perfectos para principiantes, para personas con poca vista o pulso y para quien busca un rato de calma sin detalles diminutos.\n\nCada dibujo va impreso a una cara para que los rotuladores no traspasen.\n\n• 50 mandalas sencillos\n• Líneas gruesas\n• Impresos a una cara\n• Para adultos y principiantes",
+    "keywords": [
+      "mandalas para colorear adultos",
+      "bold and easy colorear",
+      "libro para colorear fácil",
+      "colorear adultos principiantes",
+      "mandalas sencillos",
+      "libro antiestrés",
+      "colorear líneas gruesas"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mandalas Bold & Easy – 50 mandalas sencillos de líneas gruesas para colorear (PDF)",
+      "tags": [
+        "mandalas",
+        "colorear",
+        "bold and easy",
+        "adultos",
+        "principiantes",
+        "lineas gruesas",
+        "antiestres",
+        "imprimible",
+        "relajacion",
+        "pdf",
+        "rotuladores",
+        "sencillo",
+        "regalo"
+      ],
+      "description": "Mandalas con formas grandes y líneas gruesas, pensados para colorear rápido y sin agobios con rotuladores, ceras o lápices. Perfectos para principiantes, para personas con poca vista o pulso y para quien busca un rato de calma sin detalles diminutos.\n\nCada dibujo va impreso a una cara para que los rotuladores no traspasen.\n\n• 50 mandalas sencillos\n• Líneas gruesas\n• Impresos a una cara\n• Para adultos y principiantes"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "arcoiris"
+  },
+  "plan": {
+    "singleSided": true,
+    "extras": [
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 50,
+      "params": {
+        "source": "mandala",
+        "lineWidthPt": 2.6,
+        "mandala": {
+          "axes": {
+            "cycle": [
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "layers": {
+            "cycle": [
+              3,
+              4
+            ]
+          },
+          "complexity": {
+            "cycle": [
+              1,
+              2
+            ]
+          },
+          "motifs": {
+            "cycle": [
+              [
+                "petal",
+                "leaf"
+              ],
+              [
+                "drop",
+                "arc"
+              ],
+              [
+                "petal",
+                "dots"
+              ],
+              [
+                "leaf",
+                "arc"
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "50 mandalas fáciles",
+    "backPoints": [
+      "Formas grandes y líneas gruesas",
+      "Ideal para principiantes",
+      "Impresos a una cara"
+    ]
+  }
+}

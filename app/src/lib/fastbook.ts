@@ -294,7 +294,7 @@ export function parseFastBook(text: string, ctx: FastBookContext): FastBookResul
     if (perPageByKind.has(kind) && perPageByKind.get(kind) !== perPage) errors.push(`${where}: todas las secciones de «${kind}» deben tener el mismo "perPage".`)
     perPageByKind.set(kind, perPage)
     const params = isObj(s.params) ? s.params : {}
-    const known = new Set([...Object.keys(defaultParams(kind)), ...ALIASES, 'phraseCount', 'phraseLevel', 'extraEntries', 'words', 'entries'])
+    const known = new Set([...Object.keys(defaultParams(kind)), ...ALIASES, 'phraseCount', 'phraseLevel', 'extraEntries', 'words', 'entries', 'autoIndex', 'maxItems'])
     for (const k of Object.keys(params)) if (!known.has(k)) warnings.push(`${where}.params.${k} no se reconoce y se ignora.`)
     // enum checks (also inside cycle/progression lists)
     for (const [k, allowed] of Object.entries(ENUMS[kind] ?? {})) {
@@ -489,6 +489,8 @@ export function buildFastBook(base: Book, spec: FastBook): Book {
       const page = list[start + i]
       if (!page) break
       page.params = sectionPageParams(s.kind, s, i, n, page.params.puzzleCount ?? 1)
+      // Automatic letters/syllables start again in each section (a, b, c… after the warm-up pages).
+      if (s.kind === 'handwriting' && page.params.autoIndex === undefined) page.params.autoIndex = i + 1
       if (spec.seed !== null) page.seed = hashSeed(spec.seed, page.key)
     }
     cursor.set(s.kind, start + n)

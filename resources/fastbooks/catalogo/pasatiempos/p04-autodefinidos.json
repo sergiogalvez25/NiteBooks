@@ -1,0 +1,88 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 104,
+  "book": {
+    "title": "Autodefinidos",
+    "subtitle": "80 autodefinidos de dificultad media y alta para adultos",
+    "author": "",
+    "description": "El pasatiempo favorito de los quioscos, ahora en un libro: 80 autodefinidos con definiciones originales y cuadrículas bien rellenas. Empiezan con un nivel medio y terminan con retos para expertos.\n\nDefiniciones claras, sin trampas raras, y un vocabulario variado: naturaleza, historia, cocina, ciencia, viajes, deporte y mucho más.\n\n• 80 autodefinidos\n• Definiciones originales en español\n• Dificultad creciente\n• Soluciones al final",
+    "keywords": [
+      "autodefinidos",
+      "autodefinidos para adultos",
+      "libro de autodefinidos",
+      "pasatiempos en español",
+      "crucigramas autodefinidos",
+      "pasatiempos de palabras",
+      "regalo para adultos"
+    ],
+    "categories": "Libros > Pasatiempos y juegos > Crucigramas",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Autodefinidos para adultos – 80 pasatiempos en español con soluciones (PDF imprimible)",
+      "tags": [
+        "autodefinidos",
+        "crucigramas",
+        "pasatiempos",
+        "adultos",
+        "español",
+        "imprimible",
+        "juegos palabras",
+        "definiciones",
+        "pdf",
+        "regalo",
+        "mente activa",
+        "vocabulario",
+        "quiosco"
+      ],
+      "description": "El pasatiempo favorito de los quioscos, ahora en un libro: 80 autodefinidos con definiciones originales y cuadrículas bien rellenas. Empiezan con un nivel medio y terminan con retos para expertos.\n\nDefiniciones claras, sin trampas raras, y un vocabulario variado: naturaleza, historia, cocina, ciencia, viajes, deporte y mucho más.\n\n• 80 autodefinidos\n• Definiciones originales en español\n• Dificultad creciente\n• Soluciones al final"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "vintage"
+  },
+  "plan": {
+    "solutions": "end",
+    "solutionsPerPage": 6,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "arrowword",
+      "count": 80,
+      "params": {
+        "source": "*",
+        "level": {
+          "progression": [
+            2,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo se juega",
+      "text": "Cada casilla con definición indica con una flecha la dirección en la que se escribe la respuesta. Las palabras se cruzan entre sí.\n\nLas soluciones están al final del libro."
+    }
+  },
+  "cover": {
+    "tagline": "80 autodefinidos",
+    "backPoints": [
+      "80 autodefinidos",
+      "Definiciones originales",
+      "De nivel medio a experto",
+      "Soluciones incluidas"
+    ]
+  }
+}

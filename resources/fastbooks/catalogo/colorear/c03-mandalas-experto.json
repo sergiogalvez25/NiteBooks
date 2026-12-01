@@ -1,0 +1,104 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 303,
+  "book": {
+    "title": "Mandalas para expertos",
+    "subtitle": "50 mandalas muy detallados para colorear con calma",
+    "author": "",
+    "description": "Para quien disfruta de los detalles: 50 mandalas complejos, con muchas capas y simetrías de hasta 24 ejes, ideales para lápices de colores de punta fina y rotuladores finos.\n\nHoras de concentración y calma. Cada dibujo va impreso a una cara.\n\n• 50 mandalas de alta complejidad\n• Hasta 24 ejes de simetría\n• Línea fina\n• Impresos a una cara",
+    "keywords": [
+      "mandalas para colorear adultos",
+      "mandalas difíciles",
+      "libro antiestrés adultos",
+      "mandalas detallados",
+      "colorear para relajarse",
+      "arteterapia",
+      "libro de mandalas"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mandalas para expertos – 50 mandalas muy detallados para colorear (PDF imprimible)",
+      "tags": [
+        "mandalas",
+        "colorear",
+        "adultos",
+        "detallados",
+        "dificiles",
+        "antiestres",
+        "arteterapia",
+        "imprimible",
+        "relajacion",
+        "meditacion",
+        "pdf",
+        "zen",
+        "regalo"
+      ],
+      "description": "Para quien disfruta de los detalles: 50 mandalas complejos, con muchas capas y simetrías de hasta 24 ejes, ideales para lápices de colores de punta fina y rotuladores finos.\n\nHoras de concentración y calma. Cada dibujo va impreso a una cara.\n\n• 50 mandalas de alta complejidad\n• Hasta 24 ejes de simetría\n• Línea fina\n• Impresos a una cara"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "mandala-zen"
+  },
+  "plan": {
+    "singleSided": true,
+    "extras": [
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 50,
+      "params": {
+        "source": "mandala",
+        "lineWidthPt": 0.8,
+        "mandala": {
+          "axes": {
+            "cycle": [
+              16,
+              18,
+              20,
+              24
+            ]
+          },
+          "layers": {
+            "progression": [
+              8,
+              9,
+              10
+            ]
+          },
+          "complexity": {
+            "progression": [
+              4,
+              5
+            ]
+          },
+          "motifs": [
+            "petal",
+            "leaf",
+            "drop",
+            "arc",
+            "dots"
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "50 mandalas de alto detalle",
+    "backPoints": [
+      "Hasta 24 ejes de simetría",
+      "Para lápices de punta fina",
+      "Impresos a una cara"
+    ]
+  }
+}

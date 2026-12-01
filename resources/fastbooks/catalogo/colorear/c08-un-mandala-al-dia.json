@@ -1,0 +1,121 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 308,
+  "book": {
+    "title": "Un mandala al día",
+    "subtitle": "60 mandalas para dos meses de calma",
+    "author": "",
+    "description": "Un pequeño ritual diario: colorea un mandala cada día durante dos meses. Los mandalas empiezan sencillos y ganan detalle semana a semana, para que el hábito crezca contigo.\n\nFormato cuadrado y dibujos a una cara.\n\n• 60 mandalas, uno por día\n• Complejidad creciente\n• Formato cuadrado 8,5 × 8,5\n• Impresos a una cara",
+    "keywords": [
+      "mandalas para colorear",
+      "reto de 60 días",
+      "hábito de relajación",
+      "libro antiestrés adultos",
+      "colorear para meditar",
+      "mindfulness",
+      "regalo adultos"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Un mandala al día – 60 mandalas para dos meses de calma (PDF imprimible)",
+      "tags": [
+        "mandalas",
+        "reto diario",
+        "60 dias",
+        "habito",
+        "mindfulness",
+        "colorear",
+        "adultos",
+        "antiestres",
+        "meditacion",
+        "imprimible",
+        "relajacion",
+        "pdf",
+        "regalo"
+      ],
+      "description": "Un pequeño ritual diario: colorea un mandala cada día durante dos meses. Los mandalas empiezan sencillos y ganan detalle semana a semana, para que el hábito crezca contigo.\n\nFormato cuadrado y dibujos a una cara.\n\n• 60 mandalas, uno por día\n• Complejidad creciente\n• Formato cuadrado 8,5 × 8,5\n• Impresos a una cara"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x8.5",
+    "template": "bosque-magico"
+  },
+  "plan": {
+    "singleSided": true,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 60,
+      "params": {
+        "source": "mandala",
+        "lineWidthPt": {
+          "progression": [
+            1.8,
+            1.4,
+            1.1
+          ]
+        },
+        "mandala": {
+          "axes": {
+            "cycle": [
+              8,
+              10,
+              12,
+              14,
+              16
+            ]
+          },
+          "layers": {
+            "progression": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "complexity": {
+            "progression": [
+              2,
+              3,
+              4
+            ]
+          },
+          "motifs": [
+            "petal",
+            "leaf",
+            "drop",
+            "arc",
+            "dots"
+          ]
+        }
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Tu ritual diario",
+      "text": "Busca cada día un momento tranquilo de unos diez minutos. Colorea el mandala del día sin prisa: no hace falta terminarlo.\n\nAl acabar el libro habrás creado un hábito de calma de dos meses."
+    }
+  },
+  "cover": {
+    "tagline": "60 días de calma",
+    "backPoints": [
+      "60 mandalas, uno por día",
+      "Complejidad creciente",
+      "Impresos a una cara"
+    ]
+  }
+}

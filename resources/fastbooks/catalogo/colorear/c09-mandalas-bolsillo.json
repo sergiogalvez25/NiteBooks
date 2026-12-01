@@ -1,0 +1,104 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 309,
+  "book": {
+    "title": "Mandalas de bolsillo",
+    "subtitle": "Libro para colorear pequeño para llevar a todas partes",
+    "author": "",
+    "description": "40 mandalas en tamaño bolsillo (15 × 23 cm) para colorear en el tren, en la playa o en la sala de espera. Dibujos de dificultad media, impresos a una cara.\n\nCabe en cualquier bolso junto a un estuche de lápices: el compañero perfecto para las vacaciones, los viajes largos o un rato de calma en cualquier sitio.\n\n• 40 mandalas\n• Tamaño 6 × 9 pulgadas\n• Dificultad media\n• Impresos a una cara",
+    "keywords": [
+      "libro para colorear pequeño",
+      "mandalas de bolsillo",
+      "colorear de viaje",
+      "libro antiestrés",
+      "mandalas adultos",
+      "regalo pequeño",
+      "colorear vacaciones"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mandalas de bolsillo – 40 mandalas para colorear en tamaño viaje (PDF imprimible)",
+      "tags": [
+        "mandalas",
+        "bolsillo",
+        "viaje",
+        "colorear",
+        "pequeño",
+        "adultos",
+        "vacaciones",
+        "antiestres",
+        "imprimible",
+        "relajacion",
+        "pdf",
+        "regalo",
+        "playa"
+      ],
+      "description": "40 mandalas en tamaño bolsillo (15 × 23 cm) para colorear en el tren, en la playa o en la sala de espera. Dibujos de dificultad media, impresos a una cara.\n\nCabe en cualquier bolso junto a un estuche de lápices: el compañero perfecto para las vacaciones, los viajes largos o un rato de calma en cualquier sitio.\n\n• 40 mandalas\n• Tamaño 6 × 9 pulgadas\n• Dificultad media\n• Impresos a una cara"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "6x9",
+    "template": "verano-feliz"
+  },
+  "plan": {
+    "singleSided": true,
+    "extras": [
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 40,
+      "params": {
+        "source": "mandala",
+        "lineWidthPt": 1.2,
+        "mandala": {
+          "axes": {
+            "cycle": [
+              8,
+              10,
+              12
+            ]
+          },
+          "layers": {
+            "cycle": [
+              4,
+              5,
+              6
+            ]
+          },
+          "complexity": {
+            "cycle": [
+              2,
+              3
+            ]
+          },
+          "motifs": [
+            "petal",
+            "leaf",
+            "drop",
+            "arc",
+            "dots"
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "layout": "split",
+    "tagline": "Colorea donde quieras",
+    "backPoints": [
+      "40 mandalas",
+      "Tamaño bolsillo",
+      "Impresos a una cara"
+    ]
+  }
+}

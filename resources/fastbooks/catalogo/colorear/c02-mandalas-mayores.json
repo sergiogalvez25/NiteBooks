@@ -1,0 +1,103 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 302,
+  "book": {
+    "title": "Mandalas para mayores",
+    "subtitle": "Dibujos sencillos para colorear, relajarse y ejercitar la mente",
+    "author": "",
+    "description": "Mandalas de dificultad suave con líneas bien marcadas, pensados para personas mayores: ayudan a relajarse, a concentrarse y a mantener la motricidad fina, sin dibujos tan pequeños que cansen la vista.\n\nUna actividad tranquila para casa, residencias y centros de día.\n\n• 40 mandalas de dificultad suave\n• Líneas gruesas y bien marcadas\n• Impresos a una cara\n• Para mayores",
+    "keywords": [
+      "libro para colorear mayores",
+      "mandalas para mayores",
+      "actividades para mayores",
+      "colorear para abuelos",
+      "estimulación cognitiva",
+      "mandalas fáciles",
+      "regalo para abuelos"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "language": "Español",
+    "ageRange": "Mayores",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mandalas para mayores – 40 dibujos sencillos para colorear (PDF imprimible)",
+      "tags": [
+        "mayores",
+        "colorear",
+        "mandalas",
+        "abuelos",
+        "residencias",
+        "estimulacion",
+        "motricidad",
+        "imprimible",
+        "relajacion",
+        "pdf",
+        "actividades",
+        "sencillo",
+        "regalo abuelos"
+      ],
+      "description": "Mandalas de dificultad suave con líneas bien marcadas, pensados para personas mayores: ayudan a relajarse, a concentrarse y a mantener la motricidad fina, sin dibujos tan pequeños que cansen la vista.\n\nUna actividad tranquila para casa, residencias y centros de día.\n\n• 40 mandalas de dificultad suave\n• Líneas gruesas y bien marcadas\n• Impresos a una cara\n• Para mayores"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "mente-zen"
+  },
+  "plan": {
+    "singleSided": true,
+    "extras": [
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 40,
+      "params": {
+        "source": "mandala",
+        "lineWidthPt": 2.2,
+        "mandala": {
+          "axes": {
+            "cycle": [
+              8,
+              10,
+              12
+            ]
+          },
+          "layers": {
+            "progression": [
+              3,
+              4,
+              5
+            ]
+          },
+          "complexity": {
+            "progression": [
+              1,
+              2
+            ]
+          },
+          "motifs": [
+            "petal",
+            "leaf",
+            "drop",
+            "arc",
+            "dots"
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "40 mandalas sencillos",
+    "backPoints": [
+      "Dificultad suave",
+      "Líneas bien marcadas",
+      "Impresos a una cara"
+    ]
+  }
+}

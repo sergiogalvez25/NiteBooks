@@ -13,6 +13,7 @@ import { lexiconIndex } from '@/lib/lexicon'
 import { useFonts } from '@/render/fonts'
 import { useApp } from '@/store/app'
 import { runFastBook, type FastProgress, type FastRunResult } from '@/fastbooks/runner'
+import { Catalog } from '@/fastbooks/Catalog'
 import guide from '../../../resources/fastbooks/guia-fastbook.md?raw'
 import exPuzzles from '../../../resources/fastbooks/ejemplos/pasatiempos-animales.json?raw'
 import exHandwriting from '../../../resources/fastbooks/ejemplos/caligrafia-primeras-letras.json?raw'
@@ -303,10 +304,24 @@ export default function FastBooksPage() {
         </aside>
       </div>
 
-      <Tabs defaultValue="ref">
+      <Tabs defaultValue="catalog">
         <TabsList>
+          <TabsTrigger value="catalog">Catálogo</TabsTrigger>
           <TabsTrigger value="ref">Referencia rápida</TabsTrigger>
         </TabsList>
+        <TabsContent value="catalog" className="rounded-xl border bg-card/50 p-5">
+          <Catalog
+            ctx={ctx}
+            onLoad={(t, label) => {
+              setText(t)
+              setFileName(`Catálogo: ${label}`)
+              setDone(null)
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+              document.querySelector('[data-testid="fast-books"]')?.parentElement?.scrollTo({ top: 0, behavior: 'smooth' })
+            }}
+            onDone={() => void refreshBooks()}
+          />
+        </TabsContent>
         <TabsContent value="ref" className="rounded-xl border bg-card p-5">
           <Reference ctx={ctx} />
         </TabsContent>

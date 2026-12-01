@@ -91,6 +91,7 @@
 - **Portada y contraportada generadas** para KDP (con lomo, sangrado y zona de código de barras): cada plantilla trae su composición. Se editan en «Ficha → Portada» y se exportan como «PDF de portada KDP» (validado por tamaño).
 - **Fast Books**: sección nueva que lee un archivo `fastbook/1` (ficha, formato, plantilla, plan, secciones con parámetros por página, extras y portada), lo valida y genera el libro completo, que queda en la biblioteca para revisarlo. Incluye guía copiable para pedírselo a Claude, 3 ejemplos y referencia de plantillas y temas.
 - Tests tras estas mejoras: 324 pytest, 78 Vitest y 16 e2e en verde.
+- **Catálogo listo para vender**: 30 Fast Books (10 por tipo) diseñados a partir de una investigación de mercado de KDP: letra grande para mayores, autodefinidos, sudoku experto, lectoescritura por edades, Bold & Easy, temporada… Cada uno con ficha completa. Se cargan o generan en lote desde Fast Books → Catálogo. Documento: `resources/fastbooks/catalogo/README.md`; validación en `catalog.test.ts`; generación y exportación completas en `e2e/catalog-full.spec.ts` (con `NB_CATALOG=1`).
 - Posible siguiente paso: seguir ampliando el léxico (objetivo de 6.000 a 8.000 palabras) por tandas revisadas.
 
 # Informe final

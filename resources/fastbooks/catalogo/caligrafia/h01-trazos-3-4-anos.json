@@ -1,0 +1,102 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "handwriting",
+  "book": {
+    "title": "Mi primer cuaderno de trazos",
+    "subtitle": "Preescritura para niños de 3 y 4 años",
+    "author": "",
+    "description": "El primer paso antes de escribir letras: líneas, ondas, bucles, zigzags, espirales y arcos para repasar con el dedo, con lápiz o con ceras. Cada ficha tiene un modelo, copias que se desvanecen poco a poco y espacio para practicar solo.\n\nFilas grandes y sin prisas, pensadas para manos pequeñas.\n\n• 30 fichas de trazos\n• Pauta amplia\n• Copias que se desvanecen\n• Ideal para 3 y 4 años",
+    "keywords": [
+      "preescritura 3 años",
+      "cuaderno de trazos",
+      "grafomotricidad infantil",
+      "aprender a escribir",
+      "actividades 3 años",
+      "cuaderno infantil",
+      "trazos para niños"
+    ],
+    "categories": "Libros > Infantil > Aprendizaje temprano",
+    "language": "Español",
+    "ageRange": "3-4 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Cuaderno de trazos para niños de 3 y 4 años – preescritura imprimible",
+      "tags": [
+        "preescritura",
+        "trazos",
+        "grafomotricidad",
+        "3 años",
+        "4 años",
+        "infantil",
+        "imprimible",
+        "montessori",
+        "aprender escribir",
+        "fichas",
+        "motricidad fina",
+        "educacion",
+        "pdf infantil"
+      ],
+      "description": "El primer paso antes de escribir letras: líneas, ondas, bucles, zigzags, espirales y arcos para repasar con el dedo, con lápiz o con ceras. Cada ficha tiene un modelo, copias que se desvanecen poco a poco y espacio para practicar solo.\n\nFilas grandes y sin prisas, pensadas para manos pequeñas.\n\n• 30 fichas de trazos\n• Pauta amplia\n• Copias que se desvanecen\n• Ideal para 3 y 4 años"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "animalitos"
+  },
+  "plan": {
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "handwriting",
+      "count": 30,
+      "params": {
+        "exercise": "prewriting",
+        "rowHeightPt": 72,
+        "rowGapPt": 18,
+        "copies": 4,
+        "strokes": {
+          "cycle": [
+            [
+              "lines",
+              "waves"
+            ],
+            [
+              "loops",
+              "zigzag"
+            ],
+            [
+              "arcs",
+              "spirals"
+            ],
+            [
+              "lines",
+              "zigzag",
+              "waves"
+            ],
+            [
+              "loops",
+              "arcs",
+              "spirals"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "30 fichas de trazos",
+    "backPoints": [
+      "Líneas, ondas, bucles y espirales",
+      "Filas grandes",
+      "Copias que se desvanecen",
+      "Para 3 y 4 años"
+    ]
+  }
+}

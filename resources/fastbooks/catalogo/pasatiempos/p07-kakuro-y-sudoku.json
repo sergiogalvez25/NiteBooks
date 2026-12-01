@@ -1,0 +1,102 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 107,
+  "book": {
+    "title": "Kakuro y sudoku",
+    "subtitle": "100 retos de lógica numérica: 50 kakuros y 50 sudokus",
+    "author": "",
+    "description": "Si te gustan los números, este libro es para ti: 50 kakuros (las «sumas cruzadas») y 50 sudokus, de nivel medio a difícil, todos con solución única.\n\nEl kakuro combina la lógica del sudoku con un poco de cálculo mental, y es el siguiente paso perfecto para los aficionados.\n\n• 50 kakuros\n• 50 sudokus\n• Nivel medio a difícil\n• Instrucciones y soluciones",
+    "keywords": [
+      "kakuro",
+      "kakuro en español",
+      "sudoku y kakuro",
+      "juegos de lógica numérica",
+      "pasatiempos de números",
+      "libro de lógica adultos",
+      "sumas cruzadas"
+    ],
+    "categories": "Libros > Pasatiempos y juegos > Juegos de lógica",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Kakuro y sudoku – 100 retos de lógica numérica con soluciones (PDF imprimible)",
+      "tags": [
+        "kakuro",
+        "sudoku",
+        "logica",
+        "numeros",
+        "pasatiempos",
+        "adultos",
+        "imprimible",
+        "sumas cruzadas",
+        "calculo mental",
+        "pdf",
+        "reto",
+        "con soluciones",
+        "juegos mente"
+      ],
+      "description": "Si te gustan los números, este libro es para ti: 50 kakuros (las «sumas cruzadas») y 50 sudokus, de nivel medio a difícil, todos con solución única.\n\nEl kakuro combina la lógica del sudoku con un poco de cálculo mental, y es el siguiente paso perfecto para los aficionados.\n\n• 50 kakuros\n• 50 sudokus\n• Nivel medio a difícil\n• Instrucciones y soluciones"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "art-deco"
+  },
+  "plan": {
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "kakuro",
+      "count": 50,
+      "params": {
+        "rows": 9,
+        "cols": 9,
+        "difficulty": {
+          "progression": [
+            "medium",
+            "hard"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "sudoku",
+      "count": 50,
+      "params": {
+        "size": 9,
+        "difficulty": {
+          "progression": [
+            "medium",
+            "hard"
+          ]
+        }
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Reglas",
+      "text": "Rellena las casillas blancas con números del 1 al 9. Cada bloque debe sumar la cifra indicada y no puede repetir números.\n\nCompleta la cuadrícula para que cada fila, cada columna y cada bloque contengan todos los números sin repetir ninguno. Cada sudoku tiene una única solución.\n\nLas soluciones están al final del libro."
+    }
+  },
+  "cover": {
+    "tagline": "100 retos de lógica",
+    "backPoints": [
+      "50 kakuros",
+      "50 sudokus",
+      "Nivel medio a difícil",
+      "Soluciones incluidas"
+    ]
+  }
+}

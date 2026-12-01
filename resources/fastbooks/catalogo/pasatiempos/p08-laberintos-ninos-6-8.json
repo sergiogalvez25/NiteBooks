@@ -1,0 +1,89 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 108,
+  "book": {
+    "title": "Laberintos para niños de 6 a 8 años",
+    "subtitle": "80 laberintos divertidos de fácil a difícil",
+    "author": "",
+    "description": "80 laberintos para que los peques entrenen la atención, la paciencia y el trazo mientras se divierten. Empiezan muy sencillos y se van complicando poco a poco, alternando laberintos cuadrados y redondos.\n\nUn cuaderno perfecto para viajes, vacaciones y tardes de lluvia, sin pantallas.\n\n• 80 laberintos\n• Cuadrados y circulares\n• Dificultad creciente\n• Soluciones al final",
+    "keywords": [
+      "laberintos para niños",
+      "libro de laberintos",
+      "actividades niños 6 años",
+      "pasatiempos infantiles",
+      "cuaderno de actividades",
+      "laberintos 6 a 8 años",
+      "regalo niños"
+    ],
+    "categories": "Libros > Infantil > Actividades, juegos y pasatiempos",
+    "language": "Español",
+    "ageRange": "6-8 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Laberintos para niños de 6 a 8 años – 80 laberintos imprimibles con soluciones",
+      "tags": [
+        "laberintos",
+        "niños",
+        "actividades",
+        "6 años",
+        "7 años",
+        "8 años",
+        "imprimible",
+        "pasatiempos",
+        "sin pantallas",
+        "vacaciones",
+        "cuaderno",
+        "atencion",
+        "pdf infantil"
+      ],
+      "description": "80 laberintos para que los peques entrenen la atención, la paciencia y el trazo mientras se divierten. Empiezan muy sencillos y se van complicando poco a poco, alternando laberintos cuadrados y redondos.\n\nUn cuaderno perfecto para viajes, vacaciones y tardes de lluvia, sin pantallas.\n\n• 80 laberintos\n• Cuadrados y circulares\n• Dificultad creciente\n• Soluciones al final"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "marino"
+  },
+  "plan": {
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "maze",
+      "count": 80,
+      "params": {
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "shape": {
+          "cycle": [
+            "rect",
+            "rect",
+            "circular"
+          ]
+        }
+      }
+    }
+  ],
+  "cover": {
+    "tagline": "80 laberintos",
+    "backPoints": [
+      "80 laberintos",
+      "Cuadrados y circulares",
+      "De fácil a difícil",
+      "Soluciones incluidas"
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 106,
+  "book": {
+    "title": "Sudoku experto",
+    "subtitle": "150 sudokus difíciles y diabólicos para jugadores avanzados",
+    "author": "",
+    "description": "Para quien los sudokus fáciles ya no son suficientes: 150 sudokus 9 × 9 de nivel difícil y experto que exigen técnicas avanzadas. Todos tienen solución única y se han graduado por las técnicas necesarias para resolverlos.\n\nDos sudokus por página, con espacio para tomar notas.\n\n• 150 sudokus difíciles y expertos\n• Solución única garantizada\n• Dos por página\n• Soluciones al final",
+    "keywords": [
+      "sudoku difícil",
+      "sudoku experto",
+      "sudokus para adultos",
+      "libro de sudokus",
+      "sudoku diabólico",
+      "juegos de lógica",
+      "sudoku 9x9"
+    ],
+    "categories": "Libros > Pasatiempos y juegos > Sudoku",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Sudoku experto – 150 sudokus difíciles y diabólicos con soluciones (PDF imprimible)",
+      "tags": [
+        "sudoku",
+        "sudoku dificil",
+        "sudoku experto",
+        "logica",
+        "adultos",
+        "pasatiempos",
+        "imprimible",
+        "numeros",
+        "pdf",
+        "reto mental",
+        "con soluciones",
+        "9x9",
+        "diabolico"
+      ],
+      "description": "Para quien los sudokus fáciles ya no son suficientes: 150 sudokus 9 × 9 de nivel difícil y experto que exigen técnicas avanzadas. Todos tienen solución única y se han graduado por las técnicas necesarias para resolverlos.\n\nDos sudokus por página, con espacio para tomar notas.\n\n• 150 sudokus difíciles y expertos\n• Solución única garantizada\n• Dos por página\n• Soluciones al final"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "detective"
+  },
+  "plan": {
+    "solutions": "end",
+    "solutionsPerPage": 6,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "sudoku",
+      "count": 150,
+      "perPage": 2,
+      "params": {
+        "size": 9,
+        "difficulty": {
+          "progression": [
+            "hard",
+            "expert"
+          ]
+        }
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Reglas",
+      "text": "Completa la cuadrícula para que cada fila, cada columna y cada bloque contengan todos los números sin repetir ninguno. Cada sudoku tiene una única solución.\n\nNivel difícil en la primera mitad y experto en la segunda.\n\nLas soluciones están al final del libro."
+    }
+  },
+  "cover": {
+    "tagline": "150 sudokus de nivel experto",
+    "backPoints": [
+      "150 sudokus 9 × 9",
+      "Nivel difícil y experto",
+      "Solución única",
+      "Soluciones incluidas"
+    ]
+  }
+}

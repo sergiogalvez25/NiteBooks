@@ -1,0 +1,117 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 109,
+  "book": {
+    "title": "Pasatiempos de viaje",
+    "subtitle": "Libro de bolsillo con sopas de letras, sudokus, laberintos y crucigramas",
+    "author": "",
+    "description": "Un libro de pasatiempos pequeño y ligero para llevar en la mochila, en el avión o en la playa. Alterna sopas de letras, sudokus, laberintos y crucigramas para que nunca te aburras.\n\nTamaño 6 × 9 pulgadas (15 × 23 cm), ideal para viajar.\n\n• 30 sopas de letras\n• 30 sudokus\n• 16 laberintos\n• 14 crucigramas\n• Soluciones al final",
+    "keywords": [
+      "pasatiempos de viaje",
+      "libro de pasatiempos de bolsillo",
+      "pasatiempos para vacaciones",
+      "sopa de letras sudoku",
+      "pasatiempos variados adultos",
+      "regalo de verano",
+      "libro de pasatiempos pequeño"
+    ],
+    "categories": "Libros > Pasatiempos y juegos",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Pasatiempos de viaje – sopas de letras, sudokus, laberintos y crucigramas (PDF imprimible)",
+      "tags": [
+        "pasatiempos",
+        "viaje",
+        "vacaciones",
+        "bolsillo",
+        "sopa de letras",
+        "sudoku",
+        "crucigramas",
+        "laberintos",
+        "imprimible",
+        "verano",
+        "playa",
+        "regalo",
+        "pdf español"
+      ],
+      "description": "Un libro de pasatiempos pequeño y ligero para llevar en la mochila, en el avión o en la playa. Alterna sopas de letras, sudokus, laberintos y crucigramas para que nunca te aburras.\n\nTamaño 6 × 9 pulgadas (15 × 23 cm), ideal para viajar.\n\n• 30 sopas de letras\n• 30 sudokus\n• 16 laberintos\n• 14 crucigramas\n• Soluciones al final"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "6x9",
+    "template": "cuaderno-de-viaje"
+  },
+  "plan": {
+    "order": "interleaved",
+    "solutions": "end",
+    "solutionsPerPage": 2,
+    "extras": [
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "wordsearch",
+      "count": 30,
+      "params": {
+        "source": "*",
+        "level": 2,
+        "rows": 12,
+        "cols": 12,
+        "wordCount": 12
+      }
+    },
+    {
+      "kind": "sudoku",
+      "count": 30,
+      "params": {
+        "size": 9,
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "maze",
+      "count": 16,
+      "params": {
+        "difficulty": "medium",
+        "shape": {
+          "cycle": [
+            "rect",
+            "circular"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "crossword",
+      "count": 14,
+      "params": {
+        "source": "*",
+        "level": 2,
+        "maxSize": 11,
+        "wordCount": 10
+      }
+    }
+  ],
+  "cover": {
+    "layout": "split",
+    "tagline": "90 pasatiempos para el viaje",
+    "backPoints": [
+      "Tamaño bolsillo 6 × 9",
+      "4 tipos de pasatiempos",
+      "Soluciones incluidas"
+    ]
+  }
+}

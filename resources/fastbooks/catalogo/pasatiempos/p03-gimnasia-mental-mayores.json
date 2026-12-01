@@ -1,0 +1,132 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 103,
+  "book": {
+    "title": "Gimnasia mental para mayores",
+    "subtitle": "Pasatiempos variados con letra grande: sopas de letras, sudokus, laberintos y crucigramas",
+    "author": "",
+    "description": "Un cuaderno de ejercicios para la mente con cuatro tipos de pasatiempos que se alternan página a página para no caer en la rutina: sopas de letras, sudokus, laberintos y crucigramas, todos con letra grande y dificultad suave.\n\nPerfecto para el día a día, para centros de mayores y talleres de memoria, o como regalo útil.\n\n• 30 sopas de letras\n• 30 sudokus\n• 20 laberintos\n• 12 crucigramas\n• Letra grande y soluciones al final",
+    "keywords": [
+      "estimulación cognitiva mayores",
+      "pasatiempos para mayores",
+      "ejercicios de memoria",
+      "libro de actividades adultos",
+      "letra grande",
+      "cuaderno de pasatiempos",
+      "regalo para abuelos"
+    ],
+    "categories": "Libros > Pasatiempos y juegos > Juegos de lógica",
+    "language": "Español",
+    "ageRange": "Adultos y mayores",
+    "paperType": "white",
+    "etsy": {
+      "title": "Gimnasia mental para mayores – pasatiempos variados con letra grande (PDF imprimible)",
+      "tags": [
+        "estimulacion",
+        "mayores",
+        "pasatiempos",
+        "memoria",
+        "letra grande",
+        "sudoku",
+        "sopa de letras",
+        "crucigramas",
+        "laberintos",
+        "imprimible",
+        "talleres memoria",
+        "residencias",
+        "regalo abuelos"
+      ],
+      "description": "Un cuaderno de ejercicios para la mente con cuatro tipos de pasatiempos que se alternan página a página para no caer en la rutina: sopas de letras, sudokus, laberintos y crucigramas, todos con letra grande y dificultad suave.\n\nPerfecto para el día a día, para centros de mayores y talleres de memoria, o como regalo útil.\n\n• 30 sopas de letras\n• 30 sudokus\n• 20 laberintos\n• 12 crucigramas\n• Letra grande y soluciones al final"
+    }
+  },
+  "format": {
+    "colorMode": "bw",
+    "trim": "8.5x11",
+    "template": "mente-zen"
+  },
+  "plan": {
+    "order": "interleaved",
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "wordsearch",
+      "count": 30,
+      "params": {
+        "source": "*",
+        "largePrint": true,
+        "level": 1,
+        "directions": {
+          "horizontal": true,
+          "vertical": true,
+          "diagonal": false,
+          "reversed": false
+        }
+      }
+    },
+    {
+      "kind": "sudoku",
+      "count": 30,
+      "params": {
+        "size": 9,
+        "largePrint": true,
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "maze",
+      "count": 20,
+      "params": {
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium"
+          ]
+        },
+        "shape": {
+          "cycle": [
+            "rect",
+            "circular"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "crossword",
+      "count": 12,
+      "params": {
+        "source": "*",
+        "level": 1,
+        "largePrint": true
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo usar este libro",
+      "text": "Haz un poco cada día: unos minutos bastan. Los pasatiempos se alternan para ejercitar distintas capacidades.\n\nBusca las palabras de la lista en la sopa de letras. Pueden estar en horizontal, en vertical o en diagonal. Tacha cada palabra en la lista cuando la encuentres.\n\nCompleta la cuadrícula para que cada fila, cada columna y cada bloque contengan todos los números sin repetir ninguno. Cada sudoku tiene una única solución.\n\nEncuentra el camino desde la entrada hasta la salida sin atravesar ninguna pared.\n\nEscribe en las casillas las palabras que responden a cada definición, en horizontal y en vertical.\n\nLas soluciones están al final del libro."
+    }
+  },
+  "cover": {
+    "tagline": "92 pasatiempos variados",
+    "backPoints": [
+      "Sopas, sudokus, laberintos y crucigramas",
+      "Alternados para no aburrir",
+      "Letra grande",
+      "Soluciones incluidas"
+    ]
+  }
+}
