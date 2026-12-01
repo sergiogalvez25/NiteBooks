@@ -1,64 +1,30 @@
 import { memo, useEffect } from 'react'
 import { bookAssetUrl, trackImage } from './assets'
 import type { Book, BookFormat, Page } from '@/lib/model'
-import { contentArea, reservedBands, type PageGeometry } from '@/lib/geometry'
+import { contentArea, frameBand, framePad, reservedBands, type PageGeometry, type Rect } from '@/lib/geometry'
 import { pageTitle } from '@/lib/plan'
 import { fontFamily } from './fonts'
 import { ElementView } from './elements'
-import { INK, lw, type RenderCtx, type RenderMode } from './context'
+import { type RenderCtx, type RenderMode } from './context'
+import { CornerOrnaments, Frame, HeaderTitle, PageNumberMark, tint } from './design'
 
-function Frame({ format, w, h }: { format: BookFormat; w: number; h: number }) {
-  const f = format.frame
-  const sw = lw(f.widthPt)
-  const color = format.colorMode === 'color' ? f.color : f.color === '#000000' ? INK : desaturate(f.color)
-  const inset = sw / 2
-  switch (f.style) {
-    case 'simple':
-      return <rect x={inset} y={inset} width={w - sw} height={h - sw} fill="none" stroke={color} strokeWidth={sw} />
-    case 'rounded':
-      return <rect x={inset} y={inset} width={w - sw} height={h - sw} rx={14} fill="none" stroke={color} strokeWidth={sw} />
-    case 'double': {
-      const gap = sw * 3
-      return (
-        <g fill="none" stroke={color}>
-          <rect x={inset} y={inset} width={w - sw} height={h - sw} strokeWidth={sw} />
-          <rect x={inset + gap} y={inset + gap} width={w - sw - 2 * gap} height={h - sw - 2 * gap} strokeWidth={Math.max(0.5, sw * 0.6)} />
-        </g>
-      )
-    }
-    case 'decorative': {
-      const c = 16
-      const corners = [
-        [inset, inset],
-        [w - inset, inset],
-        [inset, h - inset],
-        [w - inset, h - inset]
-      ]
-      return (
-        <g fill="none" stroke={color}>
-          <rect x={inset + 5} y={inset + 5} width={w - sw - 10} height={h - sw - 10} rx={6} strokeWidth={sw} />
-          <rect x={inset + 10} y={inset + 10} width={w - sw - 20} height={h - sw - 20} rx={4} strokeWidth={0.5} strokeDasharray="2 3" />
-          {corners.map(([x, y], i) => (
-            <g key={i} transform={`translate(${x} ${y})`}>
-              <rect x={-c / 2 + (i % 2 ? -4 : 4)} y={-c / 2 + (i < 2 ? 4 : -4)} width={c} height={c} transform={`rotate(45 ${(i % 2 ? -4 : 4)} ${i < 2 ? 4 : -4})`} fill="white" strokeWidth={sw} />
-              <circle cx={i % 2 ? -4 : 4} cy={i < 2 ? 4 : -4} r={2.2} fill={color} stroke="none" />
-            </g>
-          ))}
-        </g>
-      )
-    }
-    default:
-      return null
+/** Soft colour behind the header band, or a tinted page with a white card for the content. */
+function Backdrop({ format, live, content, headerH, frameOn }: { format: BookFormat; live: Rect; content: Rect; headerH: number; frameOn: boolean }) {
+  const kind = format.design?.backdrop ?? 'none'
+  if (kind === 'none') return null
+  const inset = frameOn ? frameBand(format) + 1.5 : 0
+  const fill = tint(format, 3, 0.35)
+  if (kind === 'header') {
+    if (headerH <= 0) return null
+    return <rect x={inset} y={inset} width={live.w - 2 * inset} height={content.y - inset - 4} rx={8} fill={fill} />
   }
-}
-
-function desaturate(hex: string): string {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex)
-  if (!m) return INK
-  const n = parseInt(m[1], 16)
-  const g = Math.round(0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255))
-  const h = g.toString(16).padStart(2, '0')
-  return `#${h}${h}${h}`
+  const m = 6
+  return (
+    <g>
+      <rect x={inset} y={inset} width={live.w - 2 * inset} height={live.h - 2 * inset} rx={frameOn ? 6 : 12} fill={fill} />
+      <rect x={content.x - m} y={content.y - m} width={content.w + 2 * m} height={content.h + 2 * m} rx={10} fill="#ffffff" />
+    </g>
+  )
 }
 
 export function pageNumberLabel(format: BookFormat, n: number): string {
@@ -84,8 +50,7 @@ function HeaderFooter({ ctx }: { ctx: RenderCtx }) {
   const { format, page, geom, physicalIndex } = ctx
   const live = geom.live
   const bands = reservedBands(format, page)
-  const frameOn = format.frame.style !== 'none' && !page.overrides?.frame?.hidden
-  const pad = frameOn ? format.frame.paddingPt + format.frame.widthPt * (format.frame.style === 'double' ? 4 : 1) : 0
+  const pad = framePad(format, page)
   const tf = fontFamily(format.fonts.title)
   const bf = fontFamily(format.fonts.body)
   const nodes: React.ReactNode[] = []
@@ -93,21 +58,8 @@ function HeaderFooter({ ctx }: { ctx: RenderCtx }) {
   if (bands.header > 0) {
     const title = pageTitle(page, ctx.book.type)
     const theme = page.overrides?.header?.theme ?? page.params?.theme ?? ''
-    const align = format.header.align
-    const x = align === 'center' ? live.w / 2 : pad + 4
-    const anchor = align === 'center' ? 'middle' : 'start'
-    nodes.push(
-      <text key="h" x={x} y={pad} fontFamily={tf} fontSize={format.header.sizePt} fontWeight={700} fill={INK} textAnchor={anchor} dominantBaseline="text-before-edge">
-        {title}
-      </text>
-    )
-    if (format.header.showTheme && theme && page.role === 'content') {
-      nodes.push(
-        <text key="ht" x={x} y={pad + format.header.sizePt * 1.25} fontFamily={bf} fontSize={format.header.sizePt * 0.5} fill="#444" textAnchor={anchor} dominantBaseline="text-before-edge">
-          {theme}
-        </text>
-      )
-    }
+    const showTheme = format.header.showTheme && !!theme && page.role === 'content'
+    nodes.push(<HeaderTitle key="h" format={format} box={{ w: live.w, pad }} title={title} theme={showTheme ? theme : ''} titleFamily={tf} bodyFamily={bf} />)
   }
 
   const footerY = live.h - pad - bands.footer / 2
@@ -126,23 +78,7 @@ function HeaderFooter({ ctx }: { ctx: RenderCtx }) {
     }
     if (pos === 'top-outside') y = pad + size * 0.6
     const label = pageNumberLabel(format, physicalIndex)
-    if (format.pageNumbers.style === 'circle') {
-      const cx = anchor === 'middle' ? x : anchor === 'end' ? x - size : x + size
-      nodes.push(
-        <g key="pn">
-          <circle cx={cx} cy={y} r={size * 0.95} fill="none" stroke={INK} strokeWidth={lw(0.6)} />
-          <text x={cx} y={y} fontFamily={bf} fontSize={size} fill={INK} textAnchor="middle" dominantBaseline="central">
-            {label}
-          </text>
-        </g>
-      )
-    } else {
-      nodes.push(
-        <text key="pn" x={x} y={y} fontFamily={bf} fontSize={size} fill={INK} textAnchor={anchor} dominantBaseline="central">
-          {label}
-        </text>
-      )
-    }
+    nodes.push(<PageNumberMark key="pn" format={format} x={x} y={y} anchor={anchor} label={label} family={bf} />)
   }
   if (footerOn) {
     const centered = !(numberOn && format.pageNumbers.position === 'bottom-center')
@@ -247,7 +183,10 @@ export const PageSvg = memo(function PageSvg({ book, page, geom, physicalIndex, 
   const ctx: RenderCtx = { book, page, format, geom, mode, physicalIndex }
   const content = contentArea(format, geom.live, page)
   const isCover = page.kind === 'cover_image'
-  const frameOn = format.frame.style !== 'none' && !page.overrides?.frame?.hidden && page.kind !== 'blank' && page.kind !== 'coloring_back' && !isCover
+  const plain = page.kind === 'blank' || page.kind === 'coloring_back' || isCover
+  const frameOn = format.frame.style !== 'none' && !page.overrides?.frame?.hidden && !plain
+  // Ornaments and backdrops follow the frame switch of the page (copyright and solutions stay sober).
+  const decorated = !plain && !page.overrides?.frame?.hidden && page.kind !== 'copyright'
   const w = pixelWidth ?? geom.width
   const h = pixelWidth ? (pixelWidth * geom.height) / geom.width : geom.height
   const units = pixelWidth ? '' : 'pt'
@@ -264,7 +203,9 @@ export const PageSvg = memo(function PageSvg({ book, page, geom, physicalIndex, 
       <rect x={0} y={0} width={geom.width} height={geom.height} fill="#ffffff" />
       {isCover && <CoverImage book={book} page={page} geom={geom} mode={mode} />}
       <g transform={`translate(${geom.live.x} ${geom.live.y})`}>
+        {decorated && <Backdrop format={format} live={geom.live} content={content} headerH={reservedBands(format, page).header} frameOn={frameOn} />}
         {frameOn && <Frame format={format} w={geom.live.w} h={geom.live.h} />}
+        {decorated && <CornerOrnaments format={format} w={geom.live.w} h={geom.live.h} halo={format.design?.backdrop === 'card' ? tint(format, 3, 0.35) : '#ffffff'} />}
         {page.kind !== 'blank' && page.kind !== 'coloring_back' && !isCover && <HeaderFooter ctx={ctx} />}
         {page.elements.map((el) => (
           <ElementView key={el.id} el={el} ctx={ctx} content={content} />

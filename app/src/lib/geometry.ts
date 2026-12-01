@@ -107,7 +107,7 @@ export interface Bands {
 export function reservedBands(format: BookFormat, page: Page | null): Bands {
   const isExtra = page?.role === 'extra'
   const showHeader = format.header.show && !!page && page.role !== 'extra' && !page.overrides?.header?.hidden
-  const header = showHeader ? format.header.sizePt * 1.25 + (format.header.showTheme ? format.header.sizePt * 0.6 : 0) + 10 : 0
+  const header = showHeader ? format.header.sizePt * 1.25 + (format.header.showTheme ? format.header.sizePt * 0.6 : 0) + 10 + headerExtra(format) : 0
   const showNumber = format.pageNumbers.show && !(isExtra && format.pageNumbers.hideOnExtras) && !page?.overrides?.pageNumber?.hidden
   const showFooter = format.footer.show && !page?.overrides?.footer?.hidden
   const footer = showNumber || showFooter ? Math.max(format.pageNumbers.sizePt, format.footer.sizePt) * 1.6 + 6 : 0
@@ -117,9 +117,56 @@ export function reservedBands(format: BookFormat, page: Page | null): Bands {
 /** Area available for page content, relative to the live area origin. */
 export function contentArea(format: BookFormat, live: Rect, page: Page | null): Rect {
   const b = reservedBands(format, page)
-  const frameOn = format.frame.style !== 'none' && !page?.overrides?.frame?.hidden
-  const pad = frameOn ? format.frame.paddingPt + format.frame.widthPt * (format.frame.style === 'double' ? 4 : 1) : 0
+  const pad = framePad(format, page)
   return { x: pad, y: b.header + pad, w: live.w - 2 * pad, h: live.h - b.header - b.footer - 2 * pad }
+}
+
+/** Space the header style needs around the title (boxes, ribbons…). */
+export function headerExtra(format: BookFormat): number {
+  switch (format.design?.header) {
+    case 'banner':
+    case 'ribbon':
+      return 12
+    case 'pill':
+    case 'tab':
+      return 10
+    case 'flourish':
+      return 8
+    case 'underline':
+      return 5
+    default:
+      return 0
+  }
+}
+
+/** How far the drawn frame reaches into the live area (line plus its decoration). */
+export function frameBand(format: BookFormat): number {
+  const w = format.frame.widthPt
+  switch (format.frame.style) {
+    case 'none':
+      return 0
+    case 'double':
+    case 'thick_thin':
+      return w * 4
+    case 'decorative':
+      return 10 + w
+    case 'wavy':
+    case 'scallop':
+      return 8 + w
+    case 'stitched':
+      return 6 + w
+    default:
+      return w
+  }
+}
+
+/** Inset from the live-area edge to the content (frame, its padding and corner ornaments). */
+export function framePad(format: BookFormat, page: Page | null): number {
+  const frameOn = format.frame.style !== 'none' && !page?.overrides?.frame?.hidden
+  let pad = frameOn ? format.frame.paddingPt + frameBand(format) : 0
+  if (format.design && format.design.ornament !== 'none') pad = Math.max(pad, frameOn ? 12 : 18)
+  if (format.design?.backdrop === 'card') pad = Math.max(pad, 12)
+  return pad
 }
 
 export function rectInside(inner: Rect, outer: Rect, tol = 0.01): boolean {

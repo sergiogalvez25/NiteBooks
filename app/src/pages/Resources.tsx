@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ListChecks, BookA, Type, Shapes, Palette, LayoutTemplate, Plus, Trash2 } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger, Input } from '@/components/ui/primitives'
 import { Button } from '@/components/ui/button'
-import { uid } from '@/lib/model'
+import { BOOK_TYPE_LABEL, uid, type BookType } from '@/lib/model'
 import { TextResourceManager } from './resources/TextResourceManager'
 import { FontsManager } from './resources/FontsManager'
 import { SvgManager } from './resources/SvgManager'
@@ -58,7 +58,7 @@ function PalettesManager() {
 }
 
 function TemplatesManager() {
-  const [items, setItems] = useState<{ id: string; name: string }[]>([])
+  const [items, setItems] = useState<{ id: string; name: string; description?: string; bookTypes?: BookType[]; builtin?: boolean; format?: any }[]>([])
   useEffect(() => {
     window.api.resources.readJson<any[]>('templates.json').then((t) => setItems(Array.isArray(t) ? t : []))
   }, [])
@@ -66,18 +66,57 @@ function TemplatesManager() {
     setItems(next)
     await window.api.resources.writeJson('templates.json', next)
   }
+  const own = items.filter((t) => !t.builtin)
+  const builtin = items.filter((t) => t.builtin)
   return (
-    <div className="space-y-3">
-      {items.length === 0 && <p className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground">Aún no hay plantillas. Créalas desde el paso «Formato» del editor con «Guardar».</p>}
-      {items.map((t) => (
-        <div key={t.id} className="flex items-center gap-3 rounded-xl border bg-card p-3">
-          <LayoutTemplate className="h-4 w-4 text-muted-foreground" />
-          <Input className="h-8 max-w-sm" value={t.name} onChange={(e) => setItems(items.map((x) => (x.id === t.id ? { ...x, name: e.target.value } : x)))} onBlur={() => persist(items)} />
-          <Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="Eliminar plantilla" onClick={() => persist(items.filter((x) => x.id !== t.id))}>
-            <Trash2 className="text-destructive" />
-          </Button>
+    <div className="space-y-5">
+      <p className="text-xs text-muted-foreground">
+        Las plantillas se eligen con vista previa en el paso «Formato» del editor («Elegir plantilla»). Aquí puedes renombrar las tuyas o quitar las que no uses.
+      </p>
+      <section className="space-y-2">
+        <h3 className="text-sm font-semibold">Tus plantillas</h3>
+        {own.length === 0 && <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">Aún no hay plantillas propias. Créalas desde el paso «Formato» con «Guardar».</p>}
+        {own.map((t) => (
+          <div key={t.id} className="flex items-center gap-3 rounded-xl border bg-card p-3">
+            <LayoutTemplate className="h-4 w-4 text-muted-foreground" />
+            <Input className="h-8 max-w-sm" value={t.name} onChange={(e) => setItems(items.map((x) => (x.id === t.id ? { ...x, name: e.target.value } : x)))} onBlur={() => persist(items)} />
+            <Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="Eliminar plantilla" onClick={() => persist(items.filter((x) => x.id !== t.id))}>
+              <Trash2 className="text-destructive" />
+            </Button>
+          </div>
+        ))}
+      </section>
+      <section className="space-y-2">
+        <h3 className="text-sm font-semibold">
+          Plantillas NiteBooks <span className="font-normal text-muted-foreground">({builtin.length})</span>
+        </h3>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-2">
+          {builtin.map((t) => (
+            <div key={t.id} className="flex items-center gap-3 rounded-xl border bg-card p-3" data-testid="builtin-template">
+              <div className="flex shrink-0 overflow-hidden rounded">
+                {(t.format?.palette ?? []).slice(0, 4).map((c: string, i: number) => (
+                  <span key={i} className="h-6 w-3" style={{ background: c }} />
+                ))}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-medium">{t.name}</div>
+                <div className="truncate text-[11px] text-muted-foreground">{(t.bookTypes ?? []).map((b) => BOOK_TYPE_LABEL[b]).join(' · ')}</div>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={`Quitar ${t.name}`}
+                onClick={async () => {
+                  await window.api.resources.markRemoved('templates.json', t.id)
+                  await persist(items.filter((x) => x.id !== t.id))
+                }}
+              >
+                <Trash2 className="text-muted-foreground" />
+              </Button>
+            </div>
+          ))}
         </div>
-      ))}
+      </section>
     </div>
   )
 }

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Save, FolderOpen, AlertTriangle, Eye, EyeOff, Trash2 } from 'lucide-react'
+import { ArrowRight, Save, FolderOpen, AlertTriangle, Eye, EyeOff, Trash2, LayoutTemplate } from 'lucide-react'
+import { TemplateGallery } from '../templates/TemplateGallery'
+import type { DesignTemplate } from '@/lib/templates'
 import { toast } from 'sonner'
 import { useEditor } from '@/store/editor'
 import { Button } from '@/components/ui/button'
@@ -8,7 +10,7 @@ import { Select } from '@/components/ui/select'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { KDP, KDP_TRIMS, inToPt } from '@/lib/kdpSpecs'
 import { kdpGeometry, minMargins } from '@/lib/geometry'
-import { uid, type BookFormat, type Page } from '@/lib/model'
+import { uid, type Backdrop, type BookFormat, type FrameStyle, type HeaderStyle, type Ornament, type Page } from '@/lib/model'
 import { contentElement } from '@/lib/plan'
 import { defaultParams } from '@/lib/kinds'
 import { useFonts, fontFamily } from '@/render/fonts'
@@ -16,11 +18,53 @@ import { PageSvg } from '@/render/PageSvg'
 import { FieldRow, LengthField, NumberField, Panel, Segmented } from '../ui'
 import { deepMerge } from '@/lib/migrations'
 
-interface FormatTemplate {
-  id: string
-  name: string
-  format: BookFormat
-}
+type FormatTemplate = DesignTemplate
+
+const FRAME_OPTIONS = [
+  { value: 'none', label: 'Ninguno' },
+  { value: 'simple', label: 'Simple' },
+  { value: 'rounded', label: 'Redondeado' },
+  { value: 'double', label: 'Doble' },
+  { value: 'thick_thin', label: 'Grueso y fino' },
+  { value: 'dashed', label: 'Discontinuo' },
+  { value: 'dotted', label: 'De puntos' },
+  { value: 'stitched', label: 'Pespunte' },
+  { value: 'wavy', label: 'Ondulado' },
+  { value: 'scallop', label: 'Festón' },
+  { value: 'corners', label: 'Esquinas' },
+  { value: 'decorative', label: 'Decorativo' }
+]
+
+const HEADER_OPTIONS = [
+  { value: 'plain', label: 'Sencillo' },
+  { value: 'underline', label: 'Subrayado' },
+  { value: 'banner', label: 'Banda de color' },
+  { value: 'pill', label: 'Píldora' },
+  { value: 'ribbon', label: 'Cinta' },
+  { value: 'tab', label: 'Pestaña' },
+  { value: 'flourish', label: 'Filetes con adorno' }
+]
+
+const ORNAMENT_OPTIONS = [
+  { value: 'none', label: 'Sin adornos' },
+  { value: 'stars', label: 'Estrellas' },
+  { value: 'sparkles', label: 'Destellos' },
+  { value: 'hearts', label: 'Corazones' },
+  { value: 'flowers', label: 'Flores' },
+  { value: 'leaves', label: 'Hojas' },
+  { value: 'bubbles', label: 'Burbujas' },
+  { value: 'paws', label: 'Huellas' },
+  { value: 'suns', label: 'Soles' },
+  { value: 'snow', label: 'Copos de nieve' },
+  { value: 'geo', label: 'Geométrico' },
+  { value: 'notes', label: 'Notas musicales' }
+]
+
+const BACKDROP_OPTIONS = [
+  { value: 'none', label: 'Blanco' },
+  { value: 'header', label: 'Banda suave tras el título' },
+  { value: 'card', label: 'Página tintada con tarjeta blanca' }
+]
 
 const SAMPLE_PAGE = (kind: Page['kind'], index: number): Page => ({
   id: `sample-${index}`,
@@ -92,14 +136,16 @@ export function FormatStep({ onNext }: { onNext: () => void }) {
   const f = book.format
   const [templates, setTemplates] = useState<FormatTemplate[]>([])
   const [saveOpen, setSaveOpen] = useState(false)
+  const [galleryOpen, setGalleryOpen] = useState(false)
   const [tplName, setTplName] = useState('')
   const min = minMargins(f, Math.max(book.pages.length, KDP.minPages))
 
   const [palettes, setPalettes] = useState<{ id: string; name: string; colors: string[] }[]>([])
   useEffect(() => {
+    if (galleryOpen) return
     window.api.resources.readJson<FormatTemplate[]>('templates.json').then((t) => setTemplates(Array.isArray(t) ? t : []))
     window.api.resources.readJson<any[]>('palettes.json').then((p) => setPalettes(Array.isArray(p) ? p : []))
-  }, [])
+  }, [galleryOpen, saveOpen])
 
   const set = (patch: Partial<BookFormat> | ((f: BookFormat) => BookFormat)) =>
     updateBook((b) => ({ ...b, format: typeof patch === 'function' ? patch(b.format) : { ...b.format, ...patch } }))
@@ -110,24 +156,35 @@ export function FormatStep({ onNext }: { onNext: () => void }) {
   return (
     <div className="grid h-full grid-cols-[440px_1fr]">
       <div className="h-full space-y-4 overflow-y-auto border-r bg-muted/20 p-5">
-        <div className="flex gap-2">
-          <Select
-            className="flex-1"
-            ariaLabel="Cargar plantilla"
-            placeholder="Cargar plantilla…"
-            value=""
-            onValueChange={(id) => {
-              const t = templates.find((x) => x.id === id)
-              if (!t) return
-              set(deepMerge(f, t.format))
-              toast.success(`Plantilla «${t.name}» aplicada`)
-            }}
-            options={templates.map((t) => ({ value: t.id, label: t.name }))}
-          />
-          <Button variant="outline" onClick={() => setSaveOpen(true)} data-testid="save-template">
-            <Save /> Guardar
-          </Button>
+        <div className="space-y-2 rounded-xl border bg-card p-3">
+          <div className="flex items-center gap-2">
+            <LayoutTemplate className="h-4 w-4 text-primary" />
+            <div className="min-w-0 flex-1">
+              <div className="text-sm font-semibold">Plantilla de diseño</div>
+              <div className="truncate text-xs text-muted-foreground" data-testid="current-template">
+                {templates.find((t) => t.id === f.design?.templateId)?.name ?? 'Ninguna (formato propio)'}
+              </div>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button className="flex-1" onClick={() => setGalleryOpen(true)} data-testid="open-templates">
+              <LayoutTemplate /> Elegir plantilla
+            </Button>
+            <Button variant="outline" onClick={() => setSaveOpen(true)} data-testid="save-template">
+              <Save /> Guardar
+            </Button>
+          </div>
         </div>
+        <TemplateGallery
+          open={galleryOpen}
+          onOpenChange={setGalleryOpen}
+          book={book}
+          onApply={(next, t) => {
+            set(next)
+            setGalleryOpen(false)
+            toast.success(`Plantilla «${t.name}» aplicada`)
+          }}
+        />
 
         <Panel title="Tamaño y sangrado">
           <div className="space-y-3">
@@ -182,14 +239,8 @@ export function FormatStep({ onNext }: { onNext: () => void }) {
               <Select
                 ariaLabel="Estilo de marco"
                 value={f.frame.style}
-                onValueChange={(v) => set({ frame: { ...f.frame, style: v } })}
-                options={[
-                  { value: 'none', label: 'Ninguno' },
-                  { value: 'simple', label: 'Simple' },
-                  { value: 'double', label: 'Doble' },
-                  { value: 'rounded', label: 'Redondeado' },
-                  { value: 'decorative', label: 'Decorativo' }
-                ]}
+                onValueChange={(v) => set({ frame: { ...f.frame, style: v as FrameStyle } })}
+                options={FRAME_OPTIONS}
               />
             </FieldRow>
             {f.frame.style !== 'none' && (
@@ -205,6 +256,30 @@ export function FormatStep({ onNext }: { onNext: () => void }) {
                 </FieldRow>
               </>
             )}
+          </div>
+        </Panel>
+
+        <Panel title="Diseño" description="Adornos y fondos suaves; nunca se dibujan sobre el pasatiempo.">
+          <div className="space-y-3">
+            <FieldRow label="Estilo del título">
+              <Select ariaLabel="Estilo del título" value={f.design.header} onValueChange={(v) => set({ design: { ...f.design, header: v as HeaderStyle } })} options={HEADER_OPTIONS} />
+            </FieldRow>
+            <FieldRow label="Adornos">
+              <Select ariaLabel="Adornos" value={f.design.ornament} onValueChange={(v) => set({ design: { ...f.design, ornament: v as Ornament } })} options={ORNAMENT_OPTIONS} />
+            </FieldRow>
+            <FieldRow label="Fondo">
+              <Select ariaLabel="Fondo" value={f.design.backdrop} onValueChange={(v) => set({ design: { ...f.design, backdrop: v as Backdrop } })} options={BACKDROP_OPTIONS} />
+            </FieldRow>
+            <FieldRow label="Color del título">
+              <Segmented
+                value={f.design.titleColor}
+                onChange={(v) => set({ design: { ...f.design, titleColor: v } })}
+                options={[
+                  { value: 'ink', label: 'Tinta' },
+                  { value: 'accent', label: 'Acento' }
+                ]}
+              />
+            </FieldRow>
           </div>
         </Panel>
 
@@ -334,6 +409,8 @@ export function FormatStep({ onNext }: { onNext: () => void }) {
                       { value: 'plain', label: '12' },
                       { value: 'dashes', label: '— 12 —' },
                       { value: 'circle', label: '⓬ En círculo' },
+                      { value: 'badge', label: 'Círculo de color' },
+                      { value: 'pill', label: 'Píldora de color' },
                       { value: 'page_n', label: 'Página 12' }
                     ]}
                   />
@@ -369,9 +446,9 @@ export function FormatStep({ onNext }: { onNext: () => void }) {
             <Label htmlFor="tpl-name">Nombre</Label>
             <Input id="tpl-name" value={tplName} onChange={(e) => setTplName(e.target.value)} placeholder="Por ejemplo: Letra grande 8,5×11" data-testid="template-name" />
           </div>
-          {templates.length > 0 && (
+          {templates.some((t) => !t.builtin) && (
             <ul className="max-h-40 divide-y overflow-y-auto rounded-md border text-sm">
-              {templates.map((t) => (
+              {templates.filter((t) => !t.builtin).map((t) => (
                 <li key={t.id} className="flex items-center justify-between px-3 py-1.5">
                   <span className="flex items-center gap-2">
                     <FolderOpen className="h-3.5 w-3.5 text-muted-foreground" /> {t.name}

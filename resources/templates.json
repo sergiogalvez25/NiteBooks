@@ -1,1 +1,2161 @@
-[]
+[
+ {
+  "id": "tpl-clasico-elegante",
+  "name": "Clásico elegante",
+  "description": "Serif con filetes dorados. Para adultos y regalos.",
+  "bookTypes": [
+   "puzzles"
+  ],
+  "tags": [
+   "adultos",
+   "elegante"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "thick_thin",
+    "widthPt": 1,
+    "color": "#1f2a44",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#1f2a44",
+    "#8c6d3f",
+    "#c9a96e",
+    "#efe6d5"
+   ],
+   "fonts": {
+    "title": "playfair",
+    "body": "lora"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 24,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "dashes",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "flourish",
+    "ornament": "none",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-sopa-de-colores",
+  "name": "Sopa de colores",
+  "description": "Cinta de color y estrellas. Alegre para todas las edades.",
+  "bookTypes": [
+   "puzzles"
+  ],
+  "tags": [
+   "infantil",
+   "color"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "rounded",
+    "widthPt": 1.5,
+    "color": "#e63946",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#1d3557",
+    "#e63946",
+    "#f4a261",
+    "#a8dadc"
+   ],
+   "fonts": {
+    "title": "baloo2",
+    "body": "nunito"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "banner",
+    "ornament": "stars",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-cuaderno-de-viaje",
+  "name": "Cuaderno de viaje",
+  "description": "Letra rotulada y soles. Ideal para pasatiempos de vacaciones.",
+  "bookTypes": [
+   "puzzles",
+   "handwriting"
+  ],
+  "tags": [
+   "viajes",
+   "verano"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "dashed",
+    "widthPt": 1.2,
+    "color": "#2a9d8f",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#264653",
+    "#2a9d8f",
+    "#e9c46a",
+    "#f1e9d2"
+   ],
+   "fonts": {
+    "title": "amatic",
+    "body": "nunito"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 30,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "plain",
+    "position": "bottom-outside",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "suns",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-mente-zen",
+  "name": "Mente zen",
+  "description": "Tonos salvia, hojas y mucho aire. Relajante.",
+  "bookTypes": [
+   "puzzles",
+   "coloring"
+  ],
+  "tags": [
+   "adultos",
+   "relax"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "none",
+    "widthPt": 1,
+    "color": "#2f3e46",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#2f3e46",
+    "#52796f",
+    "#84a98c",
+    "#cad2c5"
+   ],
+   "fonts": {
+    "title": "comfortaa",
+    "body": "quicksand"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "underline",
+    "ornament": "leaves",
+    "backdrop": "none",
+    "titleColor": "accent"
+   }
+  }
+ },
+ {
+  "id": "tpl-letra-grande",
+  "name": "Letra grande",
+  "description": "Máxima legibilidad para mayores: títulos grandes y alto contraste.",
+  "bookTypes": [
+   "puzzles"
+  ],
+  "tags": [
+   "mayores",
+   "letra grande"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "simple",
+    "widthPt": 1.5,
+    "color": "#111111",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#111111",
+    "#1b4965",
+    "#5fa8d3",
+    "#cae9ff"
+   ],
+   "fonts": {
+    "title": "atkinson",
+    "body": "atkinson"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 28,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "plain",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "plain",
+    "ornament": "none",
+    "backdrop": "header",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-retro-70",
+  "name": "Retro 70",
+  "description": "Naranjas cálidos, marco ondulado y cintas.",
+  "bookTypes": [
+   "puzzles"
+  ],
+  "tags": [
+   "retro",
+   "color"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "wavy",
+    "widthPt": 1.2,
+    "color": "#d95d39",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#3d2c2e",
+    "#d95d39",
+    "#f0a202",
+    "#f7e3af"
+   ],
+   "fonts": {
+    "title": "righteous",
+    "body": "nunito"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "ribbon",
+    "ornament": "suns",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-noche-estrellada",
+  "name": "Noche estrellada",
+  "description": "Azul noche y estrellas doradas.",
+  "bookTypes": [
+   "puzzles",
+   "coloring"
+  ],
+  "tags": [
+   "noche",
+   "espacio"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "stitched",
+    "widthPt": 1.2,
+    "color": "#14213d",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#14213d",
+    "#3a0ca3",
+    "#fca311",
+    "#e5e5e5"
+   ],
+   "fonts": {
+    "title": "fredoka",
+    "body": "nunito"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "banner",
+    "ornament": "stars",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-jardin-ingles",
+  "name": "Jardín inglés",
+  "description": "Festón, flores y pestaña de color.",
+  "bookTypes": [
+   "puzzles"
+  ],
+  "tags": [
+   "flores",
+   "primavera"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "scallop",
+    "widthPt": 1,
+    "color": "#3a5a40",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#3a5a40",
+    "#bc4749",
+    "#f2a65a",
+    "#f2e8cf"
+   ],
+   "fonts": {
+    "title": "playfair",
+    "body": "lora"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "dashes",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "tab",
+    "ornament": "flowers",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-marino",
+  "name": "Marino",
+  "description": "Azules de mar, burbujas y olas.",
+  "bookTypes": [
+   "puzzles"
+  ],
+  "tags": [
+   "mar",
+   "verano"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "wavy",
+    "widthPt": 1.2,
+    "color": "#219ebc",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#023047",
+    "#219ebc",
+    "#ffb703",
+    "#d6f0f7"
+   ],
+   "fonts": {
+    "title": "baloo2",
+    "body": "nunito"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-outside",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "bubbles",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-detective",
+  "name": "Detective",
+  "description": "Sepia, mayúsculas romanas y doble filete. Misterio para adultos.",
+  "bookTypes": [
+   "puzzles"
+  ],
+  "tags": [
+   "adultos",
+   "misterio"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "double",
+    "widthPt": 1,
+    "color": "#2b2b2b",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#2b2b2b",
+    "#7f5539",
+    "#b08968",
+    "#ede0d4"
+   ],
+   "fonts": {
+    "title": "cinzel",
+    "body": "lora"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "dashes",
+    "position": "bottom-outside",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "flourish",
+    "ornament": "geo",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-fiesta-pop",
+  "name": "Fiesta pop",
+  "description": "Rosa y azul eléctrico, puntos y destellos.",
+  "bookTypes": [
+   "puzzles",
+   "handwriting"
+  ],
+  "tags": [
+   "infantil",
+   "fiesta"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "dotted",
+    "widthPt": 1.2,
+    "color": "#ff006e",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#2d0a4e",
+    "#ff006e",
+    "#3a86ff",
+    "#ffe5f1"
+   ],
+   "fonts": {
+    "title": "bubblegum",
+    "body": "nunito"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 24,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "banner",
+    "ornament": "sparkles",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-navidad",
+  "name": "Navidad",
+  "description": "Rojo y verde, copos de nieve y cintas.",
+  "bookTypes": [
+   "puzzles",
+   "handwriting",
+   "coloring"
+  ],
+  "tags": [
+   "navidad",
+   "invierno"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "decorative",
+    "widthPt": 1,
+    "color": "#1b4332",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#1b4332",
+    "#c1121f",
+    "#2d6a4f",
+    "#fdf0d5"
+   ],
+   "fonts": {
+    "title": "sniglet",
+    "body": "nunito"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "ribbon",
+    "ornament": "snow",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-otono",
+  "name": "Otoño",
+  "description": "Ocres, hojas y esquinas marcadas.",
+  "bookTypes": [
+   "puzzles"
+  ],
+  "tags": [
+   "otoño"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "corners",
+    "widthPt": 1.5,
+    "color": "#bb9457",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#432818",
+    "#bb9457",
+    "#99582a",
+    "#ffe6a7"
+   ],
+   "fonts": {
+    "title": "playfair",
+    "body": "nunito"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "plain",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "underline",
+    "ornament": "leaves",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-minimal-moderno",
+  "name": "Minimal moderno",
+  "description": "Sin marco, banda suave y tipografía limpia.",
+  "bookTypes": [
+   "puzzles",
+   "handwriting",
+   "coloring"
+  ],
+  "tags": [
+   "moderno",
+   "minimal"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "none",
+    "widthPt": 1,
+    "color": "#111827",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#111827",
+    "#6366f1",
+    "#22d3ee",
+    "#eef2ff"
+   ],
+   "fonts": {
+    "title": "inter",
+    "body": "inter"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 20,
+    "align": "left"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "page_n",
+    "position": "bottom-outside",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "plain",
+    "ornament": "none",
+    "backdrop": "header",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-geometrico",
+  "name": "Geométrico",
+  "description": "Triángulos, esquinas y morados grisáceos.",
+  "bookTypes": [
+   "puzzles"
+  ],
+  "tags": [
+   "moderno"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "corners",
+    "widthPt": 1.5,
+    "color": "#22223b",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#22223b",
+    "#4a4e69",
+    "#9a8c98",
+    "#f2e9e4"
+   ],
+   "fonts": {
+    "title": "righteous",
+    "body": "atkinson"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-outside",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "tab",
+    "ornament": "geo",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-musica",
+  "name": "Música",
+  "description": "Notas musicales y rojos vivos.",
+  "bookTypes": [
+   "puzzles",
+   "coloring"
+  ],
+  "tags": [
+   "música"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "rounded",
+    "widthPt": 1.2,
+    "color": "#2b2d42",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#2b2d42",
+    "#ef233c",
+    "#8d99ae",
+    "#edf2f4"
+   ],
+   "fonts": {
+    "title": "fredoka",
+    "body": "nunito"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "notes",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-arcoiris-escolar",
+  "name": "Arcoíris escolar",
+  "description": "Colores de colegio y estrellas. Para los más pequeños.",
+  "bookTypes": [
+   "handwriting"
+  ],
+  "tags": [
+   "infantil",
+   "colegio"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "rounded",
+    "widthPt": 1.5,
+    "color": "#ef476f",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#22223b",
+    "#ef476f",
+    "#06d6a0",
+    "#fff1d6"
+   ],
+   "fonts": {
+    "title": "baloo2",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "banner",
+    "ornament": "stars",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-pizarra-azul",
+  "name": "Pizarra azul",
+  "description": "Pespunte, pestaña y destellos.",
+  "bookTypes": [
+   "handwriting"
+  ],
+  "tags": [
+   "colegio"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "stitched",
+    "widthPt": 1.2,
+    "color": "#457b9d",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#1d3557",
+    "#457b9d",
+    "#e63946",
+    "#f1faee"
+   ],
+   "fonts": {
+    "title": "patrick-hand",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 26,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "tab",
+    "ornament": "sparkles",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-animalitos",
+  "name": "Animalitos",
+  "description": "Huellas, festón y verdes suaves.",
+  "bookTypes": [
+   "handwriting",
+   "coloring"
+  ],
+  "tags": [
+   "animales",
+   "infantil"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "scallop",
+    "widthPt": 1.2,
+    "color": "#e07a5f",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#3d405b",
+    "#e07a5f",
+    "#81b29a",
+    "#f4f1de"
+   ],
+   "fonts": {
+    "title": "sniglet",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "paws",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-jardin-de-letras",
+  "name": "Jardín de letras",
+  "description": "Flores, cintas y colores vivos.",
+  "bookTypes": [
+   "handwriting"
+  ],
+  "tags": [
+   "flores",
+   "infantil"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "wavy",
+    "widthPt": 1.2,
+    "color": "#f15bb5",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#2b2d42",
+    "#f15bb5",
+    "#00bbf9",
+    "#fff6c9"
+   ],
+   "fonts": {
+    "title": "fredoka",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "ribbon",
+    "ornament": "flowers",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-montessori-natural",
+  "name": "Montessori natural",
+  "description": "Verdes naturales y hojas, sin estridencias.",
+  "bookTypes": [
+   "handwriting"
+  ],
+  "tags": [
+   "montessori",
+   "natural"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "simple",
+    "widthPt": 1,
+    "color": "#588157",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#344e41",
+    "#588157",
+    "#a3b18a",
+    "#e9edc9"
+   ],
+   "fonts": {
+    "title": "quicksand",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "plain",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "underline",
+    "ornament": "leaves",
+    "backdrop": "none",
+    "titleColor": "accent"
+   }
+  }
+ },
+ {
+  "id": "tpl-espacio",
+  "name": "Espacio",
+  "description": "Morados, naranja y estrellas.",
+  "bookTypes": [
+   "handwriting",
+   "coloring"
+  ],
+  "tags": [
+   "espacio"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "dotted",
+    "widthPt": 1.2,
+    "color": "#5a189a",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#10002b",
+    "#5a189a",
+    "#ff9e00",
+    "#e0c3fc"
+   ],
+   "fonts": {
+    "title": "righteous",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "banner",
+    "ornament": "stars",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-oceano",
+  "name": "Océano",
+  "description": "Azules, burbujas y marco de olas.",
+  "bookTypes": [
+   "handwriting",
+   "coloring"
+  ],
+  "tags": [
+   "mar"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "wavy",
+    "widthPt": 1.2,
+    "color": "#0077b6",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#03045e",
+    "#0077b6",
+    "#00b4d8",
+    "#caf0f8"
+   ],
+   "fonts": {
+    "title": "baloo2",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "bubbles",
+    "backdrop": "card",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-dulce",
+  "name": "Dulce",
+  "description": "Rosas, corazones y festón.",
+  "bookTypes": [
+   "handwriting",
+   "coloring"
+  ],
+  "tags": [
+   "corazones",
+   "kawaii"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "scallop",
+    "widthPt": 1.2,
+    "color": "#ff4d6d",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#590d22",
+    "#ff4d6d",
+    "#ffb3c1",
+    "#fff0f3"
+   ],
+   "fonts": {
+    "title": "bubblegum",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 24,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "hearts",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-caligrafia-elegante",
+  "name": "Caligrafía elegante",
+  "description": "Para adultos: serif, filete doble y tonos tostados.",
+  "bookTypes": [
+   "handwriting"
+  ],
+  "tags": [
+   "adultos",
+   "lettering"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "thick_thin",
+    "widthPt": 1,
+    "color": "#2b2118",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#2b2118",
+    "#a47148",
+    "#d4a373",
+    "#faedcd"
+   ],
+   "fonts": {
+    "title": "playfair",
+    "body": "lora"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "dashes",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "flourish",
+    "ornament": "none",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-cuaderno-clasico",
+  "name": "Cuaderno clásico",
+  "description": "Como un cuaderno escolar: margen rojo y título a la izquierda.",
+  "bookTypes": [
+   "handwriting",
+   "puzzles"
+  ],
+  "tags": [
+   "colegio",
+   "clásico"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "none",
+    "widthPt": 1,
+    "color": "#111111",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#111111",
+    "#c1121f",
+    "#669bbc",
+    "#fdf0d5"
+   ],
+   "fonts": {
+    "title": "andika",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "left"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "plain",
+    "position": "bottom-outside",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "underline",
+    "ornament": "none",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-sol-y-verano",
+  "name": "Sol y verano",
+  "description": "Naranjas, soles y cintas.",
+  "bookTypes": [
+   "handwriting",
+   "coloring"
+  ],
+  "tags": [
+   "verano"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "rounded",
+    "widthPt": 1.5,
+    "color": "#f48c06",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#370617",
+    "#f48c06",
+    "#ffba08",
+    "#fff3d6"
+   ],
+   "fonts": {
+    "title": "fredoka",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "ribbon",
+    "ornament": "suns",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-invierno",
+  "name": "Invierno",
+  "description": "Azules fríos, copos y pespunte.",
+  "bookTypes": [
+   "handwriting",
+   "coloring"
+  ],
+  "tags": [
+   "invierno"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "stitched",
+    "widthPt": 1.2,
+    "color": "#4361ee",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#14213d",
+    "#4361ee",
+    "#4cc9f0",
+    "#e7f0ff"
+   ],
+   "fonts": {
+    "title": "comfortaa",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "tab",
+    "ornament": "snow",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-granja",
+  "name": "Granja",
+  "description": "Tierra, verdes y esquinas.",
+  "bookTypes": [
+   "handwriting",
+   "puzzles"
+  ],
+  "tags": [
+   "granja",
+   "animales"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "corners",
+    "widthPt": 1.5,
+    "color": "#bc6c25",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#40310f",
+    "#bc6c25",
+    "#606c38",
+    "#fefae0"
+   ],
+   "fonts": {
+    "title": "sniglet",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-outside",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "banner",
+    "ornament": "leaves",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-notas-musicales",
+  "name": "Notas musicales",
+  "description": "Morados, notas y marco discontinuo.",
+  "bookTypes": [
+   "handwriting"
+  ],
+  "tags": [
+   "música"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "dashed",
+    "widthPt": 1.2,
+    "color": "#7209b7",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#22223b",
+    "#7209b7",
+    "#f72585",
+    "#f8edff"
+   ],
+   "fonts": {
+    "title": "caveat",
+    "body": "andika"
+   },
+   "header": {
+    "show": true,
+    "showTheme": true,
+    "sizePt": 28,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "notes",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-mandala-zen",
+  "name": "Mandala zen",
+  "description": "Filete doble y malvas. Clásico para mandalas.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "adultos",
+   "mandalas"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "thick_thin",
+    "widthPt": 1,
+    "color": "#2b2d42",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#2b2d42",
+    "#6d597a",
+    "#b56576",
+    "#f4e9f1"
+   ],
+   "fonts": {
+    "title": "cinzel",
+    "body": "lora"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "dashes",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "flourish",
+    "ornament": "none",
+    "backdrop": "none",
+    "titleColor": "accent"
+   }
+  }
+ },
+ {
+  "id": "tpl-bosque-magico",
+  "name": "Bosque mágico",
+  "description": "Festón y hojas en verdes profundos.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "naturaleza"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "scallop",
+    "widthPt": 1.2,
+    "color": "#2d6a4f",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#1b4332",
+    "#2d6a4f",
+    "#95d5b2",
+    "#e9f5ec"
+   ],
+   "fonts": {
+    "title": "playfair",
+    "body": "lora"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "plain",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "flourish",
+    "ornament": "leaves",
+    "backdrop": "none",
+    "titleColor": "accent"
+   }
+  }
+ },
+ {
+  "id": "tpl-kawaii",
+  "name": "Kawaii",
+  "description": "Corazones, redondeado y pastel.",
+  "bookTypes": [
+   "coloring",
+   "handwriting"
+  ],
+  "tags": [
+   "kawaii",
+   "infantil"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "rounded",
+    "widthPt": 1.5,
+    "color": "#ff70a6",
+    "paddingPt": 12
+   },
+   "palette": [
+    "#3c096c",
+    "#ff70a6",
+    "#70d6ff",
+    "#fff0f6"
+   ],
+   "fonts": {
+    "title": "bubblegum",
+    "body": "nunito"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 24,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "hearts",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-mar-profundo",
+  "name": "Mar profundo",
+  "description": "Marco de olas y burbujas.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "mar"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "wavy",
+    "widthPt": 1.2,
+    "color": "#023e8a",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#03045e",
+    "#023e8a",
+    "#48cae4",
+    "#e0f7fc"
+   ],
+   "fonts": {
+    "title": "baloo2",
+    "body": "nunito"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "bubbles",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-flores-silvestres",
+  "name": "Flores silvestres",
+  "description": "Marco decorativo y flores. Portadilla manuscrita.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "flores"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "decorative",
+    "widthPt": 1,
+    "color": "#9a031e",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#5f0f40",
+    "#9a031e",
+    "#fb8b24",
+    "#fde8e9"
+   ],
+   "fonts": {
+    "title": "pacifico",
+    "body": "nunito"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 26,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "plain",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "flourish",
+    "ornament": "flowers",
+    "backdrop": "none",
+    "titleColor": "accent"
+   }
+  }
+ },
+ {
+  "id": "tpl-galaxia",
+  "name": "Galaxia",
+  "description": "Puntos y estrellas en morado y oro.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "espacio"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "dotted",
+    "widthPt": 1.5,
+    "color": "#7b2cbf",
+    "paddingPt": 12
+   },
+   "palette": [
+    "#240046",
+    "#7b2cbf",
+    "#ffd60a",
+    "#efe5ff"
+   ],
+   "fonts": {
+    "title": "righteous",
+    "body": "nunito"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "banner",
+    "ornament": "stars",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-amigos-del-bosque",
+  "name": "Amigos del bosque",
+  "description": "Pespunte y huellas en tonos tierra.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "animales"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "stitched",
+    "widthPt": 1.2,
+    "color": "#8d6e63",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#3e2723",
+    "#8d6e63",
+    "#a5a58d",
+    "#f5ebe0"
+   ],
+   "fonts": {
+    "title": "sniglet",
+    "body": "nunito"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "paws",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-solo-dibujo",
+  "name": "Solo el dibujo",
+  "description": "Sin marco ni adornos: todo el espacio para colorear.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "minimal"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "none",
+    "widthPt": 1,
+    "color": "#111111",
+    "paddingPt": 8
+   },
+   "palette": [
+    "#111111",
+    "#555555",
+    "#999999",
+    "#eeeeee"
+   ],
+   "fonts": {
+    "title": "quicksand",
+    "body": "quicksand"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 20,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "plain",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "plain",
+    "ornament": "none",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-art-deco",
+  "name": "Art déco",
+  "description": "Esquinas doradas, triángulos y mayúsculas romanas.",
+  "bookTypes": [
+   "coloring",
+   "puzzles"
+  ],
+  "tags": [
+   "adultos",
+   "elegante"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "corners",
+    "widthPt": 2,
+    "color": "#b08d57",
+    "paddingPt": 12
+   },
+   "palette": [
+    "#1a1a1a",
+    "#b08d57",
+    "#d4af37",
+    "#f6f1e7"
+   ],
+   "fonts": {
+    "title": "cinzel",
+    "body": "lora"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "dashes",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "flourish",
+    "ornament": "geo",
+    "backdrop": "none",
+    "titleColor": "accent"
+   }
+  }
+ },
+ {
+  "id": "tpl-verano-feliz",
+  "name": "Verano feliz",
+  "description": "Soles y marco discontinuo en naranjas.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "verano"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "dashed",
+    "widthPt": 1.5,
+    "color": "#fb5607",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#3d1d00",
+    "#fb5607",
+    "#ffbe0b",
+    "#fff4dc"
+   ],
+   "fonts": {
+    "title": "fredoka",
+    "body": "nunito"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "ribbon",
+    "ornament": "suns",
+    "backdrop": "none",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-vintage",
+  "name": "Vintage",
+  "description": "Doble filete, destellos y tonos crema.",
+  "bookTypes": [
+   "coloring",
+   "puzzles"
+  ],
+  "tags": [
+   "vintage"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "double",
+    "widthPt": 1,
+    "color": "#3c2f2f",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#3c2f2f",
+    "#854442",
+    "#be9b7b",
+    "#fff4e6"
+   ],
+   "fonts": {
+    "title": "playfair",
+    "body": "lora"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "dashes",
+    "position": "bottom-outside",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "flourish",
+    "ornament": "sparkles",
+    "backdrop": "none",
+    "titleColor": "accent"
+   }
+  }
+ },
+ {
+  "id": "tpl-arcoiris",
+  "name": "Arcoíris",
+  "description": "Página tintada con tarjeta blanca y estrellas.",
+  "bookTypes": [
+   "coloring",
+   "handwriting"
+  ],
+  "tags": [
+   "infantil",
+   "color"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "scallop",
+    "widthPt": 1.2,
+    "color": "#ff595e",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#22223b",
+    "#ff595e",
+    "#1982c4",
+    "#fff3c4"
+   ],
+   "fonts": {
+    "title": "baloo2",
+    "body": "nunito"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "badge",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "banner",
+    "ornament": "stars",
+    "backdrop": "card",
+    "titleColor": "ink"
+   }
+  }
+ },
+ {
+  "id": "tpl-primavera",
+  "name": "Primavera",
+  "description": "Flores, ondas y tarjeta sobre fondo suave.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "primavera",
+   "flores"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "wavy",
+    "widthPt": 1,
+    "color": "#e76f51",
+    "paddingPt": 10
+   },
+   "palette": [
+    "#2d3a1f",
+    "#e76f51",
+    "#90be6d",
+    "#f1f8e9"
+   ],
+   "fonts": {
+    "title": "comfortaa",
+    "body": "nunito"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 22,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "underline",
+    "ornament": "flowers",
+    "backdrop": "card",
+    "titleColor": "accent"
+   }
+  }
+ },
+ {
+  "id": "tpl-ritmo",
+  "name": "Ritmo",
+  "description": "Notas musicales y marco de puntos.",
+  "bookTypes": [
+   "coloring"
+  ],
+  "tags": [
+   "música"
+  ],
+  "builtin": true,
+  "format": {
+   "frame": {
+    "style": "dotted",
+    "widthPt": 1.5,
+    "color": "#693668",
+    "paddingPt": 12
+   },
+   "palette": [
+    "#1b1b3a",
+    "#693668",
+    "#a74482",
+    "#f8eaf3"
+   ],
+   "fonts": {
+    "title": "amatic",
+    "body": "nunito"
+   },
+   "header": {
+    "show": false,
+    "showTheme": true,
+    "sizePt": 30,
+    "align": "center"
+   },
+   "pageNumbers": {
+    "show": true,
+    "style": "pill",
+    "position": "bottom-center",
+    "sizePt": 10
+   },
+   "design": {
+    "header": "pill",
+    "ornament": "notes",
+    "backdrop": "none",
+    "titleColor": "accent"
+   }
+  }
+ }
+]

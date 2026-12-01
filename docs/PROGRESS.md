@@ -87,7 +87,8 @@
 - **Léxico NiteBooks**: 35 temas, **3.253 palabras y 6.241 pistas originales** con nivel (fácil, medio o difícil). Temas nuevos: historia, ciencia, lengua, campo, dinero y viajes, cine y televisión, construcción. Más palabras cortas para autodefinidos. Los usan la sopa de letras, el crucigrama, el autodefinido y la caligrafía (palabras).
 - **Frases de caligrafía**: 2.690 frases de Tatoeba (CC BY 2.0 FR) filtradas y revisadas, en tres longitudes. Si el ejercicio «Frases» se deja vacío, se eligen solas (las menos usadas en la biblioteca) y la página de copyright añade la atribución.
 - **Sin repetir entre libros**: registro de uso de la biblioteca (palabras, pistas y frases) e indicador de cobertura («N palabras · M sin usar»). Hay e2e que lo verifican.
-- Tests tras estas mejoras: 322 pytest, 65 Vitest y 12 e2e en verde.
+- **Plantillas de diseño**: 44 plantillas listas (20 para pasatiempos, 20 para caligrafía y 25 para colorear) con paleta, tipografías, marco, estilo de título, adornos y número de página. Se eligen en el paso «Formato» con «Elegir plantilla», en una galería con vista previa real, en color o en blanco y negro. Motor de diseño nuevo: 12 marcos, 7 estilos de título, 11 adornos, fondos suaves y números en píldora o círculo de color. 12 fuentes OFL nuevas (20 en total) y 44 paletas nuevas en Recursos.
+- Tests tras estas mejoras: 322 pytest, 71 Vitest y 14 e2e en verde.
 - Posible siguiente paso: seguir ampliando el léxico (objetivo de 6.000 a 8.000 palabras) por tandas revisadas.
 
 # Informe final

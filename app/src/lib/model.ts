@@ -39,9 +39,37 @@ export interface Plan {
   backStyle: 'blank' | 'soft_pattern'
 }
 
-export type FrameStyle = 'none' | 'simple' | 'double' | 'rounded' | 'decorative'
+export type FrameStyle =
+  | 'none'
+  | 'simple'
+  | 'double'
+  | 'rounded'
+  | 'decorative'
+  | 'dashed'
+  | 'dotted'
+  | 'stitched'
+  | 'thick_thin'
+  | 'wavy'
+  | 'scallop'
+  | 'corners'
 export type PageNumberPosition = 'bottom-center' | 'bottom-outside' | 'top-outside'
-export type PageNumberStyle = 'plain' | 'dashes' | 'circle' | 'page_n'
+export type PageNumberStyle = 'plain' | 'dashes' | 'circle' | 'page_n' | 'pill' | 'badge'
+/** How the page title (header) is drawn. */
+export type HeaderStyle = 'plain' | 'underline' | 'banner' | 'pill' | 'ribbon' | 'tab' | 'flourish'
+/** Small decorative motif in the corners, beside the title and on the title page. */
+export type Ornament = 'none' | 'stars' | 'hearts' | 'flowers' | 'leaves' | 'bubbles' | 'sparkles' | 'paws' | 'suns' | 'snow' | 'geo' | 'notes'
+/** Soft colour behind the page furniture (never behind the puzzle itself). */
+export type Backdrop = 'none' | 'header' | 'card'
+
+export interface BookDesign {
+  header: HeaderStyle
+  ornament: Ornament
+  backdrop: Backdrop
+  /** Title colour: ink (palette[0]) or accent (palette[1]). */
+  titleColor: 'ink' | 'accent'
+  /** Last template applied (informative). */
+  templateId?: string
+}
 
 export interface BookFormat {
   trimId: string
@@ -65,6 +93,8 @@ export interface BookFormat {
   }
   header: { show: boolean; showTheme: boolean; sizePt: number; align: 'center' | 'left' }
   footer: { show: boolean; text: string; sizePt: number }
+  /** Look of the page furniture (templates set it). Palette: [ink, accent, accent 2, light]. */
+  design: BookDesign
 }
 
 export interface PageElement {
@@ -229,7 +259,8 @@ export function defaultFormat(type: BookType): BookFormat {
     fonts: { title: 'fredoka', body: 'nunito' },
     pageNumbers: { show: true, position: 'bottom-center', style: 'plain', startPage: 1, hideOnExtras: true, sizePt: 10 },
     header: { show: type !== 'coloring', showTheme: true, sizePt: 22, align: 'center' },
-    footer: { show: false, text: '', sizePt: 9 }
+    footer: { show: false, text: '', sizePt: 9 },
+    design: { header: 'plain', ornament: 'none', backdrop: 'none', titleColor: 'ink' }
   }
 }
 

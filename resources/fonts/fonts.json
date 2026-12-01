@@ -158,5 +158,245 @@
       "xHeight": 1118,
       "capHeight": 1490
     }
+  },
+  {
+    "id": "baloo2",
+    "family": "Baloo 2",
+    "file": "Baloo2-Regular.ttf",
+    "boldFile": "Baloo2-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/baloo2-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Baloo+2",
+    "commercialUse": true,
+    "category": "display",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1078,
+      "descender": -524,
+      "xHeight": 460,
+      "capHeight": 602
+    }
+  },
+  {
+    "id": "comfortaa",
+    "family": "Comfortaa",
+    "file": "Comfortaa-Regular.ttf",
+    "boldFile": "Comfortaa-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/comfortaa-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Comfortaa",
+    "commercialUse": true,
+    "category": "display",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 881,
+      "descender": -234,
+      "xHeight": 547,
+      "capHeight": 781
+    }
+  },
+  {
+    "id": "quicksand",
+    "family": "Quicksand",
+    "file": "Quicksand-Regular.ttf",
+    "boldFile": "Quicksand-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/quicksand-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Quicksand",
+    "commercialUse": true,
+    "category": "sans",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1000,
+      "descender": -250,
+      "xHeight": 503,
+      "capHeight": 700
+    }
+  },
+  {
+    "id": "playfair",
+    "family": "Playfair Display",
+    "file": "PlayfairDisplay-Regular.ttf",
+    "boldFile": "PlayfairDisplay-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/playfair-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Playfair+Display",
+    "commercialUse": true,
+    "category": "serif",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1082,
+      "descender": -251,
+      "xHeight": 514,
+      "capHeight": 708
+    }
+  },
+  {
+    "id": "caveat",
+    "family": "Caveat",
+    "file": "Caveat-Regular.ttf",
+    "boldFile": "Caveat-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/caveat-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Caveat",
+    "commercialUse": true,
+    "category": "handwriting",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 960,
+      "descender": -300,
+      "xHeight": 400,
+      "capHeight": 610
+    }
+  },
+  {
+    "id": "cinzel",
+    "family": "Cinzel",
+    "file": "Cinzel-Regular.ttf",
+    "boldFile": "Cinzel-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/cinzel-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Cinzel",
+    "commercialUse": true,
+    "category": "serif",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 976,
+      "descender": -372,
+      "xHeight": 500,
+      "capHeight": 700
+    }
+  },
+  {
+    "id": "amatic",
+    "family": "Amatic SC",
+    "file": "AmaticSC-Regular.ttf",
+    "boldFile": "AmaticSC-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/amatic-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Amatic+SC",
+    "commercialUse": true,
+    "category": "display",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1016,
+      "descender": -245,
+      "xHeight": 659,
+      "capHeight": 754
+    }
+  },
+  {
+    "id": "patrick-hand",
+    "family": "Patrick Hand",
+    "file": "PatrickHand-Regular.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/patrick-hand-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Patrick+Hand",
+    "commercialUse": true,
+    "category": "handwriting",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1042,
+      "descender": -312,
+      "xHeight": 467,
+      "capHeight": 661
+    }
+  },
+  {
+    "id": "pacifico",
+    "family": "Pacifico",
+    "file": "Pacifico-Regular.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/pacifico-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Pacifico",
+    "commercialUse": true,
+    "category": "display",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 1303,
+      "descender": -453,
+      "xHeight": 460,
+      "capHeight": 840
+    }
+  },
+  {
+    "id": "righteous",
+    "family": "Righteous",
+    "file": "Righteous-Regular.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/righteous-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Righteous",
+    "commercialUse": true,
+    "category": "display",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 2048,
+      "ascender": 2017,
+      "descender": -526,
+      "xHeight": 1077,
+      "capHeight": 1434
+    }
+  },
+  {
+    "id": "sniglet",
+    "family": "Sniglet",
+    "file": "Sniglet-Regular.ttf",
+    "boldFile": "Sniglet-Bold.ttf",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/sniglet-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Sniglet",
+    "commercialUse": true,
+    "category": "display",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 956,
+      "descender": -289,
+      "xHeight": 500,
+      "capHeight": 700
+    }
+  },
+  {
+    "id": "bubblegum",
+    "family": "Bubblegum Sans",
+    "file": "BubblegumSans-Regular.ttf",
+    "boldFile": null,
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/bubblegum-OFL.txt",
+    "url": "https://fonts.google.com/specimen/Bubblegum+Sans",
+    "commercialUse": true,
+    "category": "display",
+    "handwriting": false,
+    "builtin": true,
+    "metrics": {
+      "unitsPerEm": 1000,
+      "ascender": 852,
+      "descender": -311,
+      "xHeight": 410,
+      "capHeight": 470
+    }
   }
 ]
