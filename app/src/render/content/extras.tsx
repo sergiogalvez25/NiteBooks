@@ -9,9 +9,11 @@ import { TATOEBA_ATTRIBUTION } from '@/lib/lexicon'
 
 function fill(text: string, ctx: ContentProps['ctx']): string {
   const m = ctx.book.metadata.kdp
+  // «Show the author» off: no name anywhere in the book ("© 2026. Todos los derechos…").
+  const hidden = ctx.book.cover.generator?.showAuthor === false
   return text
     .replace(/\{year\}/g, String(new Date().getFullYear()))
-    .replace(/\{author\}/g, m.author || 'El autor')
+    .replace(/ ?\{author\}/g, hidden ? '' : ` ${m.author || 'El autor'}`)
     .replace(/\{title\}/g, bookTitle(ctx.book))
 }
 

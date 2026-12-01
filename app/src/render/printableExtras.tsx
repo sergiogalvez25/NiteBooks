@@ -19,7 +19,7 @@ export function thanksText(book: Book): { title: string; body: string; footer: s
       'No está permitido revender, compartir ni distribuir el archivo, ni todo ni en parte, ni subirlo a otras webs.',
       'Si te ha gustado, una reseña nos ayuda muchísimo a seguir creando.'
     ].join('\n\n'),
-    footer: `© ${new Date().getFullYear()} ${k.author.trim() || ''}`.trim()
+    footer: `© ${new Date().getFullYear()} ${book.cover.generator?.showAuthor === false ? '' : k.author.trim()}`.trim()
   }
 }
 

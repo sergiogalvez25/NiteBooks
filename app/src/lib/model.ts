@@ -116,7 +116,7 @@ export interface CoverDesign {
   backPoints: string[]
   /** Title and author on the spine (only with enough pages). */
   spineText: boolean
-  /** Author name on the front cover, the spine and the title page (it always stays on the copyright page). */
+  /** Author name printed in the book (cover, spine, title page, copyright). It always stays in the KDP listing. */
   showAuthor: boolean
 }
 

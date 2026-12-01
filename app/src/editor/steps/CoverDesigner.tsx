@@ -105,7 +105,7 @@ export function CoverDesigner() {
             <FieldRow label="Texto en el lomo" hint={g.spineText || !d.spineText ? undefined : `KDP solo admite texto en el lomo a partir de ${KDP.spineTextMinPages} páginas (este libro tiene ${g.pageCount}).`}>
               <Switch checked={d.spineText} onCheckedChange={(v) => set({ spineText: v })} />
             </FieldRow>
-            <FieldRow label="Mostrar el autor en la portada" hint="También en el lomo y la portadilla. En la página de copyright se mantiene siempre.">
+            <FieldRow label="Mostrar el autor en el libro" hint="Desmarcado, el autor no sale en ninguna página: ni en la portada, ni en el lomo, ni en la portadilla, ni en el copyright. En la ficha de KDP sigue siendo obligatorio.">
               <Switch checked={d.showAuthor !== false} onCheckedChange={(v) => set({ showAuthor: v })} data-testid="cover-show-author" />
             </FieldRow>
             <Button variant="outline" size="sm" onClick={() => updateBook((b) => ({ ...b, cover: { ...b.cover, generator: { ...d, enabled: false } } }))}>
