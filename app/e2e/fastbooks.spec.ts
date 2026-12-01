@@ -67,8 +67,9 @@ test('Fast Books: genera un libro de pasatiempos completo, con portada, y lo exp
   expect(cover.pageCount).toBe(1)
   const n = interior.pageCount
   const expectedW = (0.125 * 2 + 8.5 * 2 + n * 0.002252) * 72
-  expect(Math.abs(cover.validation!.pages[0].widthPt - expectedW)).toBeLessThan(1)
-  expect(Math.abs(cover.validation!.pages[0].heightPt - 11.25 * 72)).toBeLessThan(1)
+  // Exact (Chromium rounds the paper to 1/100 in; the exporter crops back to the exact size).
+  expect(Math.abs(cover.validation!.pages[0].widthPt - expectedW)).toBeLessThan(0.06)
+  expect(Math.abs(cover.validation!.pages[0].heightPt - 11.25 * 72)).toBeLessThan(0.06)
 })
 
 test('Fast Books: caligrafía y colorear', async ({ page }) => {

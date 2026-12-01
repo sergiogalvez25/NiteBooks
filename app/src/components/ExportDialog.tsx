@@ -9,6 +9,7 @@ import type { ExportResultDTO } from '@/shared/api'
 import { Button } from './ui/button'
 import { Badge, Checkbox, Label } from './ui/primitives'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './ui/dialog'
+import { MeasuredSize, Measures } from './Measures'
 
 type Target = 'kdp' | 'cover' | 'a4' | 'letter'
 
@@ -103,6 +104,9 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
                 </div>
               ))}
             </div>
+            <div className="rounded-lg border p-3">
+              <Measures book={book} />
+            </div>
             <div className="space-y-2.5 rounded-lg border p-3">
               {options.map((t) => (
                 <label key={t} className="flex items-center gap-2.5 text-sm">
@@ -131,12 +135,15 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
             {result && (
               <ul className="space-y-2" data-testid="export-dialog-result">
                 {result.files.map((f) => (
-                  <li key={f.file} className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm" data-target={f.target} data-ok={f.validation ? String(f.validation.ok) : 'na'}>
-                    {f.target === 'metadata' ? <FileText className="h-4 w-4" /> : <FileCheck2 className="h-4 w-4" />}
-                    <button className="min-w-0 flex-1 truncate text-left hover:underline" onClick={() => window.api.shell.showItem(f.file)} title={f.file}>
-                      {LABEL[f.target]}
-                    </button>
-                    {f.validation && <Badge variant={f.validation.ok ? 'success' : 'warning'}>{f.validation.ok ? 'OK' : 'Avisos'}</Badge>}
+                  <li key={f.file} className="space-y-1 rounded-md border px-3 py-2 text-sm" data-target={f.target} data-ok={f.validation ? String(f.validation.ok) : 'na'}>
+                    <div className="flex items-center gap-2">
+                      {f.target === 'metadata' ? <FileText className="h-4 w-4" /> : <FileCheck2 className="h-4 w-4" />}
+                      <button className="min-w-0 flex-1 truncate text-left hover:underline" onClick={() => window.api.shell.showItem(f.file)} title={f.file}>
+                        {LABEL[f.target]}
+                      </button>
+                      {f.validation && <Badge variant={f.validation.ok ? 'success' : 'warning'}>{f.validation.ok ? 'OK' : 'Avisos'}</Badge>}
+                    </div>
+                    <MeasuredSize file={f} />
                   </li>
                 ))}
               </ul>

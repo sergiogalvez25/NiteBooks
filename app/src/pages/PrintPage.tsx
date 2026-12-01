@@ -98,7 +98,10 @@ export default function PrintPage() {
 
   if (!book || !size || !families) return null
 
-  const css = `@page { size: ${size.w}pt ${size.h}pt; margin: 0; } html, body { margin: 0 !important; padding: 0 !important; }`
+  // Chromium rounds the PDF paper to 1/100 inch: print on a page rounded UP (artwork at its exact
+  // size, top-left) and the exporter crops it back to the exact size (backend /pdf/fit).
+  const up = (pt: number) => Math.ceil(pt / 0.72 - 1e-6) * 0.72
+  const css = `@page { size: ${up(size.w)}pt ${up(size.h)}pt; margin: 0; } html, body { margin: 0 !important; padding: 0 !important; }`
   const printable = target === 'a4' || target === 'letter'
   const design = printable ? printableDesignGeometry(book.format, book.pages.length) : null
   const pl = printable ? printablePlacement(book.format, target as PrintableSizeId) : null

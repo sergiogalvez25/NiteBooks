@@ -106,6 +106,21 @@ async function renderPdf(bookId: string, target: ExportTarget, opts: ExportOptio
   }
 }
 
+/** Crop the page boxes to the exact sizes (Chromium rounds the paper to 1/100 inch). */
+async function fitExact(file: string, ready: PrintReady): Promise<void> {
+  const port = backend.status.port
+  if (backend.status.state !== 'ready' || !port) return
+  try {
+    await fetch(`http://127.0.0.1:${port}/pdf/fit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: file, sizes: ready.pages })
+    })
+  } catch {
+    /* validation will report the size */
+  }
+}
+
 async function validate(file: string, ready: PrintReady): Promise<ValidationReport | null> {
   const port = backend.status.port
   if (backend.status.state !== 'ready' || !port) return null
@@ -139,6 +154,7 @@ export async function exportBook(bookId: string, opts: ExportOptions, progress: 
     const { pdf, ready } = await renderPdf(bookId, target, { ...opts, coverPages: kdpPages })
     const file = join(outDir, names[target])
     writeFileSync(file, pdf)
+    await fitExact(file, ready)
     progress('Validando el PDF…')
     const validation = await validate(file, ready)
     if (target === 'kdp') kdpPages = ready.pageCount

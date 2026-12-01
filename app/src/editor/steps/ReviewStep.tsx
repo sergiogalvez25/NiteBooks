@@ -11,6 +11,7 @@ import { ConfirmDialog } from '@/components/ui/dialog'
 import { cn, formatDate } from '@/lib/utils'
 import type { ExportResultDTO } from '@/shared/api'
 import { PageThumb } from '../pages/PageThumb'
+import { MeasuredSize, Measures } from '@/components/Measures'
 import { Panel } from '../ui'
 
 const ICON: Record<CheckLevel, React.ReactNode> = {
@@ -126,6 +127,10 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
           </ul>
         </Panel>
 
+        <Panel title="Tamaño del libro">
+          <Measures book={book} />
+        </Panel>
+
         <Panel title="Exportar">
           <div className="space-y-3">
             {(['kdp', 'cover', 'a4', 'letter'] as const).filter((t) => t !== 'cover' || book.cover.generator?.enabled).map((t) => (
@@ -176,8 +181,9 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
                   </button>
                   {f.validation && (
                     <div className="mt-2 space-y-1 text-xs">
+                      <MeasuredSize file={f} />
                       <div className="text-muted-foreground">
-                        {f.validation.pageCount} páginas · {f.validation.pages[0] ? `${f.validation.pages[0].widthPt.toFixed(2)} × ${f.validation.pages[0].heightPt.toFixed(2)} pt` : ''} · {f.validation.fonts.length} fuentes
+                        {f.validation.fonts.length} fuentes
                         {f.validation.fonts.every((x) => x.embedded) ? ' incrustadas' : ''}
                       </div>
                       {[...f.validation.errors, ...f.validation.warnings].map((w, i) => (

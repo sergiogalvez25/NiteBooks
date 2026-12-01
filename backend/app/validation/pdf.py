@@ -8,7 +8,8 @@ from typing import Iterable
 from pypdf import PdfReader
 from pypdf.generic import DictionaryObject, IndirectObject
 
-SIZE_TOLERANCE_PT = 0.75
+# Exported pages are cropped to the exact size (validation/fit.py), so the check is strict.
+SIZE_TOLERANCE_PT = 0.05
 
 
 @dataclass

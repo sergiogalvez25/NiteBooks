@@ -56,6 +56,24 @@ def test_missing_file(tmp_path):
     assert not rep.ok
 
 
+def test_fit_crops_rounded_pages_to_the_exact_size(tmp_path):
+    # Chromium rounds 12.4347" up to the next 1/100" page; fit crops back to the exact size.
+    exact_w, exact_h = 12.4347 * 72, 9.25 * 72
+    f = make_pdf(tmp_path / "cover.pdf", 1, size=(12.44 * 72, 9.25 * 72))
+    assert not validate_pdf(f, 1, [{"widthPt": exact_w, "heightPt": exact_h}]).ok
+    client = TestClient(create_app())
+    r = client.post("/pdf/fit", json={"path": str(f), "sizes": [{"widthPt": exact_w, "heightPt": exact_h}]})
+    assert r.status_code == 200 and r.json()["changed"] == 1
+    rep = validate_pdf(f, 1, [{"widthPt": exact_w, "heightPt": exact_h}])
+    assert rep.ok, rep.errors
+    from pypdf import PdfReader
+
+    page = PdfReader(str(f)).pages[0]
+    assert float(page.mediabox.top) == pytest.approx(exact_h)  # top-left kept
+    assert float(page.trimbox.width) == pytest.approx(exact_w)
+    assert "gina 1" in page.extract_text()
+
+
 @pytest.mark.parametrize("pages", [24, 30])
 def test_endpoint(tmp_path, pages):
     f = make_pdf(tmp_path / "e.pdf", pages)
