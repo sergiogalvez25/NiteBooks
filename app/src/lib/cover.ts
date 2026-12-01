@@ -99,7 +99,7 @@ export function coverTexts(book: Book, design: CoverDesign = book.cover.generato
   return {
     title: k.title.trim() || 'Libro sin título',
     subtitle: k.subtitle.trim(),
-    author: k.author.trim(),
+    author: design.showAuthor === false ? '' : k.author.trim(),
     tagline: design.tagline.trim() || autoTagline(book),
     backText: design.backText.trim() || k.description.trim() || DEFAULT_BACK[book.type],
     backPoints: design.backPoints.filter((p) => p.trim()).length ? design.backPoints.filter((p) => p.trim()) : autoBackPoints(book)

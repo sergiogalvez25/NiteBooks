@@ -20,7 +20,8 @@ export function TitlePage({ ctx, rect }: ContentProps) {
   const p = ctx.page.params
   const title = p.title || m.title || bookTitle(ctx.book)
   const subtitle = p.subtitle ?? m.subtitle
-  const author = p.author || m.author
+  // The cover option «show the author» also applies to the title page.
+  const author = ctx.book.cover.generator?.showAuthor === false ? '' : p.author || m.author
   const tf = fontFamily(ctx.format.fonts.title)
   const bf = fontFamily(ctx.format.fonts.body)
   const f = ctx.format

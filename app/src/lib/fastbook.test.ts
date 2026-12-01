@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { buildFastBook, parseFastBook, resolveValue, type FastBookContext } from './fastbook'
 import { createBook } from './model'
-import { autoBackPoints, autoTagline, coverGeometry } from './cover'
+import { autoBackPoints, autoTagline, coverGeometry, coverTexts } from './cover'
 import { inToPt } from './kdpSpecs'
 
 const RES = join(__dirname, '..', '..', '..', 'resources')
@@ -122,6 +122,10 @@ describe('generated cover', () => {
     expect(coverGeometry(book, 60).spineText).toBe(false)
     expect(g.barcode.x + g.barcode.w).toBeLessThanOrEqual(g.back.x + g.back.w)
     expect(autoTagline(book)).toBe('22 pasatiempos')
+    // «Show the author on the cover» off: the cover texts carry no author.
+    const named = { ...book, metadata: { ...book.metadata, kdp: { ...book.metadata.kdp, author: 'Nite Books' } } }
+    expect(coverTexts(named).author).toBe('Nite Books')
+    expect(coverTexts(named, { ...named.cover.generator!, showAuthor: false }).author).toBe('')
     expect(autoBackPoints(book)).toContain('Soluciones incluidas')
   })
 })

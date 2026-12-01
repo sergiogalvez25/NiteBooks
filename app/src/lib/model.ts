@@ -116,10 +116,12 @@ export interface CoverDesign {
   backPoints: string[]
   /** Title and author on the spine (only with enough pages). */
   spineText: boolean
+  /** Author name on the front cover, the spine and the title page (it always stays on the copyright page). */
+  showAuthor: boolean
 }
 
 export function defaultCoverDesign(): CoverDesign {
-  return { enabled: true, layout: 'band', background: 'light', art: 'content', tagline: '', backText: '', backPoints: [], spineText: true }
+  return { enabled: true, layout: 'band', background: 'light', art: 'content', tagline: '', backText: '', backPoints: [], spineText: true, showAuthor: true }
 }
 
 export interface PageElement {

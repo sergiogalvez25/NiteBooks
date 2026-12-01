@@ -339,7 +339,8 @@ export function parseFastBook(text: string, ctx: FastBookContext): FastBookResul
       tagline: str(o.tagline),
       backText: str(o.backText),
       backPoints: Array.isArray(o.backPoints) ? o.backPoints.map((x: any) => str(x)).filter(Boolean) : [],
-      spineText: o.spineText !== false
+      spineText: o.spineText !== false,
+      showAuthor: o.showAuthor !== false
     }
   }
   const seed = Number.isInteger(raw.seed) ? Number(raw.seed) : null
