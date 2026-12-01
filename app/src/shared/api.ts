@@ -15,6 +15,8 @@ export interface ExportOptionsDTO {
   includeSolutions: boolean
   singleSided: boolean
   metadata: boolean
+  printableCover?: boolean
+  printableThanks?: boolean
 }
 
 export interface ValidationReportDTO {

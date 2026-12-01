@@ -34,7 +34,15 @@ test('imágenes de muestra y pack para Etsy desde el dashboard', async ({ page }
   expect(etsy).toContain('Ficha Etsy.txt')
   expect(etsy.filter((f) => f.endsWith('.png'))).toHaveLength(6)
   for (const f of etsy.filter((x) => x.endsWith('.png'))) expect(statSync(join(base, 'Etsy', f)).size).toBeGreaterThan(50_000)
+  // Printable A4 with cover sheet first and thank-you sheet last (validated page count includes both).
+  await expect(result.locator('[data-target="a4"]')).toHaveAttribute('data-ok', 'true')
+  const a4 = book.exports.find((x: any) => x.target === 'a4')!
+  const kdp = book.exports.find((x: any) => x.target === 'kdp')!
+  expect(a4.pages).toBe(kdp.pages + 2)
   if (SHOTS && existsSync(SHOTS)) {
+    await page.evaluate((b) => (window.location.hash = `#/print?book=${b}&target=a4&pcover=1&pthanks=1&solutions=1&single=0`), id)
+    await page.locator('[data-sheet="thanks"]').screenshot({ path: join(SHOTS, 'a4-thanks.png') })
+    await page.locator('[data-sheet="cover"]').screenshot({ path: join(SHOTS, 'a4-cover.png') })
     for (const f of imgs) copyFileSync(join(base, 'Imágenes', f), join(SHOTS, `mk-${f}`))
     copyFileSync(join(base, 'Etsy', '01 Portada.png'), join(SHOTS, 'mk-etsy-01.png'))
     copyFileSync(join(base, 'Etsy', '03 Qué incluye.png'), join(SHOTS, 'mk-etsy-03.png'))

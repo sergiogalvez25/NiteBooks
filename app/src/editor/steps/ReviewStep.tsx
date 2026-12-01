@@ -41,6 +41,8 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
   const [targets, setTargets] = useState({ kdp: true, cover: !!book.cover.generator?.enabled, a4: false, letter: false })
   const [includeSolutions, setIncludeSolutions] = useState(true)
   const [singleSided, setSingleSided] = useState(false)
+  const [printableCover, setPrintableCover] = useState(true)
+  const [printableThanks, setPrintableThanks] = useState(true)
   const [metadata, setMetadata] = useState(true)
   const [pack, setPack] = useState<MarketingOptions>({ images: false, etsy: false })
   const [running, setRunning] = useState(false)
@@ -59,7 +61,7 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
     setResult(null)
     try {
       await saveNow()
-      const r = await window.api.exporter.run(book.id, { targets: t, includeSolutions, singleSided, metadata })
+      const r = await window.api.exporter.run(book.id, { targets: t, includeSolutions, singleSided, metadata, printableCover, printableThanks })
       if (pack.images || pack.etsy) r.files.push(...(await exportMarketing(useEditor.getState().book!, pack, setProgress)))
       setResult({ ...r })
       // Reload to pick up export history and status from disk.
@@ -165,6 +167,12 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
                 <label className="flex items-center gap-2.5 text-sm">
                   <Checkbox checked={singleSided} onCheckedChange={(v) => setSingleSided(v === true)} /> A una cara (sin reversos ni páginas en blanco)
                 </label>
+                  <label className="flex items-center gap-2.5 text-sm">
+                    <Checkbox checked={printableCover} onCheckedChange={(v) => setPrintableCover(v === true)} data-testid="printable-cover" /> Portada al principio
+                  </label>
+                  <label className="flex items-center gap-2.5 text-sm">
+                    <Checkbox checked={printableThanks} onCheckedChange={(v) => setPrintableThanks(v === true)} data-testid="printable-thanks" /> Página final de agradecimiento y uso personal
+                  </label>
               </div>
             )}
             <Button className="w-full" size="lg" disabled={running} onClick={() => (errors.length ? setConfirmAnyway(true) : run())} data-testid="export-run">

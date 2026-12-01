@@ -34,6 +34,8 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
   const [pack, setPack] = useState<MarketingOptions>({ images: false, etsy: false })
   const [includeSolutions, setIncludeSolutions] = useState(true)
   const [singleSided, setSingleSided] = useState(false)
+  const [printableCover, setPrintableCover] = useState(true)
+  const [printableThanks, setPrintableThanks] = useState(true)
   const [running, setRunning] = useState(false)
   const [progress, setProgress] = useState('')
   const [result, setResult] = useState<ExportResultDTO | null>(null)
@@ -62,7 +64,7 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
     setRunning(true)
     setResult(null)
     try {
-      const r = await window.api.exporter.run(book.id, { targets: t, includeSolutions, singleSided, metadata })
+      const r = await window.api.exporter.run(book.id, { targets: t, includeSolutions, singleSided, metadata, printableCover, printableThanks })
       if (pack.images || pack.etsy) r.files.push(...(await exportMarketing(await window.api.library.get(book.id), pack, setProgress)))
       setResult({ ...r })
       await refreshBooks()
@@ -142,6 +144,12 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
                   )}
                   <label className="flex items-center gap-2.5 text-sm">
                     <Checkbox checked={singleSided} onCheckedChange={(v) => setSingleSided(v === true)} /> A una cara
+                  </label>
+                  <label className="flex items-center gap-2.5 text-sm">
+                    <Checkbox checked={printableCover} onCheckedChange={(v) => setPrintableCover(v === true)} data-testid="printable-cover" /> Portada al principio
+                  </label>
+                  <label className="flex items-center gap-2.5 text-sm">
+                    <Checkbox checked={printableThanks} onCheckedChange={(v) => setPrintableThanks(v === true)} data-testid="printable-thanks" /> Página final de agradecimiento y uso personal
                   </label>
                 </div>
               )}

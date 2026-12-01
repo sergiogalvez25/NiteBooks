@@ -103,7 +103,12 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Validación**: tolerancia de ±0,75 pt en el tamaño de página (Chromium redondea a micras). Las fuentes Type 3 cuentan como incrustadas. Si el backend no está disponible, la exportación se completa con el aviso «No se pudo validar».
 - **Ficha .txt en UTF-8 con BOM y saltos CRLF**, para que el Bloc de notas de Windows la abra bien.
 
+## Imprimibles y material de venta
+- **Imprimibles (A4/Carta)**: por defecto llevan la portada como primera hoja y, al final, una hoja de agradecimiento con las condiciones de uso personal. El interior KDP nunca lleva portada (va en su propio PDF).
+- **Imágenes de venta**: se componen con las mismas piezas SVG del libro y se convierten a PNG con las fuentes incrustadas como data URL (una imagen SVG no puede cargar fuentes externas). Las fotos para Etsy usan 2700 × 2025 (4:3) y el banner A+ de Amazon, 970 × 600.
+
 ## Empaquetado
+- **Temporales del instalador en el destino** (`app/build/installer.nsh`): el instalador estándar copia el paquete a %TEMP% y lo descomprime allí entero (más de 600 MB en C:), por lo que fallaba con C: lleno aunque se instalase en otra unidad. Tras la comprobación de «app abierta» se cambia `$PLUGINSDIR` a `<destino>\.instalando`, que NSIS borra al terminar. Medido: C: baja unos 1 MB durante la instalación.
 - **PyInstaller en modo carpeta** (no un solo archivo): arranca más rápido y evita descomprimir 160 MB en cada inicio. Sin consola (`console=False`); el punto de entrada redirige stdout y stderr a `devnull` porque en ese modo son `None`.
 - **`freeze.py` parchea `dis._get_const_info`** solo con Python 3.10.0 (fallo conocido que rompe PyInstaller); no toca el Python del sistema.
 - **electron-builder**: NSIS x64 por usuario, con elección de carpeta. Los recursos incluidos y el backend congelado van como `extraResources` (`resources/` y `backend/estudio-backend/`). `node_modules` se excluye del asar porque el renderer ya va empaquetado por Vite y el proceso principal solo usa Electron y Node. Sin firma de código ni icono propio (pendiente).

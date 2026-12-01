@@ -21,6 +21,9 @@ export interface ExportOptions {
   includeSolutions: boolean
   singleSided: boolean
   metadata: boolean
+  /** Printables (A4/Letter): cover sheet first and thank-you / terms sheet last. */
+  printableCover?: boolean
+  printableThanks?: boolean
 }
 
 export interface PrintReady {
@@ -87,7 +90,9 @@ async function renderPdf(bookId: string, target: ExportTarget, opts: ExportOptio
         target,
         solutions: opts.includeSolutions ? '1' : '0',
         single: opts.singleSided ? '1' : '0',
-        pages: String(opts.coverPages ?? 0)
+        pages: String(opts.coverPages ?? 0),
+        pcover: opts.printableCover ? '1' : '0',
+        pthanks: opts.printableThanks ? '1' : '0'
       })
       loadRenderer(win, `/print?${q.toString()}`).catch((err) => {
         cleanup()

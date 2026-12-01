@@ -9,6 +9,7 @@ import { whenAssetsSettled } from '@/render/assets'
 import type { PrintableSizeId } from '@/lib/kdpSpecs'
 import { coverGeometry } from '@/lib/cover'
 import { CoverSvg } from '@/render/cover'
+import { ThanksPage } from '@/render/printableExtras'
 
 export type PrintTarget = 'kdp' | 'cover' | 'a4' | 'letter'
 
@@ -45,6 +46,11 @@ export default function PrintPage() {
   }, [q])
 
   const pages = useMemo(() => (book ? pagesForTarget(book, target, q.get('solutions') !== '0', q.get('single') === '1') : []), [book, target, q])
+  // Printables (Etsy): optional cover sheet first and thank-you sheet last.
+  const printable = target === 'a4' || target === 'letter'
+  const withCover = printable && q.get('pcover') === '1'
+  const withThanks = printable && q.get('pthanks') === '1'
+  const sheets = pages.length + (withCover ? 1 : 0) + (withThanks ? 1 : 0)
   // Spine width uses the page count of the exported interior (falls back to the book).
   const coverPageCount = Number(q.get('pages')) || book?.pages.length || 0
 
@@ -86,7 +92,7 @@ export default function PrintPage() {
         await raf()
         await raf()
         if (cancelled) return
-        window.api.print.ready({ pageCount: pages.length, pages: pages.map(() => ({ widthPt: size.w, heightPt: size.h })), fonts: families })
+        window.api.print.ready({ pageCount: sheets, pages: Array.from({ length: sheets }, () => ({ widthPt: size.w, heightPt: size.h })), fonts: families })
       } catch (e: any) {
         window.api.print.error(String(e?.message ?? e))
       }
@@ -94,7 +100,7 @@ export default function PrintPage() {
     return () => {
       cancelled = true
     }
-  }, [book, size, families, pages])
+  }, [book, size, families, pages, sheets])
 
   if (!book || !size || !families) return null
 
@@ -102,7 +108,6 @@ export default function PrintPage() {
   // size, top-left) and the exporter crops it back to the exact size (backend /pdf/fit).
   const up = (pt: number) => Math.ceil(pt / 0.72 - 1e-6) * 0.72
   const css = `@page { size: ${up(size.w)}pt ${up(size.h)}pt; margin: 0; } html, body { margin: 0 !important; padding: 0 !important; }`
-  const printable = target === 'a4' || target === 'letter'
   const design = printable ? printableDesignGeometry(book.format, book.pages.length) : null
   const pl = printable ? printablePlacement(book.format, target as PrintableSizeId) : null
 
@@ -112,6 +117,15 @@ export default function PrintPage() {
       {target === 'cover' && (
         <div className="print-page" style={{ width: `${size.w}pt`, height: `${size.h}pt` }}>
           <CoverSvg book={book} mode="print" pageCount={coverPageCount} />
+        </div>
+      )}
+      {withCover && (
+        <div className="print-page" style={{ width: `${size.w}pt`, height: `${size.h}pt` }} data-sheet="cover">
+          <svg xmlns="http://www.w3.org/2000/svg" width={`${size.w}pt`} height={`${size.h}pt`} viewBox={`0 0 ${size.w} ${size.h}`} style={{ display: 'block' }}>
+            <g transform={`translate(${pl!.x} ${pl!.y}) scale(${pl!.scale})`}>
+              <CoverSvg book={book} mode="print" part="front" pixelWidth={design!.width} />
+            </g>
+          </svg>
         </div>
       )}
       {target !== 'cover' && pages.map((p) => {
@@ -134,6 +148,15 @@ export default function PrintPage() {
           </div>
         )
       })}
+      {withThanks && (
+        <div className="print-page" style={{ width: `${size.w}pt`, height: `${size.h}pt` }} data-sheet="thanks">
+          <svg xmlns="http://www.w3.org/2000/svg" width={`${size.w}pt`} height={`${size.h}pt`} viewBox={`0 0 ${size.w} ${size.h}`} style={{ display: 'block' }}>
+            <g transform={`translate(${pl!.x} ${pl!.y}) scale(${pl!.scale})`}>
+              <ThanksPage book={book} width={design!.width} />
+            </g>
+          </svg>
+        </div>
+      )}
     </div>
   )
 }
