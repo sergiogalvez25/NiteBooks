@@ -10,10 +10,13 @@ import { Button } from './ui/button'
 import { Badge, Checkbox, Label } from './ui/primitives'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './ui/dialog'
 import { MeasuredSize, Measures } from './Measures'
+import { PACK_LABEL, exportMarketing, type MarketingOptions } from '@/marketing/exportMarketing'
 
 type Target = 'kdp' | 'cover' | 'a4' | 'letter'
 
-const LABEL: Record<Target | 'metadata', string> = {
+const LABEL: Record<Target | 'metadata' | 'images' | 'etsy', string> = {
+  images: 'Imagen',
+  etsy: 'Pack Etsy',
   kdp: 'PDF interior KDP',
   cover: 'PDF de portada KDP',
   a4: 'PDF imprimible A4',
@@ -28,6 +31,7 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
   const [book, setBook] = useState<Book | null>(null)
   const [targets, setTargets] = useState<Record<Target, boolean>>({ kdp: true, cover: false, a4: false, letter: false })
   const [metadata, setMetadata] = useState(true)
+  const [pack, setPack] = useState<MarketingOptions>({ images: false, etsy: false })
   const [includeSolutions, setIncludeSolutions] = useState(true)
   const [singleSided, setSingleSided] = useState(false)
   const [running, setRunning] = useState(false)
@@ -52,12 +56,15 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
   const run = async () => {
     if (!book) return
     const t = (Object.keys(targets) as Target[]).filter((k) => targets[k] && (k !== 'cover' || !!book.cover.generator?.enabled))
+    // The Etsy pack ships the printables: make sure A4 and Letter are exported too.
+    if (pack.etsy) for (const k of ['a4', 'letter'] as const) if (!t.includes(k)) t.push(k)
     if (!t.length && !metadata) return toast.error('Elige al menos un formato.')
     setRunning(true)
     setResult(null)
     try {
       const r = await window.api.exporter.run(book.id, { targets: t, includeSolutions, singleSided, metadata })
-      setResult(r)
+      if (pack.images || pack.etsy) r.files.push(...(await exportMarketing(await window.api.library.get(book.id), pack, setProgress)))
+      setResult({ ...r })
       await refreshBooks()
       if (r.ok) toast.success('Exportación completada')
       else toast.warning('Exportación completada con avisos')
@@ -76,7 +83,7 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
       <DialogContent className="max-w-[560px]" data-testid="export-dialog">
         <DialogHeader>
           <DialogTitle>Exportar «{book?.metadata.kdp.title || '…'}»</DialogTitle>
-          <DialogDescription>Los archivos se guardan en la carpeta «exports» del libro.</DialogDescription>
+          <DialogDescription>Los archivos se guardan en «Exportados» → «{book?.metadata.kdp.title || '…'}», dentro de tu carpeta NiteBooks.</DialogDescription>
         </DialogHeader>
         {book && (
           <div className="space-y-4">
@@ -118,7 +125,14 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
                 <Checkbox checked={metadata} onCheckedChange={(v) => setMetadata(v === true)} />
                 {LABEL.metadata}
               </label>
-              {(targets.a4 || targets.letter) && (
+              <div className="border-t pt-2.5 text-xs font-medium text-muted-foreground">Para vender</div>
+              {(['images', 'etsy'] as const).map((k) => (
+                <label key={k} className="flex items-center gap-2.5 text-sm">
+                  <Checkbox checked={pack[k]} onCheckedChange={(v) => setPack({ ...pack, [k]: v === true })} data-testid={`export-dialog-${k}`} />
+                  {PACK_LABEL[k]}
+                </label>
+              ))}
+              {(targets.a4 || targets.letter || pack.etsy) && (
                 <div className="ml-6 space-y-2 rounded-md bg-muted/60 p-2.5">
                   <Label className="text-xs text-muted-foreground">Opciones del imprimible</Label>
                   {book.type === 'puzzles' && (
@@ -134,7 +148,28 @@ export function ExportDialog({ bookId, open, onOpenChange }: { bookId: string; o
             </div>
             {result && (
               <ul className="space-y-2" data-testid="export-dialog-result">
-                {result.files.map((f) => (
+                {(['images', 'etsy'] as const).map((k) => {
+                  const group = result.files.filter((f) => f.target === k)
+                  if (!group.length) return null
+                  const notes = group.filter((f) => f.note)
+                  return (
+                    <li key={k} className="space-y-1 rounded-md border px-3 py-2 text-sm" data-target={k} data-count={group.length}>
+                      <div className="flex items-center gap-2">
+                        <FileCheck2 className="h-4 w-4" />
+                        <button className="min-w-0 flex-1 truncate text-left hover:underline" onClick={() => window.api.shell.showItem(group[0].file)}>
+                          {k === 'etsy' ? 'Pack para Etsy' : 'Imágenes de muestra'} · {group.length} archivos
+                        </button>
+                        <Badge variant={notes.length ? 'warning' : 'success'}>{notes.length ? 'Avisos' : 'OK'}</Badge>
+                      </div>
+                      {notes.map((f) => (
+                        <div key={f.file} className="text-xs text-warning">
+                          {f.file.split(/[\\/]/).pop()}: {f.note}
+                        </div>
+                      ))}
+                    </li>
+                  )
+                })}
+                {result.files.filter((f) => f.target !== 'images' && f.target !== 'etsy').map((f) => (
                   <li key={f.file} className="space-y-1 rounded-md border px-3 py-2 text-sm" data-target={f.target} data-ok={f.validation ? String(f.validation.ok) : 'na'}>
                     <div className="flex items-center gap-2">
                       {f.target === 'metadata' ? <FileText className="h-4 w-4" /> : <FileCheck2 className="h-4 w-4" />}

@@ -4,7 +4,7 @@ import { Library } from './library'
 import { Resources, type TextResourceKind, type FileResourceKind, type JsonResource } from './resources'
 import { getSettings, updateSettings } from './settings'
 import { backend } from './backend'
-import { exportBook, type ExportOptions } from './exporter'
+import { exportBook, saveMarketingPack, type ExportOptions, type PackImage } from './exporter'
 import { UsageLedger, lexiconIndex, lexiconPhrases, lexiconTheme } from './lexicon'
 import type { Book, BookType } from '../../src/lib/model'
 import type { AppSettings } from '../../src/shared/settings'
@@ -114,6 +114,7 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
   h('shell:showItem', (p: string) => shell.showItemInFolder(p))
 
   // Export
+  h('export:pack', (bookId: string, kind: 'images' | 'etsy', images: PackImage[]) => saveMarketingPack(bookId, kind, images))
   h('export:run', (bookId: string, opts: ExportOptions) =>
     exportBook(bookId, opts, (msg) => getWin()?.webContents.send('export:progress', msg))
   )

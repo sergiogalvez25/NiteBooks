@@ -1,6 +1,6 @@
 import { BrowserWindow, ipcMain } from 'electron'
-import { join } from 'node:path'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { basename, join } from 'node:path'
+import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
 import { loadRenderer } from './window'
 import { library } from './ipc'
 import { backend } from './backend'
@@ -135,6 +135,78 @@ async function validate(file: string, ready: PrintReady): Promise<ValidationRepo
   } catch {
     return null
   }
+}
+
+export interface PackImage {
+  name: string
+  /** PNG as a data URL. */
+  dataUrl: string
+}
+
+export interface PackFileResult {
+  target: 'images' | 'etsy'
+  file: string
+  pageCount: number
+  validation: null
+  note?: string
+}
+
+/** Etsy allows 5 digital files of up to 20 MB each. */
+const ETSY_MAX_BYTES = 20 * 1024 * 1024
+
+/**
+ * Sales material next to the PDFs: <export dir>/Imágenes (sample images) or <export dir>/Etsy
+ * (printable PDFs + listing images + "Ficha Etsy.txt", ready to upload).
+ */
+export function saveMarketingPack(bookId: string, kind: 'images' | 'etsy', images: PackImage[]): PackFileResult[] {
+  const book = library.get(bookId)
+  const base = library.exportDir(book)
+  const dir = join(base, kind === 'images' ? 'Imágenes' : 'Etsy')
+  mkdirSync(dir, { recursive: true })
+  const out: PackFileResult[] = []
+  for (const img of images) {
+    const name = img.name.replace(/[<>:"/\\|?*]+/g, ' ').trim()
+    const file = join(dir, name)
+    writeFileSync(file, Buffer.from(img.dataUrl.replace(/^data:image\/\w+;base64,/, ''), 'base64'))
+    out.push({ target: kind, file, pageCount: 0, validation: null })
+  }
+  if (kind === 'etsy') {
+    const names = exportFileNames(book)
+    for (const key of ['a4', 'letter'] as const) {
+      const src = join(base, names[key])
+      if (!existsSync(src)) continue
+      const file = join(dir, names[key])
+      copyFileSync(src, file)
+      const big = statSync(file).size > ETSY_MAX_BYTES
+      out.push({ target: 'etsy', file, pageCount: 0, validation: null, note: big ? 'Supera los 20 MB que admite Etsy por archivo.' : undefined })
+    }
+    const e = book.metadata.etsy
+    const k = book.metadata.kdp
+    const tags = e.tags.filter((t) => t.trim())
+    const ficha = [
+      'FICHA PARA ETSY',
+      '',
+      `Título (máx. 140): ${e.title || k.title}`,
+      '',
+      `Etiquetas (${tags.length}/13, separadas por comas): ${tags.join(', ')}`,
+      '',
+      'Descripción:',
+      e.description || k.description,
+      '',
+      'Archivos que se entregan al comprador (sube los PDF en «Archivos digitales»):',
+      ...out.filter((f) => f.file.toLowerCase().endsWith('.pdf')).map((f) => `  - ${basename(f.file)}`),
+      '',
+      'Fotos del anuncio (súbelas en este orden; la primera es la miniatura):',
+      ...images.map((i) => `  - ${i.name}`),
+      '',
+      'Tipo de anuncio: Descarga digital. Licencia sugerida: solo uso personal.',
+      ''
+    ].join('\r\n')
+    const fichaFile = join(dir, 'Ficha Etsy.txt')
+    writeFileSync(fichaFile, '﻿' + ficha, 'utf-8')
+    out.push({ target: 'etsy', file: fichaFile, pageCount: 0, validation: null })
+  }
+  return out
 }
 
 export async function exportBook(bookId: string, opts: ExportOptions, progress: (msg: string) => void): Promise<ExportResult> {

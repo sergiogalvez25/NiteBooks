@@ -12,6 +12,7 @@ import { cn, formatDate } from '@/lib/utils'
 import type { ExportResultDTO } from '@/shared/api'
 import { PageThumb } from '../pages/PageThumb'
 import { MeasuredSize, Measures } from '@/components/Measures'
+import { PACK_LABEL, exportMarketing, type MarketingOptions } from '@/marketing/exportMarketing'
 import { Panel } from '../ui'
 
 const ICON: Record<CheckLevel, React.ReactNode> = {
@@ -20,7 +21,7 @@ const ICON: Record<CheckLevel, React.ReactNode> = {
   error: <XCircle className="h-4 w-4 text-destructive" />
 }
 
-const TARGET_LABEL = { kdp: 'Interior KDP', cover: 'Portada KDP', a4: 'Imprimible A4', letter: 'Imprimible Carta', metadata: 'Ficha (txt + json)' } as const
+const TARGET_LABEL = { kdp: 'Interior KDP', cover: 'Portada KDP', a4: 'Imprimible A4', letter: 'Imprimible Carta', metadata: 'Ficha (txt + json)', images: 'Imágenes de muestra', etsy: 'Pack para Etsy' } as const
 
 export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
   const book = useEditor((s) => s.book)!
@@ -41,6 +42,7 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
   const [includeSolutions, setIncludeSolutions] = useState(true)
   const [singleSided, setSingleSided] = useState(false)
   const [metadata, setMetadata] = useState(true)
+  const [pack, setPack] = useState<MarketingOptions>({ images: false, etsy: false })
   const [running, setRunning] = useState(false)
   const [progress, setProgress] = useState('')
   const [result, setResult] = useState<ExportResultDTO | null>(null)
@@ -51,13 +53,15 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
 
   const run = async () => {
     const t = (Object.keys(targets) as (keyof typeof targets)[]).filter((k) => targets[k] && (k !== 'cover' || !!book.cover.generator?.enabled))
-    if (!t.length && !metadata) return toast.error('Elige al menos un formato de exportación.')
+    if (pack.etsy) for (const k of ['a4', 'letter'] as const) if (!t.includes(k)) t.push(k)
+    if (!t.length && !metadata && !pack.images) return toast.error('Elige al menos un formato de exportación.')
     setRunning(true)
     setResult(null)
     try {
       await saveNow()
       const r = await window.api.exporter.run(book.id, { targets: t, includeSolutions, singleSided, metadata })
-      setResult(r)
+      if (pack.images || pack.etsy) r.files.push(...(await exportMarketing(useEditor.getState().book!, pack, setProgress)))
+      setResult({ ...r })
       // Reload to pick up export history and status from disk.
       const fresh = await window.api.library.get(book.id)
       useEditor.setState((s) => ({ book: s.book ? { ...s.book, exports: fresh.exports, status: fresh.status } : s.book }))
@@ -143,7 +147,14 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
               <Checkbox checked={metadata} onCheckedChange={(v) => setMetadata(v === true)} data-testid="export-metadata" />
               Ficha en .txt y .json
             </label>
-            {(targets.a4 || targets.letter) && (
+            <div className="border-t pt-2.5 text-xs font-medium text-muted-foreground">Para vender</div>
+            {(['images', 'etsy'] as const).map((k) => (
+              <label key={k} className="flex items-center gap-2.5 text-sm">
+                <Checkbox checked={pack[k]} onCheckedChange={(v) => setPack({ ...pack, [k]: v === true })} data-testid={`export-${k}`} />
+                {PACK_LABEL[k]}
+              </label>
+            ))}
+            {(targets.a4 || targets.letter || pack.etsy) && (
               <div className="ml-6 space-y-2 rounded-lg bg-muted/60 p-3">
                 <Label className="text-xs text-muted-foreground">Opciones del imprimible</Label>
                 {book.type === 'puzzles' && (
@@ -169,7 +180,24 @@ export function ReviewStep({ onGoStep }: { onGoStep: (n: number) => void }) {
         {result && (
           <Panel title="Resultado" actions={<Button size="sm" variant="ghost" onClick={() => window.api.library.openFolder(book.id, 'exports')}><FolderOpen /> Abrir carpeta</Button>}>
             <ul className="space-y-3" data-testid="export-result">
-              {result.files.map((f) => (
+              {(['images', 'etsy'] as const).map((k) => {
+                const group = result.files.filter((f) => f.target === k)
+                if (!group.length) return null
+                return (
+                  <li key={k} className="rounded-lg border bg-background p-3" data-target={k} data-count={group.length}>
+                    <div className="flex items-center gap-2 text-sm font-medium">
+                      <FileCheck2 className="h-4 w-4" /> {TARGET_LABEL[k]} · {group.length} archivos
+                    </div>
+                    <button className="mt-1 block text-left text-[11px] text-muted-foreground hover:underline" onClick={() => window.api.shell.showItem(group[0].file)}>
+                      Ver en la carpeta
+                    </button>
+                    {group.filter((f) => f.note).map((f) => (
+                      <div key={f.file} className="mt-1 text-xs text-warning">{f.file.split(/[\\/]/).pop()}: {f.note}</div>
+                    ))}
+                  </li>
+                )
+              })}
+              {result.files.filter((f) => f.target !== 'images' && f.target !== 'etsy').map((f) => (
                 <li key={f.file} className="rounded-lg border bg-background p-3" data-target={f.target} data-ok={f.validation ? String(f.validation.ok) : 'na'}>
                   <div className="flex items-center gap-2 text-sm font-medium">
                     {f.target === 'metadata' ? <FileText className="h-4 w-4" /> : <FileCheck2 className="h-4 w-4" />}

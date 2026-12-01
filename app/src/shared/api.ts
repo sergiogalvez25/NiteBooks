@@ -28,7 +28,7 @@ export interface ValidationReportDTO {
 
 export interface ExportResultDTO {
   ok: boolean
-  files: { target: 'kdp' | 'cover' | 'a4' | 'letter' | 'metadata'; file: string; pageCount: number; validation: ValidationReportDTO | null }[]
+  files: { target: 'kdp' | 'cover' | 'a4' | 'letter' | 'metadata' | 'images' | 'etsy'; file: string; pageCount: number; validation: ValidationReportDTO | null; note?: string }[]
 }
 
 export interface PrintReadyDTO {
@@ -133,6 +133,8 @@ export interface Api {
   shell: { openPath(p: string): Promise<string>; showItem(p: string): Promise<void> }
   exporter: {
     run(bookId: string, opts: ExportOptionsDTO): Promise<ExportResultDTO>
+    /** Saves sample images (Imágenes) or the Etsy pack (Etsy) next to the PDFs. */
+    pack(bookId: string, kind: 'images' | 'etsy', images: { name: string; dataUrl: string }[]): Promise<ExportResultDTO['files']>
     onProgress(cb: (msg: string) => void): () => void
   }
   print: {

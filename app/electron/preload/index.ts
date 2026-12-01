@@ -56,6 +56,7 @@ const api: Api = {
   shell: { openPath: inv('shell:openPath') as any, showItem: inv('shell:showItem') as any },
   exporter: {
     run: inv('export:run') as any,
+    pack: inv('export:pack') as any,
     onProgress: (cb) => on('export:progress', cb)
   },
   print: {
