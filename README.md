@@ -69,6 +69,10 @@ NiteBooks\
 6. **Ficha**: datos para KDP y Etsy, palabras clave, portada y calculadora de lomo.
 7. **Exportar**: comprobación previa y exportación con validación.
 
+Además:
+- **Fast Books** crea un libro entero desde un archivo JSON (`fastbook/1`). Las series ya preparadas están en `resources/fastbooks/series/` (ver `GUIA-SERIES.md`).
+- **Publicaciones** planifica Pinterest: tableros, pines con las imágenes de venta de los libros exportados, calendario y planes `pinterest/1` (los de las series se cargan desde «Planes de las series»).
+
 ## Tests
 
 ```powershell
