@@ -119,7 +119,7 @@ const ENUMS: Partial<Record<ContentKind, Record<string, readonly (string | numbe
     traceStyle: ['dashed', 'gray'],
     phraseLevel: [1, 2, 3]
   },
-  coloring: { source: ['mandala', 'pattern'] }
+  coloring: { source: ['mandala', 'pattern', 'christmas'] }
 }
 /** Kinds whose `source` is a lexicon theme (for coloring it is the drawing source). */
 const WORD_KINDS: ContentKind[] = ['wordsearch', 'crossword', 'arrowword', 'handwriting']
@@ -303,7 +303,7 @@ export function parseFastBook(text: string, ctx: FastBookContext): FastBookResul
       const vals = isObj(v) ? v.cycle ?? v.progression ?? [] : [v]
       for (const x of vals) if (!allowed.includes(x)) errors.push(`${where}.params.${k} = «${x}» no es válido. Opciones: ${allowed.join(', ')}.`)
     }
-    if (kind === 'coloring' && params.source === 'import') errors.push(`${where}: Fast Books no puede importar imágenes; usa "mandala" o "pattern".`)
+    if (kind === 'coloring' && params.source === 'import') errors.push(`${where}: Fast Books no puede importar imágenes; usa "mandala", "pattern" o "christmas".`)
     if (kind === 'differences') warnings.push('Encuentra las diferencias necesita objetos SVG en Recursos marcados para «diferencias».')
     // word / clue sources
     const srcVals = params.source === undefined || !WORD_KINDS.includes(kind) ? [] : isObj(params.source) ? params.source.cycle ?? params.source.progression ?? [] : [params.source]

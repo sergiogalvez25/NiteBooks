@@ -14,6 +14,25 @@ function fit(rect: Rect, w: number, h: number): Rect {
   return { x: rect.x + (rect.w - w * s) / 2, y: rect.y + (rect.h - h * s) / 2, w: w * s, h: h * s }
 }
 
+/** Paths with styles (christmas): s = stroke, f = white fill + stroke, u = union run (outer outline only). */
+function styledPaths(paths: string[], styles: string, sw: number): React.ReactNode[] {
+  const out: React.ReactNode[] = []
+  let i = 0
+  while (i < paths.length) {
+    if (styles[i] === 'u') {
+      let j = i
+      while (j < paths.length && styles[j] === 'u') j++
+      for (let k = i; k < j; k++) out.push(<path key={`us${k}`} d={paths[k]} strokeWidth={sw * 2} />)
+      for (let k = i; k < j; k++) out.push(<path key={`uf${k}`} d={paths[k]} fill="#ffffff" stroke="none" />)
+      i = j
+      continue
+    }
+    out.push(<path key={i} d={paths[i]} fill={styles[i] === 'f' ? '#ffffff' : undefined} />)
+    i++
+  }
+  return out
+}
+
 function VectorArt({ item, rect, lineWidthPt, clipId }: { item: any; rect: Rect; lineWidthPt: number; clipId: string }) {
   const [vx, vy, vw, vh] = item.viewBox as number[]
   const r = fit(rect, vw, vh)
@@ -29,9 +48,7 @@ function VectorArt({ item, rect, lineWidthPt, clipId }: { item: any; rect: Rect;
         </defs>
       )}
       <g clipPath={item.clip ? `url(#${clipId})` : undefined} fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">
-        {item.paths.map((d: string, i: number) => (
-          <path key={i} d={d} />
-        ))}
+        {typeof item.styles === 'string' ? styledPaths(item.paths, item.styles, sw) : item.paths.map((d: string, i: number) => <path key={i} d={d} />)}
       </g>
       {item.outline && <path d={item.outline} fill="none" stroke={INK} strokeWidth={sw * 1.8} strokeLinejoin="round" />}
     </svg>
@@ -55,7 +72,7 @@ function Coloring({ ctx, rect, item }: ItemProps) {
   const tf = fontFamily(ctx.format.fonts.title)
   const bf = fontFamily(ctx.format.fonts.body)
   let body: React.ReactNode = null
-  if (item.source === 'mandala' || item.source === 'pattern') {
+  if (item.source === 'mandala' || item.source === 'pattern' || item.source === 'christmas') {
     body = <VectorArt item={item} rect={art} lineWidthPt={p.lineWidthPt ?? 1.2} clipId={`clip-${ctx.page.id}`} />
   } else if (item.source === 'import' && item.svgFile) {
     const r = fit(art, item.width, item.height)

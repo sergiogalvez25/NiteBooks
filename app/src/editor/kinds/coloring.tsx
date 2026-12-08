@@ -14,6 +14,24 @@ import { generateViaBackend, registerKind, type KindFormProps } from './registry
 import { CleanupDialog, type CleanupParams } from './CleanupDialog'
 import { generatePage } from '../pages/actions'
 
+const CHRISTMAS_MOTIFS = [
+  ['auto', 'Al azar (según la semilla)'],
+  ['tree', 'Árbol de Navidad'],
+  ['snowman', 'Muñeco de nieve'],
+  ['gifts', 'Regalos'],
+  ['ornaments', 'Bolas de Navidad'],
+  ['candycane', 'Bastones de caramelo'],
+  ['bells', 'Campanas'],
+  ['snowflake', 'Copo de nieve'],
+  ['stocking', 'Calcetín navideño'],
+  ['star', 'Estrella'],
+  ['house', 'Casita de jengibre'],
+  ['wreath', 'Corona navideña'],
+  ['candles', 'Velas'],
+  ['gingerbread', 'Galleta de jengibre'],
+  ['mug', 'Taza de chocolate']
+] as const
+
 const MOTIFS = [
   ['petal', 'Pétalos'],
   ['leaf', 'Hojas'],
@@ -61,6 +79,7 @@ function ColoringForm({ page, book, setParams }: KindFormProps) {
   const [dialog, setDialog] = useState(false)
   const m = p.mandala ?? {}
   const pt = p.pattern ?? {}
+  const xm = p.christmas ?? {}
   const motifs: string[] = m.motifs ?? []
 
   const importImage = async () => {
@@ -83,6 +102,7 @@ function ColoringForm({ page, book, setParams }: KindFormProps) {
           options={[
             { value: 'mandala', label: 'Mandala' },
             { value: 'pattern', label: 'Patrón' },
+            { value: 'christmas', label: 'Navidad' },
             { value: 'import', label: 'Importar' }
           ]}
           testId="coloring-source"
@@ -138,6 +158,24 @@ function ColoringForm({ page, book, setParams }: KindFormProps) {
             />
           </Field>
           <SliderRow label="Densidad" value={pt.density ?? 3} min={1} max={5} onChange={(v) => setParams({ pattern: { ...pt, density: v } })} />
+        </div>
+      )}
+
+      {p.source === 'christmas' && (
+        <div className="space-y-4">
+          <Field label="Dibujo">
+            <Select
+              ariaLabel="Dibujo navideño"
+              value={xm.motif ?? 'auto'}
+              onValueChange={(v) => setParams({ christmas: { ...xm, motif: v } })}
+              options={CHRISTMAS_MOTIFS.map(([value, label]) => ({ value, label }))}
+            />
+          </Field>
+          <SliderRow label="Complejidad" value={xm.complexity ?? 3} min={1} max={5} onChange={(v) => setParams({ christmas: { ...xm, complexity: v } })} />
+          <label className="flex items-center gap-2 text-sm">
+            <Checkbox checked={xm.background !== false} onCheckedChange={(v) => setParams({ christmas: { ...xm, background: !!v } })} /> Fondo (nieve, suelo y marco)
+          </label>
+          <p className="text-xs text-muted-foreground">Dibujos originales hechos por código, sin IA. La semilla cambia los detalles.</p>
         </div>
       )}
 
@@ -211,6 +249,7 @@ registerKind('coloring', {
   async generate(page, book) {
     const p = page.params
     if (p.source === 'mandala') return { ...(await generateViaBackend('mandala', page)), containsAI: false }
+    if (p.source === 'christmas') return { ...(await generateViaBackend('christmas', page, { aspect: contentAspect(book, page) })), containsAI: false }
     if (p.source === 'pattern') return { ...(await generateViaBackend('pattern', page, { aspect: contentAspect(book, page) })), containsAI: false }
     // import: run the full pipeline and store the result next to the book
     const abs = await window.api.library.absPath(book.id, p.importFile)

@@ -90,6 +90,7 @@ export function defaultParams(kind: PageKind): Record<string, any> {
         lineWidthPt: 1.2,
         mandala: { axes: 12, layers: 6, motifs: ['petal', 'leaf', 'drop', 'arc', 'dots'], complexity: 3 },
         pattern: { tiling: 'hexagon', shape: 'circle', fill: 'zentangle', density: 3 },
+        christmas: { motif: 'auto', complexity: 3, background: true },
         importFile: null,
         cleanup: { threshold: 15, blockSize: 31, denoise: 40, minLineWidth: 1, closeGaps: 2, vectorize: true },
         aiGenerated: false

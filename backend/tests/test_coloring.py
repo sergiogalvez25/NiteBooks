@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.generators.coloring import import_cleanup as ic
-from app.generators.coloring import mandala, patterns
+from app.generators.coloring import christmas, mandala, patterns
 from app.main import create_app
 
 client = TestClient(create_app())
@@ -136,3 +136,33 @@ def test_api_generate_and_ai_status():
     r = client.post("/generate/pattern", json={"params": {"pattern": {"tiling": "square"}, "aspect": 0.8}, "seed": 3})
     assert r.status_code == 200 and r.json()["items"][0]["tiling"] == "square"
     assert client.get("/ai/status").json() == {"provider": "disabled", "enabled": False}
+
+
+@pytest.mark.parametrize("motif", christmas.MOTIFS)
+@pytest.mark.parametrize("complexity", [1, 3, 5])
+def test_christmas_motifs(motif, complexity):
+    r = christmas.generate({"motif": motif, "complexity": complexity, "aspect": 0.77}, 7)
+    assert r["source"] == "christmas" and r["motif"] == motif
+    assert len(r["paths"]) == len(r["styles"]) > 0
+    assert set(r["styles"]) <= {"s", "f", "u"}
+    w, h = r["viewBox"][2], r["viewBox"][3]
+    nums = [float(x) for d in r["paths"] for x in re.findall(r"-?\d+(?:\.\d+)?", d)]
+    assert min(nums) >= -10 and max(nums) <= max(w, h) + 10
+
+
+def test_christmas_deterministic_and_varied():
+    a = christmas.generate({"motif": "auto", "complexity": 3}, 5)
+    assert a == christmas.generate({"motif": "auto", "complexity": 3}, 5)
+    motifs = {christmas.generate({"motif": "auto"}, s)["motif"] for s in range(60)}
+    assert len(motifs) >= 10
+    simple = christmas.generate({"motif": "tree", "complexity": 1}, 3)
+    rich = christmas.generate({"motif": "tree", "complexity": 5}, 3)
+    assert len(rich["paths"]) > 3 * len(simple["paths"])
+    assert christmas.generate({"motif": "star", "complexity": 4, "background": False}, 1)["paths"] != christmas.generate({"motif": "star", "complexity": 4}, 1)["paths"]
+
+
+def test_api_christmas():
+    r = client.post("/generate/christmas", json={"params": {"christmas": {"motif": "snowman", "complexity": 2}, "aspect": 0.8}, "seed": 3})
+    assert r.status_code == 200
+    item = r.json()["items"][0]
+    assert item["source"] == "christmas" and item["motif"] == "snowman"
