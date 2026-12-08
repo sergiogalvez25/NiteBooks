@@ -176,7 +176,7 @@ export function PinDialog({ target, onClose }: { target: PinDialogTarget | null;
             <DialogTitle>{target?.pin ? 'Editar pin' : 'Nuevo pin'}</DialogTitle>
             <DialogDescription>Elige el libro y su imagen, escribe el texto del pin y prográmalo en el calendario.</DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-[300px_1fr] gap-6">
+          <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-6">
             <div className="space-y-3">
               <div className="overflow-hidden rounded-2xl border bg-muted shadow-sm">
                 <PinImage pin={d} book={book} board={board} />

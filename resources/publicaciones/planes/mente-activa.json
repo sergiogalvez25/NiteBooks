@@ -1,0 +1,386 @@
+{
+  "nitebooks": "pinterest/1",
+  "name": "Mente Activa (3 volúmenes)",
+  "boards": [
+    {
+      "id": "serie",
+      "name": "Mente Activa · Pasatiempos para adultos",
+      "color": "#52796f",
+      "description": "La serie Mente Activa: libros de pasatiempos variados a todo color para adultos. Sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros, con tres niveles de dificultad."
+    },
+    {
+      "id": "logica",
+      "name": "Sudokus y juegos de lógica",
+      "color": "#3d6a9e",
+      "description": "Sudokus, kakuros y laberintos para entrenar la lógica y la concentración. Ideas de libros de pasatiempos para adultos y pasatiempos imprimibles."
+    },
+    {
+      "id": "palabras",
+      "name": "Crucigramas y autodefinidos en español",
+      "color": "#b5543a",
+      "description": "Crucigramas, autodefinidos y sopas de letras en español con definiciones originales. Libros de pasatiempos de palabras para todos los niveles."
+    },
+    {
+      "id": "regalos",
+      "name": "Regalos para amantes de los pasatiempos",
+      "color": "#e60023",
+      "description": "Ideas de regalo para quien disfruta con los pasatiempos: libros de sudokus, crucigramas y juegos de ingenio para Navidad, cumpleaños y el día del padre o de la madre."
+    },
+    {
+      "id": "memoria",
+      "name": "Ejercicios para la mente y la memoria",
+      "color": "#7c3aed",
+      "description": "Ejercicios para mantener la mente activa: pasatiempos variados, juegos de memoria y de lógica para adultos y mayores."
+    }
+  ],
+  "schedule": {
+    "start": "2026-12-14",
+    "everyDays": 1,
+    "times": [
+      "19:30"
+    ]
+  },
+  "pins": [
+    {
+      "board": "serie",
+      "book": "Mente Activa 1",
+      "image": "Montaje del libro.png",
+      "title": "Mente Activa: la serie de pasatiempos que sube de nivel contigo",
+      "description": "Tres volúmenes con 80 pasatiempos variados cada uno: el 1 de nivel fácil a medio, el 2 de nivel medio y el 3 de medio a difícil. Sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros a todo color.",
+      "altText": "Libro Mente Activa 1, primer volumen de la serie",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "sudoku",
+        "crucigramas",
+        "autodefinidos",
+        "sopadeletras",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mente Activa 1: 80 pasatiempos variados para adultos (nivel fácil a medio)",
+      "description": "Sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros que se alternan página a página para no aburrirte nunca. Volumen 1 de la serie Mente Activa, nivel fácil a medio, a todo color y con soluciones al final. ¡Guárdalo para tu próximo rato libre!",
+      "altText": "Portada del libro de pasatiempos Mente Activa 1, 80 pasatiempos variados a color",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "sudoku",
+        "crucigramas",
+        "autodefinidos",
+        "sopadeletras",
+        "juegosdelogica"
+      ],
+      "book": "Mente Activa 1",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Regalo para amantes de los pasatiempos: Mente Activa 2",
+      "description": "¿Buscas un regalo original para alguien que no suelta el lápiz? Un libro de 80 pasatiempos variados a todo color: sudokus, crucigramas, sopas de letras, autodefinidos y más. Un detalle que dura semanas.",
+      "altText": "Libro de pasatiempos Mente Activa 2 como idea de regalo",
+      "hashtags": [
+        "ideasderegalo",
+        "regalosoriginales",
+        "pasatiempos",
+        "regalonavidad"
+      ],
+      "book": "Mente Activa 2",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mente Activa 3",
+      "image": "Montaje del libro.png",
+      "title": "Pack de regalo: los 3 volúmenes de Mente Activa",
+      "description": "Regala la serie completa: 240 pasatiempos variados en tres libros de dificultad creciente. Para quien ya lo ha resuelto todo y quiere más reto. Interior a color y soluciones incluidas.",
+      "altText": "Libro Mente Activa 3, el volumen más difícil de la serie",
+      "hashtags": [
+        "ideasderegalo",
+        "pasatiempos",
+        "regalonavidad",
+        "sudoku"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "palabras",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Crucigramas, autodefinidos y sopas de letras en un solo libro · Mente Activa 1",
+      "description": "Así es por dentro Mente Activa 1: crucigramas con definiciones originales en español, autodefinidos, sopas de letras temáticas y mucho más. Ideal para quien disfruta con las palabras. Interior a color y soluciones incluidas.",
+      "altText": "Cuatro páginas interiores de Mente Activa 1: sopa de letras, sudoku, crucigrama y autodefinido",
+      "hashtags": [
+        "crucigramas",
+        "autodefinidos",
+        "sopadeletras",
+        "pasatiempos",
+        "juegosdepalabras"
+      ],
+      "book": "Mente Activa 1",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Regalo para amantes de los pasatiempos: Mente Activa 3",
+      "description": "¿Buscas un regalo original para alguien que no suelta el lápiz? Un libro de 80 pasatiempos variados a todo color: sudokus, crucigramas, sopas de letras, autodefinidos y más. Un detalle que dura semanas.",
+      "altText": "Libro de pasatiempos Mente Activa 3 como idea de regalo",
+      "hashtags": [
+        "ideasderegalo",
+        "regalosoriginales",
+        "pasatiempos",
+        "regalonavidad"
+      ],
+      "book": "Mente Activa 3",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mente Activa 2: 80 pasatiempos variados para adultos (nivel medio)",
+      "description": "Sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros que se alternan página a página para no aburrirte nunca. Volumen 2 de la serie Mente Activa, nivel medio, a todo color y con soluciones al final. ¡Guárdalo para tu próximo rato libre!",
+      "altText": "Portada del libro de pasatiempos Mente Activa 2, 80 pasatiempos variados a color",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "sudoku",
+        "crucigramas",
+        "autodefinidos",
+        "sopadeletras",
+        "juegosdelogica"
+      ],
+      "book": "Mente Activa 2",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Regalo para amantes de los pasatiempos: Mente Activa 1",
+      "description": "¿Buscas un regalo original para alguien que no suelta el lápiz? Un libro de 80 pasatiempos variados a todo color: sudokus, crucigramas, sopas de letras, autodefinidos y más. Un detalle que dura semanas.",
+      "altText": "Libro de pasatiempos Mente Activa 1 como idea de regalo",
+      "hashtags": [
+        "ideasderegalo",
+        "regalosoriginales",
+        "pasatiempos",
+        "regalonavidad"
+      ],
+      "book": "Mente Activa 1",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "logica",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "20 sudokus, 6 kakuros y 10 laberintos para entrenar la lógica (nivel medio a difícil)",
+      "description": "Mente Activa 3 incluye 20 sudokus, 6 kakuros y 10 laberintos, además de sopas de letras, crucigramas y autodefinidos: 80 pasatiempos en total, nivel medio a difícil. Perfecto para ejercitar la concentración cada día.",
+      "altText": "Portada de Mente Activa 3 y lista de lo que incluye",
+      "hashtags": [
+        "sudoku",
+        "kakuro",
+        "laberintos",
+        "juegosdelogica",
+        "pasatiempos"
+      ],
+      "book": "Mente Activa 3",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "palabras",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Crucigramas, autodefinidos y sopas de letras en un solo libro · Mente Activa 2",
+      "description": "Así es por dentro Mente Activa 2: crucigramas con definiciones originales en español, autodefinidos, sopas de letras temáticas y mucho más. Ideal para quien disfruta con las palabras. Interior a color y soluciones incluidas.",
+      "altText": "Cuatro páginas interiores de Mente Activa 2: sopa de letras, sudoku, crucigrama y autodefinido",
+      "hashtags": [
+        "crucigramas",
+        "autodefinidos",
+        "sopadeletras",
+        "pasatiempos",
+        "juegosdepalabras"
+      ],
+      "book": "Mente Activa 2",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "memoria",
+      "image": "Montaje del libro.png",
+      "title": "Ejercicios para la mente: 80 pasatiempos para cada día (Mente Activa 1)",
+      "description": "Unos minutos al día de pasatiempos variados ayudan a mantener la mente activa. Mente Activa 1 alterna juegos de palabras, de números y de lógica para que cada página sea distinta. Nivel fácil a medio.",
+      "altText": "Montaje del libro Mente Activa 1 con dos páginas interiores",
+      "hashtags": [
+        "mentesana",
+        "ejerciciosmentales",
+        "memoria",
+        "pasatiempos"
+      ],
+      "book": "Mente Activa 1",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mente Activa 3: 80 pasatiempos variados para adultos (nivel medio a difícil)",
+      "description": "Sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros que se alternan página a página para no aburrirte nunca. Volumen 3 de la serie Mente Activa, nivel medio a difícil, a todo color y con soluciones al final. ¡Guárdalo para tu próximo rato libre!",
+      "altText": "Portada del libro de pasatiempos Mente Activa 3, 80 pasatiempos variados a color",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "sudoku",
+        "crucigramas",
+        "autodefinidos",
+        "sopadeletras",
+        "juegosdelogica"
+      ],
+      "book": "Mente Activa 3",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "logica",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "20 sudokus, 6 kakuros y 10 laberintos para entrenar la lógica (nivel medio)",
+      "description": "Mente Activa 2 incluye 20 sudokus, 6 kakuros y 10 laberintos, además de sopas de letras, crucigramas y autodefinidos: 80 pasatiempos en total, nivel medio. Perfecto para ejercitar la concentración cada día.",
+      "altText": "Portada de Mente Activa 2 y lista de lo que incluye",
+      "hashtags": [
+        "sudoku",
+        "kakuro",
+        "laberintos",
+        "juegosdelogica",
+        "pasatiempos"
+      ],
+      "book": "Mente Activa 2",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "logica",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "20 sudokus, 6 kakuros y 10 laberintos para entrenar la lógica (nivel fácil a medio)",
+      "description": "Mente Activa 1 incluye 20 sudokus, 6 kakuros y 10 laberintos, además de sopas de letras, crucigramas y autodefinidos: 80 pasatiempos en total, nivel fácil a medio. Perfecto para ejercitar la concentración cada día.",
+      "altText": "Portada de Mente Activa 1 y lista de lo que incluye",
+      "hashtags": [
+        "sudoku",
+        "kakuro",
+        "laberintos",
+        "juegosdelogica",
+        "pasatiempos"
+      ],
+      "book": "Mente Activa 1",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "palabras",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Crucigramas, autodefinidos y sopas de letras en un solo libro · Mente Activa 3",
+      "description": "Así es por dentro Mente Activa 3: crucigramas con definiciones originales en español, autodefinidos, sopas de letras temáticas y mucho más. Ideal para quien disfruta con las palabras. Interior a color y soluciones incluidas.",
+      "altText": "Cuatro páginas interiores de Mente Activa 3: sopa de letras, sudoku, crucigrama y autodefinido",
+      "hashtags": [
+        "crucigramas",
+        "autodefinidos",
+        "sopadeletras",
+        "pasatiempos",
+        "juegosdepalabras"
+      ],
+      "book": "Mente Activa 3",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "memoria",
+      "image": "Montaje del libro.png",
+      "title": "Ejercicios para la mente: 80 pasatiempos para cada día (Mente Activa 2)",
+      "description": "Unos minutos al día de pasatiempos variados ayudan a mantener la mente activa. Mente Activa 2 alterna juegos de palabras, de números y de lógica para que cada página sea distinta. Nivel medio.",
+      "altText": "Montaje del libro Mente Activa 2 con dos páginas interiores",
+      "hashtags": [
+        "mentesana",
+        "ejerciciosmentales",
+        "memoria",
+        "pasatiempos"
+      ],
+      "book": "Mente Activa 2",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "memoria",
+      "image": "Montaje del libro.png",
+      "title": "Ejercicios para la mente: 80 pasatiempos para cada día (Mente Activa 3)",
+      "description": "Unos minutos al día de pasatiempos variados ayudan a mantener la mente activa. Mente Activa 3 alterna juegos de palabras, de números y de lógica para que cada página sea distinta. Nivel medio a difícil.",
+      "altText": "Montaje del libro Mente Activa 3 con dos páginas interiores",
+      "hashtags": [
+        "mentesana",
+        "ejerciciosmentales",
+        "memoria",
+        "pasatiempos"
+      ],
+      "book": "Mente Activa 3",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Un vistazo al interior de Mente Activa 1",
+      "description": "Mira cómo son las páginas de Mente Activa 1: cuadrículas amplias, colores suaves y un pasatiempo distinto en cada página. Soluciones al final para comprobar tus respuestas.",
+      "altText": "Páginas interiores de Mente Activa 1",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "sudoku",
+        "crucigramas",
+        "autodefinidos"
+      ],
+      "book": "Mente Activa 1",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Un vistazo al interior de Mente Activa 2",
+      "description": "Mira cómo son las páginas de Mente Activa 2: cuadrículas amplias, colores suaves y un pasatiempo distinto en cada página. Soluciones al final para comprobar tus respuestas.",
+      "altText": "Páginas interiores de Mente Activa 2",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "sudoku",
+        "crucigramas",
+        "autodefinidos"
+      ],
+      "book": "Mente Activa 2",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Un vistazo al interior de Mente Activa 3",
+      "description": "Mira cómo son las páginas de Mente Activa 3: cuadrículas amplias, colores suaves y un pasatiempo distinto en cada página. Soluciones al final para comprobar tus respuestas.",
+      "altText": "Páginas interiores de Mente Activa 3",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "sudoku",
+        "crucigramas",
+        "autodefinidos"
+      ],
+      "book": "Mente Activa 3",
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    }
+  ]
+}

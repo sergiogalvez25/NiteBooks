@@ -15,6 +15,7 @@ Esta guía está pensada para que un asistente (por ejemplo, Claude) escriba est
 ```json
 {
   "nitebooks": "pinterest/1",
+  "name":     "Mente Activa",     // nombre del plan (opcional; se muestra en «Planes de las series»)
   "boards":   [ … ],            // tableros (opcional si los pines usan tableros que ya existen)
   "schedule": { … },            // regla para fechar los pines sin fecha (opcional)
   "pins":     [ … ]             // pines
