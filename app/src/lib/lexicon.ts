@@ -64,6 +64,7 @@ export function pickPhrases(phrases: PhraseEntry[], opts: { want: number; level:
 export interface ClueChoice {
   word: string
   clue: string
+  uses: number
 }
 
 /** One clue per word (least used first; seeded tie-break), words ordered by usage. */
@@ -71,7 +72,7 @@ export function pickClues(
   entries: LexiconEntry[],
   opts: { kind: 'short' | 'long'; maxLevel: number; wordUsage: Usage; clueUsage: Usage; seed: number; limit?: number }
 ): ClueChoice[] {
-  const out: (ClueChoice & { u: number; h: number })[] = []
+  const out: { word: string; clue: string; u: number; h: number }[] = []
   for (const e of entries) {
     if (e.l > opts.maxLevel) continue
     const cands = opts.kind === 'short' ? e.short : e.long.length ? e.long : e.short
@@ -80,7 +81,7 @@ export function pickClues(
     out.push({ word: e.w, clue, u: opts.wordUsage[normKey(e.w)] ?? 0, h: hash(e.w, opts.seed) })
   }
   out.sort((a, b) => a.u - b.u || a.h - b.h)
-  return (opts.limit ? out.slice(0, opts.limit) : out).map(({ word, clue }) => ({ word, clue }))
+  return (opts.limit ? out.slice(0, opts.limit) : out).map(({ word, clue, u }) => ({ word, clue, uses: u }))
 }
 
 /** Words and clues a generated page uses (for the usage ledger). */

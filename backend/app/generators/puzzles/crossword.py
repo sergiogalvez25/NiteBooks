@@ -4,6 +4,11 @@ Words are placed one by one, each crossing at least one placed word. Letters of
 different words never touch side by side unless they cross, so every maximal run
 of letters is exactly one placed word. Tested: connected grid, correct numbering,
 every word has its clue.
+
+Anti-repetition: each entry may carry ``uses`` (how many other pages of the library
+already use the word). The generator builds from the least-used words first and only
+falls back to used ones when the fresh pool cannot fill the grid, so a book does not
+keep reusing the longest words of a theme. The app shows the repeats that remain.
 """
 from __future__ import annotations
 
@@ -83,37 +88,81 @@ def _build(entries: list[tuple[str, str]], max_size: int, target: int, rng: rand
     return grid, placed
 
 
-def generate(params: dict, seed: int) -> dict:
-    rng = make_rng(seed)
-    max_size = max(7, min(25, int(params.get("maxSize", 13))))
-    target = max(3, min(40, int(params.get("wordCount", 12))))
-    raw = params.get("entries", [])
-    entries: dict[str, str] = {}
+def _entries(raw, max_size: int) -> dict[str, tuple[str, int]]:
+    """word -> (clue, uses); keeps the least-used clue when a word repeats."""
+    out: dict[str, tuple[str, int]] = {}
     for e in raw:
+        uses = 0
         if isinstance(e, dict):
             w, clue = e.get("word", ""), e.get("clue", "")
+            try:
+                uses = max(0, int(e.get("uses", 0) or 0))
+            except (TypeError, ValueError):
+                uses = 0
         else:
             parts = str(e).split(";", 1)
             w, clue = parts[0], parts[1] if len(parts) > 1 else ""
         nw = normalize_word(w)
-        if 3 <= len(nw) <= max_size and clue.strip() and nw not in entries:
-            entries[nw] = clue.strip()
+        clue = str(clue).strip()
+        if 3 <= len(nw) <= max_size and clue and (nw not in out or uses < out[nw][1]):
+            out[nw] = (clue, uses)
+    return out
+
+
+def _pool(entries: dict[str, tuple[str, int]], size: int, rng: random.Random) -> list[tuple[str, str]]:
+    """The `size` least-used entries (random within a usage tier)."""
+    ranked = sorted(entries.items(), key=lambda it: (it[1][1], rng.random()))
+    return [(w, cu[0]) for w, cu in ranked[:size]]
+
+
+def mark_used(raw: list, result: dict) -> list:
+    """Entries with `uses` bumped for the words `result` placed (several puzzles per page)."""
+    placed = {w["word"] for w in result.get("across", []) + result.get("down", [])}
+    out = []
+    for e in raw:
+        if isinstance(e, dict):
+            w, clue, uses = e.get("word", ""), e.get("clue", ""), e.get("uses", 0)
+        else:
+            parts = str(e).split(";", 1)
+            w, clue, uses = parts[0], parts[1] if len(parts) > 1 else "", 0
+        try:
+            uses = int(uses or 0)
+        except (TypeError, ValueError):
+            uses = 0
+        out.append({"word": w, "clue": clue, "uses": uses + (1 if normalize_word(w) in placed else 0)})
+    return out
+
+
+def generate(params: dict, seed: int) -> dict:
+    rng = make_rng(seed)
+    max_size = max(7, min(25, int(params.get("maxSize", 13))))
+    target = max(3, min(40, int(params.get("wordCount", 12))))
+    entries = _entries(params.get("entries", []), max_size)
     if len(entries) < 3:
         raise GenerationError("Hacen falta al menos 3 palabras con pista (palabra;pista) en el diccionario elegido.")
+    uses = {w: cu[1] for w, cu in entries.items()}
 
-    items = list(entries.items())
     best = None
-    for _ in range(40):
-        rng.shuffle(items)
-        # longer words first, with some randomness
-        order = sorted(items, key=lambda it: -(len(it[0]) + rng.random() * 3))
-        grid, placed = _build(order, max_size, target, rng)
-        r0, r1, c0, c1 = _bounds(grid.keys())
-        score = (len(placed), -((r1 - r0 + 1) * (c1 - c0 + 1)))
-        if best is None or score > best[0]:
-            best = (score, grid, placed)
-        if len(placed) >= target:
+    size = max(target * 3, 30)
+    attempt = 0
+    while attempt < 60:
+        pool = _pool(entries, size, rng)
+        for _ in range(12):
+            attempt += 1
+            # longer words first (they make the skeleton), with some randomness;
+            # already used words go last
+            order = sorted(pool, key=lambda it: 8 * min(uses[it[0]], 3) - len(it[0]) - rng.random() * 3)
+            grid, placed = _build(order, max_size, target, rng)
+            r0, r1, c0, c1 = _bounds(grid.keys())
+            reused = sum(1 for p in placed if uses[p["word"]] > 0)
+            score = (len(placed), -reused, -((r1 - r0 + 1) * (c1 - c0 + 1)))
+            if best is None or score > best[0]:
+                best = (score, grid, placed)
+            if len(placed) >= target:
+                break
+        if best[0][0] >= target or size >= len(entries):
             break
+        size *= 2  # not enough crossings among the fresh words: widen the pool
     _, grid, placed = best
     r0, r1, c0, c1 = _bounds(grid.keys())
     rows, cols = r1 - r0 + 1, c1 - c0 + 1
@@ -129,7 +178,7 @@ def generate(params: dict, seed: int) -> dict:
     numbers = {pos: i + 1 for i, pos in enumerate(starts)}
     across, down = [], []
     for p in placed:
-        item = {"num": numbers[(p["row"], p["col"])], "row": p["row"], "col": p["col"], "word": p["word"], "clue": entries[p["word"]], "length": len(p["word"])}
+        item = {"num": numbers[(p["row"], p["col"])], "row": p["row"], "col": p["col"], "word": p["word"], "clue": entries[p["word"]][0], "length": len(p["word"])}
         (across if p["horiz"] else down).append(item)
     across.sort(key=lambda x: x["num"])
     down.sort(key=lambda x: x["num"])

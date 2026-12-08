@@ -46,9 +46,13 @@ def generate(kind: str, req: GenerateRequest) -> dict[str, Any]:
         raise HTTPException(404, f"Generador desconocido: {kind}")
     items = []
     warnings: list[str] = []
+    params = req.params
     try:
         for i in range(max(1, min(12, req.count))):
-            out = fn(req.params, item_seed(req.seed, i))
+            out = fn(params, item_seed(req.seed, i))
+            if kind == "crossword":
+                # several crosswords on one page: the next ones avoid this one's words
+                params = {**params, "entries": crossword.mark_used(params.get("entries", []), out)}
             for k in STRIP.get(kind, ()):
                 out.pop(k, None)
             for w in out.pop("warnings", []) or []:

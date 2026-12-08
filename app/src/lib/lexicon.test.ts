@@ -32,8 +32,8 @@ describe('lexicon helpers', () => {
 
   it('picks the least-used clue of each word', () => {
     const e = [E('perro', 1, ['Ladra'], ['Amigo fiel', 'Mascota que ladra'])]
-    const c = pickClues(e, { kind: 'long', maxLevel: 3, wordUsage: {}, clueUsage: { 'Amigo fiel': 2 }, seed: 3 })
-    expect(c).toEqual([{ word: 'perro', clue: 'Mascota que ladra' }])
+    const c = pickClues(e, { kind: 'long', maxLevel: 3, wordUsage: { PERRO: 4 }, clueUsage: { 'Amigo fiel': 2 }, seed: 3 })
+    expect(c).toEqual([{ word: 'perro', clue: 'Mascota que ladra', uses: 4 }])
     expect(pickClues(e, { kind: 'short', maxLevel: 3, wordUsage: {}, clueUsage: {}, seed: 3 })[0].clue).toBe('Ladra')
   })
 

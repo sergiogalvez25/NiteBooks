@@ -80,3 +80,49 @@ def test_crossword_valid(seed):
 def test_too_few_words():
     with pytest.raises(GenerationError):
         generate({"entries": ["sol;Astro rey"]}, 1)
+
+
+def _words(out):
+    return {w["word"] for w in out["across"] + out["down"]}
+
+
+def test_prefers_unused_words():
+    """With usage counts, a sequence of crosswords does not keep reusing the longest words."""
+    from app.api.generate import item_seed
+    from app.core.text import normalize_word
+
+    lines = load("general")
+    uses: dict[str, int] = {}
+    seen: list[set[str]] = []
+    for i in range(10):
+        entries = []
+        for line in lines:
+            w, clue = line.split(";", 1)
+            entries.append({"word": w, "clue": clue, "uses": uses.get(normalize_word(w), 0)})
+        out = generate({"entries": entries, "maxSize": 13, "wordCount": 12}, item_seed(7, i))
+        ws = _words(out)
+        seen.append(ws)
+        for w in ws:
+            uses[w] = uses.get(w, 0) + 1
+    # the dictionary is big enough: no word should be repeated at all
+    assert max(uses.values()) == 1, sorted((n, w) for w, n in uses.items() if n > 1)
+
+
+def test_used_words_only_when_needed():
+    """Used words still fill the grid when there are not enough fresh ones."""
+    entries = [{"word": w, "clue": "x", "uses": 5} for w in ("CASA", "SACO", "ASAS", "COSA")]
+    entries += [{"word": "SOL", "clue": "Astro", "uses": 0}]
+    out = generate({"entries": entries, "wordCount": 4, "maxSize": 9}, 3)
+    assert len(_words(out)) >= 3
+
+
+def test_api_several_per_page_do_not_share_words():
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    client = TestClient(create_app())
+    r = client.post("/generate/crossword", json={"params": {"entries": load("general"), "maxSize": 13, "wordCount": 10}, "seed": 4, "count": 2})
+    assert r.status_code == 200
+    a, b = r.json()["items"]
+    assert not (_words(a) & _words(b))

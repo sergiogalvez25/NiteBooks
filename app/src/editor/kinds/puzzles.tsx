@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Download } from 'lucide-react'
+import { Download, Repeat } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox, Field, Input, Label, Switch, Textarea } from '@/components/ui/primitives'
 import { Select } from '@/components/ui/select'
@@ -7,6 +7,7 @@ import type { ClueEntry } from '@/lib/resources'
 import { LEX_ALL, isLexId } from '@/lib/lexicon'
 import { Coverage, LevelSelect, cluesForPage, resolveWordSource, themeName, useWordSourceOptions, wordsForPage } from './sources'
 import type { Book, Page } from '@/lib/model'
+import { crosswordWords } from '@/lib/repeats'
 import { FieldRow, NumberField, Segmented } from '../ui'
 import { generateViaBackend, registerKind, type KindFormProps } from './registry'
 
@@ -234,6 +235,60 @@ async function arrowwordClues(page: Page): Promise<ClueEntry[]> {
   const all = await cluesForPage({ ...page, params: { ...page.params, clueListId: LEX_ALL } }, 'short')
   return [...chosen, ...all]
 }
+/**
+ * Which answers of this page already appear in other crosswords: of this book (with
+ * their pages) and of the other books of the library.
+ */
+function CrosswordRepeats({ page, book }: KindFormProps) {
+  const [otherBooks, setOtherBooks] = useState<Record<string, number>>({})
+  const own = crosswordWords(page)
+  const key = own.map((w) => w.join(',')).join('|')
+  useEffect(() => {
+    let alive = true
+    void window.api.usage
+      .counts(book.id)
+      .then((u) => alive && setOtherBooks(u.words))
+      .catch(() => undefined)
+    return () => {
+      alive = false
+    }
+  }, [book.id, key])
+  if (!own.length) return null
+  const inBook = new Map<string, number[]>()
+  for (const p of book.pages) {
+    if (p.id === page.id) continue
+    for (const words of crosswordWords(p)) for (const w of words) inBook.set(w, [...new Set([...(inBook.get(w) ?? []), p.index])])
+  }
+  // several crosswords on this page sharing a word also count as a repeat
+  const onPage = new Map<string, number>()
+  for (const words of own) for (const w of words) onPage.set(w, (onPage.get(w) ?? 0) + 1)
+  const rows = [...onPage.keys()]
+    .map((w) => ({ w, pages: inBook.get(w) ?? [], here: (onPage.get(w) ?? 0) > 1, books: otherBooks[w] ?? 0 }))
+    .filter((r) => r.pages.length || r.here || r.books)
+    .sort((a, b) => b.pages.length - a.pages.length || b.books - a.books || a.w.localeCompare(b.w))
+  const total = onPage.size
+  return (
+    <div className="space-y-1.5 rounded-md border p-2.5" data-testid="crossword-repeats">
+      <p className="flex items-center gap-1.5 text-[11px] font-medium">
+        <Repeat className="h-3 w-3 text-primary" />
+        {rows.length ? `${rows.length} de ${total} palabras ya salen en otros crucigramas` : `Ninguna de las ${total} palabras se repite`}
+      </p>
+      {rows.length > 0 && (
+        <ul className="max-h-36 space-y-0.5 overflow-y-auto text-[11px] text-muted-foreground">
+          {rows.map((r) => (
+            <li key={r.w} data-testid="crossword-repeat">
+              <span className="font-medium text-foreground">{r.w}</span>
+              {r.pages.length > 0 && ` · en este libro, pág. ${r.pages.slice(0, 6).join(', ')}${r.pages.length > 6 ? '…' : ''}`}
+              {r.here && ' · repetida en esta página'}
+              {r.books > 0 && ` · en ${r.books} página(s) de otros libros`}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 function CrosswordForm(props: KindFormProps) {
   const { page, setParams } = props
   const p = page.params
@@ -257,6 +312,7 @@ function CrosswordForm(props: KindFormProps) {
         <Input value={p.theme ?? ''} onChange={(e) => setParams({ theme: e.target.value })} />
       </FieldRow>
       <LargePrint {...props} onToggle={(on) => (on ? { maxSize: 11, wordCount: 9 } : { maxSize: 13, wordCount: 12 })} />
+      <CrosswordRepeats {...props} />
     </div>
   )
 }

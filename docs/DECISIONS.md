@@ -131,5 +131,14 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Guía de las series** en `resources/fastbooks/series/GUIA-SERIES.md`, con los JSON de cada volumen en la misma carpeta. Los generan `scripts/build_series.py` (sopas, Mente Activa y Mini Genios: reparte las palabras sin repetir dentro de cada libro) y `scripts/build_series_extra.py` (sudokus, mandalas y Navidad).
 - **Coherencia de serie**: los volúmenes comparten plantilla, composición de portada y textos, y cambian la paleta (`format.overrides`) y la dificultad.
 - **Libros para colorear con el interior en B/N y a una cara** (reverso en blanco): es lo habitual y abarata mucho la impresión; la portada sale siempre a color. Las series de pasatiempos van con el interior a color, porque se pidieron «con color»; la guía explica cómo pasarlas a B/N.
-- **Crucigramas con palabras propias por página** (`entries`): el generador automático prefiere siempre las palabras más largas del tema y se repiten mucho en un libro. Queda pendiente corregirlo en el generador.
+- **Crucigramas con palabras propias por página** (`entries`): se hizo así cuando el generador automático repetía las palabras más largas del tema. Ya está corregido (ver «Crucigramas sin palabras repetidas»).
 
+## Crucigramas sin palabras repetidas
+
+- **Causa del fallo**: la app enviaba las pistas ordenadas de menos a más usadas, pero el generador las reordenaba por longitud y siempre arrancaba con las más largas del tema (NUTRICIONISTA salía en 32 de 70 crucigramas).
+- **Uso por palabra**: cada entrada lleva `uses`, el número de páginas de la biblioteca que ya usan la palabra. Al regenerar una página no cuentan sus propias palabras.
+- **Generador**: trabaja con un grupo de las palabras menos usadas (al menos 3 veces las pedidas, mínimo 30). Dentro del grupo coloca primero las largas, que forman el esqueleto, y deja al final las ya usadas. Solo amplía el grupo, que puede incluir palabras usadas, si no consigue cruzar las pedidas. Entre intentos con las mismas palabras colocadas, elige el que repite menos.
+- **Varios crucigramas por página**: cada uno evita las palabras de los anteriores.
+- **Resultado** (simulación de 70 crucigramas con todo el léxico): antes 84 palabras repetidas y un máximo de 32 apariciones; ahora 840 palabras distintas sin ninguna repetida.
+- **Visibilidad**: el formulario del crucigrama muestra qué palabras de la página salen en otros crucigramas (páginas de este libro y páginas de otros libros). La comprobación previa a exportar añade el aviso «Palabras repetidas en los crucigramas» con las más repetidas y sus páginas. Es un aviso, no bloquea la exportación.
+- Los libros ya generados no cambian solos: hay que regenerar sus crucigramas.

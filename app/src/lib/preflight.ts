@@ -2,6 +2,7 @@ import { KDP } from './kdpSpecs'
 import { effectiveMargins, kdpGeometry, minMargins } from './geometry'
 import { pageWarnings } from './quality'
 import type { Book } from './model'
+import { crosswordRepeats, repeatsSummary } from './repeats'
 
 export type CheckLevel = 'ok' | 'warning' | 'error'
 
@@ -86,6 +87,17 @@ export function preflight(book: Book, fonts: FontLicense[]): PreflightCheck[] {
   })
 
   if (other.length) checks.push({ id: 'quality', label: 'Otros avisos de calidad', level: 'warning', detail: `Revisa ${other.length} página(s).`, pages: other })
+
+  if (book.pages.some((p) => p.kind === 'crossword' && p.generated)) {
+    const reps = crosswordRepeats(book)
+    checks.push({
+      id: 'repeats',
+      label: 'Palabras repetidas en los crucigramas',
+      level: reps.length ? 'warning' : 'ok',
+      detail: reps.length ? `${reps.length} palabra(s) salen en más de un crucigrama: ${repeatsSummary(reps)}.` : 'Ninguna respuesta se repite.',
+      pages: [...new Set(reps.flatMap((r) => r.pages))].sort((a, b) => a - b)
+    })
+  }
 
   const k = book.metadata.kdp
   const missing = [!k.title.trim() && 'título', !k.author.trim() && 'autor'].filter(Boolean)

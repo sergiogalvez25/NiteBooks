@@ -18,6 +18,8 @@ export function parseLines(content: string): string[] {
 export interface ClueEntry {
   word: string
   clue: string
+  /** Pages of the library that already use the word (anti-repetition hint for generators). */
+  uses?: number
 }
 
 export function parseClues(content: string): ClueEntry[] {

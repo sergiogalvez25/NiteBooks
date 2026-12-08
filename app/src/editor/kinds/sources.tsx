@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react'
 import { Select } from '@/components/ui/select'
 import { Field } from '@/components/ui/primitives'
 import { listTextResources, loadClues, loadWordlist, useTextResources, type ClueEntry } from '@/lib/resources'
-import { LEX_ALL, LEX_PREFIX, isLexId, lexiconEntries, lexiconIndex, lexiconPhrases, normKey, pickClues, pickPhrases, pickWords } from '@/lib/lexicon'
+import { LEX_ALL, LEX_PREFIX, extractUsage, isLexId, lexiconEntries, lexiconIndex, lexiconPhrases, normKey, pickClues, pickPhrases, pickWords, type Usage } from '@/lib/lexicon'
 import type { LexiconThemeInfo } from '@/shared/api'
 import type { Page } from '@/lib/model'
 
@@ -70,12 +70,27 @@ export async function phrasesForPage(page: Page, want: number): Promise<string[]
   return pickPhrases(bank.phrases, { want, level: Number(page.params.phraseLevel ?? 1), usage: u.clues, seed: page.seed }).map((p) => p.t)
 }
 
-/** word;clue entries for crosswords (long clues) and arrowwords (short clues). */
+/**
+ * Usage counts without the page's own current content: regenerating a page must not
+ * count the words it is about to replace as "used elsewhere".
+ */
+export async function countsWithoutPage(page: Page): Promise<{ words: Usage; clues: Usage }> {
+  const u = await counts()
+  if (!page.generated) return u
+  const own = extractUsage(page.kind, page.generated)
+  const words = { ...u.words }
+  const clues = { ...u.clues }
+  for (const w of new Set(own.words)) if (words[w]) words[w] -= 1
+  for (const c of new Set(own.clues)) if (clues[c]) clues[c] -= 1
+  return { words, clues }
+}
+
+/** word;clue entries for crosswords (long clues) and arrowwords (short clues), with their usage. */
 export async function cluesForPage(page: Page, kind: 'short' | 'long'): Promise<ClueEntry[]> {
   const listId = page.params.clueListId || LEX_ALL
-  if (!isLexId(listId)) return loadClues(listId)
+  const u = await countsWithoutPage(page)
+  if (!isLexId(listId)) return (await loadClues(listId)).map((e) => ({ ...e, uses: u.words[normKey(e.word)] ?? 0 }))
   const entries = await lexiconEntries(listId)
-  const u = await counts()
   return pickClues(entries, { kind, maxLevel: Number(page.params.level ?? 3), wordUsage: u.words, clueUsage: u.clues, seed: page.seed })
 }
 
