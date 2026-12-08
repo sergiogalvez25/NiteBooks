@@ -1,0 +1,149 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 6602,
+  "book": {
+    "title": "Dibujos de Navidad 2",
+    "subtitle": "28 dibujos navideños para colorear · Niños de 5 a 9 años",
+    "author": "Nite Books",
+    "series": "Dibujos de Navidad",
+    "volume": "2",
+    "description": "Volumen 2 de «Dibujos de Navidad», la serie de dibujos navideños para colorear para niños y niñas de 5 a 9 años. 28 dibujos originales, con más detalles y paisajes nevados: árboles, muñecos de nieve, regalos, campanas, calcetines, casitas de jengibre, coronas y mucho más.\n\nCada dibujo va impreso a una sola cara, con el reverso en blanco, para que las ceras y los rotuladores no traspasen y se pueda recortar para decorar la casa en Navidad. Un regalo ideal para el calendario de Adviento, el día de Navidad o los Reyes.\n\n• 28 dibujos navideños originales\n• Para niños de 5 a 9 años\n• Impresos a una cara\n• Formato grande (21,6 × 27,9 cm)",
+    "keywords": [
+      "libro para colorear navidad niños",
+      "dibujos de navidad para colorear",
+      "colorear niños de 5 a 9 años",
+      "regalo de navidad para niños",
+      "actividades de navidad",
+      "cuaderno para colorear",
+      "regalo reyes magos niños"
+    ],
+    "categories": "Libros > Infantil > Actividades > Libros para colorear",
+    "ageRange": "5-9 años",
+    "language": "Español",
+    "paperType": "white"
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "navidad",
+    "colorMode": "bw",
+    "overrides": {
+      "palette": [
+        "#0d1b2a",
+        "#1d4e89",
+        "#c1121f",
+        "#e8f1fb"
+      ],
+      "frame": {
+        "color": "#0d1b2a"
+      }
+    }
+  },
+  "plan": {
+    "singleSided": true,
+    "backStyle": "blank",
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 28,
+      "params": {
+        "source": "christmas",
+        "lineWidthPt": 2.1,
+        "title": {
+          "cycle": [
+            "El árbol de Navidad",
+            "La taza de chocolate",
+            "El copo de nieve",
+            "Las velas",
+            "Las campanas",
+            "Las bolas del árbol",
+            "La estrella",
+            "La casita de jengibre",
+            "El muñeco de nieve",
+            "Los regalos",
+            "Los bastones de caramelo",
+            "La corona de Navidad",
+            "La galleta de jengibre",
+            "El calcetín navideño",
+            "El muñeco de nieve",
+            "Las velas",
+            "Los bastones de caramelo",
+            "El árbol de Navidad",
+            "La estrella",
+            "La casita de jengibre",
+            "Las bolas del árbol",
+            "El copo de nieve",
+            "La corona de Navidad",
+            "El calcetín navideño",
+            "La galleta de jengibre",
+            "Los regalos",
+            "Las campanas",
+            "La taza de chocolate"
+          ]
+        },
+        "christmas": {
+          "motif": {
+            "cycle": [
+              "tree",
+              "mug",
+              "snowflake",
+              "candles",
+              "bells",
+              "ornaments",
+              "star",
+              "house",
+              "snowman",
+              "gifts",
+              "candycane",
+              "wreath",
+              "gingerbread",
+              "stocking",
+              "snowman",
+              "candles",
+              "candycane",
+              "tree",
+              "star",
+              "house",
+              "ornaments",
+              "snowflake",
+              "wreath",
+              "stocking",
+              "gingerbread",
+              "gifts",
+              "bells",
+              "mug"
+            ]
+          },
+          "complexity": 3,
+          "background": true
+        }
+      }
+    }
+  ],
+  "extras": {
+    "belongs_to": {
+      "text": "Este libro de Navidad pertenece a:"
+    },
+    "copyright": {
+      "text": "© {year} {author}. Todos los derechos reservados.\n\n{title}. Dibujos originales hechos con NiteBooks, sin inteligencia artificial."
+    }
+  },
+  "cover": {
+    "tagline": "28 dibujos para colorear",
+    "backText": "Volumen 2 de «Dibujos de Navidad»: 28 dibujos navideños originales para colorear, para niños de 5 a 9 años, impresos a una cara.",
+    "backPoints": [
+      "28 dibujos de Navidad",
+      "Para niños de 5 a 9 años",
+      "Impresos a una cara",
+      "Formato grande"
+    ]
+  }
+}

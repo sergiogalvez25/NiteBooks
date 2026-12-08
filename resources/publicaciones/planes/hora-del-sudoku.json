@@ -1,0 +1,267 @@
+{
+  "nitebooks": "pinterest/1",
+  "name": "Hora del Sudoku (3 volúmenes)",
+  "boards": [
+    {
+      "id": "serie",
+      "name": "Hora del Sudoku · Libros de sudokus",
+      "color": "#1b998b",
+      "description": "La serie Hora del Sudoku: libros de sudokus 9 × 9 para adultos, dos por página y con soluciones, en tres niveles de dificultad (fácil, difícil y experto)."
+    },
+    {
+      "id": "logica",
+      "name": "Sudokus y juegos de lógica",
+      "color": "#3d6a9e",
+      "description": "Sudokus, kakuros y laberintos para entrenar la lógica y la concentración. Ideas de libros de pasatiempos para adultos y pasatiempos imprimibles."
+    },
+    {
+      "id": "regalos",
+      "name": "Regalos para amantes de los pasatiempos",
+      "color": "#e60023",
+      "description": "Ideas de regalo para quien disfruta con los pasatiempos: libros de sudokus, crucigramas y juegos de ingenio para Navidad, cumpleaños y el día del padre o de la madre."
+    },
+    {
+      "id": "memoria",
+      "name": "Ejercicios para la mente y la memoria",
+      "color": "#7c3aed",
+      "description": "Ejercicios para mantener la mente activa: pasatiempos variados, juegos de memoria y de lógica para adultos y mayores."
+    }
+  ],
+  "schedule": {
+    "start": "2026-12-26",
+    "everyDays": 1,
+    "times": [
+      "16:00"
+    ]
+  },
+  "pins": [
+    {
+      "board": "serie",
+      "book": "Hora del Sudoku 1",
+      "image": "Montaje del libro.png",
+      "title": "Hora del Sudoku: 480 sudokus en tres niveles",
+      "description": "Tres libros con 160 sudokus 9 × 9 cada uno: de fácil a medio, de medio a difícil y de difícil a experto. Dos por página y con soluciones. Elige tu nivel y sube cuando quieras.",
+      "altText": "Libro Hora del Sudoku 1, primer volumen de la serie",
+      "hashtags": [
+        "sudoku",
+        "sudokus",
+        "sudokuparaadultos",
+        "pasatiempos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Hora del Sudoku 1",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Hora del Sudoku 1: 160 sudokus de fácil a medio, 2 por página",
+      "description": "160 sudokus clásicos 9 × 9 de fácil a medio, con cuadrículas amplias y soluciones al final. Volumen 1 de la serie Hora del Sudoku. ¡Guárdalo para tu próximo café!",
+      "altText": "Portada del libro de sudokus Hora del Sudoku 1",
+      "hashtags": [
+        "sudoku",
+        "sudokus",
+        "sudokuparaadultos",
+        "pasatiempos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Hora del Sudoku 2",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para amantes del sudoku: Hora del Sudoku 2 (de medio a difícil)",
+      "description": "Hora del Sudoku 2 incluye 160 sudokus de medio a difícil con soluciones. Un regalo práctico para quien no sale de casa sin su lápiz: Navidad, cumpleaños, el día del padre o de la madre.",
+      "altText": "Portada de Hora del Sudoku 2 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "sudoku",
+        "regalosoriginales",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Hora del Sudoku 3",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Hora del Sudoku 3: 160 sudokus de difícil a experto, 2 por página",
+      "description": "160 sudokus clásicos 9 × 9 de difícil a experto, con cuadrículas amplias y soluciones al final. Volumen 3 de la serie Hora del Sudoku. ¡Guárdalo para tu próximo café!",
+      "altText": "Portada del libro de sudokus Hora del Sudoku 3",
+      "hashtags": [
+        "sudoku",
+        "sudokus",
+        "sudokuparaadultos",
+        "pasatiempos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "memoria",
+      "book": "Hora del Sudoku 1",
+      "image": "Montaje del libro.png",
+      "title": "Un sudoku al día para mantener la mente activa (Hora del Sudoku 1)",
+      "description": "Propósito para este año: unos minutos de lógica cada día. Los sudokus entrenan la concentración y la paciencia, y este libro trae 160 para todo el trimestre.",
+      "altText": "Montaje del libro Hora del Sudoku 1 abierto por dos páginas de sudokus",
+      "hashtags": [
+        "mentesana",
+        "ejerciciosmentales",
+        "sudoku",
+        "propositos"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Hora del Sudoku 2",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Hora del Sudoku 2: 160 sudokus de medio a difícil, 2 por página",
+      "description": "160 sudokus clásicos 9 × 9 de medio a difícil, con cuadrículas amplias y soluciones al final. Volumen 2 de la serie Hora del Sudoku. ¡Guárdalo para tu próximo café!",
+      "altText": "Portada del libro de sudokus Hora del Sudoku 2",
+      "hashtags": [
+        "sudoku",
+        "sudokus",
+        "sudokuparaadultos",
+        "pasatiempos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Hora del Sudoku 3",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para amantes del sudoku: Hora del Sudoku 3 (de difícil a experto)",
+      "description": "Hora del Sudoku 3 incluye 160 sudokus de difícil a experto con soluciones. Un regalo práctico para quien no sale de casa sin su lápiz: Navidad, cumpleaños, el día del padre o de la madre.",
+      "altText": "Portada de Hora del Sudoku 3 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "sudoku",
+        "regalosoriginales",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "logica",
+      "book": "Hora del Sudoku 1",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Así son las páginas de Hora del Sudoku 1: 2 sudokus por página",
+      "description": "Dos sudokus 9 × 9 por página, con números grandes y espacio para anotar candidatos. Nivel de fácil a medio; la dificultad sube poco a poco a lo largo del libro.",
+      "altText": "Cuatro páginas interiores de Hora del Sudoku 1 con sudokus",
+      "hashtags": [
+        "sudoku",
+        "juegosdelogica",
+        "pasatiempos",
+        "concentracion"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "memoria",
+      "book": "Hora del Sudoku 2",
+      "image": "Montaje del libro.png",
+      "title": "Un sudoku al día para mantener la mente activa (Hora del Sudoku 2)",
+      "description": "Propósito para este año: unos minutos de lógica cada día. Los sudokus entrenan la concentración y la paciencia, y este libro trae 160 para todo el trimestre.",
+      "altText": "Montaje del libro Hora del Sudoku 2 abierto por dos páginas de sudokus",
+      "hashtags": [
+        "mentesana",
+        "ejerciciosmentales",
+        "sudoku",
+        "propositos"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "logica",
+      "book": "Hora del Sudoku 3",
+      "image": "Página de muestra 1.png",
+      "title": "Sudokus de nivel experto: ¿te atreves?",
+      "description": "Si los sudokus fáciles ya no te bastan, Hora del Sudoku 3 trae 160 sudokus de difícil a experto, con soluciones para comprobar tus respuestas.",
+      "altText": "Página de muestra de Hora del Sudoku 3 con sudokus difíciles",
+      "hashtags": [
+        "sudokuexperto",
+        "sudoku",
+        "retos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Hora del Sudoku 1",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para amantes del sudoku: Hora del Sudoku 1 (de fácil a medio)",
+      "description": "Hora del Sudoku 1 incluye 160 sudokus de fácil a medio con soluciones. Un regalo práctico para quien no sale de casa sin su lápiz: Navidad, cumpleaños, el día del padre o de la madre.",
+      "altText": "Portada de Hora del Sudoku 1 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "sudoku",
+        "regalosoriginales",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "logica",
+      "book": "Hora del Sudoku 2",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Así son las páginas de Hora del Sudoku 2: 2 sudokus por página",
+      "description": "Dos sudokus 9 × 9 por página, con números grandes y espacio para anotar candidatos. Nivel de medio a difícil; la dificultad sube poco a poco a lo largo del libro.",
+      "altText": "Cuatro páginas interiores de Hora del Sudoku 2 con sudokus",
+      "hashtags": [
+        "sudoku",
+        "juegosdelogica",
+        "pasatiempos",
+        "concentracion"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "memoria",
+      "book": "Hora del Sudoku 3",
+      "image": "Montaje del libro.png",
+      "title": "Un sudoku al día para mantener la mente activa (Hora del Sudoku 3)",
+      "description": "Propósito para este año: unos minutos de lógica cada día. Los sudokus entrenan la concentración y la paciencia, y este libro trae 160 para todo el trimestre.",
+      "altText": "Montaje del libro Hora del Sudoku 3 abierto por dos páginas de sudokus",
+      "hashtags": [
+        "mentesana",
+        "ejerciciosmentales",
+        "sudoku",
+        "propositos"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "logica",
+      "book": "Hora del Sudoku 3",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Así son las páginas de Hora del Sudoku 3: 2 sudokus por página",
+      "description": "Dos sudokus 9 × 9 por página, con números grandes y espacio para anotar candidatos. Nivel de difícil a experto; la dificultad sube poco a poco a lo largo del libro.",
+      "altText": "Cuatro páginas interiores de Hora del Sudoku 3 con sudokus",
+      "hashtags": [
+        "sudoku",
+        "juegosdelogica",
+        "pasatiempos",
+        "concentracion"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    }
+  ]
+}

@@ -1,0 +1,1780 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 3201,
+  "book": {
+    "title": "Mente Activa 1",
+    "subtitle": "80 pasatiempos variados para entrenar la mente · Nivel fácil a medio",
+    "author": "Nite Books",
+    "series": "Mente Activa",
+    "volume": "1",
+    "description": "Volumen 1 de «Mente Activa» (nivel fácil a medio): 80 pasatiempos variados que se alternan página a página para entrenar la memoria, la lógica y el vocabulario sin caer en la rutina. Interior a todo color en tonos verde salvia.\n\n• 20 sopas de letras temáticas\n• 20 sudokus\n• 12 crucigramas\n• 12 autodefinidos\n• 10 laberintos\n• 6 kakuros\n• Soluciones al final\n\nCada volumen de la serie sube un poco la dificultad: empieza por el 1 o elige tu nivel.",
+    "keywords": [
+      "pasatiempos variados adultos",
+      "libro de pasatiempos a color",
+      "crucigramas y autodefinidos",
+      "sudoku y sopa de letras",
+      "ejercicios para la mente",
+      "juegos de lógica",
+      "regalo original"
+    ],
+    "categories": "Libros > Pasatiempos y juegos > Juegos de lógica",
+    "language": "Español",
+    "ageRange": "Adultos",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mente Activa 1 – 80 pasatiempos variados a color: sudokus, crucigramas y más (PDF)",
+      "tags": [
+        "pasatiempos",
+        "sudoku",
+        "crucigramas",
+        "autodefinidos",
+        "sopa de letras",
+        "laberintos",
+        "kakuro",
+        "imprimible",
+        "a color",
+        "adultos",
+        "logica",
+        "en español",
+        "mente activa"
+      ]
+    }
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "mente-zen",
+    "colorMode": "color",
+    "overrides": {
+      "palette": [
+        "#2f3e46",
+        "#52796f",
+        "#84a98c",
+        "#cad2c5"
+      ],
+      "frame": {
+        "color": "#2f3e46"
+      }
+    }
+  },
+  "plan": {
+    "order": "interleaved",
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "wordsearch",
+      "count": 20,
+      "params": {
+        "source": {
+          "cycle": [
+            "animales",
+            "comida",
+            "geografia",
+            "plantas",
+            "casa",
+            "mar",
+            "espacio",
+            "salud",
+            "calendario",
+            "emociones"
+          ]
+        },
+        "theme": {
+          "cycle": [
+            "Animales",
+            "Comida",
+            "Geografía",
+            "Plantas",
+            "La casa",
+            "El mar",
+            "El espacio",
+            "Salud",
+            "Calendario",
+            "Emociones"
+          ]
+        },
+        "level": 1,
+        "rows": 15,
+        "cols": 15,
+        "wordCount": 15,
+        "directions": {
+          "horizontal": true,
+          "vertical": true,
+          "diagonal": true,
+          "reversed": false
+        }
+      },
+      "pages": [
+        {
+          "words": [
+            "toro",
+            "jirafa",
+            "koala",
+            "gato",
+            "zorro",
+            "oso",
+            "rinoceronte",
+            "saltamontes",
+            "león",
+            "ardilla",
+            "pingüino",
+            "ciervo",
+            "cordero",
+            "delfín",
+            "murciélago"
+          ]
+        },
+        {
+          "words": [
+            "hamburguesa",
+            "mantequilla",
+            "sal",
+            "zumo",
+            "castaña",
+            "jamón",
+            "flan",
+            "postre",
+            "hornear",
+            "tostada",
+            "olla",
+            "bocadillo",
+            "filete",
+            "merienda",
+            "delantal"
+          ]
+        },
+        {
+          "words": [
+            "parís",
+            "berlín",
+            "asia",
+            "argentina",
+            "chile",
+            "everest",
+            "madrid",
+            "andes",
+            "china",
+            "sur",
+            "japón",
+            "brasil",
+            "europa",
+            "canadá",
+            "sevilla"
+          ]
+        },
+        {
+          "words": [
+            "hierba",
+            "tronco",
+            "tallo",
+            "amapola",
+            "cactus",
+            "regar",
+            "arbusto",
+            "tulipán",
+            "sembrar",
+            "rama",
+            "espina",
+            "trébol",
+            "margarita",
+            "raíz",
+            "pino"
+          ]
+        },
+        {
+          "words": [
+            "sofá",
+            "pasillo",
+            "cocina",
+            "bombilla",
+            "balcón",
+            "pared",
+            "microondas",
+            "alfombra",
+            "dormitorio",
+            "cepillo",
+            "jardín",
+            "cajón",
+            "chimenea",
+            "suelo",
+            "timbre"
+          ]
+        },
+        {
+          "words": [
+            "ancla",
+            "crema",
+            "sombrilla",
+            "océano",
+            "nadar",
+            "arena",
+            "gaviota",
+            "bañador",
+            "flotador",
+            "toalla",
+            "espuma",
+            "marinero",
+            "concha",
+            "faro",
+            "capitán"
+          ]
+        },
+        {
+          "words": [
+            "universo",
+            "galaxia",
+            "espacio",
+            "planeta",
+            "telescopio",
+            "marte",
+            "satélite",
+            "año",
+            "tierra",
+            "alienígena",
+            "saturno",
+            "luna",
+            "astronauta",
+            "sol",
+            "luz"
+          ]
+        },
+        {
+          "words": [
+            "descanso",
+            "latido",
+            "moratón",
+            "venda",
+            "herida",
+            "gripe",
+            "enfermo",
+            "deporte",
+            "curar",
+            "salud",
+            "pastilla",
+            "tirita",
+            "chichón",
+            "jarabe",
+            "estornudo"
+          ]
+        },
+        {
+          "words": [
+            "segundo",
+            "miércoles",
+            "tarde",
+            "abril",
+            "noviembre",
+            "fecha",
+            "diciembre",
+            "sábado",
+            "viernes",
+            "febrero",
+            "agosto",
+            "septiembre",
+            "ayer",
+            "vacaciones",
+            "marzo"
+          ]
+        },
+        {
+          "words": [
+            "aburrimiento",
+            "esperanza",
+            "nervios",
+            "susto",
+            "tristeza",
+            "valentía",
+            "cariño",
+            "sonrisa",
+            "amistad",
+            "calma",
+            "respeto",
+            "orgullo",
+            "llanto",
+            "bondad",
+            "ternura"
+          ]
+        },
+        {
+          "words": [
+            "burro",
+            "araña",
+            "lagarto",
+            "avestruz",
+            "cigüeña",
+            "topo",
+            "loro",
+            "cuervo",
+            "elefante",
+            "mono",
+            "perro",
+            "canario",
+            "cachorro",
+            "serpiente",
+            "conejo"
+          ]
+        },
+        {
+          "words": [
+            "tortita",
+            "batir",
+            "sartén",
+            "almuerzo",
+            "cocinar",
+            "harina",
+            "cereal",
+            "churro",
+            "croqueta",
+            "paella",
+            "magdalena",
+            "botella",
+            "golosina",
+            "ensalada",
+            "batidora"
+          ]
+        },
+        {
+          "words": [
+            "francia",
+            "perú",
+            "barcelona",
+            "amazonas",
+            "egipto",
+            "portugal",
+            "norte",
+            "alemania",
+            "tokio",
+            "méxico",
+            "este",
+            "canarias",
+            "roma",
+            "españa",
+            "baleares"
+          ]
+        },
+        {
+          "words": [
+            "roble",
+            "seta",
+            "menta",
+            "girasol",
+            "maceta",
+            "hoja",
+            "olivo",
+            "flor",
+            "alga",
+            "rosa",
+            "abeto",
+            "geranio",
+            "palmera",
+            "clavel",
+            "pétalo"
+          ]
+        },
+        {
+          "words": [
+            "sábana",
+            "armario",
+            "salón",
+            "lámpara",
+            "espejo",
+            "baño",
+            "peine",
+            "cortina",
+            "buzón",
+            "lavabo",
+            "cuna",
+            "lavadora",
+            "jabón",
+            "nevera",
+            "ventilador"
+          ]
+        },
+        {
+          "words": [
+            "vela",
+            "mar",
+            "isla",
+            "ola",
+            "pirata",
+            "cubo",
+            "tesoro",
+            "pala",
+            "castillo",
+            "remo",
+            "puerto",
+            "socorrista",
+            "bucear",
+            "buzo",
+            "naufragio"
+          ]
+        },
+        {
+          "words": [
+            "estrella",
+            "cohete",
+            "cometa",
+            "constelación",
+            "mercurio",
+            "órbita",
+            "asteroide",
+            "eclipse",
+            "venus",
+            "júpiter",
+            "astronomía",
+            "cosmos",
+            "atmósfera",
+            "meteorito",
+            "cráter"
+          ]
+        },
+        {
+          "words": [
+            "resfriado",
+            "fiebre",
+            "tos",
+            "sano",
+            "sueño",
+            "respirar",
+            "dolor",
+            "termómetro",
+            "médico",
+            "dentista",
+            "gafas",
+            "vacuna",
+            "ambulancia",
+            "hospital",
+            "consulta"
+          ]
+        },
+        {
+          "words": [
+            "martes",
+            "junio",
+            "octubre",
+            "mediodía",
+            "jueves",
+            "hoy",
+            "mañana",
+            "enero",
+            "semana",
+            "noche",
+            "minuto",
+            "lunes",
+            "hora",
+            "mayo",
+            "domingo"
+          ]
+        },
+        {
+          "words": [
+            "abrazo",
+            "paciencia",
+            "curiosidad",
+            "miedo",
+            "soledad",
+            "envidia",
+            "confianza",
+            "vergüenza",
+            "enfado",
+            "alegría",
+            "beso",
+            "sorpresa",
+            "felicidad",
+            "risa",
+            "amor"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "sudoku",
+      "count": 20,
+      "params": {
+        "size": 9,
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "crossword",
+      "count": 12,
+      "params": {
+        "source": "*",
+        "level": 1
+      },
+      "pages": [
+        {
+          "entries": [
+            {
+              "word": "postal",
+              "clue": "Tarjeta con una foto que se envía"
+            },
+            {
+              "word": "comedia",
+              "clue": "Obra de tema divertido"
+            },
+            {
+              "word": "venta",
+              "clue": "Acción de vender"
+            },
+            {
+              "word": "periódico",
+              "clue": "Publicación diaria de noticias"
+            },
+            {
+              "word": "hotel",
+              "clue": "Establecimiento donde alojarse"
+            },
+            {
+              "word": "escalón",
+              "clue": "Cada tramo horizontal donde se apoya el pie al subir"
+            },
+            {
+              "word": "carrito",
+              "clue": "Carro para la compra"
+            },
+            {
+              "word": "precio",
+              "clue": "Valor en dinero de algo"
+            },
+            {
+              "word": "barandilla",
+              "clue": "Antepecho de escaleras y balcones"
+            },
+            {
+              "word": "estreno",
+              "clue": "Primera proyección de una película"
+            },
+            {
+              "word": "noticias",
+              "clue": "Programa que cuenta lo que pasa"
+            },
+            {
+              "word": "dibujos",
+              "clue": "Películas de animación"
+            },
+            {
+              "word": "revista",
+              "clue": "Publicación periódica con artículos e imágenes"
+            },
+            {
+              "word": "compra",
+              "clue": "Lo que se adquiere pagando"
+            },
+            {
+              "word": "terror",
+              "clue": "Género que provoca miedo"
+            },
+            {
+              "word": "recuerdo",
+              "clue": "Objeto que se compra en un viaje"
+            },
+            {
+              "word": "escena",
+              "clue": "Fragmento de una película u obra"
+            },
+            {
+              "word": "vídeo",
+              "clue": "Grabación de imágenes en movimiento"
+            },
+            {
+              "word": "serie",
+              "clue": "Programa dividido en episodios"
+            },
+            {
+              "word": "premio",
+              "clue": "Recompensa por un mérito"
+            },
+            {
+              "word": "vidrio",
+              "clue": "Material duro y frágil"
+            },
+            {
+              "word": "casco",
+              "clue": "Gorro duro de seguridad"
+            },
+            {
+              "word": "ladrillo",
+              "clue": "Pieza de arcilla cocida para levantar muros"
+            },
+            {
+              "word": "hucha",
+              "clue": "Recipiente para ahorrar monedas"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "madera",
+              "clue": "Material que se obtiene del tronco"
+            },
+            {
+              "word": "barato",
+              "clue": "Que tiene un precio bajo"
+            },
+            {
+              "word": "tornado",
+              "clue": "Columna de viento que gira con violencia"
+            },
+            {
+              "word": "teja",
+              "clue": "Pieza curva de barro que cubre la casa"
+            },
+            {
+              "word": "director",
+              "clue": "Persona que dirige un rodaje"
+            },
+            {
+              "word": "rebajas",
+              "clue": "Época de precios más bajos"
+            },
+            {
+              "word": "turista",
+              "clue": "Persona que viaja por placer"
+            },
+            {
+              "word": "ahorro",
+              "clue": "Dinero que se reserva"
+            },
+            {
+              "word": "plano",
+              "clue": "Representación de una construcción"
+            },
+            {
+              "word": "tabla",
+              "clue": "Pieza de madera larga y delgada"
+            },
+            {
+              "word": "entrada",
+              "clue": "Billete para un espectáculo"
+            },
+            {
+              "word": "relámpago",
+              "clue": "Resplandor de una descarga eléctrica"
+            },
+            {
+              "word": "fachada",
+              "clue": "Parte delantera de un edificio"
+            },
+            {
+              "word": "excavadora",
+              "clue": "Máquina que excava la tierra"
+            },
+            {
+              "word": "cemento",
+              "clue": "Polvo que mezclado con agua se endurece"
+            },
+            {
+              "word": "monumento",
+              "clue": "Construcción de valor histórico o artístico"
+            },
+            {
+              "word": "nevada",
+              "clue": "Nieve caída de una vez"
+            },
+            {
+              "word": "azulejo",
+              "clue": "Pieza de cerámica vidriada"
+            },
+            {
+              "word": "aura",
+              "clue": "Halo"
+            },
+            {
+              "word": "asno",
+              "clue": "Burro"
+            },
+            {
+              "word": "brisa",
+              "clue": "Viento ligero y agradable"
+            },
+            {
+              "word": "cumbre",
+              "clue": "Punto más alto de una montaña"
+            },
+            {
+              "word": "anuncio",
+              "clue": "Mensaje para vender algo"
+            },
+            {
+              "word": "cielo",
+              "clue": "Espacio azul sobre la Tierra"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "naturaleza",
+              "clue": "Conjunto de seres y cosas que no ha hecho el ser humano"
+            },
+            {
+              "word": "nube",
+              "clue": "Masa de vapor de agua en el cielo"
+            },
+            {
+              "word": "nublado",
+              "clue": "Cubierto de nubes"
+            },
+            {
+              "word": "onda",
+              "clue": "Ondulación"
+            },
+            {
+              "word": "lazo",
+              "clue": "Atadura decorativa"
+            },
+            {
+              "word": "verano",
+              "clue": "Estación más cálida del año"
+            },
+            {
+              "word": "primavera",
+              "clue": "Estación entre el invierno y el verano"
+            },
+            {
+              "word": "invierno",
+              "clue": "Estación más fría del año"
+            },
+            {
+              "word": "soleado",
+              "clue": "Día despejado y luminoso"
+            },
+            {
+              "word": "huracán",
+              "clue": "Tormenta tropical con vientos violentos"
+            },
+            {
+              "word": "tormenta",
+              "clue": "Fenómeno con lluvia fuerte y descargas eléctricas"
+            },
+            {
+              "word": "bosque",
+              "clue": "Terreno poblado de árboles"
+            },
+            {
+              "word": "calor",
+              "clue": "Sensación de temperatura elevada"
+            },
+            {
+              "word": "granizo",
+              "clue": "Precipitación de bolitas de hielo"
+            },
+            {
+              "word": "niebla",
+              "clue": "Nube baja que impide ver"
+            },
+            {
+              "word": "actriz",
+              "clue": "Mujer que actúa en una obra"
+            },
+            {
+              "word": "charco",
+              "clue": "Agua detenida en un hoyo del suelo"
+            },
+            {
+              "word": "noticia",
+              "clue": "Información sobre algo reciente"
+            },
+            {
+              "word": "piedra",
+              "clue": "Materia mineral dura"
+            },
+            {
+              "word": "obra",
+              "clue": "Edificio en construcción"
+            },
+            {
+              "word": "oferta",
+              "clue": "Precio reducido"
+            },
+            {
+              "word": "ave",
+              "clue": "Animal con pico y alas"
+            },
+            {
+              "word": "zona",
+              "clue": "Parte de un territorio"
+            },
+            {
+              "word": "tarjeta",
+              "clue": "Pieza de plástico con la que se paga"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "nada",
+              "clue": "Ninguna cosa"
+            },
+            {
+              "word": "clima",
+              "clue": "Condiciones del tiempo propias de un lugar"
+            },
+            {
+              "word": "nieve",
+              "clue": "Agua helada que cae en copos"
+            },
+            {
+              "word": "otoño",
+              "clue": "Estación entre el verano y el invierno"
+            },
+            {
+              "word": "idea",
+              "clue": "Imagen que se forma en la mente"
+            },
+            {
+              "word": "orar",
+              "clue": "Rezar"
+            },
+            {
+              "word": "voz",
+              "clue": "Sonido que sale al hablar"
+            },
+            {
+              "word": "olor",
+              "clue": "Lo que se huele"
+            },
+            {
+              "word": "ala",
+              "clue": "Extremidad de las aves"
+            },
+            {
+              "word": "río",
+              "clue": "Corriente de agua que desemboca en el mar"
+            },
+            {
+              "word": "asa",
+              "clue": "Parte por donde se agarra una taza"
+            },
+            {
+              "word": "euro",
+              "clue": "Moneda que usan España, Francia o Italia"
+            },
+            {
+              "word": "aro",
+              "clue": "Círculo de metal o madera"
+            },
+            {
+              "word": "presentador",
+              "clue": "Persona que presenta un programa"
+            },
+            {
+              "word": "supermercado",
+              "clue": "Gran tienda de alimentos con carritos"
+            },
+            {
+              "word": "sala",
+              "clue": "Habitación grande"
+            },
+            {
+              "word": "tirar",
+              "clue": "Arrojar algo"
+            },
+            {
+              "word": "grande",
+              "clue": "Que supera el tamaño normal"
+            },
+            {
+              "word": "dama",
+              "clue": "Señora"
+            },
+            {
+              "word": "mundo",
+              "clue": "Planeta Tierra"
+            },
+            {
+              "word": "desear",
+              "clue": "Tener ganas de algo"
+            },
+            {
+              "word": "alegre",
+              "clue": "Que está de buen humor"
+            },
+            {
+              "word": "saltar",
+              "clue": "Separarse del suelo con un impulso"
+            },
+            {
+              "word": "mina",
+              "clue": "Excavación para sacar minerales"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "sabroso",
+              "clue": "Que tiene buen sabor"
+            },
+            {
+              "word": "caminar",
+              "clue": "Ir de un sitio a otro a pie"
+            },
+            {
+              "word": "preparar",
+              "clue": "Dejar algo listo"
+            },
+            {
+              "word": "suma",
+              "clue": "Operación de añadir"
+            },
+            {
+              "word": "juego",
+              "clue": "Diversión"
+            },
+            {
+              "word": "recordar",
+              "clue": "Traer algo a la memoria"
+            },
+            {
+              "word": "liebre",
+              "clue": "Parecida al conejo"
+            },
+            {
+              "word": "buitre",
+              "clue": "Ave carroñera"
+            },
+            {
+              "word": "perder",
+              "clue": "Dejar de tener algo o no vencer"
+            },
+            {
+              "word": "olmo",
+              "clue": "Árbol de sombra"
+            },
+            {
+              "word": "fresco",
+              "clue": "Que tiene poco tiempo o está frío"
+            },
+            {
+              "word": "vivo",
+              "clue": "Que tiene vida"
+            },
+            {
+              "word": "resta",
+              "clue": "Operación de quitar"
+            },
+            {
+              "word": "lata",
+              "clue": "Recipiente de metal"
+            },
+            {
+              "word": "esperar",
+              "clue": "Quedarse hasta que llegue alguien"
+            },
+            {
+              "word": "canto",
+              "clue": "Arte de la voz"
+            },
+            {
+              "word": "visitar",
+              "clue": "Ir a ver a alguien"
+            },
+            {
+              "word": "pena",
+              "clue": "Tristeza"
+            },
+            {
+              "word": "crecer",
+              "clue": "Aumentar de tamaño"
+            },
+            {
+              "word": "arreglar",
+              "clue": "Poner bien lo estropeado"
+            },
+            {
+              "word": "bandera",
+              "clue": "Símbolo de un país"
+            },
+            {
+              "word": "brillar",
+              "clue": "Despedir luz"
+            },
+            {
+              "word": "valiente",
+              "clue": "Que no tiene miedo"
+            },
+            {
+              "word": "rápido",
+              "clue": "Que se mueve con prisa"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "copa",
+              "clue": "Vaso con pie o premio deportivo"
+            },
+            {
+              "word": "pata",
+              "clue": "Extremidad de un animal"
+            },
+            {
+              "word": "bajo",
+              "clue": "Que tiene poca altura"
+            },
+            {
+              "word": "viajar",
+              "clue": "Trasladarse a otro lugar"
+            },
+            {
+              "word": "leopardo",
+              "clue": "Felino con manchas"
+            },
+            {
+              "word": "explicar",
+              "clue": "Hacer comprender algo"
+            },
+            {
+              "word": "alto",
+              "clue": "Que tiene mucha altura"
+            },
+            {
+              "word": "precioso",
+              "clue": "De gran belleza o valor"
+            },
+            {
+              "word": "travieso",
+              "clue": "Que hace travesuras"
+            },
+            {
+              "word": "yema",
+              "clue": "Parte amarilla del huevo"
+            },
+            {
+              "word": "despertar",
+              "clue": "Salir del sueño"
+            },
+            {
+              "word": "colgar",
+              "clue": "Poner algo sin que toque el suelo"
+            },
+            {
+              "word": "bailar",
+              "clue": "Mover el cuerpo al son de la música"
+            },
+            {
+              "word": "vestir",
+              "clue": "Cubrir el cuerpo con ropa"
+            },
+            {
+              "word": "jugar",
+              "clue": "Hacer algo para entretenerse"
+            },
+            {
+              "word": "alma",
+              "clue": "Parte inmaterial de una persona"
+            },
+            {
+              "word": "cruzar",
+              "clue": "Pasar de un lado a otro"
+            },
+            {
+              "word": "disfrutar",
+              "clue": "Pasarlo bien"
+            },
+            {
+              "word": "gota",
+              "clue": "Partícula pequeña de líquido"
+            },
+            {
+              "word": "mapache",
+              "clue": "Lleva antifaz"
+            },
+            {
+              "word": "pipa",
+              "clue": "Semilla del girasol"
+            },
+            {
+              "word": "seco",
+              "clue": "Que no tiene humedad"
+            },
+            {
+              "word": "justo",
+              "clue": "Que da a cada uno lo que le corresponde"
+            },
+            {
+              "word": "encontrar",
+              "clue": "Dar con algo o alguien"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "cantar",
+              "clue": "Emitir sonidos musicales con la voz"
+            },
+            {
+              "word": "compartir",
+              "clue": "Dar parte de lo que se tiene"
+            },
+            {
+              "word": "comprar",
+              "clue": "Obtener algo pagando"
+            },
+            {
+              "word": "loma",
+              "clue": "Elevación pequeña"
+            },
+            {
+              "word": "vino",
+              "clue": "Bebida fermentada de uva"
+            },
+            {
+              "word": "olvidar",
+              "clue": "Dejar de tener algo en la memoria"
+            },
+            {
+              "word": "llenar",
+              "clue": "Poner algo hasta arriba"
+            },
+            {
+              "word": "romper",
+              "clue": "Hacer pedazos algo"
+            },
+            {
+              "word": "lanzar",
+              "clue": "Echar algo con fuerza"
+            },
+            {
+              "word": "delgado",
+              "clue": "De poco grosor"
+            },
+            {
+              "word": "nudo",
+              "clue": "Atadura de cuerdas"
+            },
+            {
+              "word": "largo",
+              "clue": "Que tiene mucha longitud"
+            },
+            {
+              "word": "grulla",
+              "clue": "Ave zancuda"
+            },
+            {
+              "word": "correr",
+              "clue": "Moverse con rapidez"
+            },
+            {
+              "word": "cumple",
+              "clue": "Aniversario coloquial"
+            },
+            {
+              "word": "hilo",
+              "clue": "Hebra fina"
+            },
+            {
+              "word": "suave",
+              "clue": "Agradable al tacto"
+            },
+            {
+              "word": "oliva",
+              "clue": "Aceituna"
+            },
+            {
+              "word": "ambar",
+              "clue": "Color de la miel"
+            },
+            {
+              "word": "lodo",
+              "clue": "Tierra mojada"
+            },
+            {
+              "word": "bolsa",
+              "clue": "Sirve para llevar cosas"
+            },
+            {
+              "word": "yoga",
+              "clue": "Disciplina de posturas"
+            },
+            {
+              "word": "perezoso",
+              "clue": "Que no quiere trabajar"
+            },
+            {
+              "word": "ropa",
+              "clue": "Prendas de vestir"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "comer",
+              "clue": "Masticar y tragar alimentos"
+            },
+            {
+              "word": "musa",
+              "clue": "Inspiración"
+            },
+            {
+              "word": "planchar",
+              "clue": "Alisar la ropa"
+            },
+            {
+              "word": "velo",
+              "clue": "Tela que cubre"
+            },
+            {
+              "word": "celebrar",
+              "clue": "Hacer una fiesta por algo"
+            },
+            {
+              "word": "empujar",
+              "clue": "Mover algo apretándolo hacia delante"
+            },
+            {
+              "word": "imaginar",
+              "clue": "Crear imágenes en la mente"
+            },
+            {
+              "word": "tubo",
+              "clue": "Pieza alargada y hueca"
+            },
+            {
+              "word": "tema",
+              "clue": "Materia de la que se trata"
+            },
+            {
+              "word": "ayudar",
+              "clue": "Colaborar con alguien"
+            },
+            {
+              "word": "camaleon",
+              "clue": "Cambia de color"
+            },
+            {
+              "word": "hablar",
+              "clue": "Expresarse con palabras"
+            },
+            {
+              "word": "mentir",
+              "clue": "Decir algo falso"
+            },
+            {
+              "word": "maravilloso",
+              "clue": "Que causa admiración"
+            },
+            {
+              "word": "picante",
+              "clue": "Que quema en la boca"
+            },
+            {
+              "word": "dulce",
+              "clue": "Que tiene sabor de azúcar"
+            },
+            {
+              "word": "muro",
+              "clue": "Pared gruesa"
+            },
+            {
+              "word": "mirar",
+              "clue": "Fijar la vista en algo"
+            },
+            {
+              "word": "oscuro",
+              "clue": "Con poca luz"
+            },
+            {
+              "word": "tímido",
+              "clue": "Que siente vergüenza"
+            },
+            {
+              "word": "silencioso",
+              "clue": "Que no hace ruido"
+            },
+            {
+              "word": "cuidar",
+              "clue": "Ocuparse de alguien"
+            },
+            {
+              "word": "ojal",
+              "clue": "Agujero del botón"
+            },
+            {
+              "word": "asado",
+              "clue": "Carne cocinada al horno"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "conocer",
+              "clue": "Tener noticia de algo o alguien"
+            },
+            {
+              "word": "elegir",
+              "clue": "Seleccionar una opción"
+            },
+            {
+              "word": "londres",
+              "clue": "Capital del Reino Unido"
+            },
+            {
+              "word": "duro",
+              "clue": "Que no se deja rayar ni doblar"
+            },
+            {
+              "word": "profesor",
+              "clue": "Persona que se dedica a la enseñanza"
+            },
+            {
+              "word": "grito",
+              "clue": "Sonido fuerte con la voz"
+            },
+            {
+              "word": "preguntar",
+              "clue": "Pedir una respuesta"
+            },
+            {
+              "word": "generoso",
+              "clue": "Que comparte lo que tiene"
+            },
+            {
+              "word": "volar",
+              "clue": "Moverse por el aire"
+            },
+            {
+              "word": "contar",
+              "clue": "Enumerar o narrar"
+            },
+            {
+              "word": "mover",
+              "clue": "Cambiar de sitio"
+            },
+            {
+              "word": "cuba",
+              "clue": "Isla del Caribe con capital en La Habana"
+            },
+            {
+              "word": "lavar",
+              "clue": "Limpiar con agua"
+            },
+            {
+              "word": "atlántico",
+              "clue": "Océano entre América, Europa y África"
+            },
+            {
+              "word": "caliente",
+              "clue": "Que tiene una temperatura alta"
+            },
+            {
+              "word": "lasaña",
+              "clue": "Plato de láminas de pasta y relleno"
+            },
+            {
+              "word": "curioso",
+              "clue": "Que quiere saberlo todo"
+            },
+            {
+              "word": "viga",
+              "clue": "Madero del techo"
+            },
+            {
+              "word": "rusia",
+              "clue": "País con capital en Moscú"
+            },
+            {
+              "word": "entrar",
+              "clue": "Ir al interior de un lugar"
+            },
+            {
+              "word": "red",
+              "clue": "Tejido de cuerdas"
+            },
+            {
+              "word": "huir",
+              "clue": "Alejarse deprisa"
+            },
+            {
+              "word": "divertido",
+              "clue": "Que hace pasar un buen rato"
+            },
+            {
+              "word": "mojado",
+              "clue": "Que está empapado"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "limpiar",
+              "clue": "Dejar algo sin manchas"
+            },
+            {
+              "word": "caramelo",
+              "clue": "Dulce de azúcar fundido"
+            },
+            {
+              "word": "coger",
+              "clue": "Tomar algo con la mano"
+            },
+            {
+              "word": "joya",
+              "clue": "Adorno valioso"
+            },
+            {
+              "word": "peligroso",
+              "clue": "Que puede causar daño"
+            },
+            {
+              "word": "claro",
+              "clue": "Que tiene mucha luz"
+            },
+            {
+              "word": "pizza",
+              "clue": "Masa redonda horneada con queso y tomate"
+            },
+            {
+              "word": "pajaro",
+              "clue": "Animal que vuela"
+            },
+            {
+              "word": "tostadora",
+              "clue": "Aparato que dora las rebanadas de pan"
+            },
+            {
+              "word": "gracioso",
+              "clue": "Que hace reír"
+            },
+            {
+              "word": "estupendo",
+              "clue": "Muy bueno"
+            },
+            {
+              "word": "cantante",
+              "clue": "Persona que se dedica a cantar"
+            },
+            {
+              "word": "trepar",
+              "clue": "Subir agarrándose"
+            },
+            {
+              "word": "cazo",
+              "clue": "Recipiente con mango para calentar"
+            },
+            {
+              "word": "salado",
+              "clue": "Que tiene sal"
+            },
+            {
+              "word": "lagartija",
+              "clue": "Pequeño reptil que corre entre las piedras"
+            },
+            {
+              "word": "empezar",
+              "clue": "Dar inicio"
+            },
+            {
+              "word": "carpintero",
+              "clue": "Persona que construye muebles y objetos de madera"
+            },
+            {
+              "word": "puma",
+              "clue": "Felino americano"
+            },
+            {
+              "word": "chorizo",
+              "clue": "Embutido de cerdo con pimentón"
+            },
+            {
+              "word": "conducir",
+              "clue": "Guiar un vehículo"
+            },
+            {
+              "word": "pescar",
+              "clue": "Coger peces"
+            },
+            {
+              "word": "receta",
+              "clue": "Instrucciones para preparar un plato"
+            },
+            {
+              "word": "lento",
+              "clue": "Que tarda mucho"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "toga",
+              "clue": "Prenda del juez"
+            },
+            {
+              "word": "miedoso",
+              "clue": "Que se asusta con facilidad"
+            },
+            {
+              "word": "enseñar",
+              "clue": "Hacer que otro aprenda"
+            },
+            {
+              "word": "colombia",
+              "clue": "País sudamericano del café"
+            },
+            {
+              "word": "fuerte",
+              "clue": "Que levanta mucho peso sin esfuerzo"
+            },
+            {
+              "word": "vida",
+              "clue": "Lo que tienen los seres vivos"
+            },
+            {
+              "word": "pesado",
+              "clue": "Que tiene muchos kilos"
+            },
+            {
+              "word": "simpático",
+              "clue": "Que cae bien"
+            },
+            {
+              "word": "nutria",
+              "clue": "Nada en el río"
+            },
+            {
+              "word": "atrapar",
+              "clue": "Coger a quien huye"
+            },
+            {
+              "word": "polo",
+              "clue": "Cada extremo del eje de la Tierra"
+            },
+            {
+              "word": "cómic",
+              "clue": "Historia contada con viñetas"
+            },
+            {
+              "word": "sencillo",
+              "clue": "Sin complicaciones"
+            },
+            {
+              "word": "sucio",
+              "clue": "Que está lleno de manchas"
+            },
+            {
+              "word": "delicioso",
+              "clue": "Que tiene un sabor estupendo"
+            },
+            {
+              "word": "escuchar",
+              "clue": "Atender a lo que se oye"
+            },
+            {
+              "word": "cebra",
+              "clue": "Équido africano de rayas blancas y negras"
+            },
+            {
+              "word": "lisboa",
+              "clue": "Capital de Portugal"
+            },
+            {
+              "word": "famoso",
+              "clue": "Que conoce mucha gente"
+            },
+            {
+              "word": "coma",
+              "clue": "Signo para separar partes de una frase"
+            },
+            {
+              "word": "pintar",
+              "clue": "Cubrir de color una superficie"
+            },
+            {
+              "word": "sapo",
+              "clue": "Anfibio de piel rugosa que vive en tierra"
+            },
+            {
+              "word": "periquito",
+              "clue": "Pequeño loro doméstico de colores"
+            },
+            {
+              "word": "leña",
+              "clue": "Madera para el fuego"
+            }
+          ]
+        },
+        {
+          "entries": [
+            {
+              "word": "mariposa",
+              "clue": "Insecto que antes fue oruga"
+            },
+            {
+              "word": "lector",
+              "clue": "Persona que lee"
+            },
+            {
+              "word": "torpe",
+              "clue": "Que se mueve con poca habilidad"
+            },
+            {
+              "word": "camionero",
+              "clue": "Persona que transporta mercancías en camión"
+            },
+            {
+              "word": "cacahuete",
+              "clue": "Fruto seco que crece bajo tierra"
+            },
+            {
+              "word": "oler",
+              "clue": "Percibir los olores"
+            },
+            {
+              "word": "encender",
+              "clue": "Poner en marcha o hacer arder"
+            },
+            {
+              "word": "dibujar",
+              "clue": "Representar algo con líneas"
+            },
+            {
+              "word": "flotar",
+              "clue": "Mantenerse sobre el agua"
+            },
+            {
+              "word": "gritar",
+              "clue": "Hablar muy alto"
+            },
+            {
+              "word": "ternero",
+              "clue": "Bóvido joven que aún mama"
+            },
+            {
+              "word": "fila",
+              "clue": "Personas o cosas una tras otra"
+            },
+            {
+              "word": "amable",
+              "clue": "Que trata bien a los demás"
+            },
+            {
+              "word": "tranquilo",
+              "clue": "Que está en calma"
+            },
+            {
+              "word": "taco",
+              "clue": "Palabrota"
+            },
+            {
+              "word": "capítulo",
+              "clue": "Cada división de un libro"
+            },
+            {
+              "word": "cocodrilo",
+              "clue": "Gran reptil de mandíbulas potentes que vive en ríos"
+            },
+            {
+              "word": "cambiar",
+              "clue": "Hacer que algo sea distinto"
+            },
+            {
+              "word": "pacífico",
+              "clue": "Océano más grande del planeta"
+            },
+            {
+              "word": "débil",
+              "clue": "Que tiene poca fuerza"
+            },
+            {
+              "word": "calentar",
+              "clue": "Subir la temperatura"
+            },
+            {
+              "word": "arroz",
+              "clue": "Cereal de grano pequeño muy cultivado en Asia"
+            },
+            {
+              "word": "pico",
+              "clue": "Boca dura de los pájaros"
+            },
+            {
+              "word": "nuevo",
+              "clue": "Que se ha hecho o comprado hace poco"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "arrowword",
+      "count": 12,
+      "params": {
+        "source": "*",
+        "level": 1
+      }
+    },
+    {
+      "kind": "maze",
+      "count": 10,
+      "params": {
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium"
+          ]
+        },
+        "shape": {
+          "cycle": [
+            "rect",
+            "circular"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "kakuro",
+      "count": 6,
+      "params": {
+        "difficulty": {
+          "progression": [
+            "easy"
+          ]
+        }
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo se juega",
+      "text": "Sopas de letras: busca las palabras de la lista en la cuadrícula.\n\nSudokus: completa cada fila, columna y bloque de 3×3 con los números del 1 al 9 sin repetir.\n\nCrucigramas: escribe en las casillas las palabras que responden a cada definición.\n\nAutodefinidos: las definiciones están dentro de la cuadrícula; la flecha indica hacia dónde va la respuesta.\n\nLaberintos: encuentra el camino de la entrada a la salida.\n\nKakuros: rellena las casillas con números del 1 al 9 para que sumen la cifra indicada, sin repetir en cada tramo.\n\nLas soluciones están al final del libro."
+    },
+    "copyright": {
+      "text": "© {year} {author}. Todos los derechos reservados.\n\nNinguna parte de este libro puede reproducirse ni distribuirse sin permiso del autor, salvo para uso personal.\n\nPasatiempos generados por algoritmo, sin imágenes creadas con IA."
+    }
+  },
+  "cover": {
+    "tagline": "80 pasatiempos",
+    "backText": "Volumen 1 de «Mente Activa» (nivel fácil a medio): 80 pasatiempos variados que se alternan página a página para entrenar la memoria, la lógica y el vocabulario. Cada volumen de la serie sube un poco la dificultad.",
+    "backPoints": [
+      "Sopas, sudokus, crucigramas, autodefinidos, laberintos y kakuros",
+      "Alternados para no aburrir",
+      "Interior a todo color",
+      "Soluciones incluidas"
+    ],
+    "spineText": "Mente Activa · Vol. 1"
+  }
+}

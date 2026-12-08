@@ -1,0 +1,1278 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 3102,
+  "book": {
+    "title": "Sopas de Letras de Colores 2",
+    "subtitle": "80 sopas de letras temáticas con letra grande",
+    "author": "Nite Books",
+    "series": "Sopas de Letras de Colores",
+    "volume": "2",
+    "description": "El volumen 2 de la serie «Sopas de Letras de Colores»: 80 sopas de letras temáticas con letra grande y cuadrícula de 12×12, pensadas para leer sin forzar la vista. Cada página tiene un tema distinto (animales, comida, profesiones, acciones, cualidades, geografía, plantas, historia y más) y un interior a todo color en tonos verde esmeralda y mostaza.\n\nLas palabras están en horizontal y en vertical, sin diagonales ni al revés, para disfrutar sin frustrarse. Ideal para mayores, para ejercitar la memoria cada día o como regalo.\n\n• 80 sopas de letras, una por página\n• Letra grande y 10 palabras por sopa\n• Interior a color\n• Soluciones al final",
+    "keywords": [
+      "sopa de letras letra grande",
+      "sopas de letras para mayores",
+      "pasatiempos para mayores",
+      "libro de sopas de letras a color",
+      "estimulación cognitiva",
+      "regalo para abuelos",
+      "pasatiempos en español"
+    ],
+    "categories": "Libros > Pasatiempos y juegos > Sopas de letras",
+    "language": "Español",
+    "ageRange": "Adultos y mayores",
+    "paperType": "white",
+    "etsy": {
+      "title": "Sopas de Letras de Colores 2 – 80 sopas de letras con letra grande a color (PDF imprimible)",
+      "tags": [
+        "sopa de letras",
+        "letra grande",
+        "mayores",
+        "pasatiempos",
+        "imprimible",
+        "a color",
+        "memoria",
+        "regalo abuelos",
+        "residencias",
+        "en español",
+        "actividades",
+        "talleres memoria",
+        "busca palabras"
+      ]
+    }
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "sopa-de-colores",
+    "colorMode": "color",
+    "overrides": {
+      "palette": [
+        "#073b3a",
+        "#0b8a6e",
+        "#f2c14e",
+        "#cdeee3"
+      ],
+      "frame": {
+        "color": "#0b8a6e"
+      }
+    }
+  },
+  "plan": {
+    "order": "blocks",
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "wordsearch",
+      "count": 80,
+      "params": {
+        "source": {
+          "cycle": [
+            "animales",
+            "comida",
+            "profesiones",
+            "acciones",
+            "cualidades",
+            "geografia",
+            "plantas",
+            "historia",
+            "ciencia",
+            "familia-ciudad",
+            "herramientas-tecnologia",
+            "campo",
+            "lengua",
+            "casa",
+            "cuerpo",
+            "ropa",
+            "frutas-verduras",
+            "transporte",
+            "general",
+            "general"
+          ]
+        },
+        "theme": {
+          "cycle": [
+            "Animales",
+            "Comida",
+            "Profesiones",
+            "Acciones",
+            "Cualidades",
+            "Geografía",
+            "Plantas",
+            "Historia",
+            "Ciencia",
+            "Familia y ciudad",
+            "Herramientas y tecnología",
+            "El campo",
+            "Lengua",
+            "La casa",
+            "El cuerpo",
+            "Ropa",
+            "Frutas y verduras",
+            "Transporte",
+            "Palabras variadas",
+            "Palabras variadas"
+          ]
+        },
+        "largePrint": true,
+        "level": 3,
+        "directions": {
+          "horizontal": true,
+          "vertical": true,
+          "diagonal": false,
+          "reversed": false
+        }
+      },
+      "pages": [
+        {
+          "words": [
+            "alpaca",
+            "pulga",
+            "lenguado",
+            "halcón",
+            "antílope",
+            "mirlo",
+            "mero",
+            "salamandra",
+            "mofeta",
+            "anguila"
+          ]
+        },
+        {
+          "words": [
+            "filete",
+            "croissant",
+            "cazo",
+            "merienda",
+            "mermelada",
+            "cacahuete",
+            "cucharón",
+            "caramelo",
+            "flan",
+            "batir"
+          ]
+        },
+        {
+          "words": [
+            "traductor",
+            "cristalero",
+            "juez",
+            "poeta",
+            "portero",
+            "carnicero",
+            "camionero",
+            "agricultor",
+            "alcalde",
+            "granjero"
+          ]
+        },
+        {
+          "words": [
+            "romper",
+            "viajar",
+            "explorar",
+            "atravesar",
+            "cruzar",
+            "equivocar",
+            "investigar",
+            "perder",
+            "admirar",
+            "esperar"
+          ]
+        },
+        {
+          "words": [
+            "silencioso",
+            "gracioso",
+            "feliz",
+            "lejos",
+            "liso",
+            "sediento",
+            "triste",
+            "mojado",
+            "áspero",
+            "puntual"
+          ]
+        },
+        {
+          "words": [
+            "caracas",
+            "holanda",
+            "madrid",
+            "moscú",
+            "cantábrico",
+            "tajo",
+            "ecuador",
+            "atlántico",
+            "bogotá",
+            "bélgica"
+          ]
+        },
+        {
+          "words": [
+            "regar",
+            "ortiga",
+            "margarita",
+            "helecho",
+            "fruto",
+            "trébol",
+            "árbol",
+            "encina",
+            "avena",
+            "chopo"
+          ]
+        },
+        {
+          "words": [
+            "pergamino",
+            "imperio",
+            "papiro",
+            "legión",
+            "explorador",
+            "escudero",
+            "emperador",
+            "imprenta",
+            "monje",
+            "azteca"
+          ]
+        },
+        {
+          "words": [
+            "sonido",
+            "fuerza",
+            "reflejo",
+            "hierro",
+            "volumen",
+            "oxígeno",
+            "terremoto",
+            "especie",
+            "virus",
+            "invento"
+          ]
+        },
+        {
+          "words": [
+            "sobrino",
+            "vecindario",
+            "correos",
+            "abuelo",
+            "policía",
+            "abuela",
+            "padre",
+            "farola",
+            "tienda",
+            "adulto"
+          ]
+        },
+        {
+          "words": [
+            "cargador",
+            "tuerca",
+            "contraseña",
+            "palanca",
+            "mensaje",
+            "tornillo",
+            "serrucho",
+            "taladro",
+            "videojuego",
+            "teclado"
+          ]
+        },
+        {
+          "words": [
+            "herradura",
+            "viñedo",
+            "pajar",
+            "aldea",
+            "cencerro",
+            "rastrillo",
+            "abono",
+            "azada",
+            "rienda",
+            "carretilla"
+          ]
+        },
+        {
+          "words": [
+            "moraleja",
+            "poema",
+            "capítulo",
+            "sílaba",
+            "personaje",
+            "estrofa",
+            "sustantivo",
+            "coma",
+            "biografía",
+            "narrador"
+          ]
+        },
+        {
+          "words": [
+            "peine",
+            "salón",
+            "jardín",
+            "mesa",
+            "manta",
+            "vecino",
+            "llave",
+            "interruptor",
+            "frigorífico",
+            "sótano"
+          ]
+        },
+        {
+          "words": [
+            "vista",
+            "párpado",
+            "costilla",
+            "intestino",
+            "nervio",
+            "olfato",
+            "músculo",
+            "cadera",
+            "cintura",
+            "pulgar"
+          ]
+        },
+        {
+          "words": [
+            "mallas",
+            "bata",
+            "peto",
+            "vaqueros",
+            "traje",
+            "capa",
+            "cinturón",
+            "camisa",
+            "tela",
+            "guante"
+          ]
+        },
+        {
+          "words": [
+            "espinaca",
+            "pomelo",
+            "arándano",
+            "alcachofa",
+            "apio",
+            "dátil",
+            "boniato",
+            "rúcula",
+            "repollo",
+            "puerro"
+          ]
+        },
+        {
+          "words": [
+            "remolque",
+            "carroza",
+            "velero",
+            "maletero",
+            "caravana",
+            "autopista",
+            "canoa",
+            "ferry",
+            "vía",
+            "crucero"
+          ]
+        },
+        {
+          "words": [
+            "hueco",
+            "lagarto",
+            "beber",
+            "ruta",
+            "nuevo",
+            "son",
+            "rama",
+            "este",
+            "subir",
+            "grito"
+          ]
+        },
+        {
+          "words": [
+            "muro",
+            "ojal",
+            "dato",
+            "fila",
+            "pintar",
+            "puma",
+            "entrar",
+            "palmera",
+            "taco",
+            "nave"
+          ]
+        },
+        {
+          "words": [
+            "escarabajo",
+            "jabalí",
+            "cacatúa",
+            "calamar",
+            "cobra",
+            "potro",
+            "anémona",
+            "gavilán",
+            "piraña",
+            "trucha"
+          ]
+        },
+        {
+          "words": [
+            "bocadillo",
+            "chorizo",
+            "tostadora",
+            "churro",
+            "natillas",
+            "croqueta",
+            "arroz",
+            "batidora",
+            "paella",
+            "postre"
+          ]
+        },
+        {
+          "words": [
+            "dentista",
+            "torero",
+            "pediatra",
+            "zapatero",
+            "heladero",
+            "vendedor",
+            "profesor",
+            "taxista",
+            "guía",
+            "animador"
+          ]
+        },
+        {
+          "words": [
+            "rescatar",
+            "brillar",
+            "susurrar",
+            "caminar",
+            "lanzar",
+            "calentar",
+            "conducir",
+            "contar",
+            "volar",
+            "huir"
+          ]
+        },
+        {
+          "words": [
+            "tímido",
+            "cobarde",
+            "amable",
+            "borroso",
+            "maravilloso",
+            "simpático",
+            "delicioso",
+            "cruel",
+            "cariñoso",
+            "frágil"
+          ]
+        },
+        {
+          "words": [
+            "andes",
+            "teide",
+            "cairo",
+            "islandia",
+            "cuba",
+            "rusia",
+            "sena",
+            "dinamarca",
+            "europa",
+            "atenas"
+          ]
+        },
+        {
+          "words": [
+            "orquídea",
+            "tronco",
+            "naranjo",
+            "espina",
+            "junco",
+            "brote",
+            "capullo",
+            "musgo",
+            "sembrar",
+            "violeta"
+          ]
+        },
+        {
+          "words": [
+            "catedral",
+            "muralla",
+            "gladiador",
+            "coliseo",
+            "acueducto",
+            "romano",
+            "monasterio",
+            "guerra",
+            "batalla",
+            "esfinge"
+          ]
+        },
+        {
+          "words": [
+            "mineral",
+            "molécula",
+            "mezcla",
+            "peso",
+            "cobre",
+            "litro",
+            "energía",
+            "plata",
+            "reacción",
+            "líquido"
+          ]
+        },
+        {
+          "words": [
+            "tráfico",
+            "mercado",
+            "boda",
+            "bebé",
+            "iglesia",
+            "nieto",
+            "edificio",
+            "avenida",
+            "cafetería",
+            "banco"
+          ]
+        },
+        {
+          "words": [
+            "hacha",
+            "micrófono",
+            "martillo",
+            "cable",
+            "pila",
+            "móvil",
+            "internet",
+            "linterna",
+            "ordenador",
+            "altavoz"
+          ]
+        },
+        {
+          "words": [
+            "campesino",
+            "heno",
+            "granero",
+            "apicultor",
+            "mula",
+            "olivar",
+            "ordeñar",
+            "surco",
+            "arado",
+            "semilla"
+          ]
+        },
+        {
+          "words": [
+            "cómic",
+            "acento",
+            "párrafo",
+            "lector",
+            "abecedario",
+            "tilde",
+            "verso",
+            "antónimo",
+            "diario",
+            "punto"
+          ]
+        },
+        {
+          "words": [
+            "trastero",
+            "radiador",
+            "fregona",
+            "mesilla",
+            "felpudo",
+            "garaje",
+            "desván",
+            "televisión",
+            "percha",
+            "jarrón"
+          ]
+        },
+        {
+          "words": [
+            "muslo",
+            "hígado",
+            "pupila",
+            "vena",
+            "palma",
+            "cabeza",
+            "garganta",
+            "riñón",
+            "cráneo",
+            "hueso"
+          ]
+        },
+        {
+          "words": [
+            "bota",
+            "bolsillo",
+            "botón",
+            "chaqueta",
+            "cartera",
+            "sandalia",
+            "zapatillas",
+            "corbata",
+            "diadema",
+            "chanclas"
+          ]
+        },
+        {
+          "words": [
+            "higo",
+            "brócoli",
+            "escarola",
+            "champiñón",
+            "haba",
+            "remolacha",
+            "espárrago",
+            "frambuesa",
+            "berenjena",
+            "granada"
+          ]
+        },
+        {
+          "words": [
+            "tranvía",
+            "tren",
+            "camión",
+            "autobús",
+            "piloto",
+            "cohete",
+            "conductor",
+            "rueda",
+            "maleta",
+            "taxi"
+          ]
+        },
+        {
+          "words": [
+            "minuto",
+            "viga",
+            "oler",
+            "ese",
+            "salado",
+            "dulce",
+            "sabio",
+            "cerrar",
+            "pico",
+            "ardilla"
+          ]
+        },
+        {
+          "words": [
+            "sur",
+            "enero",
+            "vida",
+            "mirar",
+            "botella",
+            "saco",
+            "leña",
+            "hay",
+            "helado",
+            "red"
+          ]
+        },
+        {
+          "words": [
+            "cabrito",
+            "lubina",
+            "carpintero",
+            "bacalao",
+            "hiena",
+            "dorada",
+            "guacamayo",
+            "hurón",
+            "cóndor",
+            "macaco"
+          ]
+        },
+        {
+          "words": [
+            "pizza",
+            "cocinar",
+            "perejil",
+            "salchicha",
+            "receta",
+            "castaña",
+            "jamón",
+            "tostada",
+            "lasaña",
+            "magdalena"
+          ]
+        },
+        {
+          "words": [
+            "vigilante",
+            "buceador",
+            "cajero",
+            "herrero",
+            "domador",
+            "enfermero",
+            "abogado",
+            "ganadero",
+            "repartidor",
+            "escultor"
+          ]
+        },
+        {
+          "words": [
+            "saborear",
+            "coger",
+            "empezar",
+            "conocer",
+            "pescar",
+            "enseñar",
+            "limpiar",
+            "lavar",
+            "cambiar",
+            "estornudar"
+          ]
+        },
+        {
+          "words": [
+            "atento",
+            "bonito",
+            "peligroso",
+            "generoso",
+            "listo",
+            "cansado",
+            "pequeño",
+            "tranquilo",
+            "profundo",
+            "sucio"
+          ]
+        },
+        {
+          "words": [
+            "brasil",
+            "norte",
+            "bolivia",
+            "everest",
+            "suiza",
+            "perú",
+            "alpes",
+            "venecia",
+            "egipto",
+            "lisboa"
+          ]
+        },
+        {
+          "words": [
+            "higuera",
+            "eucalipto",
+            "cardo",
+            "aloe",
+            "nogal",
+            "maceta",
+            "raíz",
+            "haya",
+            "girasol",
+            "olivo"
+          ]
+        },
+        {
+          "words": [
+            "maya",
+            "revolución",
+            "navegante",
+            "siglo",
+            "carabela",
+            "catapulta",
+            "mamut",
+            "faraón",
+            "fósil",
+            "calendario"
+          ]
+        },
+        {
+          "words": [
+            "sombra",
+            "célula",
+            "lente",
+            "robot",
+            "medida",
+            "gas",
+            "vacuna",
+            "evolución",
+            "fórmula",
+            "átomo"
+          ]
+        },
+        {
+          "words": [
+            "hermano",
+            "primo",
+            "paso",
+            "acera",
+            "panadería",
+            "madre",
+            "hospital",
+            "farmacia",
+            "amigo",
+            "hijo"
+          ]
+        },
+        {
+          "words": [
+            "balanza",
+            "alicates",
+            "impresora",
+            "correo",
+            "brocha",
+            "pantalla",
+            "cámara",
+            "tableta",
+            "programa",
+            "ratón"
+          ]
+        },
+        {
+          "words": [
+            "leche",
+            "huerta",
+            "cabaña",
+            "colmena",
+            "granja",
+            "molino",
+            "paja",
+            "pozo",
+            "silla",
+            "cosecha"
+          ]
+        },
+        {
+          "words": [
+            "escritor",
+            "refrán",
+            "diálogo",
+            "ortografía",
+            "rima",
+            "portada",
+            "sinónimo",
+            "consonante",
+            "oración",
+            "adjetivo"
+          ]
+        },
+        {
+          "words": [
+            "grifo",
+            "cómoda",
+            "cerradura",
+            "ducha",
+            "horno",
+            "litera",
+            "casa",
+            "aspiradora",
+            "marco",
+            "bañera"
+          ]
+        },
+        {
+          "words": [
+            "codo",
+            "rodilla",
+            "pelo",
+            "pecho",
+            "pie",
+            "tacto",
+            "frente",
+            "axila",
+            "labio",
+            "espalda"
+          ]
+        },
+        {
+          "words": [
+            "capucha",
+            "anillo",
+            "blusa",
+            "pendiente",
+            "chaleco",
+            "gorra",
+            "manga",
+            "tirantes",
+            "collar",
+            "falda"
+          ]
+        },
+        {
+          "words": [
+            "calabacín",
+            "batata",
+            "coliflor",
+            "papaya",
+            "pera",
+            "lima",
+            "verdura",
+            "judía",
+            "kiwi",
+            "nectarina"
+          ]
+        },
+        {
+          "words": [
+            "patinete",
+            "barca",
+            "equipaje",
+            "claxon",
+            "gasolina",
+            "freno",
+            "helicóptero",
+            "motor",
+            "trineo",
+            "yate"
+          ]
+        },
+        {
+          "words": [
+            "muy",
+            "campo",
+            "salir",
+            "joya",
+            "fuego",
+            "ante",
+            "vaso",
+            "paloma",
+            "domingo",
+            "fama"
+          ]
+        },
+        {
+          "words": [
+            "cuchillo",
+            "tenedor",
+            "con",
+            "llorar",
+            "bajar",
+            "taza",
+            "pavo",
+            "azucar",
+            "rota",
+            "ego"
+          ]
+        },
+        {
+          "words": [
+            "gacela",
+            "faisán",
+            "sepia",
+            "tucán",
+            "canario",
+            "perdiz",
+            "llama",
+            "pelícano",
+            "alacrán",
+            "morsa"
+          ]
+        },
+        {
+          "words": [
+            "alioli",
+            "cereal",
+            "asado",
+            "chuleta",
+            "patatas",
+            "jengibre",
+            "ensalada",
+            "colador",
+            "hornear",
+            "olla"
+          ]
+        },
+        {
+          "words": [
+            "oculista",
+            "cantante",
+            "librero",
+            "florista",
+            "locutor",
+            "químico",
+            "matemático",
+            "óptico",
+            "azafata",
+            "jinete"
+          ]
+        },
+        {
+          "words": [
+            "mover",
+            "alcanzar",
+            "mentir",
+            "preguntar",
+            "esconder",
+            "plantar",
+            "respirar",
+            "flotar",
+            "proteger",
+            "congelar"
+          ]
+        },
+        {
+          "words": [
+            "curioso",
+            "solitario",
+            "luminoso",
+            "limpio",
+            "torpe",
+            "famoso",
+            "estupendo",
+            "claro",
+            "fuerte",
+            "caliente"
+          ]
+        },
+        {
+          "words": [
+            "roma",
+            "valencia",
+            "sudáfrica",
+            "viena",
+            "támesis",
+            "quito",
+            "sevilla",
+            "austria",
+            "alemania",
+            "canadá"
+          ]
+        },
+        {
+          "words": [
+            "néctar",
+            "nenúfar",
+            "hoja",
+            "menta",
+            "narciso",
+            "enredadera",
+            "roble",
+            "acebo",
+            "seta",
+            "laurel"
+          ]
+        },
+        {
+          "words": [
+            "leyenda",
+            "cetro",
+            "antiguo",
+            "momia",
+            "paz",
+            "vikingo",
+            "ruina",
+            "trono",
+            "jeroglífico",
+            "prehistoria"
+          ]
+        },
+        {
+          "words": [
+            "ciencia",
+            "bacteria",
+            "masa",
+            "ecosistema",
+            "inventor",
+            "dinosaurio",
+            "vapor",
+            "kilo",
+            "teoría",
+            "hielo"
+          ]
+        },
+        {
+          "words": [
+            "parque",
+            "barrio",
+            "calle",
+            "tío",
+            "niño",
+            "pueblo",
+            "bomberos",
+            "ciudad",
+            "plaza",
+            "familia"
+          ]
+        },
+        {
+          "words": [
+            "radio",
+            "lupa",
+            "máquina",
+            "clavo",
+            "auriculares",
+            "imán",
+            "brújula",
+            "escalera",
+            "sierra",
+            "pala"
+          ]
+        },
+        {
+          "words": [
+            "lana",
+            "riego",
+            "establo",
+            "queso",
+            "rebaño",
+            "valla",
+            "trigo",
+            "corral",
+            "huevo",
+            "siembra"
+          ]
+        },
+        {
+          "words": [
+            "verbo",
+            "vocal",
+            "título",
+            "viñeta",
+            "fábula",
+            "gramática",
+            "carta",
+            "idioma",
+            "autor",
+            "página"
+          ]
+        },
+        {
+          "words": [
+            "enchufe",
+            "colchón",
+            "estantería",
+            "sillón",
+            "ventana",
+            "recibidor",
+            "taburete",
+            "persiana",
+            "mudanza",
+            "plancha"
+          ]
+        },
+        {
+          "words": [
+            "piel",
+            "dedo",
+            "mano",
+            "sudor",
+            "oído",
+            "mejilla",
+            "pestaña",
+            "cerebro",
+            "nariz",
+            "estómago"
+          ]
+        },
+        {
+          "words": [
+            "cuello",
+            "coletero",
+            "costura",
+            "jersey",
+            "gafas",
+            "uniforme",
+            "talla",
+            "cremallera",
+            "reloj",
+            "seda"
+          ]
+        },
+        {
+          "words": [
+            "col",
+            "manzana",
+            "guisante",
+            "fresa",
+            "aceituna",
+            "rábano",
+            "cebolla",
+            "calabaza",
+            "lenteja",
+            "piña"
+          ]
+        },
+        {
+          "words": [
+            "ambulancia",
+            "túnel",
+            "moto",
+            "puerto",
+            "estación",
+            "semáforo",
+            "grúa",
+            "aparcamiento",
+            "pasajero",
+            "barco"
+          ]
+        },
+        {
+          "words": [
+            "fin",
+            "caro",
+            "ron",
+            "mosca",
+            "tortuga",
+            "hipopotamo",
+            "abeja",
+            "carne",
+            "mes",
+            "tristeza"
+          ]
+        },
+        {
+          "words": [
+            "arco",
+            "cerdo",
+            "rana",
+            "las",
+            "calma",
+            "tea",
+            "caldo",
+            "ballena",
+            "cabra",
+            "gorila"
+          ]
+        }
+      ]
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo se juega",
+      "text": "Busca en la cuadrícula las palabras de la lista. Están en horizontal (de izquierda a derecha) o en vertical (de arriba abajo).\n\nRodea cada palabra en la cuadrícula y táchala en la lista cuando la encuentres.\n\nCada sopa tiene un tema distinto. Las soluciones están al final del libro."
+    },
+    "copyright": {
+      "text": "© {year} {author}. Todos los derechos reservados.\n\nNinguna parte de este libro puede reproducirse ni distribuirse sin permiso del autor, salvo para uso personal.\n\nPasatiempos generados por algoritmo, sin imágenes creadas con IA."
+    }
+  },
+  "cover": {
+    "tagline": "80 sopas de letras · Letra grande",
+    "backText": "Volumen 2 de «Sopas de Letras de Colores»: 80 sopas de letras temáticas con letra grande, cómodas de leer y a todo color. Un tema distinto en cada página para ejercitar la memoria y disfrutar un rato cada día.",
+    "backPoints": [
+      "80 sopas temáticas, una por página",
+      "Letra grande y cuadrícula 12×12",
+      "Interior a todo color",
+      "Soluciones incluidas"
+    ],
+    "spineText": "Sopas de Letras de Colores · Vol. 2"
+  }
+}

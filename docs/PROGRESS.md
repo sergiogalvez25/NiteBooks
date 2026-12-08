@@ -93,6 +93,10 @@
 - Tests tras estas mejoras: 324 pytest, 78 Vitest y 16 e2e en verde.
 - **Catálogo listo para vender**: 30 Fast Books (10 por tipo) diseñados a partir de una investigación de mercado de KDP: letra grande para mayores, autodefinidos, sudoku experto, lectoescritura por edades, Bold & Easy, temporada… Cada uno con ficha completa. Se cargan o generan en lote desde Fast Books → Catálogo. Documento: `resources/fastbooks/catalogo/README.md`; validación en `catalog.test.ts`; generación y exportación completas en `e2e/catalog-full.spec.ts` (con `NB_CATALOG=1`).
 - Posible siguiente paso: seguir ampliando el léxico (objetivo de 6.000 a 8.000 palabras) por tandas revisadas.
+- **Publicaciones**: planificador de Pinterest con tableros, pines (con libro e imagen de venta), calendario mensual con arrastrar y soltar, lista, subida de planes `pinterest/1` con calendarización automática y exportación a JSON y al CSV de Pinterest. Tres imágenes de venta nuevas en vertical 2:3 para pines. Tests: `publications.test.ts` y `e2e/publications.spec.ts`.
+- **Dibujos navideños para colorear**: generador nuevo con 14 motivos y 5 niveles de complejidad (origen «Navidad» en las páginas de colorear y en Fast Books). Tests en `test_coloring.py`.
+- **Series generadas** (guía en `resources/fastbooks/series/GUIA-SERIES.md`): Sopas de Letras de Colores, Mente Activa, Mini Genios, Hora del Sudoku, Mandalas Serenos y Dibujos de Navidad, con 3 volúmenes cada una (18 libros en la biblioteca). Planes de Pinterest para Mente Activa, Hora del Sudoku, Mandalas Serenos y Dibujos de Navidad.
+- **Pendiente**: el generador de crucigramas repite las palabras más largas del tema en libros con muchos crucigramas (las series lo evitan con palabras propias por página).
 
 # Informe final
 

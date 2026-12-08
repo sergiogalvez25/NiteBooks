@@ -1,0 +1,420 @@
+{
+  "nitebooks": "pinterest/1",
+  "name": "Dibujos de Navidad (3 volúmenes)",
+  "boards": [
+    {
+      "id": "serie",
+      "name": "Dibujos de Navidad para colorear",
+      "color": "#c1121f",
+      "description": "Dibujos navideños para colorear para niños: árboles de Navidad, muñecos de nieve, regalos, campanas, casitas de jengibre y coronas. La serie Dibujos de Navidad, de 3 a 12 años."
+    },
+    {
+      "id": "actividades",
+      "name": "Actividades de Navidad para niños",
+      "color": "#2d6a4f",
+      "description": "Ideas de actividades navideñas para niños en casa y en el cole: dibujos para colorear, manualidades sencillas y planes para las vacaciones de Navidad."
+    },
+    {
+      "id": "regalos",
+      "name": "Regalos de Navidad para niños",
+      "color": "#bc6c25",
+      "description": "Ideas de regalos de Navidad y Reyes para niños y niñas: libros para colorear, cuadernos de actividades y detalles para el calendario de Adviento."
+    },
+    {
+      "id": "adviento",
+      "name": "Calendario de Adviento: ideas y actividades",
+      "color": "#1d4e89",
+      "description": "Ideas para rellenar el calendario de Adviento: una actividad al día, dibujos para colorear, pequeños regalos y tradiciones navideñas en familia."
+    }
+  ],
+  "schedule": {
+    "start": "2026-12-09",
+    "everyDays": 1,
+    "times": [
+      "10:00"
+    ]
+  },
+  "pins": [
+    {
+      "board": "serie",
+      "book": "Dibujos de Navidad 2",
+      "image": "Montaje del libro.png",
+      "title": "Dibujos de Navidad: la serie para colorear que crece con los niños",
+      "description": "Tres volúmenes con 28 dibujos navideños cada uno: el 1 con formas grandes para los más peques (3 a 6 años), el 2 con más detalles (5 a 9) y el 3 con decoraciones y fondos para los mayores (8 años en adelante).",
+      "altText": "Libro Dibujos de Navidad 2, segundo volumen de la serie",
+      "hashtags": [
+        "dibujosdenavidad",
+        "colorearnavidad",
+        "navidadniños",
+        "actividadesnavidad",
+        "dibujosparacolorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Dibujos de Navidad 1",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Dibujos de Navidad 1: 28 dibujos navideños para colorear para niños de 3 a 6 años",
+      "description": "Árboles de Navidad, muñecos de nieve, regalos, campanas, calcetines y casitas de jengibre: 28 dibujos originales para colorear, para niños de 3 a 6 años. Impresos a una cara para que no traspasen. ¡Guárdalo para estas fiestas!",
+      "altText": "Portada del libro para colorear Dibujos de Navidad 1",
+      "hashtags": [
+        "dibujosdenavidad",
+        "colorearnavidad",
+        "navidadniños",
+        "actividadesnavidad",
+        "dibujosparacolorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "adviento",
+      "book": "Dibujos de Navidad 2",
+      "image": "Montaje del libro.png",
+      "title": "Un dibujo de Navidad al día para el calendario de Adviento (Dibujos de Navidad 2)",
+      "description": "Idea para el Adviento: cada día, un dibujo navideño para colorear. Árbol, estrella, campanas, galleta de jengibre… 28 dibujos para llegar a Navidad con algo distinto cada tarde.",
+      "altText": "Montaje del libro Dibujos de Navidad 2 abierto por dos dibujos",
+      "hashtags": [
+        "calendariodeadviento",
+        "adviento",
+        "navidadenfamilia",
+        "colorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Dibujos de Navidad 3",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Dibujos de Navidad 3: 28 dibujos navideños para colorear para niños de 8 años en adelante",
+      "description": "Árboles de Navidad, muñecos de nieve, regalos, campanas, calcetines y casitas de jengibre: 28 dibujos originales para colorear, para niños de 8 años en adelante. Impresos a una cara para que no traspasen. ¡Guárdalo para estas fiestas!",
+      "altText": "Portada del libro para colorear Dibujos de Navidad 3",
+      "hashtags": [
+        "dibujosdenavidad",
+        "colorearnavidad",
+        "navidadniños",
+        "actividadesnavidad",
+        "dibujosparacolorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Dibujos de Navidad 1",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo de Navidad para niños de 3 a 6 años: libro para colorear",
+      "description": "Dibujos de Navidad 1 incluye 28 dibujos navideños originales para colorear, impresos a una cara y en formato grande. Un regalo sencillo para Navidad, Reyes o el amigo invisible del cole.",
+      "altText": "Portada de Dibujos de Navidad 1 y lista de lo que incluye",
+      "hashtags": [
+        "regalosniños",
+        "regalosnavidad",
+        "reyesmagos",
+        "librosparacolorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Dibujos de Navidad 2",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Dibujos de Navidad 2: 28 dibujos navideños para colorear para niños de 5 a 9 años",
+      "description": "Árboles de Navidad, muñecos de nieve, regalos, campanas, calcetines y casitas de jengibre: 28 dibujos originales para colorear, para niños de 5 a 9 años. Impresos a una cara para que no traspasen. ¡Guárdalo para estas fiestas!",
+      "altText": "Portada del libro para colorear Dibujos de Navidad 2",
+      "hashtags": [
+        "dibujosdenavidad",
+        "colorearnavidad",
+        "navidadniños",
+        "actividadesnavidad",
+        "dibujosparacolorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Dibujos de Navidad 3",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Pack de Navidad para hermanos: los 3 libros de Dibujos de Navidad",
+      "description": "¿Varios niños en casa? Cada volumen tiene un nivel distinto, así que cada uno colorea a su medida: 84 dibujos navideños en total. Un regalo para compartir en Navidad o en Reyes.",
+      "altText": "Portada de Dibujos de Navidad 3",
+      "hashtags": [
+        "regalosniños",
+        "regalosnavidad",
+        "hermanos",
+        "colorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "actividades",
+      "book": "Dibujos de Navidad 3",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Dibujos de Navidad para colorear: así es por dentro Dibujos de Navidad 3",
+      "description": "Un dibujo navideño en cada página, con su título y un paisaje nevado. Para niños de 8 años en adelante: perfecto para las vacaciones, las tardes de invierno o una mesa infantil en la comida de Navidad.",
+      "altText": "Cuatro páginas interiores de Dibujos de Navidad 3 con dibujos navideños para colorear",
+      "hashtags": [
+        "actividadesnavidad",
+        "niños",
+        "colorear",
+        "vacacionesdenavidad"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "adviento",
+      "book": "Dibujos de Navidad 1",
+      "image": "Montaje del libro.png",
+      "title": "Un dibujo de Navidad al día para el calendario de Adviento (Dibujos de Navidad 1)",
+      "description": "Idea para el Adviento: cada día, un dibujo navideño para colorear. Árbol, estrella, campanas, galleta de jengibre… 28 dibujos para llegar a Navidad con algo distinto cada tarde.",
+      "altText": "Montaje del libro Dibujos de Navidad 1 abierto por dos dibujos",
+      "hashtags": [
+        "calendariodeadviento",
+        "adviento",
+        "navidadenfamilia",
+        "colorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Dibujos de Navidad 2",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo de Navidad para niños de 5 a 9 años: libro para colorear",
+      "description": "Dibujos de Navidad 2 incluye 28 dibujos navideños originales para colorear, impresos a una cara y en formato grande. Un regalo sencillo para Navidad, Reyes o el amigo invisible del cole.",
+      "altText": "Portada de Dibujos de Navidad 2 y lista de lo que incluye",
+      "hashtags": [
+        "regalosniños",
+        "regalosnavidad",
+        "reyesmagos",
+        "librosparacolorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "adviento",
+      "book": "Dibujos de Navidad 3",
+      "image": "Montaje del libro.png",
+      "title": "Un dibujo de Navidad al día para el calendario de Adviento (Dibujos de Navidad 3)",
+      "description": "Idea para el Adviento: cada día, un dibujo navideño para colorear. Árbol, estrella, campanas, galleta de jengibre… 28 dibujos para llegar a Navidad con algo distinto cada tarde.",
+      "altText": "Montaje del libro Dibujos de Navidad 3 abierto por dos dibujos",
+      "hashtags": [
+        "calendariodeadviento",
+        "adviento",
+        "navidadenfamilia",
+        "colorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "actividades",
+      "book": "Dibujos de Navidad 1",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Dibujos de Navidad para colorear: así es por dentro Dibujos de Navidad 1",
+      "description": "Un dibujo navideño en cada página, con su título y un paisaje nevado. Para niños de 3 a 6 años: perfecto para las vacaciones, las tardes de invierno o una mesa infantil en la comida de Navidad.",
+      "altText": "Cuatro páginas interiores de Dibujos de Navidad 1 con dibujos navideños para colorear",
+      "hashtags": [
+        "actividadesnavidad",
+        "niños",
+        "colorear",
+        "vacacionesdenavidad"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "actividades",
+      "book": "Dibujos de Navidad 2",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Dibujos de Navidad para colorear: así es por dentro Dibujos de Navidad 2",
+      "description": "Un dibujo navideño en cada página, con su título y un paisaje nevado. Para niños de 5 a 9 años: perfecto para las vacaciones, las tardes de invierno o una mesa infantil en la comida de Navidad.",
+      "altText": "Cuatro páginas interiores de Dibujos de Navidad 2 con dibujos navideños para colorear",
+      "hashtags": [
+        "actividadesnavidad",
+        "niños",
+        "colorear",
+        "vacacionesdenavidad"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Dibujos de Navidad 3",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo de Navidad para niños de 8 años en adelante: libro para colorear",
+      "description": "Dibujos de Navidad 3 incluye 28 dibujos navideños originales para colorear, impresos a una cara y en formato grande. Un regalo sencillo para Navidad, Reyes o el amigo invisible del cole.",
+      "altText": "Portada de Dibujos de Navidad 3 y lista de lo que incluye",
+      "hashtags": [
+        "regalosniños",
+        "regalosnavidad",
+        "reyesmagos",
+        "librosparacolorear"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "actividades",
+      "book": "Dibujos de Navidad 1",
+      "image": "Página de muestra 1.png",
+      "title": "Dibujo de Navidad para colorear (de Dibujos de Navidad 1)",
+      "description": "Una de las páginas de Dibujos de Navidad 1: un dibujo navideño grande y claro para colorear con ceras, lápices o rotuladores, para niños de 3 a 6 años.",
+      "altText": "Página de muestra de Dibujos de Navidad 1",
+      "hashtags": [
+        "dibujosparacolorear",
+        "navidad",
+        "niños"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "actividades",
+      "book": "Dibujos de Navidad 2",
+      "image": "Página de muestra 1.png",
+      "title": "Dibujo de Navidad para colorear (de Dibujos de Navidad 2)",
+      "description": "Una de las páginas de Dibujos de Navidad 2: un dibujo navideño grande y claro para colorear con ceras, lápices o rotuladores, para niños de 5 a 9 años.",
+      "altText": "Página de muestra de Dibujos de Navidad 2",
+      "hashtags": [
+        "dibujosparacolorear",
+        "navidad",
+        "niños"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Dibujos de Navidad 1",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Regalo de Reyes para peques de 3 a 6 años: dibujos de Navidad para colorear",
+      "description": "Para los más pequeños: 28 dibujos navideños con formas grandes y sencillas, fáciles de colorear. Un detalle para los Reyes Magos que dura todas las vacaciones.",
+      "altText": "Libro Dibujos de Navidad 1 como regalo de Reyes",
+      "hashtags": [
+        "reyesmagos",
+        "regalosniños",
+        "colorear",
+        "navidad"
+      ],
+      "date": "2026-12-27",
+      "time": "10:00",
+      "notes": "Pin de Reyes (fecha fija). Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Dibujos de Navidad 2",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo de Reyes para niños de 5 a 9 años: libro para colorear de Navidad",
+      "description": "28 dibujos navideños con paisajes nevados y más detalles. Para colorear en las vacaciones o llevar en el coche y en las visitas a la familia.",
+      "altText": "Libro Dibujos de Navidad 2 como regalo de Reyes",
+      "hashtags": [
+        "reyesmagos",
+        "regalosniños",
+        "colorear",
+        "navidad"
+      ],
+      "date": "2026-12-30",
+      "time": "10:00",
+      "notes": "Pin de Reyes (fecha fija). Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Dibujos de Navidad 3",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Regalo de Reyes para niños mayores: dibujos de Navidad con decoraciones",
+      "description": "Dibujos navideños con decoraciones, patrones y fondos para colorear con calma, para niños de 8 años en adelante. Un regalo de última hora para el día de Reyes.",
+      "altText": "Libro Dibujos de Navidad 3 como regalo de Reyes",
+      "hashtags": [
+        "reyesmagos",
+        "regalosniños",
+        "colorear",
+        "navidad"
+      ],
+      "date": "2027-01-03",
+      "time": "10:00",
+      "notes": "Pin de Reyes (fecha fija). Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Dibujos de Navidad 1",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Dibujos de Navidad para colorear: prepara las fiestas con tiempo",
+      "description": "Empieza la cuenta atrás: dibujos navideños originales para colorear para niños de 3 a 12 años, en tres niveles.",
+      "altText": "Libro Dibujos de Navidad 1",
+      "hashtags": [
+        "dibujosdenavidad",
+        "colorearnavidad",
+        "navidadniños",
+        "actividadesnavidad",
+        "dibujosparacolorear"
+      ],
+      "status": "idea",
+      "notes": "Idea para la próxima temporada: prográmalo entre septiembre y octubre de 2027, cuando empiezan las búsquedas de Navidad. Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Dibujos de Navidad 2",
+      "image": "Montaje del libro.png",
+      "title": "Ideas de regalo de Navidad para niños: un libro para colorear distinto",
+      "description": "Un regalo que no necesita pilas: 28 dibujos navideños para colorear, impresos a una cara y en formato grande.",
+      "altText": "Libro Dibujos de Navidad 2",
+      "hashtags": [
+        "dibujosdenavidad",
+        "colorearnavidad",
+        "navidadniños",
+        "actividadesnavidad",
+        "dibujosparacolorear"
+      ],
+      "status": "idea",
+      "notes": "Idea para la próxima temporada: prográmalo entre septiembre y octubre de 2027, cuando empiezan las búsquedas de Navidad. Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "adviento",
+      "book": "Dibujos de Navidad 3",
+      "image": "Página de muestra 1.png",
+      "title": "Ideas para el calendario de Adviento: un dibujo navideño al día",
+      "description": "Rellena el calendario de Adviento con algo distinto cada día: un dibujo de Navidad para colorear.",
+      "altText": "Libro Dibujos de Navidad 3",
+      "hashtags": [
+        "dibujosdenavidad",
+        "colorearnavidad",
+        "navidadniños",
+        "actividadesnavidad",
+        "dibujosparacolorear"
+      ],
+      "status": "idea",
+      "notes": "Idea para la próxima temporada: prográmalo entre septiembre y octubre de 2027, cuando empiezan las búsquedas de Navidad. Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "actividades",
+      "book": "Dibujos de Navidad 3",
+      "image": "Página de muestra 1.png",
+      "title": "Dibujo de Navidad para colorear (de Dibujos de Navidad 3)",
+      "description": "Una de las páginas de Dibujos de Navidad 3: un dibujo navideño grande y claro para colorear con ceras, lápices o rotuladores, para niños de 8 años en adelante.",
+      "altText": "Página de muestra de Dibujos de Navidad 3",
+      "hashtags": [
+        "dibujosparacolorear",
+        "navidad",
+        "niños"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    }
+  ]
+}

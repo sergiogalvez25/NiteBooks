@@ -1,0 +1,309 @@
+{
+  "nitebooks": "pinterest/1",
+  "name": "Mandalas Serenos (3 volúmenes)",
+  "boards": [
+    {
+      "id": "serie",
+      "name": "Mandalas Serenos · Mandalas para colorear",
+      "color": "#6d597a",
+      "description": "La serie Mandalas Serenos: mandalas originales para colorear para adultos, en tres niveles (fácil, medio y experto), impresos a una cara."
+    },
+    {
+      "id": "relax",
+      "name": "Colorear para relajarse (antiestrés)",
+      "color": "#13315c",
+      "description": "Colorear como pausa antiestrés: mandalas, patrones y libros para colorear para adultos que ayudan a desconectar, concentrarse y descansar."
+    },
+    {
+      "id": "regalos",
+      "name": "Regalos para quien ama colorear",
+      "color": "#9c6644",
+      "description": "Ideas de regalo para quien disfruta coloreando: libros de mandalas para adultos, cuadernos antiestrés y detalles creativos para Navidad y cumpleaños."
+    }
+  ],
+  "schedule": {
+    "start": "2026-12-10",
+    "everyDays": 1,
+    "times": [
+      "13:00"
+    ]
+  },
+  "pins": [
+    {
+      "board": "serie",
+      "book": "Mandalas Serenos 1",
+      "image": "Montaje del libro.png",
+      "title": "Mandalas Serenos: tres niveles de mandalas para colorear",
+      "description": "Empieza con mandalas fáciles y relajantes (volumen 1), sigue con los de dificultad media (2) y termina con los más detallados (3). 120 mandalas originales en total, impresos a una cara.",
+      "altText": "Libro Mandalas Serenos 1, primer volumen de la serie",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "colorearadultos",
+        "antiestres",
+        "arteterapia"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Mandalas Serenos 1",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mandalas Serenos 1: 40 mandalas fáciles y relajantes para colorear",
+      "description": "40 mandalas originales fáciles y relajantes, impresos a una cara para que no traspasen. Volumen 1 de la serie Mandalas Serenos: un rato de calma en cada página. ¡Guárdalo para tu próxima pausa!",
+      "altText": "Portada del libro de mandalas Mandalas Serenos 1",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "colorearadultos",
+        "antiestres",
+        "arteterapia"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mandalas Serenos 2",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para quien ama colorear: Mandalas Serenos 2",
+      "description": "Mandalas Serenos 2 incluye 40 mandalas originales de dificultad media, impresos a una cara y en formato grande. Un regalo tranquilo para Navidad, un cumpleaños o el amigo invisible.",
+      "altText": "Portada de Mandalas Serenos 2 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "regalosoriginales",
+        "colorearadultos",
+        "regalonavidad"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mandalas Serenos 3",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Pack de regalo: los 3 libros de Mandalas Serenos",
+      "description": "Regala la serie completa: 120 mandalas originales en tres niveles de dificultad. Para quien colorea para relajarse y siempre quiere un reto más.",
+      "altText": "Portada de Mandalas Serenos 3",
+      "hashtags": [
+        "ideasderegalo",
+        "mandalas",
+        "regalonavidad",
+        "colorearadultos"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Mandalas Serenos 3",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mandalas Serenos 3: 40 mandalas detallados para expertos para colorear",
+      "description": "40 mandalas originales detallados para expertos, impresos a una cara para que no traspasen. Volumen 3 de la serie Mandalas Serenos: un rato de calma en cada página. ¡Guárdalo para tu próxima pausa!",
+      "altText": "Portada del libro de mandalas Mandalas Serenos 3",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "colorearadultos",
+        "antiestres",
+        "arteterapia"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mandalas Serenos 1",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para quien ama colorear: Mandalas Serenos 1",
+      "description": "Mandalas Serenos 1 incluye 40 mandalas originales fáciles y relajantes, impresos a una cara y en formato grande. Un regalo tranquilo para Navidad, un cumpleaños o el amigo invisible.",
+      "altText": "Portada de Mandalas Serenos 1 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "regalosoriginales",
+        "colorearadultos",
+        "regalonavidad"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Mandalas Serenos 2",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mandalas Serenos 2: 40 mandalas de dificultad media para colorear",
+      "description": "40 mandalas originales de dificultad media, impresos a una cara para que no traspasen. Volumen 2 de la serie Mandalas Serenos: un rato de calma en cada página. ¡Guárdalo para tu próxima pausa!",
+      "altText": "Portada del libro de mandalas Mandalas Serenos 2",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "colorearadultos",
+        "antiestres",
+        "arteterapia"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mandalas Serenos 3",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para quien ama colorear: Mandalas Serenos 3",
+      "description": "Mandalas Serenos 3 incluye 40 mandalas originales detallados para expertos, impresos a una cara y en formato grande. Un regalo tranquilo para Navidad, un cumpleaños o el amigo invisible.",
+      "altText": "Portada de Mandalas Serenos 3 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "regalosoriginales",
+        "colorearadultos",
+        "regalonavidad"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "relax",
+      "book": "Mandalas Serenos 1",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Mandalas para colorear y relajarse: así son las páginas de Mandalas Serenos 1",
+      "description": "Mandalas fáciles y relajantes con simetrías y pétalos para colorear con lápices o rotuladores. Colorear unos minutos al día ayuda a desconectar del móvil y a relajarse.",
+      "altText": "Cuatro mandalas interiores de Mandalas Serenos 1",
+      "hashtags": [
+        "colorearpararelajarse",
+        "antiestres",
+        "mandalas",
+        "mindfulness"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "relax",
+      "book": "Mandalas Serenos 2",
+      "image": "Montaje del libro.png",
+      "title": "Tu pausa antiestrés: mandalas de dificultad media (Mandalas Serenos 2)",
+      "description": "Prepara un té, elige tus colores y dedica diez minutos a un mandala. Una forma sencilla de bajar el ritmo al final del día.",
+      "altText": "Montaje del libro Mandalas Serenos 2 abierto por dos mandalas",
+      "hashtags": [
+        "autocuidado",
+        "antiestres",
+        "mandalas",
+        "relajacion"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "relax",
+      "book": "Mandalas Serenos 3",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Mandalas para colorear y relajarse: así son las páginas de Mandalas Serenos 3",
+      "description": "Mandalas detallados para expertos con simetrías y pétalos para colorear con lápices o rotuladores. Colorear unos minutos al día ayuda a desconectar del móvil y a relajarse.",
+      "altText": "Cuatro mandalas interiores de Mandalas Serenos 3",
+      "hashtags": [
+        "colorearpararelajarse",
+        "antiestres",
+        "mandalas",
+        "mindfulness"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "relax",
+      "book": "Mandalas Serenos 1",
+      "image": "Montaje del libro.png",
+      "title": "Tu pausa antiestrés: mandalas fáciles y relajantes (Mandalas Serenos 1)",
+      "description": "Prepara un té, elige tus colores y dedica diez minutos a un mandala. Una forma sencilla de bajar el ritmo al final del día.",
+      "altText": "Montaje del libro Mandalas Serenos 1 abierto por dos mandalas",
+      "hashtags": [
+        "autocuidado",
+        "antiestres",
+        "mandalas",
+        "relajacion"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "relax",
+      "book": "Mandalas Serenos 2",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Mandalas para colorear y relajarse: así son las páginas de Mandalas Serenos 2",
+      "description": "Mandalas de dificultad media con simetrías y pétalos para colorear con lápices o rotuladores. Colorear unos minutos al día ayuda a desconectar del móvil y a relajarse.",
+      "altText": "Cuatro mandalas interiores de Mandalas Serenos 2",
+      "hashtags": [
+        "colorearpararelajarse",
+        "antiestres",
+        "mandalas",
+        "mindfulness"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "relax",
+      "book": "Mandalas Serenos 3",
+      "image": "Montaje del libro.png",
+      "title": "Tu pausa antiestrés: mandalas detallados para expertos (Mandalas Serenos 3)",
+      "description": "Prepara un té, elige tus colores y dedica diez minutos a un mandala. Una forma sencilla de bajar el ritmo al final del día.",
+      "altText": "Montaje del libro Mandalas Serenos 3 abierto por dos mandalas",
+      "hashtags": [
+        "autocuidado",
+        "antiestres",
+        "mandalas",
+        "relajacion"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Mandalas Serenos 1",
+      "image": "Página de muestra 1.png",
+      "title": "Mandala para colorear del libro Mandalas Serenos 1",
+      "description": "Una de las páginas de Mandalas Serenos 1: un mandala original fáciles para colorear a tu ritmo.",
+      "altText": "Página de muestra de Mandalas Serenos 1: un mandala para colorear",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "colorearadultos",
+        "antiestres"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Mandalas Serenos 2",
+      "image": "Página de muestra 1.png",
+      "title": "Mandala para colorear del libro Mandalas Serenos 2",
+      "description": "Una de las páginas de Mandalas Serenos 2: un mandala original de para colorear a tu ritmo.",
+      "altText": "Página de muestra de Mandalas Serenos 2: un mandala para colorear",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "colorearadultos",
+        "antiestres"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    },
+    {
+      "board": "serie",
+      "book": "Mandalas Serenos 3",
+      "image": "Página de muestra 1.png",
+      "title": "Mandala para colorear del libro Mandalas Serenos 3",
+      "description": "Una de las páginas de Mandalas Serenos 3: un mandala original detallados para colorear a tu ritmo.",
+      "altText": "Página de muestra de Mandalas Serenos 3: un mandala para colorear",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "colorearadultos",
+        "antiestres"
+      ],
+      "notes": "Añade el enlace de Amazon (o Etsy) cuando el libro esté publicado.",
+      "link": ""
+    }
+  ]
+}

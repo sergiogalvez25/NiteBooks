@@ -1,0 +1,134 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 5502,
+  "book": {
+    "title": "Mandalas Serenos 2",
+    "subtitle": "40 mandalas de dificultad media · Para colorear y relajarse",
+    "author": "Nite Books",
+    "series": "Mandalas Serenos",
+    "volume": "2",
+    "description": "Volumen 2 de «Mandalas Serenos», la serie de mandalas originales para colorear. 40 mandalas de dificultad media, pensados para quien ya disfruta coloreando.\n\nCada mandala está impreso a una sola cara, con el reverso en blanco, para que los rotuladores no traspasen y puedas recortar tus favoritos. Colorear mandalas ayuda a desconectar, a concentrarse y a relajarse después de un día largo.\n\n• 40 mandalas originales de dificultad media\n• Impresos a una cara\n• Formato grande (21,6 × 27,9 cm)\n• Diseños distintos en cada página",
+    "keywords": [
+      "mandalas para colorear adultos",
+      "libro para colorear antiestrés",
+      "mandalas de dificultad media",
+      "colorear para relajarse",
+      "regalo para adultos",
+      "libro de mandalas",
+      "arteterapia"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "ageRange": "Adultos",
+    "language": "Español",
+    "paperType": "white"
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "mandala-zen",
+    "colorMode": "bw",
+    "overrides": {
+      "palette": [
+        "#0b2545",
+        "#13315c",
+        "#5c8dbe",
+        "#eef4f9"
+      ],
+      "frame": {
+        "color": "#0b2545"
+      }
+    }
+  },
+  "plan": {
+    "singleSided": true,
+    "backStyle": "blank",
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 40,
+      "params": {
+        "source": "mandala",
+        "lineWidthPt": 1.2,
+        "mandala": {
+          "axes": {
+            "cycle": [
+              12,
+              14,
+              16
+            ]
+          },
+          "layers": {
+            "cycle": [
+              6,
+              7,
+              8
+            ]
+          },
+          "motifs": {
+            "cycle": [
+              [
+                "petal",
+                "leaf",
+                "drop",
+                "arc",
+                "dots"
+              ],
+              [
+                "petal",
+                "drop",
+                "dots"
+              ],
+              [
+                "leaf",
+                "arc",
+                "dots"
+              ],
+              [
+                "petal",
+                "leaf",
+                "arc"
+              ],
+              [
+                "drop",
+                "arc",
+                "petal",
+                "dots"
+              ]
+            ]
+          },
+          "complexity": {
+            "progression": [
+              3,
+              4
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "extras": {
+    "copyright": {
+      "text": "© {year} {author}. Todos los derechos reservados.\n\n{title}. Mandalas originales generados con NiteBooks, sin inteligencia artificial."
+    }
+  },
+  "cover": {
+    "layout": "centered",
+    "background": "dark",
+    "tagline": "40 mandalas",
+    "backText": "Volumen 2 de «Mandalas Serenos»: 40 mandalas originales de dificultad media, impresos a una cara para colorear con calma.",
+    "backPoints": [
+      "40 mandalas originales",
+      "De dificultad media",
+      "Impresos a una cara",
+      "Formato grande"
+    ]
+  }
+}

@@ -122,7 +122,195 @@ def mente_activa() -> dict:
     }
 
 
-PLANS = {"mente-activa": mente_activa}
+def pin(board, book, image, title, description, alt, tags, **extra) -> dict:
+    p = {"board": board, "book": book, "image": IMG[image], "title": title, "description": description, "altText": alt, "hashtags": tags}
+    p.update(extra)
+    return p
+
+
+def finish(pins: list[dict]) -> list[dict]:
+    assert len({id(p) for p in pins}) == len(pins)
+    for p in pins:
+        p.setdefault("notes", NOTE_LINK)
+        p["link"] = ""
+    return pins
+
+
+# ------------------------------------------------------------------ Dibujos de Navidad
+def dibujos_navidad() -> dict:
+    serie = "Dibujos de Navidad"
+    boards = [
+        {"id": "serie", "name": "Dibujos de Navidad para colorear", "color": "#c1121f",
+         "description": "Dibujos navideños para colorear para niños: árboles de Navidad, muñecos de nieve, regalos, campanas, casitas de jengibre y coronas. La serie Dibujos de Navidad, de 3 a 12 años."},
+        {"id": "actividades", "name": "Actividades de Navidad para niños", "color": "#2d6a4f",
+         "description": "Ideas de actividades navideñas para niños en casa y en el cole: dibujos para colorear, manualidades sencillas y planes para las vacaciones de Navidad."},
+        {"id": "regalos", "name": "Regalos de Navidad para niños", "color": "#bc6c25",
+         "description": "Ideas de regalos de Navidad y Reyes para niños y niñas: libros para colorear, cuadernos de actividades y detalles para el calendario de Adviento."},
+        {"id": "adviento", "name": "Calendario de Adviento: ideas y actividades", "color": "#1d4e89",
+         "description": "Ideas para rellenar el calendario de Adviento: una actividad al día, dibujos para colorear, pequeños regalos y tradiciones navideñas en familia."},
+    ]
+    age = {1: "de 3 a 6 años", 2: "de 5 a 9 años", 3: "de 8 años en adelante"}
+    tags = ["dibujosdenavidad", "colorearnavidad", "navidadniños", "actividadesnavidad", "dibujosparacolorear"]
+    vols = []
+    for n in (1, 2, 3):
+        book = f"{serie} {n}"
+        a = age[n]
+        vols.append({
+            "cover": pin("serie", book, "cover", f"{book}: 28 dibujos navideños para colorear para niños {a}",
+                         f"Árboles de Navidad, muñecos de nieve, regalos, campanas, calcetines y casitas de jengibre: 28 dibujos originales para colorear, para niños {a}. Impresos a una cara para que no traspasen. ¡Guárdalo para estas fiestas!",
+                         f"Portada del libro para colorear {book}", tags),
+            "inside": pin("actividades", book, "inside", f"Dibujos de Navidad para colorear: así es por dentro {book}",
+                          f"Un dibujo navideño en cada página, con su título y un paisaje nevado. Para niños {a}: perfecto para las vacaciones, las tardes de invierno o una mesa infantil en la comida de Navidad.",
+                          f"Cuatro páginas interiores de {book} con dibujos navideños para colorear", ["actividadesnavidad", "niños", "colorear", "vacacionesdenavidad"]),
+            "gift": pin("regalos", book, "includes", f"Regalo de Navidad para niños {a}: libro para colorear",
+                        f"{book} incluye 28 dibujos navideños originales para colorear, impresos a una cara y en formato grande. Un regalo sencillo para Navidad, Reyes o el amigo invisible del cole.",
+                        f"Portada de {book} y lista de lo que incluye", ["regalosniños", "regalosnavidad", "reyesmagos", "librosparacolorear"]),
+            "advent": pin("adviento", book, "mockup", f"Un dibujo de Navidad al día para el calendario de Adviento ({book})",
+                          "Idea para el Adviento: cada día, un dibujo navideño para colorear. Árbol, estrella, campanas, galleta de jengibre… 28 dibujos para llegar a Navidad con algo distinto cada tarde.",
+                          f"Montaje del libro {book} abierto por dos dibujos", ["calendariodeadviento", "adviento", "navidadenfamilia", "colorear"]),
+            "page": pin("actividades", book, "page", f"Dibujo de Navidad para colorear (de {book})",
+                        f"Una de las páginas de {book}: un dibujo navideño grande y claro para colorear con ceras, lápices o rotuladores, para niños {a}.",
+                        f"Página de muestra de {book}", ["dibujosparacolorear", "navidad", "niños"]),
+        })
+    for v, n in zip(vols, (1, 2, 3)):
+        for p in v.values():
+            p["book"] = f"{serie} {n}"
+    intro = pin("serie", f"{serie} 2", "mockup", "Dibujos de Navidad: la serie para colorear que crece con los niños",
+                "Tres volúmenes con 28 dibujos navideños cada uno: el 1 con formas grandes para los más peques (3 a 6 años), el 2 con más detalles (5 a 9) y el 3 con decoraciones y fondos para los mayores (8 años en adelante).",
+                "Libro Dibujos de Navidad 2, segundo volumen de la serie", tags)
+    pack = pin("regalos", f"{serie} 3", "cover", "Pack de Navidad para hermanos: los 3 libros de Dibujos de Navidad",
+               "¿Varios niños en casa? Cada volumen tiene un nivel distinto, así que cada uno colorea a su medida: 84 dibujos navideños en total. Un regalo para compartir en Navidad o en Reyes.",
+               "Portada de Dibujos de Navidad 3", ["regalosniños", "regalosnavidad", "hermanos", "colorear"])
+    reyes = [
+        pin("regalos", f"{serie} {n}", img, title, desc, f"Libro {serie} {n} como regalo de Reyes", ["reyesmagos", "regalosniños", "colorear", "navidad"],
+            date=d, time="10:00", notes="Pin de Reyes (fecha fija). " + NOTE_LINK)
+        for n, img, d, title, desc in [
+            (1, "cover", "2026-12-27", "Regalo de Reyes para peques de 3 a 6 años: dibujos de Navidad para colorear",
+             "Para los más pequeños: 28 dibujos navideños con formas grandes y sencillas, fáciles de colorear. Un detalle para los Reyes Magos que dura todas las vacaciones."),
+            (2, "includes", "2026-12-30", "Regalo de Reyes para niños de 5 a 9 años: libro para colorear de Navidad",
+             "28 dibujos navideños con paisajes nevados y más detalles. Para colorear en las vacaciones o llevar en el coche y en las visitas a la familia."),
+            (3, "inside", "2027-01-03", "Regalo de Reyes para niños mayores: dibujos de Navidad con decoraciones",
+             "Dibujos navideños con decoraciones, patrones y fondos para colorear con calma, para niños de 8 años en adelante. Un regalo de última hora para el día de Reyes."),
+        ]
+    ]
+    later = [
+        pin(b, f"{serie} {n}", img, t, d, f"Libro {serie} {n}", tags, status="idea",
+            notes="Idea para la próxima temporada: prográmalo entre septiembre y octubre de 2027, cuando empiezan las búsquedas de Navidad. " + NOTE_LINK)
+        for b, n, img, t, d in [
+            ("serie", 1, "inside", "Dibujos de Navidad para colorear: prepara las fiestas con tiempo",
+             "Empieza la cuenta atrás: dibujos navideños originales para colorear para niños de 3 a 12 años, en tres niveles."),
+            ("regalos", 2, "mockup", "Ideas de regalo de Navidad para niños: un libro para colorear distinto",
+             "Un regalo que no necesita pilas: 28 dibujos navideños para colorear, impresos a una cara y en formato grande."),
+            ("adviento", 3, "page", "Ideas para el calendario de Adviento: un dibujo navideño al día",
+             "Rellena el calendario de Adviento con algo distinto cada día: un dibujo de Navidad para colorear."),
+        ]
+    ]
+    o = [intro, vols[0]["cover"], vols[1]["advent"], vols[2]["cover"], vols[0]["gift"], vols[1]["cover"], pack, vols[2]["inside"],
+         vols[0]["advent"], vols[1]["gift"], vols[2]["advent"], vols[0]["inside"], vols[1]["inside"], vols[2]["gift"], vols[0]["page"], vols[1]["page"]]
+    pins = finish(o + reyes + later + [vols[2]["page"]])
+    return {"nitebooks": "pinterest/1", "name": "Dibujos de Navidad (3 volúmenes)", "boards": boards,
+            "schedule": {"start": "2026-12-09", "everyDays": 1, "times": ["10:00"]}, "pins": pins}
+
+
+# ------------------------------------------------------------------ Mandalas Serenos
+def mandalas_serenos() -> dict:
+    serie = "Mandalas Serenos"
+    boards = [
+        {"id": "serie", "name": "Mandalas Serenos · Mandalas para colorear", "color": "#6d597a",
+         "description": "La serie Mandalas Serenos: mandalas originales para colorear para adultos, en tres niveles (fácil, medio y experto), impresos a una cara."},
+        {"id": "relax", "name": "Colorear para relajarse (antiestrés)", "color": "#13315c",
+         "description": "Colorear como pausa antiestrés: mandalas, patrones y libros para colorear para adultos que ayudan a desconectar, concentrarse y descansar."},
+        {"id": "regalos", "name": "Regalos para quien ama colorear", "color": "#9c6644",
+         "description": "Ideas de regalo para quien disfruta coloreando: libros de mandalas para adultos, cuadernos antiestrés y detalles creativos para Navidad y cumpleaños."},
+    ]
+    lv = {1: "fáciles y relajantes", 2: "de dificultad media", 3: "detallados para expertos"}
+    tags = ["mandalas", "mandalasparacolorear", "colorearadultos", "antiestres", "arteterapia"]
+    vols = []
+    for n in (1, 2, 3):
+        book = f"{serie} {n}"
+        l = lv[n]
+        vols.append({
+            "cover": pin("serie", book, "cover", f"{book}: 40 mandalas {l} para colorear",
+                         f"40 mandalas originales {l}, impresos a una cara para que no traspasen. Volumen {n} de la serie {serie}: un rato de calma en cada página. ¡Guárdalo para tu próxima pausa!",
+                         f"Portada del libro de mandalas {book}", tags),
+            "inside": pin("relax", book, "inside", f"Mandalas para colorear y relajarse: así son las páginas de {book}",
+                          f"Mandalas {l} con simetrías y pétalos para colorear con lápices o rotuladores. Colorear unos minutos al día ayuda a desconectar del móvil y a relajarse.",
+                          f"Cuatro mandalas interiores de {book}", ["colorearpararelajarse", "antiestres", "mandalas", "mindfulness"]),
+            "gift": pin("regalos", book, "includes", f"Regalo para quien ama colorear: {book}",
+                        f"{book} incluye 40 mandalas originales {l}, impresos a una cara y en formato grande. Un regalo tranquilo para Navidad, un cumpleaños o el amigo invisible.",
+                        f"Portada de {book} y lista de lo que incluye", ["ideasderegalo", "regalosoriginales", "colorearadultos", "regalonavidad"]),
+            "mockup": pin("relax", book, "mockup", f"Tu pausa antiestrés: mandalas {l} ({book})",
+                          "Prepara un té, elige tus colores y dedica diez minutos a un mandala. Una forma sencilla de bajar el ritmo al final del día.",
+                          f"Montaje del libro {book} abierto por dos mandalas", ["autocuidado", "antiestres", "mandalas", "relajacion"]),
+            "page": pin("serie", book, "page", f"Mandala para colorear del libro {book}",
+                        f"Una de las páginas de {book}: un mandala original {l.split(' ')[0]} para colorear a tu ritmo.",
+                        f"Página de muestra de {book}: un mandala para colorear", tags[:4]),
+        })
+    for v, n in zip(vols, (1, 2, 3)):
+        for p in v.values():
+            p["book"] = f"{serie} {n}"
+    intro = pin("serie", f"{serie} 1", "mockup", "Mandalas Serenos: tres niveles de mandalas para colorear",
+                "Empieza con mandalas fáciles y relajantes (volumen 1), sigue con los de dificultad media (2) y termina con los más detallados (3). 120 mandalas originales en total, impresos a una cara.",
+                "Libro Mandalas Serenos 1, primer volumen de la serie", tags)
+    pack = pin("regalos", f"{serie} 3", "cover", "Pack de regalo: los 3 libros de Mandalas Serenos",
+               "Regala la serie completa: 120 mandalas originales en tres niveles de dificultad. Para quien colorea para relajarse y siempre quiere un reto más.",
+               "Portada de Mandalas Serenos 3", ["ideasderegalo", "mandalas", "regalonavidad", "colorearadultos"])
+    o = [intro, vols[0]["cover"], vols[1]["gift"], pack, vols[2]["cover"], vols[0]["gift"], vols[1]["cover"], vols[2]["gift"],
+         vols[0]["inside"], vols[1]["mockup"], vols[2]["inside"], vols[0]["mockup"], vols[1]["inside"], vols[2]["mockup"],
+         vols[0]["page"], vols[1]["page"], vols[2]["page"]]
+    return {"nitebooks": "pinterest/1", "name": "Mandalas Serenos (3 volúmenes)", "boards": boards,
+            "schedule": {"start": "2026-12-10", "everyDays": 1, "times": ["13:00"]}, "pins": finish(o)}
+
+
+# ------------------------------------------------------------------ Hora del Sudoku
+def hora_del_sudoku() -> dict:
+    serie = "Hora del Sudoku"
+    boards = [
+        {"id": "serie", "name": "Hora del Sudoku · Libros de sudokus", "color": "#1b998b",
+         "description": "La serie Hora del Sudoku: libros de sudokus 9 × 9 para adultos, dos por página y con soluciones, en tres niveles de dificultad (fácil, difícil y experto)."},
+        {"id": "logica", "name": "Sudokus y juegos de lógica", "color": "#3d6a9e",
+         "description": "Sudokus, kakuros y laberintos para entrenar la lógica y la concentración. Ideas de libros de pasatiempos para adultos y pasatiempos imprimibles."},
+        {"id": "regalos", "name": "Regalos para amantes de los pasatiempos", "color": "#e60023",
+         "description": "Ideas de regalo para quien disfruta con los pasatiempos: libros de sudokus, crucigramas y juegos de ingenio para Navidad, cumpleaños y el día del padre o de la madre."},
+        {"id": "memoria", "name": "Ejercicios para la mente y la memoria", "color": "#7c3aed",
+         "description": "Ejercicios para mantener la mente activa: pasatiempos variados, juegos de memoria y de lógica para adultos y mayores."},
+    ]
+    lv = {1: "de fácil a medio", 2: "de medio a difícil", 3: "de difícil a experto"}
+    tags = ["sudoku", "sudokus", "sudokuparaadultos", "pasatiempos", "juegosdelogica"]
+    vols = []
+    for n in (1, 2, 3):
+        book = f"{serie} {n}"
+        l = lv[n]
+        vols.append({
+            "cover": pin("serie", book, "cover", f"{book}: 160 sudokus {l}, 2 por página",
+                         f"160 sudokus clásicos 9 × 9 {l}, con cuadrículas amplias y soluciones al final. Volumen {n} de la serie {serie}. ¡Guárdalo para tu próximo café!",
+                         f"Portada del libro de sudokus {book}", tags),
+            "inside": pin("logica", book, "inside", f"Así son las páginas de {book}: 2 sudokus por página",
+                          f"Dos sudokus 9 × 9 por página, con números grandes y espacio para anotar candidatos. Nivel {l}; la dificultad sube poco a poco a lo largo del libro.",
+                          f"Cuatro páginas interiores de {book} con sudokus", ["sudoku", "juegosdelogica", "pasatiempos", "concentracion"]),
+            "gift": pin("regalos", book, "includes", f"Regalo para amantes del sudoku: {book} ({l})",
+                        f"{book} incluye 160 sudokus {l} con soluciones. Un regalo práctico para quien no sale de casa sin su lápiz: Navidad, cumpleaños, el día del padre o de la madre.",
+                        f"Portada de {book} y lista de lo que incluye", ["ideasderegalo", "sudoku", "regalosoriginales", "pasatiempos"]),
+            "mind": pin("memoria", book, "mockup", f"Un sudoku al día para mantener la mente activa ({book})",
+                        "Propósito para este año: unos minutos de lógica cada día. Los sudokus entrenan la concentración y la paciencia, y este libro trae 160 para todo el trimestre.",
+                        f"Montaje del libro {book} abierto por dos páginas de sudokus", ["mentesana", "ejerciciosmentales", "sudoku", "propositos"]),
+        })
+    for v, n in zip(vols, (1, 2, 3)):
+        for p in v.values():
+            p["book"] = f"{serie} {n}"
+    intro = pin("serie", f"{serie} 1", "mockup", "Hora del Sudoku: 480 sudokus en tres niveles",
+                "Tres libros con 160 sudokus 9 × 9 cada uno: de fácil a medio, de medio a difícil y de difícil a experto. Dos por página y con soluciones. Elige tu nivel y sube cuando quieras.",
+                "Libro Hora del Sudoku 1, primer volumen de la serie", tags)
+    expert = pin("logica", f"{serie} 3", "page", "Sudokus de nivel experto: ¿te atreves?",
+                 "Si los sudokus fáciles ya no te bastan, Hora del Sudoku 3 trae 160 sudokus de difícil a experto, con soluciones para comprobar tus respuestas.",
+                 "Página de muestra de Hora del Sudoku 3 con sudokus difíciles", ["sudokuexperto", "sudoku", "retos", "juegosdelogica"])
+    o = [intro, vols[0]["cover"], vols[1]["gift"], vols[2]["cover"], vols[0]["mind"], vols[1]["cover"], vols[2]["gift"], vols[0]["inside"],
+         vols[1]["mind"], expert, vols[0]["gift"], vols[1]["inside"], vols[2]["mind"], vols[2]["inside"]]
+    return {"nitebooks": "pinterest/1", "name": "Hora del Sudoku (3 volúmenes)", "boards": boards,
+            "schedule": {"start": "2026-12-26", "everyDays": 1, "times": ["16:00"]}, "pins": finish(o)}
+
+
+PLANS = {"mente-activa": mente_activa, "dibujos-de-navidad": dibujos_navidad, "mandalas-serenos": mandalas_serenos, "hora-del-sudoku": hora_del_sudoku}
 
 if __name__ == "__main__":
     only = sys.argv[1:]

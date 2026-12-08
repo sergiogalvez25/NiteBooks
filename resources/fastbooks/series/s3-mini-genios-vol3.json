@@ -1,0 +1,405 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 3303,
+  "book": {
+    "title": "Mini Genios 3",
+    "subtitle": "Pasatiempos a todo color para niños de 6 a 9 años",
+    "author": "Nite Books",
+    "series": "Mini Genios",
+    "volume": "3",
+    "description": "Volumen 3 de «Mini Genios», la serie de pasatiempos a todo color para niños y niñas de 6 a 9 años. Laberintos, sopas de letras y sudokus sencillos para aprender jugando: atención, lógica, vocabulario y paciencia.\n\nTemas de este volumen: fantasía, la casa, el cuerpo, el campo, música y arte.\n\n• 20 laberintos\n• 20 sopas de letras con palabras fáciles\n• 16 sudokus para niños\n• Interior a todo color\n• Soluciones al final para comprobar\n\nPerfecto para vacaciones, viajes, tardes de lluvia o como regalo.",
+    "keywords": [
+      "pasatiempos para niños",
+      "libro de actividades niños 6 años",
+      "laberintos para niños",
+      "sopa de letras niños",
+      "sudoku para niños",
+      "cuaderno de vacaciones",
+      "regalo niños 7 8 años"
+    ],
+    "categories": "Libros > Infantil > Actividades, manualidades y juegos",
+    "language": "Español",
+    "ageRange": "6-9 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mini Genios 3 – pasatiempos para niños de 6 a 9 años a color (PDF imprimible)",
+      "tags": [
+        "pasatiempos niños",
+        "laberintos",
+        "sopa de letras",
+        "sudoku niños",
+        "imprimible",
+        "actividades",
+        "a color",
+        "vacaciones",
+        "6 a 9 años",
+        "en español",
+        "homeschool",
+        "cuaderno",
+        "regalo niños"
+      ]
+    }
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "fiesta-pop",
+    "colorMode": "color",
+    "overrides": {
+      "palette": [
+        "#0b3d20",
+        "#2bb24c",
+        "#ffb703",
+        "#e6f9e9"
+      ],
+      "frame": {
+        "color": "#2bb24c"
+      }
+    }
+  },
+  "plan": {
+    "order": "interleaved",
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "maze",
+      "count": 20,
+      "params": {
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium"
+          ]
+        },
+        "shape": {
+          "cycle": [
+            "rect",
+            "circular"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "wordsearch",
+      "count": 20,
+      "params": {
+        "source": {
+          "cycle": [
+            "fantasia",
+            "casa",
+            "cuerpo",
+            "campo",
+            "musica-arte"
+          ]
+        },
+        "theme": {
+          "cycle": [
+            "Fantasía",
+            "La casa",
+            "El cuerpo",
+            "El campo",
+            "Música y arte"
+          ]
+        },
+        "level": 1,
+        "rows": 10,
+        "cols": 10,
+        "wordCount": 8,
+        "listColumns": 2,
+        "directions": {
+          "horizontal": true,
+          "vertical": true,
+          "diagonal": false,
+          "reversed": false
+        }
+      },
+      "pages": [
+        {
+          "words": [
+            "hada",
+            "espada",
+            "bruja",
+            "aventura",
+            "gigante",
+            "duende",
+            "magia",
+            "dragón"
+          ]
+        },
+        {
+          "words": [
+            "bañera",
+            "garaje",
+            "pasillo",
+            "grifo",
+            "sillón",
+            "horno",
+            "balcón",
+            "plancha"
+          ]
+        },
+        {
+          "words": [
+            "tobillo",
+            "músculo",
+            "barbilla",
+            "hueso",
+            "hombro",
+            "cintura",
+            "diente",
+            "boca"
+          ]
+        },
+        {
+          "words": [
+            "paja",
+            "semilla",
+            "huerta",
+            "granja",
+            "molino",
+            "colmena",
+            "leche",
+            "pozo"
+          ]
+        },
+        {
+          "words": [
+            "escenario",
+            "escultura",
+            "ritmo",
+            "poesía",
+            "cuadro",
+            "tambor",
+            "estatua",
+            "aplauso"
+          ]
+        },
+        {
+          "words": [
+            "caballero",
+            "reina",
+            "fantasma",
+            "unicornio",
+            "escudo",
+            "escoba",
+            "monstruo",
+            "varita"
+          ]
+        },
+        {
+          "words": [
+            "jarrón",
+            "ventana",
+            "televisión",
+            "sofá",
+            "casa",
+            "estantería",
+            "colchón",
+            "ducha"
+          ]
+        },
+        {
+          "words": [
+            "olfato",
+            "ceja",
+            "cara",
+            "barriga",
+            "cabeza",
+            "vista",
+            "pulgar",
+            "garganta"
+          ]
+        },
+        {
+          "words": [
+            "cabaña",
+            "huevo",
+            "siembra",
+            "valla",
+            "cosecha",
+            "rebaño",
+            "establo",
+            "lana"
+          ]
+        },
+        {
+          "words": [
+            "música",
+            "retrato",
+            "violín",
+            "concierto",
+            "flauta",
+            "batería",
+            "cuento",
+            "orquesta"
+          ]
+        },
+        {
+          "words": [
+            "princesa",
+            "héroe",
+            "sirena",
+            "rey",
+            "reino",
+            "hechizo",
+            "príncipe",
+            "corona"
+          ]
+        },
+        {
+          "words": [
+            "pared",
+            "microondas",
+            "bombilla",
+            "aspiradora",
+            "cocina",
+            "lavabo",
+            "tejado",
+            "suelo"
+          ]
+        },
+        {
+          "words": [
+            "esqueleto",
+            "frente",
+            "pecho",
+            "oído",
+            "lágrima",
+            "tacto",
+            "rodilla",
+            "mejilla"
+          ]
+        },
+        {
+          "words": [
+            "queso",
+            "riego",
+            "corral",
+            "trigo",
+            "pastor",
+            "tractor",
+            "maíz",
+            "campesino"
+          ]
+        },
+        {
+          "words": [
+            "película",
+            "trompeta",
+            "cine",
+            "maracas",
+            "coro",
+            "teatro",
+            "pintura",
+            "piano"
+          ]
+        },
+        {
+          "words": [
+            "torre",
+            "deseo",
+            "mago",
+            "pirata",
+            "mapa",
+            "tesoro",
+            "castillo",
+            "armadura"
+          ]
+        },
+        {
+          "words": [
+            "jabón",
+            "espejo",
+            "terraza",
+            "baño",
+            "almohada",
+            "buzón",
+            "alfombra",
+            "cortina"
+          ]
+        },
+        {
+          "words": [
+            "oreja",
+            "estómago",
+            "sudor",
+            "cuello",
+            "nariz",
+            "labio",
+            "pelo",
+            "pestaña"
+          ]
+        },
+        {
+          "words": [
+            "ordeñar",
+            "olivar",
+            "apicultor",
+            "heno",
+            "surco",
+            "carretilla",
+            "granero",
+            "arado"
+          ]
+        },
+        {
+          "words": [
+            "danza",
+            "novela",
+            "guitarra",
+            "pincel",
+            "museo",
+            "pandereta",
+            "canción",
+            "baile"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "sudoku",
+      "count": 16,
+      "params": {
+        "size": {
+          "progression": [
+            6
+          ]
+        },
+        "difficulty": "easy",
+        "largePrint": true
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "¿Cómo se juega?",
+      "text": "Laberintos: busca el camino desde la entrada hasta la salida sin cruzar ninguna pared.\n\nSopas de letras: encuentra las palabras de la lista. Están escondidas de izquierda a derecha o de arriba abajo.\n\nSudokus: completa la cuadrícula para que cada fila, cada columna y cada bloque tengan todos los números, sin repetir ninguno.\n\nSi te atascas, las soluciones están al final. ¡Tú puedes!"
+    },
+    "belongs_to": {
+      "text": "Este libro de Mini Genios pertenece a:"
+    },
+    "copyright": {
+      "text": "© {year} {author}. Todos los derechos reservados.\n\nNinguna parte de este libro puede reproducirse ni distribuirse sin permiso del autor, salvo para uso personal.\n\nPasatiempos generados por algoritmo, sin imágenes creadas con IA."
+    }
+  },
+  "cover": {
+    "tagline": "56 pasatiempos para niños",
+    "backText": "Volumen 3 de «Mini Genios»: laberintos, sopas de letras y sudokus a todo color para niños y niñas de 6 a 9 años. Aprender jugando: atención, lógica, vocabulario y paciencia.",
+    "backPoints": [
+      "20 laberintos",
+      "20 sopas de letras fáciles",
+      "16 sudokus para niños",
+      "Interior a todo color y soluciones"
+    ]
+  }
+}

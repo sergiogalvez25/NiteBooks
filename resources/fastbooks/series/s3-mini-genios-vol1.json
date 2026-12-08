@@ -1,0 +1,406 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 3301,
+  "book": {
+    "title": "Mini Genios 1",
+    "subtitle": "Pasatiempos a todo color para niños de 6 a 9 años",
+    "author": "Nite Books",
+    "series": "Mini Genios",
+    "volume": "1",
+    "description": "Volumen 1 de «Mini Genios», la serie de pasatiempos a todo color para niños y niñas de 6 a 9 años. Laberintos, sopas de letras y sudokus sencillos para aprender jugando: atención, lógica, vocabulario y paciencia.\n\nTemas de este volumen: animales, frutas y verduras, colores y formas, la escuela, juegos y fiestas.\n\n• 20 laberintos\n• 20 sopas de letras con palabras fáciles\n• 16 sudokus para niños\n• Interior a todo color\n• Soluciones al final para comprobar\n\nPerfecto para vacaciones, viajes, tardes de lluvia o como regalo.",
+    "keywords": [
+      "pasatiempos para niños",
+      "libro de actividades niños 6 años",
+      "laberintos para niños",
+      "sopa de letras niños",
+      "sudoku para niños",
+      "cuaderno de vacaciones",
+      "regalo niños 7 8 años"
+    ],
+    "categories": "Libros > Infantil > Actividades, manualidades y juegos",
+    "language": "Español",
+    "ageRange": "6-9 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mini Genios 1 – pasatiempos para niños de 6 a 9 años a color (PDF imprimible)",
+      "tags": [
+        "pasatiempos niños",
+        "laberintos",
+        "sopa de letras",
+        "sudoku niños",
+        "imprimible",
+        "actividades",
+        "a color",
+        "vacaciones",
+        "6 a 9 años",
+        "en español",
+        "homeschool",
+        "cuaderno",
+        "regalo niños"
+      ]
+    }
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "fiesta-pop",
+    "colorMode": "color",
+    "overrides": {
+      "palette": [
+        "#2d0a4e",
+        "#ff006e",
+        "#3a86ff",
+        "#ffe5f1"
+      ],
+      "frame": {
+        "color": "#ff006e"
+      }
+    }
+  },
+  "plan": {
+    "order": "interleaved",
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "maze",
+      "count": 20,
+      "params": {
+        "difficulty": {
+          "progression": [
+            "easy"
+          ]
+        },
+        "shape": {
+          "cycle": [
+            "rect",
+            "circular"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "wordsearch",
+      "count": 20,
+      "params": {
+        "source": {
+          "cycle": [
+            "animales",
+            "frutas-verduras",
+            "colores-formas",
+            "escuela",
+            "juegos-fiestas"
+          ]
+        },
+        "theme": {
+          "cycle": [
+            "Animales",
+            "Frutas y verduras",
+            "Colores y formas",
+            "La escuela",
+            "Juegos y fiestas"
+          ]
+        },
+        "level": 1,
+        "rows": 10,
+        "cols": 10,
+        "wordCount": 8,
+        "listColumns": 2,
+        "directions": {
+          "horizontal": true,
+          "vertical": true,
+          "diagonal": false,
+          "reversed": false
+        }
+      },
+      "pages": [
+        {
+          "words": [
+            "perro",
+            "burro",
+            "delfín",
+            "cigüeña",
+            "cuervo",
+            "mariposa",
+            "elefante",
+            "araña"
+          ]
+        },
+        {
+          "words": [
+            "aceituna",
+            "melón",
+            "fruta",
+            "verdura",
+            "guisante",
+            "tomate",
+            "manzana",
+            "pera"
+          ]
+        },
+        {
+          "words": [
+            "pirámide",
+            "corazón",
+            "tres",
+            "cono",
+            "triángulo",
+            "círculo",
+            "docena",
+            "gris"
+          ]
+        },
+        {
+          "words": [
+            "recreo",
+            "escribir",
+            "escuela",
+            "aprender",
+            "pegamento",
+            "biblioteca",
+            "regla",
+            "tijeras"
+          ]
+        },
+        {
+          "words": [
+            "dominó",
+            "canica",
+            "escondite",
+            "adivinanza",
+            "circo",
+            "patines",
+            "tobogán",
+            "mago"
+          ]
+        },
+        {
+          "words": [
+            "ciervo",
+            "león",
+            "ternero",
+            "pingüino",
+            "cachorro",
+            "serpiente",
+            "hormiga",
+            "conejo"
+          ]
+        },
+        {
+          "words": [
+            "garbanzo",
+            "kiwi",
+            "mandarina",
+            "fresa",
+            "melocotón",
+            "sandía",
+            "naranja",
+            "pimiento"
+          ]
+        },
+        {
+          "words": [
+            "celeste",
+            "plateado",
+            "amarillo",
+            "mitad",
+            "seis",
+            "nueve",
+            "siete",
+            "cuadrado"
+          ]
+        },
+        {
+          "words": [
+            "bolígrafo",
+            "palabra",
+            "pizarra",
+            "mapa",
+            "estuche",
+            "nota",
+            "letra",
+            "colegio"
+          ]
+        },
+        {
+          "words": [
+            "fiesta",
+            "globo",
+            "cometa",
+            "comba",
+            "payaso",
+            "máscara",
+            "muñeca",
+            "tarta"
+          ]
+        },
+        {
+          "words": [
+            "oveja",
+            "avestruz",
+            "loro",
+            "murciélago",
+            "cebra",
+            "periquito",
+            "sapo",
+            "cordero"
+          ]
+        },
+        {
+          "words": [
+            "zanahoria",
+            "ciruela",
+            "mango",
+            "cebolla",
+            "coco",
+            "calabaza",
+            "limón",
+            "plátano"
+          ]
+        },
+        {
+          "words": [
+            "negro",
+            "marrón",
+            "cuatro",
+            "cinco",
+            "dos",
+            "cubo",
+            "dorado",
+            "cien"
+          ]
+        },
+        {
+          "words": [
+            "lápiz",
+            "maestro",
+            "examen",
+            "sacapuntas",
+            "dibujo",
+            "sumar",
+            "estudiar",
+            "lengua"
+          ]
+        },
+        {
+          "words": [
+            "disfraz",
+            "cartas",
+            "peluche",
+            "parchís",
+            "tiovivo",
+            "carnaval",
+            "pelota",
+            "cumpleaños"
+          ]
+        },
+        {
+          "words": [
+            "lagartija",
+            "avispa",
+            "pájaro",
+            "mono",
+            "cangrejo",
+            "lombriz",
+            "topo",
+            "cocodrilo"
+          ]
+        },
+        {
+          "words": [
+            "piña",
+            "pepino",
+            "cereza",
+            "lenteja",
+            "patata",
+            "lechuga",
+            "maíz",
+            "aguacate"
+          ]
+        },
+        {
+          "words": [
+            "azul",
+            "rectángulo",
+            "mil",
+            "verde",
+            "rojo",
+            "diez",
+            "ocho",
+            "cero"
+          ]
+        },
+        {
+          "words": [
+            "historia",
+            "excursión",
+            "cuaderno",
+            "alumno",
+            "restar",
+            "mochila",
+            "ciencias",
+            "lección"
+          ]
+        },
+        {
+          "words": [
+            "feria",
+            "desfile",
+            "columpio",
+            "navidad",
+            "puzle",
+            "regalo",
+            "noria",
+            "turrón"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "sudoku",
+      "count": 16,
+      "params": {
+        "size": {
+          "progression": [
+            4,
+            4,
+            6
+          ]
+        },
+        "difficulty": "easy",
+        "largePrint": true
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "¿Cómo se juega?",
+      "text": "Laberintos: busca el camino desde la entrada hasta la salida sin cruzar ninguna pared.\n\nSopas de letras: encuentra las palabras de la lista. Están escondidas de izquierda a derecha o de arriba abajo.\n\nSudokus: completa la cuadrícula para que cada fila, cada columna y cada bloque tengan todos los números, sin repetir ninguno.\n\nSi te atascas, las soluciones están al final. ¡Tú puedes!"
+    },
+    "belongs_to": {
+      "text": "Este libro de Mini Genios pertenece a:"
+    },
+    "copyright": {
+      "text": "© {year} {author}. Todos los derechos reservados.\n\nNinguna parte de este libro puede reproducirse ni distribuirse sin permiso del autor, salvo para uso personal.\n\nPasatiempos generados por algoritmo, sin imágenes creadas con IA."
+    }
+  },
+  "cover": {
+    "tagline": "56 pasatiempos para niños",
+    "backText": "Volumen 1 de «Mini Genios»: laberintos, sopas de letras y sudokus a todo color para niños y niñas de 6 a 9 años. Aprender jugando: atención, lógica, vocabulario y paciencia.",
+    "backPoints": [
+      "20 laberintos",
+      "20 sopas de letras fáciles",
+      "16 sudokus para niños",
+      "Interior a todo color y soluciones"
+    ]
+  }
+}

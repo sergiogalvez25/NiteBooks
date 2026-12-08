@@ -1,0 +1,407 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 3302,
+  "book": {
+    "title": "Mini Genios 2",
+    "subtitle": "Pasatiempos a todo color para niños de 6 a 9 años",
+    "author": "Nite Books",
+    "series": "Mini Genios",
+    "volume": "2",
+    "description": "Volumen 2 de «Mini Genios», la serie de pasatiempos a todo color para niños y niñas de 6 a 9 años. Laberintos, sopas de letras y sudokus sencillos para aprender jugando: atención, lógica, vocabulario y paciencia.\n\nTemas de este volumen: el mar, el espacio, deportes, transporte, ropa.\n\n• 20 laberintos\n• 20 sopas de letras con palabras fáciles\n• 16 sudokus para niños\n• Interior a todo color\n• Soluciones al final para comprobar\n\nPerfecto para vacaciones, viajes, tardes de lluvia o como regalo.",
+    "keywords": [
+      "pasatiempos para niños",
+      "libro de actividades niños 6 años",
+      "laberintos para niños",
+      "sopa de letras niños",
+      "sudoku para niños",
+      "cuaderno de vacaciones",
+      "regalo niños 7 8 años"
+    ],
+    "categories": "Libros > Infantil > Actividades, manualidades y juegos",
+    "language": "Español",
+    "ageRange": "6-9 años",
+    "paperType": "white",
+    "etsy": {
+      "title": "Mini Genios 2 – pasatiempos para niños de 6 a 9 años a color (PDF imprimible)",
+      "tags": [
+        "pasatiempos niños",
+        "laberintos",
+        "sopa de letras",
+        "sudoku niños",
+        "imprimible",
+        "actividades",
+        "a color",
+        "vacaciones",
+        "6 a 9 años",
+        "en español",
+        "homeschool",
+        "cuaderno",
+        "regalo niños"
+      ]
+    }
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "fiesta-pop",
+    "colorMode": "color",
+    "overrides": {
+      "palette": [
+        "#0a2e4e",
+        "#ff7b00",
+        "#00b4d8",
+        "#fff0e0"
+      ],
+      "frame": {
+        "color": "#ff7b00"
+      }
+    }
+  },
+  "plan": {
+    "order": "interleaved",
+    "solutions": "end",
+    "solutionsPerPage": 4,
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "maze",
+      "count": 20,
+      "params": {
+        "difficulty": {
+          "progression": [
+            "easy",
+            "medium"
+          ]
+        },
+        "shape": {
+          "cycle": [
+            "rect",
+            "circular"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "wordsearch",
+      "count": 20,
+      "params": {
+        "source": {
+          "cycle": [
+            "mar",
+            "espacio",
+            "deportes",
+            "transporte",
+            "ropa"
+          ]
+        },
+        "theme": {
+          "cycle": [
+            "El mar",
+            "El espacio",
+            "Deportes",
+            "Transporte",
+            "Ropa"
+          ]
+        },
+        "level": 1,
+        "rows": 10,
+        "cols": 10,
+        "wordCount": 8,
+        "listColumns": 2,
+        "directions": {
+          "horizontal": true,
+          "vertical": true,
+          "diagonal": false,
+          "reversed": false
+        }
+      },
+      "pages": [
+        {
+          "words": [
+            "pirata",
+            "sombrilla",
+            "ancla",
+            "crema",
+            "tesoro",
+            "toalla",
+            "concha",
+            "capitán"
+          ]
+        },
+        {
+          "words": [
+            "universo",
+            "marte",
+            "telescopio",
+            "planeta",
+            "cohete",
+            "espacio",
+            "galaxia",
+            "alienígena"
+          ]
+        },
+        {
+          "words": [
+            "piscina",
+            "entrenador",
+            "trofeo",
+            "ciclismo",
+            "fútbol",
+            "carrera",
+            "estadio",
+            "gimnasio"
+          ]
+        },
+        {
+          "words": [
+            "aeropuerto",
+            "submarino",
+            "parada",
+            "pasajero",
+            "gasolinera",
+            "metro",
+            "barco",
+            "furgoneta"
+          ]
+        },
+        {
+          "words": [
+            "corbata",
+            "pulsera",
+            "camisa",
+            "anillo",
+            "bolsillo",
+            "chándal",
+            "botas",
+            "capucha"
+          ]
+        },
+        {
+          "words": [
+            "gaviota",
+            "espuma",
+            "nadar",
+            "arena",
+            "castillo",
+            "bañador",
+            "océano",
+            "pala"
+          ]
+        },
+        {
+          "words": [
+            "año",
+            "tierra",
+            "satélite",
+            "saturno",
+            "astronauta",
+            "luna",
+            "sol",
+            "estrella"
+          ]
+        },
+        {
+          "words": [
+            "meta",
+            "partido",
+            "medalla",
+            "árbitro",
+            "canasta",
+            "patinaje",
+            "gimnasia",
+            "balón"
+          ]
+        },
+        {
+          "words": [
+            "vagón",
+            "tren",
+            "puente",
+            "avión",
+            "conductor",
+            "maleta",
+            "autobús",
+            "carro"
+          ]
+        },
+        {
+          "words": [
+            "pendiente",
+            "chanclas",
+            "algodón",
+            "botón",
+            "guante",
+            "pijama",
+            "sandalia",
+            "cinturón"
+          ]
+        },
+        {
+          "words": [
+            "puerto",
+            "remo",
+            "faro",
+            "flotador",
+            "marinero",
+            "vela",
+            "isla",
+            "ola"
+          ]
+        },
+        {
+          "words": [
+            "luz",
+            "cometa",
+            "mercurio",
+            "órbita",
+            "atmósfera",
+            "asteroide",
+            "cosmos",
+            "júpiter"
+          ]
+        },
+        {
+          "words": [
+            "tenis",
+            "salto",
+            "atletismo",
+            "natación",
+            "raqueta",
+            "portería",
+            "baloncesto",
+            "ajedrez"
+          ]
+        },
+        {
+          "words": [
+            "patinete",
+            "barca",
+            "viaje",
+            "piloto",
+            "bicicleta",
+            "billete",
+            "tractor",
+            "volante"
+          ]
+        },
+        {
+          "words": [
+            "sombrero",
+            "vaqueros",
+            "pantalón",
+            "chaqueta",
+            "zapatillas",
+            "traje",
+            "tela",
+            "vestido"
+          ]
+        },
+        {
+          "words": [
+            "mar",
+            "cubo",
+            "náufrago",
+            "arrecife",
+            "mástil",
+            "timón",
+            "brújula",
+            "caracola"
+          ]
+        },
+        {
+          "words": [
+            "gravedad",
+            "astronomía",
+            "meteorito",
+            "eclipse",
+            "venus",
+            "estación",
+            "cráter",
+            "ovni"
+          ]
+        },
+        {
+          "words": [
+            "deportista",
+            "campeón",
+            "equipo",
+            "esquí",
+            "gol",
+            "pelota",
+            "hockey",
+            "béisbol"
+          ]
+        },
+        {
+          "words": [
+            "carretera",
+            "camión",
+            "rueda",
+            "coche",
+            "motor",
+            "freno",
+            "taxi",
+            "equipaje"
+          ]
+        },
+        {
+          "words": [
+            "zapatilla",
+            "camiseta",
+            "bota",
+            "pañuelo",
+            "sudadera",
+            "reloj",
+            "manga",
+            "talla"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "sudoku",
+      "count": 16,
+      "params": {
+        "size": {
+          "progression": [
+            4,
+            6,
+            6
+          ]
+        },
+        "difficulty": "easy",
+        "largePrint": true
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "¿Cómo se juega?",
+      "text": "Laberintos: busca el camino desde la entrada hasta la salida sin cruzar ninguna pared.\n\nSopas de letras: encuentra las palabras de la lista. Están escondidas de izquierda a derecha o de arriba abajo.\n\nSudokus: completa la cuadrícula para que cada fila, cada columna y cada bloque tengan todos los números, sin repetir ninguno.\n\nSi te atascas, las soluciones están al final. ¡Tú puedes!"
+    },
+    "belongs_to": {
+      "text": "Este libro de Mini Genios pertenece a:"
+    },
+    "copyright": {
+      "text": "© {year} {author}. Todos los derechos reservados.\n\nNinguna parte de este libro puede reproducirse ni distribuirse sin permiso del autor, salvo para uso personal.\n\nPasatiempos generados por algoritmo, sin imágenes creadas con IA."
+    }
+  },
+  "cover": {
+    "tagline": "56 pasatiempos para niños",
+    "backText": "Volumen 2 de «Mini Genios»: laberintos, sopas de letras y sudokus a todo color para niños y niñas de 6 a 9 años. Aprender jugando: atención, lógica, vocabulario y paciencia.",
+    "backPoints": [
+      "20 laberintos",
+      "20 sopas de letras fáciles",
+      "16 sudokus para niños",
+      "Interior a todo color y soluciones"
+    ]
+  }
+}

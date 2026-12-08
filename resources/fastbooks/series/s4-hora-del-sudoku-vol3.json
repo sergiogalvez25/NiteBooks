@@ -1,0 +1,90 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "puzzles",
+  "seed": 4403,
+  "book": {
+    "title": "Hora del Sudoku 3",
+    "subtitle": "160 sudokus de difícil a experto para adultos, 2 por página",
+    "author": "Nite Books",
+    "series": "Hora del Sudoku",
+    "volume": "3",
+    "description": "Volumen 3 de «Hora del Sudoku», la serie de sudokus clásicos 9 × 9 para adultos. 160 sudokus de difícil a experto, dos por página, con cuadrículas amplias y números claros para resolverlos con comodidad.\n\nLa dificultad sube poco a poco a lo largo del libro, y las soluciones están al final para comprobar cada respuesta. Un buen compañero para el café, los viajes o las tardes tranquilas, y un regalo perfecto para quien disfruta con los números.\n\n• 160 sudokus 9 × 9 de difícil a experto\n• 2 sudokus por página\n• Interior a color\n• Soluciones al final",
+    "keywords": [
+      "sudoku para adultos",
+      "sudokus de difícil a experto",
+      "libro de sudokus",
+      "pasatiempos para adultos",
+      "sudoku 9x9 con soluciones",
+      "regalo para amantes del sudoku",
+      "juegos de lógica"
+    ],
+    "categories": "Libros > Humor y entretenimiento > Pasatiempos y juegos > Sudoku",
+    "ageRange": "Adultos",
+    "language": "Español",
+    "paperType": "white"
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "geometrico",
+    "colorMode": "color",
+    "overrides": {
+      "palette": [
+        "#3d0c11",
+        "#b3263e",
+        "#e9b44c",
+        "#fbe9ea"
+      ],
+      "frame": {
+        "color": "#b3263e"
+      }
+    }
+  },
+  "plan": {
+    "order": "blocks",
+    "solutions": "end",
+    "solutionsPerPage": 9,
+    "extras": [
+      "title_page",
+      "copyright",
+      "instructions",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "sudoku",
+      "count": 160,
+      "perPage": 2,
+      "params": {
+        "size": 9,
+        "difficulty": {
+          "progression": [
+            "hard",
+            "hard",
+            "expert"
+          ]
+        }
+      }
+    }
+  ],
+  "extras": {
+    "instructions": {
+      "title": "Cómo se juega",
+      "text": "Completa cada cuadrícula para que cada fila, cada columna y cada bloque de 3 × 3 tengan los números del 1 al 9, sin repetir ninguno.\n\nEmpieza por las filas, columnas o bloques que tengan más números. Si te atascas, apunta a lápiz los candidatos de cada casilla.\n\nLas soluciones están al final del libro. ¡Disfruta de tu hora del sudoku!"
+    },
+    "copyright": {
+      "text": "© {year} {author}. Todos los derechos reservados.\n\n{title}. Sudokus generados y comprobados con NiteBooks: cada uno tiene una única solución."
+    }
+  },
+  "cover": {
+    "tagline": "160 sudokus",
+    "backText": "Volumen 3 de «Hora del Sudoku»: 160 sudokus clásicos 9 × 9 de difícil a experto, dos por página, con soluciones.",
+    "backPoints": [
+      "160 sudokus 9 × 9",
+      "Nivel difícil y experto",
+      "2 sudokus por página",
+      "Soluciones al final"
+    ]
+  }
+}
