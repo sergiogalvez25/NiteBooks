@@ -10,7 +10,8 @@ function readUtf8(p: string): string {
 export type TextResourceKind = 'wordlists' | 'clues'
 export type FileResourceKind = 'fonts' | 'svg-assets'
 // fastbooks.json: the user's own Fast Books catalogue and archived entries (not bundled).
-const JSON_FILES = ['fonts/fonts.json', 'svg-assets/assets.json', 'palettes.json', 'templates.json', 'fastbooks.json'] as const
+// publications.json: Pinterest boards, pins and calendar (Publicaciones; not bundled).
+const JSON_FILES = ['fonts/fonts.json', 'svg-assets/assets.json', 'palettes.json', 'templates.json', 'fastbooks.json', 'publications.json'] as const
 export type JsonResource = (typeof JSON_FILES)[number]
 
 export interface TextResourceInfo {

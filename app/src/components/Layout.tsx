@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { LayoutGrid, Puzzle, PenLine, Palette, Library, Settings, Zap } from 'lucide-react'
+import { LayoutGrid, Puzzle, PenLine, Palette, Library, Settings, Zap, Pin } from 'lucide-react'
 import logo from '@/assets/logo.svg'
 import { cn } from '@/lib/utils'
 import { BackendBanner, BackendDot } from './BackendStatus'
@@ -12,6 +12,7 @@ const NAV = [
   { to: '/section/handwriting', label: 'Caligrafía', icon: PenLine, accent: 'text-handwriting' },
   { to: '/section/coloring', label: 'Colorear', icon: Palette, accent: 'text-coloring' },
   { to: '/fast', label: 'Fast Books', icon: Zap, accent: 'text-primary' },
+  { to: '/publications', label: 'Publicaciones', icon: Pin, accent: 'text-[#e60023]' },
   { to: '/resources', label: 'Recursos', icon: Library, accent: '' },
   { to: '/settings', label: 'Ajustes', icon: Settings, accent: '' }
 ]
@@ -28,9 +29,9 @@ export function Layout() {
           </div>
         </div>
         <nav className="flex flex-1 flex-col gap-0.5 px-3" aria-label="Navegación principal">
-          {NAV.map((n, i) => (
+          {NAV.map((n) => (
             <div key={n.to}>
-              {i === 5 && <div className="mx-2 my-3 h-px bg-border" />}
+              {n.to === '/resources' && <div className="mx-2 my-3 h-px bg-border" />}
               <NavLink
                 to={n.to}
                 end={n.end}

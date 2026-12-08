@@ -3,7 +3,7 @@ import type { AppSettings, BackendStatus } from './settings'
 
 export type TextResourceKind = 'wordlists' | 'clues'
 export type FileResourceKind = 'fonts' | 'svg-assets'
-export type JsonResource = 'fonts/fonts.json' | 'svg-assets/assets.json' | 'palettes.json' | 'templates.json' | 'fastbooks.json'
+export type JsonResource = 'fonts/fonts.json' | 'svg-assets/assets.json' | 'palettes.json' | 'templates.json' | 'fastbooks.json' | 'publications.json'
 
 export interface FileFilter {
   name: string
@@ -147,6 +147,12 @@ export interface Api {
     index(): Promise<LexiconIndex>
     theme(id: string): Promise<LexiconTheme>
     phrases(): Promise<PhraseBank>
+  }
+  publications: {
+    /** Images in the book's "Imágenes" export folder (sales material), as estudio:// URLs. */
+    bookImages(bookId: string): Promise<{ name: string; url: string; file: string }[]>
+    /** Writes a plan (JSON or CSV) chosen with dialog.saveFile. */
+    saveText(dest: string, content: string): Promise<void>
   }
   usage: {
     set(bookId: string, pageId: string, words: string[], clues: string[]): Promise<void>

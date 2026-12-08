@@ -1,5 +1,6 @@
 import { ipcMain, dialog, shell, BrowserWindow, app } from 'electron'
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, relative, sep } from 'node:path'
 import { Library } from './library'
 import { Resources, type TextResourceKind, type FileResourceKind, type JsonResource } from './resources'
 import { getSettings, updateSettings } from './settings'
@@ -51,6 +52,34 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
     library.purge(id)
     usage.removeBook(id)
   })
+
+  // Publicaciones (Pinterest planner): a book's sales images and saving exported plans.
+  h('pub:bookImages', (id: string) => {
+    const out: { name: string; url: string; file: string }[] = []
+    // The book's export folder is the one whose marker names it (never created here).
+    const root = library.exportsRoot
+    if (!existsSync(root)) return out
+    let dir = ''
+    for (const d of readdirSync(root, { withFileTypes: true })) {
+      if (!d.isDirectory()) continue
+      try {
+        if (JSON.parse(readFileSync(join(root, d.name, '.nitebooks-libro.json'), 'utf-8')).bookId === id) {
+          dir = join(root, d.name, 'Imágenes')
+          break
+        }
+      } catch {
+        /* not a book folder */
+      }
+    }
+    if (!dir || !existsSync(dir)) return out
+    const rel = relative(library.exportsRoot, dir).split(sep).map(encodeURIComponent).join('/')
+    for (const name of readdirSync(dir).sort((a, b) => a.localeCompare(b, 'es'))) {
+      if (!/\.(png|jpe?g)$/i.test(name)) continue
+      out.push({ name, url: `estudio://export/${rel}/${encodeURIComponent(name)}`, file: join(dir, name) })
+    }
+    return out
+  })
+  h('pub:saveText', (dest: string, content: string) => writeFileSync(dest, content, 'utf-8'))
 
   // Lexicon (bundled) and usage ledger
   h('lexicon:index', () => lexiconIndex())

@@ -68,6 +68,10 @@ const api: Api = {
     theme: inv('lexicon:theme') as any,
     phrases: inv('lexicon:phrases') as any
   },
+  publications: {
+    bookImages: inv('pub:bookImages') as any,
+    saveText: inv('pub:saveText') as any
+  },
   usage: {
     set: inv('usage:set') as any,
     counts: inv('usage:counts') as any

@@ -13,6 +13,7 @@ import { FontFaces } from './render/fonts'
 
 const EditorPage = lazy(() => import('./editor/EditorPage'))
 const FastBooksPage = lazy(() => import('./pages/FastBooks'))
+const PublicationsPage = lazy(() => import('./pages/Publications'))
 
 export default function App() {
   const init = useApp((s) => s.init)
@@ -73,6 +74,20 @@ export default function App() {
                 }
               >
                 <FastBooksPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/publications"
+            element={
+              <Suspense
+                fallback={
+                  <div className="flex h-full items-center justify-center">
+                    <Spinner />
+                  </div>
+                }
+              >
+                <PublicationsPage />
               </Suspense>
             }
           />
