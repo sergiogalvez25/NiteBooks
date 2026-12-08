@@ -313,6 +313,138 @@ function APlus({ book, points }: { book: Book; points: string[] }) {
   )
 }
 
+// ------------------------------------------------------------------ Pinterest (vertical 2:3)
+/** Pinterest's recommended pin size: 1000 × 1500 (2:3). */
+export const PIN = { w: 1000, h: 1500 }
+
+function PinTitle({ book, y, h, W }: { book: Book; y: number; h: number; W: number }) {
+  const c = palette(book)
+  const tf = fontFamily(book.format.fonts.title)
+  const title = coverTexts(book).title
+  const w = W * 0.86
+  const size = fitFontSize(title, tf, 96, 44, w, h, 1.08, 700)
+  return <TextBlock x={(W - w) / 2} y={y} w={w} h={h} valign="middle" align="center" text={title} family={tf} size={size} weight={700} color={c[0]} lineHeight={1.08} />
+}
+
+/** Big title, the front cover and the badge: the main pin of a book. */
+function PinCover({ book, badge, line }: { book: Book; badge: string; line: string }) {
+  const { w: W, h: H } = PIN
+  const c = palette(book)
+  const bf = fontFamily(book.format.fonts.body)
+  let ch = H * 0.6
+  let cw = ch / pageAspect(book)
+  if (cw > W * 0.72) {
+    cw = W * 0.72
+    ch = cw * pageAspect(book)
+  }
+  const cx = (W - cw) / 2
+  const cy = H * 0.235
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+      <Defs blurs={[24]} />
+      <Background book={book} W={W} H={H} />
+      <PinTitle book={book} W={W} y={H * 0.035} h={H * 0.17} />
+      <Shadow x={cx} y={cy} w={cw} h={ch} blur={24} opacity={0.32} />
+      {[3, 2, 1].map((i) => (
+        <rect key={i} x={cx + i * 5} y={cy + i * 3} width={cw} height={ch} fill="#ffffff" stroke="#d9d9d9" strokeWidth={2} />
+      ))}
+      <g transform={`translate(${cx} ${cy})`}>
+        <CoverSvg book={book} mode="print" part="front" pixelWidth={cw} />
+      </g>
+      <rect x={cx} y={cy} width={cw * 0.035} height={ch} fill="#000" opacity={0.12} />
+      <Pill x={W / 2} y={H * 0.875} text={badge} size={H * 0.03} bg={c[1]} family={bf} anchor="middle" maxRight={W * 0.95} />
+      <text x={W / 2} y={H * 0.965} textAnchor="middle" fontFamily={bf} fontSize={H * 0.022} fontWeight={600} fill={mix(c[0], '#ffffff', 0.1)}>
+        {line}
+      </text>
+    </svg>
+  )
+}
+
+/** Four interior pages in a 2 × 2 grid under a heading. */
+function PinInterior({ book, heading }: { book: Book; heading: string }) {
+  const { w: W, h: H } = PIN
+  const c = palette(book)
+  const tf = fontFamily(book.format.fonts.title)
+  const pages = samplePages(book, 4)
+  const gap = W * 0.04
+  let pw = (W * 0.86 - gap) / 2
+  let ph = pw * pageAspect(book)
+  const rows = pages.length > 2 ? 2 : 1
+  if (rows * ph + (rows - 1) * gap > H * 0.72) {
+    ph = (H * 0.72 - (rows - 1) * gap) / rows
+    pw = ph / pageAspect(book)
+  }
+  const x0 = (W - (2 * pw + gap)) / 2
+  const y0 = H * 0.17
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+      <Defs blurs={[16]} />
+      <Background book={book} W={W} H={H} />
+      <text x={W / 2} y={H * 0.09} textAnchor="middle" dominantBaseline="central" fontFamily={tf} fontSize={H * 0.05} fontWeight={700} fill={c[0]}>
+        {heading}
+      </text>
+      {pages.map((p, i) => {
+        const x = x0 + (i % 2) * (pw + gap)
+        const y = y0 + Math.floor(i / 2) * (ph + gap)
+        const r = i % 2 ? 1.2 : -1.2
+        return (
+          <g key={p.id} transform={`rotate(${r} ${x + pw / 2} ${y + ph / 2})`}>
+            <Shadow x={x} y={y} w={pw} h={ph} blur={16} opacity={0.22} />
+            <g transform={`translate(${x} ${y})`}>
+              <PageAt book={book} page={p} w={pw} />
+            </g>
+          </g>
+        )
+      })}
+      <PinTitle book={book} W={W} y={H * 0.905} h={H * 0.08} />
+    </svg>
+  )
+}
+
+/** Cover on top and the "what's inside" list below. */
+function PinIncludes({ book, heading, lines }: { book: Book; heading: string; lines: string[] }) {
+  const { w: W, h: H } = PIN
+  const c = palette(book)
+  const tf = fontFamily(book.format.fonts.title)
+  const bf = fontFamily(book.format.fonts.body)
+  let ch = H * 0.43
+  let cw = ch / pageAspect(book)
+  if (cw > W * 0.6) {
+    cw = W * 0.6
+    ch = cw * pageAspect(book)
+  }
+  const cx = (W - cw) / 2
+  const cy = H * 0.05
+  const tx = W * 0.12
+  const tw = W * 0.8
+  const top = cy + ch + H * 0.1
+  const lineH = (s: number, l: string) => s * 1.25 * Math.max(1, Math.ceil(measureText(l, bf, s, 600) / (tw - s * 1.4))) + s * 0.7
+  let size = H * 0.034
+  while (size > H * 0.02 && lines.reduce((a, l) => a + lineH(size, l), 0) > H - top - H * 0.04) size -= 2
+  const kind = book.format.design?.ornament && book.format.design.ornament !== 'none' ? book.format.design.ornament : 'stars'
+  let y = top
+  const items: ReactNode[] = []
+  for (const [i, l] of lines.entries()) {
+    items.push(<OrnamentShape key={`o${i}`} kind={kind} x={tx + size * 0.5} y={y + size * 0.62} size={size * 0.9} fill={c[1]} fill2={c[2]} />)
+    items.push(<TextBlock key={`t${i}`} x={tx + size * 1.4} y={y} w={tw - size * 1.4} text={l} family={bf} size={size} weight={600} color={c[0]} lineHeight={1.25} />)
+    y += lineH(size, l)
+  }
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+      <Defs blurs={[22]} />
+      <Background book={book} W={W} H={H} />
+      <Shadow x={cx} y={cy} w={cw} h={ch} blur={22} opacity={0.3} />
+      <g transform={`translate(${cx} ${cy})`}>
+        <CoverSvg book={book} mode="print" part="front" pixelWidth={cw} />
+      </g>
+      <text x={W / 2} y={cy + ch + H * 0.05} textAnchor="middle" dominantBaseline="central" fontFamily={tf} fontSize={H * 0.045} fontWeight={700} fill={c[0]}>
+        {heading}
+      </text>
+      {items}
+    </svg>
+  )
+}
+
 // ------------------------------------------------------------------ rasterizing
 const fontDataCache = new Map<string, string>()
 
@@ -430,6 +562,10 @@ export async function buildMarketingImages(book: Book, kind: MarketingKind, onPr
       jobs.push({ name: `Página de muestra ${i + 1}.png`, el: <PageAt book={book} page={p} w={w} />, w, h: Math.round((w * kdpGeometry(book.format, book.pages.length, p.index).height) / kdpGeometry(book.format, book.pages.length, p.index).width) })
     })
     jobs.push({ name: 'A+ Amazon 970x600.png', el: <APlus book={book} points={t.backPoints} />, w: 970, h: 600 })
+    // Vertical pins for Pinterest (Publicaciones).
+    jobs.push({ name: 'Pinterest 1 Portada.png', el: <PinCover book={book} badge={t.tagline || `${content} actividades`} line={`${book.pages.length} páginas · ${trim}`} />, ...PIN })
+    jobs.push({ name: 'Pinterest 2 Interior.png', el: <PinInterior book={book} heading="Un vistazo al interior" />, ...PIN })
+    jobs.push({ name: 'Pinterest 3 Qué incluye.png', el: <PinIncludes book={book} heading="Qué incluye" lines={t.backPoints.slice(0, 6)} />, ...PIN })
   }
 
   const out: MarketingImage[] = []
