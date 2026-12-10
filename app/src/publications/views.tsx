@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { ArrowLeft, BookOpen, CalendarDays, ChevronLeft, ChevronRight, FolderDown, Link2, Pencil, Plus, LayoutGrid } from 'lucide-react'
-import type { LibraryEntry } from '@/lib/model'
+import { bookStoreLink, type LibraryEntry } from '@/lib/model'
 import { comparePins, monthGrid, pinsByDate, todayLocal, type Pin, type PinBoard } from '@/lib/publications'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { usePublications } from '@/store/publications'
-import { PinImage, StatusBadge, exportPinsWithToast, formatPinDate } from './shared'
+import { PinImage, PublishedToggle, StatusBadge, exportPinsWithToast, formatPinDate } from './shared'
 import type { PinDialogTarget } from './dialogs'
 
 export interface ViewProps {
@@ -17,15 +17,16 @@ export interface ViewProps {
 // ------------------------------------------------------------------ pin card (masonry)
 function PinCard({ pin, books, board, onOpen }: { pin: Pin; books: Map<string, LibraryEntry>; board: PinBoard | undefined; onOpen: () => void }) {
   const book = pin.bookId ? books.get(pin.bookId) : undefined
+  const link = pin.link || bookStoreLink(book)
   return (
     <button onClick={onOpen} className="group mb-4 block w-full break-inside-avoid text-left" data-testid="pin-card" data-pin-title={pin.title}>
       <div className="relative overflow-hidden rounded-2xl bg-muted shadow-sm ring-1 ring-border/60 transition group-hover:shadow-lg">
         <PinImage pin={pin} book={book} board={board} />
         <div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/25" />
         <StatusBadge status={pin.status} className="absolute left-2.5 top-2.5 bg-background/95 shadow-sm" />
-        {pin.link && (
+        {link && (
           <span className="absolute bottom-2.5 left-2.5 inline-flex max-w-[85%] items-center gap-1 truncate rounded-full bg-background/95 px-2 py-1 text-[11px] font-semibold opacity-0 shadow transition group-hover:opacity-100">
-            <Link2 className="h-3 w-3" /> {pin.link.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}
+            <Link2 className="h-3 w-3" /> {link.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}
           </span>
         )}
       </div>
@@ -168,27 +169,34 @@ export function CalendarView({ books, onEditPin, month, setMonth }: ViewProps & 
   }
   const chip = (p: Pin, compact: boolean) => {
     const b = boardOf(p.boardId)
+    const done = p.status === 'published'
     return (
-      <button
+      <div
         key={p.id}
         draggable
         onDragStart={(e) => e.dataTransfer.setData('text/pin-id', p.id)}
-        onClick={() => onEditPin({ pin: p })}
-        title={`${p.time} · ${p.title}${b ? ` (${b.name})` : ''}`}
-        className={cn('flex w-full items-center gap-1.5 rounded-md border-l-[3px] bg-background px-1.5 py-1 text-left text-[11px] shadow-sm hover:bg-accent', p.status === 'published' && 'opacity-60')}
+        title={`${p.time} · ${p.title}${b ? ` (${b.name})` : ''}${done ? ' · publicado' : ''}`}
+        className={cn(
+          'group/chip relative flex w-full items-center rounded-md border-l-[3px] bg-background text-[11px] shadow-sm hover:bg-accent',
+          done && 'bg-success/10'
+        )}
         style={{ borderLeftColor: b?.color }}
         data-testid="cal-pin"
+        data-status={p.status}
       >
-        {!compact && (
-          <span className="h-8 w-[22px] shrink-0 overflow-hidden rounded-sm">
-            <PinImage pin={p} book={p.bookId ? books.get(p.bookId) : undefined} board={b} fixedRatio className="h-full" />
+        <button onClick={() => onEditPin({ pin: p })} className="flex min-w-0 flex-1 items-center gap-1.5 px-1.5 py-1 text-left">
+          {!compact && (
+            <span className={cn('h-8 w-[22px] shrink-0 overflow-hidden rounded-sm', done && 'opacity-60')}>
+              <PinImage pin={p} book={p.bookId ? books.get(p.bookId) : undefined} board={b} fixedRatio className="h-full" />
+            </span>
+          )}
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold tabular-nums text-muted-foreground">{p.time}</span>
+            <span className={cn('block truncate', done && 'text-muted-foreground line-through')}>{p.title}</span>
           </span>
-        )}
-        <span className="min-w-0 flex-1">
-          <span className="block font-semibold tabular-nums text-muted-foreground">{p.time}</span>
-          <span className="block truncate">{p.title}</span>
-        </span>
-      </button>
+        </button>
+        <PublishedToggle pin={p} className={cn('mr-1', !done && 'opacity-0 group-hover/chip:opacity-100 focus-visible:opacity-100')} />
+      </div>
     )
   }
   return (
@@ -317,7 +325,10 @@ export function ListView({ books, onEditPin }: ViewProps) {
                 </td>
                 <td className="max-w-[220px] truncate px-3 py-2 text-muted-foreground">{book?.title ?? '—'}</td>
                 <td className="px-3 py-2">
-                  <StatusBadge status={p.status} />
+                  <span className="inline-flex items-center gap-2">
+                    <PublishedToggle pin={p} />
+                    <StatusBadge status={p.status} />
+                  </span>
                 </td>
                 <td className="px-3 py-2 text-right">
                   {p.status !== 'published' && (

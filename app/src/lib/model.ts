@@ -224,9 +224,17 @@ export interface Book {
 export interface BookPublishing {
   kdp: string | null
   etsy: string | null
+  /** Product page of the book in each store (used by the Pinterest pins that promote it). */
+  links?: Partial<Record<PublishChannel, string>>
 }
 
-export type PublishChannel = keyof BookPublishing
+export type PublishChannel = 'kdp' | 'etsy'
+
+/** Store link of a book for a pin: Etsy first (where the series are sold), then Amazon. */
+export function bookStoreLink(b: Pick<LibraryEntry, 'publishing'> | undefined): string {
+  const l = b?.publishing?.links ?? {}
+  return (b?.publishing?.etsy && l.etsy) || (b?.publishing?.kdp && l.kdp) || l.etsy || l.kdp || ''
+}
 export interface SeriesGroup<T> {
   /** '' = books without a series. */
   series: string
@@ -265,11 +273,23 @@ export interface BookMarks {
   kdp?: boolean
   etsy?: boolean
   archived?: boolean
+  /** Store links to set (empty string = remove). */
+  links?: Partial<Record<PublishChannel, string>>
 }
 
 export function applyBookMarks(b: Book, marks: BookMarks, now = new Date().toISOString()): Book {
   const pub: BookPublishing = { kdp: null, etsy: null, ...(b.publishing ?? {}) }
   for (const ch of ['kdp', 'etsy'] as const) if (marks[ch] !== undefined) pub[ch] = marks[ch] ? pub[ch] ?? now : null
+  if (marks.links) {
+    const links = { ...(pub.links ?? {}) }
+    for (const ch of ['kdp', 'etsy'] as const) {
+      const v = marks.links[ch]
+      if (v === undefined) continue
+      if (v.trim()) links[ch] = v.trim()
+      else delete links[ch]
+    }
+    pub.links = links
+  }
   const archivedAt = marks.archived === undefined ? b.archivedAt ?? null : marks.archived ? b.archivedAt ?? now : null
   return { ...b, publishing: pub, archivedAt }
 }
@@ -432,7 +452,7 @@ export function toLibraryEntry(b: Book, extra: { hasThumb: boolean }): LibraryEn
     updatedAt: b.updatedAt,
     hasThumb: extra.hasThumb,
     coverFile: b.cover?.file ?? null,
-    publishing: { kdp: b.publishing?.kdp ?? null, etsy: b.publishing?.etsy ?? null },
+    publishing: { kdp: b.publishing?.kdp ?? null, etsy: b.publishing?.etsy ?? null, links: { ...(b.publishing?.links ?? {}) } },
     archivedAt: b.archivedAt ?? null,
     series: b.metadata?.kdp?.series?.trim() ?? '',
     volume: b.metadata?.kdp?.volume?.trim() ?? ''

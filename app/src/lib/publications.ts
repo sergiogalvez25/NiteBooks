@@ -503,7 +503,7 @@ function csvCell(v: string): string {
  * CSV with the columns of Pinterest's bulk upload. Pinterest needs a public image URL in "Media
  * URL": the file name goes there as a reminder of which image to host.
  */
-export function toPinterestCsv(state: PublicationsState): string {
+export function toPinterestCsv(state: PublicationsState, linkOf: (p: Pin) => string = (p) => p.link): string {
   const head = ['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords']
   const board = (id: string) => state.boards.find((b) => b.id === id)?.name ?? ''
   const rows = [...state.pins]
@@ -515,7 +515,7 @@ export function toPinterestCsv(state: PublicationsState): string {
       board(p.boardId),
       '',
       [p.description, p.hashtags.map((h) => `#${h}`).join(' ')].filter(Boolean).join(' '),
-      p.link,
+      linkOf(p),
       p.date ? `${p.date}T${p.time}:00` : '',
       p.hashtags.join(', ')
     ])
@@ -545,9 +545,11 @@ export function hashtagLine(tags: string[]): string {
 }
 
 /** Everything needed to publish the pin by hand, ready to copy and paste. */
-export function pinExportText(p: Pin, board: Pick<PinBoard, 'name'> | undefined, bookTitle: string | null, images: string[]): string {
+export function pinExportText(p: Pin, board: Pick<PinBoard, 'name'> | undefined, bookTitle: string | null, images: string[], bookLink = ''): string {
   const tags = hashtagLine(p.hashtags)
   const when = p.date ? `${p.date} a las ${p.time}` : 'Sin fecha'
+  // the pin's own link wins; else the store link saved on the book
+  p = { ...p, link: p.link || bookLink }
   const lines = [
     `PIN DE PINTEREST: ${p.title}`,
     '',

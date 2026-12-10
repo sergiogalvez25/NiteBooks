@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { AlertTriangle, BookOpen, CalendarDays, ClipboardCopy, Download, FileJson, FolderDown, FileSpreadsheet, LayoutGrid, List, Pin as PinIcon, Plus, RefreshCw, Upload, Library } from 'lucide-react'
+import { AlertTriangle, BookOpen, CalendarDays, ClipboardCopy, Download, FileJson, FolderDown, FileSpreadsheet, LayoutGrid, List, Pin as PinIcon, Plus, RefreshCw, Upload, Library, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown'
 import { Spinner, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/primitives'
 import { useApp } from '@/store/app'
+import { bookStoreLink } from '@/lib/model'
 import { usePublications } from '@/store/publications'
 import { addDays, parsePinPlan, toPinterestCsv, toPlanJson, todayLocal, type PinBoard, type PlanImportResult } from '@/lib/publications'
 import { BoardDialog, PinDialog, type PinDialogTarget } from '@/publications/dialogs'
 import { BoardsView, CalendarView, ListView } from '@/publications/views'
 import { exportPinsWithToast, refreshBookImages } from '@/publications/shared'
+import { SuggestDialog } from '@/publications/suggest'
 import guide from '../../../resources/publicaciones/guia-pinterest.md?raw'
 
 // Publishing plans of the series (resources/publicaciones/planes/*.json), loadable in one click.
@@ -31,6 +33,7 @@ export default function PublicationsPage() {
   const { books, refreshBooks } = useApp()
   const [tab, setTab] = useState('boards')
   const [openBoard, setOpenBoard] = useState<string | null>(null)
+  const [suggestOpen, setSuggestOpen] = useState(false)
   const [pinTarget, setPinTarget] = useState<PinDialogTarget | null>(null)
   const [boardTarget, setBoardTarget] = useState<{ board: PinBoard | null } | null>(null)
   const [guideOpen, setGuideOpen] = useState(false)
@@ -60,7 +63,7 @@ export default function PublicationsPage() {
     scheduled: pub.pins.filter((p) => p.status === 'scheduled').length,
     week: pub.pins.filter((p) => p.date && p.date >= today && p.date < week && p.status !== 'published').length,
     published: pub.pins.filter((p) => p.status === 'published').length,
-    noLink: pub.pins.filter((p) => !p.link && p.status !== 'published').length
+    noLink: pub.pins.filter((p) => !(p.link || bookStoreLink(books.find((b) => b.id === p.bookId))) && p.status !== 'published').length
   }
 
   const review = (name: string, text: string) => {
@@ -97,7 +100,7 @@ export default function PublicationsPage() {
     })
     if (!dest) return
     const state = { version: 1 as const, boards: pub.boards, pins: pub.pins }
-    const content = kind === 'json' ? JSON.stringify(toPlanJson(state, bookRefs), null, 2) : '﻿' + toPinterestCsv(state)
+    const content = kind === 'json' ? JSON.stringify(toPlanJson(state, bookRefs), null, 2) : '﻿' + toPinterestCsv(state, (p) => p.link || bookStoreLink(books.find((b) => b.id === p.bookId)))
     await window.api.publications.saveText(dest, content)
     toast.success('Archivo guardado', { action: { label: 'Mostrar', onClick: () => void window.api.shell.showItem(dest) } })
   }
@@ -136,6 +139,9 @@ export default function PublicationsPage() {
         </Button>
         <Button variant="outline" onClick={() => setBoardTarget({ board: null })} data-testid="pub-new-board">
           <LayoutGrid /> Nuevo tablero
+        </Button>
+        <Button variant="outline" onClick={() => setSuggestOpen(true)} disabled={!books.length} data-testid="pub-suggest">
+          <Sparkles /> Generar sugerencias de publicaciones
         </Button>
         <div className="mx-1 h-6 w-px bg-border" />
         <input ref={fileRef} type="file" accept=".json,.txt" className="hidden" onChange={(e) => void onFiles(e.target.files)} data-testid="pub-upload-input" />
@@ -220,6 +226,7 @@ export default function PublicationsPage() {
         </TabsContent>
       </Tabs>
 
+      <SuggestDialog open={suggestOpen} onClose={() => setSuggestOpen(false)} />
       <PinDialog target={pinTarget} onClose={() => setPinTarget(null)} />
       <BoardDialog open={!!boardTarget} onOpenChange={(v) => !v && setBoardTarget(null)} board={boardTarget?.board ?? null} />
 

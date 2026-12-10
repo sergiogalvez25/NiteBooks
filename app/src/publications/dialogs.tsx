@@ -7,6 +7,7 @@ import { Field, Input, Textarea } from '@/components/ui/primitives'
 import { Select } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/store/app'
+import { bookStoreLink } from '@/lib/model'
 import { usePublications } from '@/store/publications'
 import {
   BOARD_COLORS,
@@ -231,7 +232,8 @@ export function PinDialog({ target, onClose }: { target: PinDialogTarget | null;
               </Field>
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Enlace de destino">
-                  <Input value={d.link} onChange={(e) => set('link', e.target.value)} placeholder="https://www.amazon.es/dp/…" data-testid="pin-link" />
+                  <Input value={d.link} onChange={(e) => set('link', e.target.value)} placeholder={bookStoreLink(book) || 'https://www.amazon.es/dp/…'} data-testid="pin-link" />
+                  {!d.link && bookStoreLink(book) && <p className="mt-1 text-[11px] text-muted-foreground">Vacío: se usa el enlace del libro.</p>}
                 </Field>
                 <Field label="Hashtags">
                   <Input value={d.hashtags} onChange={(e) => set('hashtags', e.target.value)} placeholder="#sudoku #pasatiempos" data-testid="pin-hashtags" />

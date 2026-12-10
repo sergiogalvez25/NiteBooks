@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { ImageIcon } from 'lucide-react'
-import type { LibraryEntry } from '@/lib/model'
+import { Check, ImageIcon } from 'lucide-react'
+import { usePublications } from '@/store/publications'
+import { bookStoreLink, type LibraryEntry } from '@/lib/model'
 import type { Pin, PinBoard, PinStatus } from '@/lib/publications'
 import { PIN_STATUS_LABEL, pinExportFolder, pinExportText, safeName } from '@/lib/publications'
 import type { PinPostExport } from '@/shared/api'
@@ -111,7 +112,7 @@ export async function exportPinPosts(pins: Pin[], boards: PinBoard[], books: Lib
     posts.push({
       path: [safeName(board?.name ?? 'Sin tablero', 60), pinExportFolder(p)],
       images,
-      text: pinExportText(p, board, book?.title ?? null, images.map((i) => i.name))
+      text: pinExportText(p, board, book?.title ?? null, images.map((i) => i.name), bookStoreLink(book))
     })
   }
   return window.api.publications.exportPosts(posts)
@@ -130,6 +131,32 @@ export async function exportPinsWithToast(pins: Pin[], boards: PinBoard[], books
   } catch (e: any) {
     toast.error('No se pudo exportar', { description: e?.message ?? String(e) })
   }
+}
+
+/** Round check that marks a pin as published on Pinterest (or takes the mark back). */
+export function PublishedToggle({ pin, className }: { pin: Pin; className?: string }) {
+  const updatePin = usePublications((s) => s.updatePin)
+  const done = pin.status === 'published'
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation()
+        void updatePin(pin.id, { status: done ? (pin.date ? 'scheduled' : 'ready') : 'published' })
+      }}
+      className={cn(
+        'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition',
+        done ? 'border-success bg-success text-white' : 'border-muted-foreground/40 bg-background text-transparent hover:border-success hover:text-success',
+        className
+      )}
+      title={done ? 'Publicado en Pinterest · pulsa para quitar la marca' : 'Marcar como publicado en Pinterest'}
+      aria-label={done ? 'Quitar la marca de publicado' : 'Marcar como publicado'}
+      aria-pressed={done}
+      data-testid="pin-published-toggle"
+    >
+      <Check className="h-3 w-3" strokeWidth={3} />
+    </button>
+  )
 }
 
 const STATUS_VARIANT: Record<PinStatus, 'secondary' | 'default' | 'warning' | 'success'> = {

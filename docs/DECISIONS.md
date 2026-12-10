@@ -164,3 +164,10 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **`Publicación.txt` en UTF-8 con BOM y saltos CRLF**, para que el Bloc de notas lo abra bien. Incluye la descripción con los hashtags ya unida y avisa si así supera los 500 caracteres de Pinterest.
 - **El proceso principal solo copia imágenes que estén dentro de `Exportados`** y rechaza nombres de carpeta no válidos.
 - **Calendario reorganizado (10-12-2026)** solo con los libros marcados como subidos a Etsy o KDP. El calendario anterior se guardó como `resources/publications.antes-2026-12-10.json` en la biblioteca.
+
+## Enlaces de tienda, pines publicados y sugerencias
+- **El enlace va en el libro, no en cada pin**: al marcar «Subido a Etsy» o «Subido a KDP» se abre una ventana para pegar el enlace (`book.publishing.links`), que también se copia al índice. Un pin con el enlace vacío usa el del libro (primero Etsy y, si no hay, KDP) en la tarjeta, el CSV, el contador «sin enlace» y el `Publicación.txt`. Así, si cambia el enlace del libro, cambian todos sus pines.
+- **Marcar un pin como publicado** es un círculo en el chip del calendario y en la lista. Al quitar la marca, el pin vuelve a «Programada» si tiene fecha o a «Lista» si no la tiene.
+- **Las sugerencias son deterministas y locales** (`lib/pinSuggestions.ts`), escritas a partir de la ficha, el contenido y las imágenes de venta de cada libro, sin llamar a ninguna IA. Por libro se proponen pines de portada, interior, «qué incluye / regalo» y montaje (si existe `Montaje del libro.png`). Se añade un pin de presentación cuando se eligen 2 o más volúmenes de una serie.
+- **Tableros**: uno por serie y tipo, más tableros temáticos y de regalo por público. Si ya existe un tablero con ese nombre, los pines van a él. Los pines que repiten libro e imagen de otro existente salen desmarcados.
+- **Paso al calendario** con el importador de planes `pinterest/1`: ocupa los huecos libres desde la fecha elegida (1, 2 o 3 pines al día, alternando libros) o entran como ideas sin fecha.

@@ -71,6 +71,9 @@ También están `Montaje del libro.png`, `Interior.png`, `Qué incluye.png`, `Po
 - **Temporada**: Pinterest se planifica con antelación; los pines de Navidad funcionan desde septiembre y octubre.
 
 ## Subir y exportar
+- **Generar sugerencias de publicaciones**: elige libros (agrupados por series; por defecto solo los subidos a Etsy o KDP). NiteBooks propone tableros y pines con su imagen, título, descripción y hashtags. Revisa y edita, marca los que quieras y elige desde qué día y cuántos pines al día: se colocan en los huecos libres del calendario.
+- **Enlace**: si un pin no tiene enlace, se usa el del libro (lo pones al marcarlo como «Subido a Etsy» o «Subido a KDP»).
+- **Publicado**: el círculo de cada pin en el calendario o en la lista lo marca como publicado.
 - **Exportar publicación** (en la ventana de cada pin), **Exportar publicaciones** (en cada tablero) o **Exportar → Todas las publicaciones**: crea una carpeta por pin en `Exportados/Pinterest/<tablero>/<fecha hora - título>`. Dentro están la imagen del pin (`1 Imagen del pin - …`), las otras imágenes verticales del libro (`Otra imagen - …`) y `Publicación.txt`, con el tablero, la fecha, el libro, el enlace, el título, la descripción, los hashtags, la descripción con los hashtags lista para pegar, el texto alternativo y las notas. Si exportas otra vez el mismo pin, se reemplazan sus imágenes.
 - **Subir JSON**: añade los tableros y pines (puedes revisar los avisos antes de confirmar).
 - **Exportar → JSON**: guarda tu planificación completa en este mismo formato.

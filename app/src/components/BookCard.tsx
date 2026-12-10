@@ -1,6 +1,6 @@
 import { memo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { MoreHorizontal, Pencil, Copy, Download, Trash2, Archive, ArchiveRestore, Check } from 'lucide-react'
+import { MoreHorizontal, Pencil, Copy, Download, Trash2, Archive, ArchiveRestore, Check, Link2 } from 'lucide-react'
 import { toast } from 'sonner'
 import type { LibraryEntry, PublishChannel } from '@/lib/model'
 import { PUBLISH_CHANNEL_LABEL, STATUS_LABEL } from '@/lib/model'
@@ -12,6 +12,7 @@ import { Button } from './ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from './ui/dropdown'
 import { ConfirmDialog } from './ui/dialog'
 import { ExportDialog } from './ExportDialog'
+import { StoreLinkDialog } from './StoreLinkDialog'
 
 const STATUS_VARIANT = { draft: 'secondary', in_progress: 'default', complete: 'success', exported: 'success' } as const
 
@@ -27,6 +28,7 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
   const { duplicateBook, trashBook, setMarks } = useApp()
   const published = (['kdp', 'etsy'] as PublishChannel[]).filter((ch) => !!entry.publishing?.[ch])
   const archived = !!entry.archivedAt
+  const [store, setStore] = useState<PublishChannel | null>(null)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [exporting, setExporting] = useState(false)
   const [imgError, setImgError] = useState(false)
@@ -106,12 +108,11 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
                   <DropdownMenuItem
                     key={ch}
                     data-testid={`mark-${ch}`}
-                    onSelect={async () => {
-                      await setMarks(entry.id, { [ch]: !on })
-                      toast.success(on ? `Desmarcado de ${PUBLISH_CHANNEL_LABEL[ch]}` : `Marcado como subido a ${PUBLISH_CHANNEL_LABEL[ch]}`, { description: entry.title })
-                    }}
+                    // a dialog: mark (or unmark) and keep the product link of the store
+                    onSelect={() => setStore(ch)}
                   >
                     <Check className={on ? '' : 'invisible'} /> Subido a {PUBLISH_CHANNEL_LABEL[ch]}
+                    {on && entry.publishing?.links?.[ch] && <Link2 className="ml-auto text-muted-foreground" />}
                   </DropdownMenuItem>
                 )
               })}
@@ -150,6 +151,7 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
         </div>
       </div>
       {exporting && <ExportDialog bookId={entry.id} open={exporting} onOpenChange={setExporting} />}
+      <StoreLinkDialog entry={entry} channel={store} onClose={() => setStore(null)} />
       <ConfirmDialog
         open={confirmDelete}
         onOpenChange={setConfirmDelete}
