@@ -20,7 +20,9 @@ GENERATORS: dict[str, Callable[[dict, int], dict]] = {
     "arrowword": arrowword.generate,
     "differences": differences.generate,
     "handwriting": worksheet.generate,
-    "mandala": lambda p, s: mandala.generate(p.get("mandala", p), s),
+    "mandala": lambda p, s: mandala.generate(
+        {**p.get("mandala", p), **({"lineWidthPt": p["lineWidthPt"]} if p.get("lineWidthPt") else {})}, s
+    ),
     "pattern": lambda p, s: patterns.generate({**p.get("pattern", {}), "aspect": p.get("aspect", 0.77)}, s),
     "christmas": lambda p, s: christmas.generate({**p.get("christmas", {}), "aspect": p.get("aspect", 0.77)}, s),
 }

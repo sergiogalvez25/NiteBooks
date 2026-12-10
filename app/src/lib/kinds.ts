@@ -88,7 +88,7 @@ export function defaultParams(kind: PageKind): Record<string, any> {
         title: '',
         phrase: '',
         lineWidthPt: 1.2,
-        mandala: { axes: 12, layers: 6, motifs: ['petal', 'leaf', 'drop', 'arc', 'dots'], complexity: 3 },
+        mandala: { style: 'variado', axes: 0, layers: 0, motifs: ['petal', 'leaf', 'drop', 'arc', 'dots'], complexity: 3 },
         pattern: { tiling: 'hexagon', shape: 'circle', fill: 'zentangle', density: 3 },
         christmas: { motif: 'auto', complexity: 3, background: true },
         importFile: null,

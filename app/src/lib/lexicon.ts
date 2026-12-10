@@ -2,6 +2,7 @@
  * Bundled lexicon (themes with levels and clues) + anti-repetition helpers.
  * Usage keys are normalized like the generators do (uppercase, no accents, Ñ kept).
  */
+import { mandalaUsageKeys } from './mandalaStyles'
 import type { LexiconEntry, LexiconIndex, LexiconTheme, PhraseBank, PhraseEntry } from '@/shared/api'
 
 export const LEX_PREFIX = 'lex:'
@@ -103,6 +104,8 @@ export function extractUsage(kind: string, generated: any): { words: string[]; c
     } else if (kind === 'handwriting' && it.exercise === 'words') words.push(...(it.entries ?? []))
     // Phrases are tracked by their text in the "clues" bucket of the ledger.
     else if (kind === 'handwriting' && it.exercise === 'phrases') clues.push(...(it.entries ?? []))
+    // Styled mandalas: style and pieces, so the next pages and books vary them.
+    else if (kind === 'coloring') clues.push(...mandalaUsageKeys(it))
   }
   return { words: words.map(normKey), clues }
 }

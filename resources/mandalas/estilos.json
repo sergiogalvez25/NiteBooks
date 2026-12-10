@@ -1,0 +1,152 @@
+{
+  "nitebooks": "mandala-styles/1",
+  "about": "Estilos de mandala. Cada estilo dice qué piezas usa y con qué peso, qué centros, cómo es el borde y cómo se separan los anillos. Las piezas existen en backend/app/generators/coloring/mandalas/pieces.py; la guía está en resources/mandalas/GUIA-MANDALAS.md.",
+  "styles": [
+    {
+      "id": "floral",
+      "name": "Floral",
+      "description": "Pétalos de varias formas, rosetas, tulipanes y festones. Alegre y suave.",
+      "axes": [8, 10, 12, 16],
+      "pieces": {
+        "petal_round": 4, "petal_pointed": 3, "petal_notched": 3, "petal_layered": 2, "petal_ogee": 2,
+        "rosette": 3, "tulip": 2, "drop": 2, "leaf": 2, "heart": 1, "bubbles": 1,
+        "scallops": 3, "beads": 3, "beads_alt": 2, "dots": 2, "waves": 1, "interlaced_arches": 1
+      },
+      "centers": { "petal_round": 3, "petal_notched": 2, "petal_pointed": 2, "interlaced_circles": 1 },
+      "edge": { "circle": 1, "open": 2 },
+      "separators": { "single": 4, "double": 2, "none": 1 },
+      "bandRatio": 0.45,
+      "spill": 0.35,
+      "center": [0.1, 0.17]
+    },
+    {
+      "id": "loto",
+      "name": "Loto",
+      "description": "Flores de loto con pétalos superpuestos en capas, gotas y cuentas.",
+      "axes": [8, 10, 12],
+      "pieces": {
+        "petal_lotus": 5, "lotus_double": 4, "petal_layered": 3, "petal_pointed": 3, "lotus_flower": 2,
+        "drop": 2, "leaf": 1, "beads": 3, "dots": 2, "scallops": 2, "waves": 1, "rope": 1
+      },
+      "centers": { "petal_lotus": 3, "petal_pointed": 2, "interlaced_circles": 1 },
+      "edge": { "circle": 1, "open": 3 },
+      "separators": { "single": 4, "double": 2, "none": 1 },
+      "bandRatio": 0.35,
+      "spill": 0.6,
+      "center": [0.1, 0.16]
+    },
+    {
+      "id": "geometrico",
+      "name": "Geométrico",
+      "description": "Rombos, hexágonos, celosías, grecas, almenas y rayos rectos.",
+      "axes": [8, 12, 16, 24],
+      "pieces": {
+        "diamonds": 3, "hexagons": 3, "lattice": 3, "triangles": 3, "star": 2, "spikes": 2, "quatrefoil": 1,
+        "zigzag": 3, "battlements": 3, "meander": 3, "comb": 2, "beads": 2, "dots": 2, "chain": 1, "petal_pointed": 1
+      },
+      "centers": { "spikes": 3, "interlaced_circles": 1, "petal_pointed": 1 },
+      "edge": { "circle": 3, "open": 1 },
+      "separators": { "single": 3, "double": 3, "none": 0 },
+      "bandRatio": 0.55,
+      "spill": 0.1,
+      "center": [0.09, 0.15]
+    },
+    {
+      "id": "sol",
+      "name": "Sol y estrellas",
+      "description": "Rayos, llamas, estrellas y lunas alrededor de un centro radiante.",
+      "axes": [8, 12, 16],
+      "pieces": {
+        "spikes": 5, "flame": 4, "star": 3, "crescent": 1, "drop": 2, "petal_pointed": 2, "diamonds": 1,
+        "zigzag": 2, "triangles": 2, "beads": 3, "dots": 2, "waves": 1, "comb": 1
+      },
+      "centers": { "spikes": 4, "petal_pointed": 1, "interlaced_circles": 1 },
+      "edge": { "circle": 1, "open": 3 },
+      "separators": { "single": 4, "double": 2, "none": 1 },
+      "bandRatio": 0.4,
+      "spill": 0.4,
+      "center": [0.11, 0.18]
+    },
+    {
+      "id": "celta",
+      "name": "Celta",
+      "description": "Cordones, cadenas, arcos y círculos entrelazados y volutas.",
+      "axes": [6, 8, 10, 12],
+      "pieces": {
+        "interlaced_arches": 4, "interlaced_circles": 4, "rope": 4, "chain": 4, "waves": 3, "spiral_scroll": 3,
+        "scales": 2, "beads": 2, "quatrefoil": 1, "heart": 1, "leaf": 1
+      },
+      "centers": { "interlaced_circles": 4, "petal_round": 1, "heart": 1 },
+      "edge": { "circle": 3, "open": 1 },
+      "separators": { "single": 3, "double": 3, "none": 0 },
+      "bandRatio": 0.4,
+      "spill": 0.1,
+      "center": [0.12, 0.2]
+    },
+    {
+      "id": "naturaleza",
+      "name": "Naturaleza",
+      "description": "Hojas, plumas, helechos, gotas y escamas, con ritmo orgánico.",
+      "axes": [6, 8, 10, 12],
+      "pieces": {
+        "leaf": 5, "feather": 4, "fern": 3, "drop": 3, "petal_pointed": 2, "tulip": 1, "bubbles": 1,
+        "scales": 3, "waves": 2, "rope": 1, "beads": 2, "dots": 2, "scallops": 1
+      },
+      "centers": { "leaf": 3, "petal_pointed": 2, "drop": 1 },
+      "edge": { "circle": 1, "open": 3 },
+      "separators": { "single": 4, "double": 1, "none": 2 },
+      "bandRatio": 0.35,
+      "spill": 0.5,
+      "center": [0.1, 0.16]
+    },
+    {
+      "id": "ornamental",
+      "name": "Ornamental",
+      "description": "Cachemir, volutas, almendras, burbujas y escamas: mucho detalle tipo zentangle.",
+      "axes": [8, 10, 12],
+      "pieces": {
+        "paisley": 4, "spiral_scroll": 3, "eye": 3, "bubbles": 3, "scales": 3, "heart": 2, "drop": 2,
+        "petal_ogee": 2, "petal_layered": 2, "hexagons": 1, "lattice": 1,
+        "beads_alt": 2, "beads": 2, "waves": 2, "rope": 1, "chain": 1
+      },
+      "centers": { "petal_ogee": 2, "petal_layered": 2, "heart": 1, "interlaced_circles": 1 },
+      "edge": { "circle": 2, "open": 2 },
+      "separators": { "single": 4, "double": 2, "none": 1 },
+      "bandRatio": 0.45,
+      "spill": 0.35,
+      "center": [0.1, 0.16]
+    },
+    {
+      "id": "marroqui",
+      "name": "Marroquí",
+      "description": "Estrellas, cuadrifolios, arcos ojivales, cúpulas, ventanas y celosía.",
+      "axes": [8, 12, 16],
+      "pieces": {
+        "star": 4, "quatrefoil": 4, "arch_gothic": 3, "onion_dome": 3, "keyhole": 2, "lattice": 2, "diamonds": 2,
+        "petal_ogee": 2, "meander": 2, "scallops": 2, "beads": 2, "battlements": 1, "chain": 1
+      },
+      "centers": { "spikes": 2, "petal_ogee": 2, "interlaced_circles": 2 },
+      "edge": { "circle": 2, "open": 2 },
+      "separators": { "single": 3, "double": 3, "none": 0 },
+      "bandRatio": 0.45,
+      "spill": 0.25,
+      "center": [0.1, 0.17]
+    },
+    {
+      "id": "encaje",
+      "name": "Encaje",
+      "description": "Festones, arcos entrelazados, cuentas y pétalos finos, como un tapete de ganchillo.",
+      "axes": [10, 12, 16, 20],
+      "pieces": {
+        "scallops": 5, "interlaced_arches": 4, "beads": 4, "beads_alt": 3, "dots": 2, "chain": 2, "eye": 2,
+        "petal_round": 2, "petal_notched": 2, "rosette": 2, "drop": 1, "waves": 1
+      },
+      "centers": { "petal_round": 2, "interlaced_circles": 3, "petal_notched": 1 },
+      "edge": { "circle": 1, "open": 3 },
+      "separators": { "single": 4, "double": 2, "none": 1 },
+      "bandRatio": 0.55,
+      "spill": 0.25,
+      "center": [0.09, 0.15]
+    }
+  ]
+}

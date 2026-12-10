@@ -58,52 +58,9 @@
         "source": "mandala",
         "lineWidthPt": 1.6,
         "mandala": {
-          "axes": {
-            "cycle": [
-              8,
-              10,
-              12
-            ]
-          },
-          "layers": {
-            "cycle": [
-              4,
-              5,
-              6
-            ]
-          },
-          "motifs": {
-            "cycle": [
-              [
-                "petal",
-                "leaf",
-                "drop",
-                "arc",
-                "dots"
-              ],
-              [
-                "petal",
-                "drop",
-                "dots"
-              ],
-              [
-                "leaf",
-                "arc",
-                "dots"
-              ],
-              [
-                "petal",
-                "leaf",
-                "arc"
-              ],
-              [
-                "drop",
-                "arc",
-                "petal",
-                "dots"
-              ]
-            ]
-          },
+          "style": "variado",
+          "axes": 0,
+          "layers": 0,
           "complexity": {
             "progression": [
               2,

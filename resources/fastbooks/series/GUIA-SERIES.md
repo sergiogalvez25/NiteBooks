@@ -99,9 +99,9 @@ La dificultad sube por volumen: fácil a medio, medio, y medio a difícil.
 
 | Vol. | Nivel | Mandalas | Grosor de línea | Paleta de portada | Archivo |
 |---|---|---|---|---|---|
-| 1 | Fáciles y relajantes | 8–12 ejes, 4–6 capas, complejidad 2→3 | 1,6 pt | Malva (`#2b2d42`, `#6d597a`, `#b56576`) | `s5-mandalas-serenos-vol1.json` |
-| 2 | Dificultad media | 12–16 ejes, 6–8 capas, complejidad 3→4 | 1,2 pt | Azul noche (`#0b2545`, `#13315c`, `#5c8dbe`) | `s5-mandalas-serenos-vol2.json` |
-| 3 | Detallados para expertos | 16–24 ejes, 8–10 capas, complejidad 4→5 | 1,0 pt | Tierra (`#3c1f0f`, `#9c6644`, `#ddb892`) | `s5-mandalas-serenos-vol3.json` |
+| 1 | Fáciles y relajantes | Estilo «Variado» (recorre los 9 estilos), complejidad 2→3 | 1,6 pt | Malva (`#2b2d42`, `#6d597a`, `#b56576`) | `s5-mandalas-serenos-vol1.json` |
+| 2 | Dificultad media | Estilo «Variado», complejidad 3→4 | 1,2 pt | Azul noche (`#0b2545`, `#13315c`, `#5c8dbe`) | `s5-mandalas-serenos-vol2.json` |
+| 3 | Detallados para expertos | Estilo «Variado», complejidad 4→5 | 1,0 pt | Tierra (`#3c1f0f`, `#9c6644`, `#ddb892`) | `s5-mandalas-serenos-vol3.json` |
 
 **Palabras clave:** mandalas para colorear adultos, libro para colorear antiestrés, mandalas (nivel), colorear para relajarse, regalo para adultos, libro de mandalas, arteterapia.
 **Pinterest:** `mandalas-serenos.json` tiene 3 tableros y 17 pines, uno al día a las 13:00, del 10 al 26 de diciembre de 2026. Los pines de regalo van primero.

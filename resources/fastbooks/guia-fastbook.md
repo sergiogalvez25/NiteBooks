@@ -108,7 +108,7 @@ Cada tema tiene un número limitado de palabras: general 662, animales 283, prof
 | params | valores |
 |---|---|
 | `source` | `mandala`, `pattern` o `christmas` (dibujos navideños). No se pueden importar imágenes desde Fast Books |
-| `mandala` | `{ "axes": 6–24, "layers": 2–10, "motifs": [petal, leaf, drop, arc, dots], "complexity": 1–5 }` |
+| `mandala` | `{ "style": …, "complexity": 1–5, "axes": 0 o 4–36, "layers": 0 o 2–10 }`. `style`: `variado` (cambia de estilo en cada página y no repite hasta agotarlos), `floral` (Floral), `loto` (Loto), `geometrico` (Geométrico), `sol` (Sol y estrellas), `celta` (Celta), `naturaleza` (Naturaleza), `ornamental` (Ornamental), `marroqui` (Marroquí), `encaje` (Encaje) o `clasico` (el generador anterior, que además admite `"motifs": [petal, leaf, drop, arc, dots]`). Sin `style` se usa `variado`. `axes` y `layers` a 0 (o sin poner) los elige el estilo. Admite `{ "cycle": [...] }` en `style` para alternar estilos concretos. |
 | `pattern` | `{ "tiling": hexagon \| triangle \| square \| scales \| circles, "shape": none \| circle \| heart \| star \| square, "fill": "zentangle", "density": 1–5 }` |
 | `christmas` | `{ "motif": auto \| tree \| snowman \| gifts \| ornaments \| candycane \| bells \| snowflake \| stocking \| star \| house \| wreath \| candles \| gingerbread \| mug, "complexity": 1–5, "background": true \| false }`. `auto` elige el dibujo según la semilla; para no repetir, usa `"motif": { "cycle": [...] }`. La complejidad 1–2 es para peques (formas grandes) y 4–5 añade decoraciones y fondo con nieve y marco |
 | `lineWidthPt` | grosor de línea (≥ 0,5) |

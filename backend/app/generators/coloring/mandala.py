@@ -73,6 +73,17 @@ def scallop(r0: float, r1: float, a0: float, a1: float) -> str:
 
 
 def generate(params: dict, seed: int) -> dict:
+    """Dispatch: a `style` (other than 'clasico') uses the styled ring engine in `mandalas/`;
+    no style (books made before it existed) or 'clasico' keeps the original generator."""
+    style = params.get("style")
+    if style and style != "clasico":
+        from app.generators.coloring.mandalas import generate as styled
+
+        return styled({**params, "style": None if style == "variado" else style}, seed)
+    return _classic(params, seed)
+
+
+def _classic(params: dict, seed: int) -> dict:
     rng = make_rng(seed)
     axes = max(4, min(36, int(params.get("axes", 12))))
     layers = max(2, min(10, int(params.get("layers", 6))))

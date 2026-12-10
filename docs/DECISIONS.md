@@ -142,3 +142,11 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Resultado** (simulación de 70 crucigramas con todo el léxico): antes 84 palabras repetidas y un máximo de 32 apariciones; ahora 840 palabras distintas sin ninguna repetida.
 - **Visibilidad**: el formulario del crucigrama muestra qué palabras de la página salen en otros crucigramas (páginas de este libro y páginas de otros libros). La comprobación previa a exportar añade el aviso «Palabras repetidas en los crucigramas» con las más repetidas y sus páginas. Es un aviso, no bloquea la exportación.
 - Los libros ya generados no cambian solos: hay que regenerar sus crucigramas.
+
+## Mandalas por estilos
+- **Motor nuevo por anillos y piezas** (`backend/app/generators/coloring/mandalas/`): cada pieza se dibuja en una baldosa recta y se curva sobre el anillo, así cualquier cenefa (greca, cadena, escamas…) sirve en cualquier radio. Hay 45 piezas y 9 estilos en `resources/mandalas/estilos.json`. Guía: `resources/mandalas/GUIA-MANDALAS.md`.
+- **Compatibilidad**: los libros existentes no tienen `mandala.style` y siguen con el generador clásico. Las páginas nuevas usan «Variado» por defecto. «Clásico» sigue disponible en el selector.
+- **Salida por grupos con rotación** (`groups: [{paths, styles, rot}]`) en vez de repetir cada trazado: archivos 10–20 veces más pequeños. El visor los repite con `rotate()`.
+- **El catálogo de estilos viaja con la petición** (`styleDefs`): la app lo empaqueta al compilar y el backend empaquetado no necesita archivos de recursos. En desarrollo y tests, el backend lee el JSON del repo.
+- **Variedad entre páginas y libros** con el registro de uso (cubo de pistas): `mandala-style:<id>` y `mandala:<pieza>`. «Variado» recorre los estilos según el número de página.
+- **Control de calidad automático**: rasterizado con OpenCV y recuento de zonas cerradas demasiado pequeñas para colorear. Las piezas omiten detalles si no caben.

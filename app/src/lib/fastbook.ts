@@ -9,6 +9,7 @@ import { KINDS, contentKindsFor, defaultParams } from './kinds'
 import { buildPages } from './plan'
 import { deepMerge } from './migrations'
 import { applyTemplate, applyTemplateCover, type DesignTemplate } from './templates'
+import { MANDALA_STYLE_IDS } from './mandalaStyles'
 import {
   createBook,
   defaultCoverDesign,
@@ -302,6 +303,11 @@ export function parseFastBook(text: string, ctx: FastBookContext): FastBookResul
       if (v === undefined) continue
       const vals = isObj(v) ? v.cycle ?? v.progression ?? [] : [v]
       for (const x of vals) if (!allowed.includes(x)) errors.push(`${where}.params.${k} = «${x}» no es válido. Opciones: ${allowed.join(', ')}.`)
+    }
+    if (kind === 'coloring' && isObj(params.mandala) && params.mandala.style !== undefined) {
+      const v = params.mandala.style
+      const vals = isObj(v) ? v.cycle ?? v.progression ?? [] : [v]
+      for (const x of vals) if (!MANDALA_STYLE_IDS.includes(x)) errors.push(`${where}.params.mandala.style = «${x}» no es válido. Opciones: ${MANDALA_STYLE_IDS.join(', ')}.`)
     }
     if (kind === 'coloring' && params.source === 'import') errors.push(`${where}: Fast Books no puede importar imágenes; usa "mandala", "pattern" o "christmas".`)
     if (kind === 'differences') warnings.push('Encuentra las diferencias necesita objetos SVG en Recursos marcados para «diferencias».')

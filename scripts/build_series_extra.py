@@ -86,7 +86,6 @@ MANDALA = [
     {"n": 3, "level": "detallados para expertos", "palette": ["#3c1f0f", "#9c6644", "#ddb892", "#f6efe6"],
      "axes": [16, 18, 20, 24], "layers": [8, 9, 10], "complexity": [4, 5], "lw": 1.0, "audience": "coloristas expertos"},
 ]
-MOTIF_SETS = [["petal", "leaf", "drop", "arc", "dots"], ["petal", "drop", "dots"], ["leaf", "arc", "dots"], ["petal", "leaf", "arc"], ["drop", "arc", "petal", "dots"]]
 
 
 def mandalas(v: dict) -> dict:
@@ -118,8 +117,8 @@ def mandalas(v: dict) -> dict:
         "plan": {"singleSided": True, "backStyle": "blank", "extras": ["belongs_to", "title_page", "copyright", "blank_to_even"]},
         "sections": [{"kind": "coloring", "count": 40, "params": {
             "source": "mandala", "lineWidthPt": v["lw"],
-            "mandala": {"axes": {"cycle": v["axes"]}, "layers": {"cycle": v["layers"]}, "motifs": {"cycle": MOTIF_SETS},
-                        "complexity": {"progression": v["complexity"]}},
+            # styled engine: «variado» walks through every style page by page; axes and rings follow the style
+            "mandala": {"style": "variado", "axes": 0, "layers": 0, "complexity": {"progression": v["complexity"]}},
         }}],
         "extras": {"copyright": {"text": "© {year} {author}. Todos los derechos reservados.\n\n{title}. Mandalas originales generados con NiteBooks, sin inteligencia artificial."}},
         "cover": {"layout": "centered", "background": "dark", "tagline": "40 mandalas",

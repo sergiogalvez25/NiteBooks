@@ -33,6 +33,24 @@ function styledPaths(paths: string[], styles: string, sw: number): React.ReactNo
   return out
 }
 
+/** Styled mandalas: each group is drawn `rot` times, rotated evenly around the centre, in order
+ *  (later groups cover earlier ones where their shapes are filled white). */
+function renderGroups(groups: { paths: string[]; styles?: string; rot?: number }[], cx: number, cy: number, sw: number): React.ReactNode[] {
+  const out: React.ReactNode[] = []
+  groups.forEach((g, gi) => {
+    const n = Math.max(1, g.rot ?? 1)
+    const body = typeof g.styles === 'string' ? styledPaths(g.paths, g.styles, sw) : g.paths.map((d, i) => <path key={i} d={d} />)
+    for (let k = 0; k < n; k++) {
+      out.push(
+        <g key={`g${gi}-${k}`} transform={k ? `rotate(${((k * 360) / n).toFixed(4)} ${cx} ${cy})` : undefined}>
+          {body}
+        </g>
+      )
+    }
+  })
+  return out
+}
+
 function VectorArt({ item, rect, lineWidthPt, clipId }: { item: any; rect: Rect; lineWidthPt: number; clipId: string }) {
   const [vx, vy, vw, vh] = item.viewBox as number[]
   const r = fit(rect, vw, vh)
@@ -49,6 +67,7 @@ function VectorArt({ item, rect, lineWidthPt, clipId }: { item: any; rect: Rect;
       )}
       <g clipPath={item.clip ? `url(#${clipId})` : undefined} fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">
         {typeof item.styles === 'string' ? styledPaths(item.paths, item.styles, sw) : item.paths.map((d: string, i: number) => <path key={i} d={d} />)}
+        {Array.isArray(item.groups) && renderGroups(item.groups, vx + vw / 2, vy + vh / 2, sw)}
       </g>
       {item.outline && <path d={item.outline} fill="none" stroke={INK} strokeWidth={sw * 1.8} strokeLinejoin="round" />}
     </svg>

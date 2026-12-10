@@ -97,6 +97,7 @@
 - **Dibujos navideños para colorear**: generador nuevo con 14 motivos y 5 niveles de complejidad (origen «Navidad» en las páginas de colorear y en Fast Books). Tests en `test_coloring.py`.
 - **Series generadas** (guía en `resources/fastbooks/series/GUIA-SERIES.md`): Sopas de Letras de Colores, Mente Activa, Mini Genios, Hora del Sudoku, Mandalas Serenos y Dibujos de Navidad, con 3 volúmenes cada una (18 libros en la biblioteca). Planes de Pinterest para Mente Activa, Hora del Sudoku, Mandalas Serenos y Dibujos de Navidad.
 - **Crucigramas sin repeticiones**: el generador usa primero las palabras menos usadas de la biblioteca (70 crucigramas, 840 palabras distintas sin repetir). El formulario del crucigrama y la comprobación previa a exportar muestran las palabras repetidas y en qué páginas.
+- **Mandalas por estilos**: motor nuevo con 45 piezas (pétalos, hojas, plumas, cúpulas, grecas, cadenas, escamas…) curvadas sobre anillos y 9 estilos (Floral, Loto, Geométrico, Sol y estrellas, Celta, Naturaleza, Ornamental, Marroquí y Encaje), más «Variado» y «Clásico». Hay selector de estilo, ejes y anillos en el editor y en Fast Books, y no se repiten estilos ni piezas gracias al registro de uso. Hoja de muestras en `scripts/mandala_sheet.py`, guía en `resources/mandalas/GUIA-MANDALAS.md` y tests en `test_mandala_styles.py` y `mandalaStyles.test.ts`.
 
 # Informe final
 

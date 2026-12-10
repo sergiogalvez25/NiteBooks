@@ -13,6 +13,8 @@ import { Segmented } from '../ui'
 import { generateViaBackend, registerKind, type KindFormProps } from './registry'
 import { CleanupDialog, type CleanupParams } from './CleanupDialog'
 import { generatePage } from '../pages/actions'
+import { countsWithoutPage } from './sources'
+import { MANDALA_STYLES, MANDALA_STYLE_OPTIONS, isClassicMandala } from '@/lib/mandalaStyles'
 
 const CHRISTMAS_MOTIFS = [
   ['auto', 'Al azar (según la semilla)'],
@@ -39,6 +41,9 @@ const MOTIFS = [
   ['arc', 'Arcos'],
   ['dots', 'Puntos']
 ] as const
+
+const AXES_OPTIONS = [{ value: '0', label: 'Automático (según el estilo)' }, ...[6, 8, 10, 12, 16, 18, 24].map((n) => ({ value: String(n), label: String(n) }))]
+const RINGS_OPTIONS = [{ value: '0', label: 'Automático (según la complejidad)' }, ...[3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ value: String(n), label: String(n) }))]
 
 function SliderRow({ label, value, min, max, step = 1, onChange, suffix }: { label: string; value: number; min: number; max: number; step?: number; onChange: (v: number) => void; suffix?: string }) {
   return (
@@ -81,6 +86,8 @@ function ColoringForm({ page, book, setParams }: KindFormProps) {
   const pt = p.pattern ?? {}
   const xm = p.christmas ?? {}
   const motifs: string[] = m.motifs ?? []
+  const classic = isClassicMandala(m)
+  const styleInfo = MANDALA_STYLES.find((s) => s.id === m.style)
 
   const importImage = async () => {
     const f = await window.api.dialog.openFile({ title: 'Importar imagen para colorear', filters: [{ name: 'Imágenes', extensions: ['png', 'jpg', 'jpeg', 'webp'] }] })
@@ -111,19 +118,44 @@ function ColoringForm({ page, book, setParams }: KindFormProps) {
 
       {p.source === 'mandala' && (
         <div className="space-y-4">
-          <SliderRow label="Ejes de simetría" value={m.axes ?? 12} min={4} max={36} onChange={(v) => setParams({ mandala: { ...m, axes: v } })} />
-          <SliderRow label="Capas" value={m.layers ?? 6} min={2} max={10} onChange={(v) => setParams({ mandala: { ...m, layers: v } })} />
+          <Field label="Estilo">
+            <Select value={m.style ?? 'clasico'} onValueChange={(v) => setParams({ mandala: { ...m, style: v } })} options={MANDALA_STYLE_OPTIONS} ariaLabel="Estilo del mandala" />
+          </Field>
+          {styleInfo && <p className="text-xs text-muted-foreground">{styleInfo.description}</p>}
+          {!classic && (
+            <>
+              <Field label="Ejes de simetría">
+                <Select value={String(m.axes || 0)} onValueChange={(v) => setParams({ mandala: { ...m, axes: Number(v) } })} options={AXES_OPTIONS} ariaLabel="Ejes de simetría" />
+              </Field>
+              <Field label="Anillos">
+                <Select value={String(m.layers || 0)} onValueChange={(v) => setParams({ mandala: { ...m, layers: Number(v) } })} options={RINGS_OPTIONS} ariaLabel="Anillos" />
+              </Field>
+            </>
+          )}
+          {classic && (
+            <>
+              <SliderRow label="Ejes de simetría" value={m.axes || 12} min={4} max={36} onChange={(v) => setParams({ mandala: { ...m, axes: v } })} />
+              <SliderRow label="Capas" value={m.layers || 6} min={2} max={10} onChange={(v) => setParams({ mandala: { ...m, layers: v } })} />
+            </>
+          )}
           <SliderRow label="Complejidad" value={m.complexity ?? 3} min={1} max={5} onChange={(v) => setParams({ mandala: { ...m, complexity: v } })} />
-          <div className="space-y-2">
-            <Label>Motivos</Label>
-            <div className="grid grid-cols-2 gap-2 text-sm">
-              {MOTIFS.map(([k, l]) => (
-                <label key={k} className="flex items-center gap-2">
-                  <Checkbox checked={motifs.includes(k)} onCheckedChange={(v) => setParams({ mandala: { ...m, motifs: v ? [...motifs, k] : motifs.filter((x) => x !== k) } })} /> {l}
-                </label>
-              ))}
+          {classic && (
+            <div className="space-y-2">
+              <Label>Motivos</Label>
+              <div className="grid grid-cols-2 gap-2 text-sm">
+                {MOTIFS.map(([k, l]) => (
+                  <label key={k} className="flex items-center gap-2">
+                    <Checkbox checked={motifs.includes(k)} onCheckedChange={(v) => setParams({ mandala: { ...m, motifs: v ? [...motifs, k] : motifs.filter((x) => x !== k) } })} /> {l}
+                  </label>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
+          {!classic && page.generated?.items?.[0]?.style && (
+            <p className="text-xs text-muted-foreground" data-testid="mandala-used">
+              Generado con el estilo «{MANDALA_STYLES.find((s) => s.id === page.generated.items[0].style)?.name ?? page.generated.items[0].style}».
+            </p>
+          )}
         </div>
       )}
 
@@ -243,12 +275,19 @@ registerKind('coloring', {
   validate: (page) => {
     if (page.params.source === 'import' && !page.params.importFile) return 'Importa una imagen primero.'
     if (page.params.source === 'import' && typeof page.params.aiGenerated !== 'boolean') return 'Indica si la imagen está generada con IA.'
-    if (page.params.source === 'mandala' && !(page.params.mandala?.motifs ?? []).length) return 'Elige al menos un motivo.'
+    if (page.params.source === 'mandala' && isClassicMandala(page.params.mandala) && !(page.params.mandala?.motifs ?? []).length) return 'Elige al menos un motivo.'
     return null
   },
   async generate(page, book) {
     const p = page.params
-    if (p.source === 'mandala') return { ...(await generateViaBackend('mandala', page)), containsAI: false }
+    if (p.source === 'mandala') {
+      if (isClassicMandala(p.mandala)) return { ...(await generateViaBackend('mandala', page)), containsAI: false }
+      // styled engine: style catalogue, page number (to cycle «Variado») and what other pages and books already used
+      const u = await countsWithoutPage(page)
+      const usage = Object.fromEntries(Object.entries(u.clues).filter(([k, v]) => k.startsWith('mandala') && v > 0))
+      const mandala = { ...p.mandala, styleDefs: MANDALA_STYLES, usage, index: page.index + 1 }
+      return { ...(await generateViaBackend('mandala', page, { mandala })), containsAI: false }
+    }
     if (p.source === 'christmas') return { ...(await generateViaBackend('christmas', page, { aspect: contentAspect(book, page) })), containsAI: false }
     if (p.source === 'pattern') return { ...(await generateViaBackend('pattern', page, { aspect: contentAspect(book, page) })), containsAI: false }
     // import: run the full pipeline and store the result next to the book
