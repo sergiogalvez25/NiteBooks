@@ -7,7 +7,7 @@ import { getSettings, updateSettings } from './settings'
 import { backend } from './backend'
 import { exportBook, saveMarketingPack, type ExportOptions, type PackImage } from './exporter'
 import { UsageLedger, lexiconIndex, lexiconPhrases, lexiconTheme } from './lexicon'
-import type { Book, BookType } from '../../src/lib/model'
+import type { Book, BookMarks, BookType } from '../../src/lib/model'
 import type { AppSettings } from '../../src/shared/settings'
 
 export const library = new Library(() => getSettings().libraryDir)
@@ -46,6 +46,7 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
   h('library:create', (type: BookType, title: string) => library.create(type, title))
   h('library:save', (book: Book) => library.save(book))
   h('library:duplicate', (id: string) => library.duplicate(id))
+  h('library:setMarks', (id: string, marks: BookMarks) => library.setMarks(id, marks))
   h('library:trash', (id: string) => library.trash(id))
   h('library:restore', (id: string) => library.restore(id))
   h('library:purge', (id: string) => {

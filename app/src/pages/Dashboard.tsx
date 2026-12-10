@@ -10,10 +10,13 @@ import { cn } from '@/lib/utils'
 export default function Dashboard() {
   const books = useApp((s) => s.books)
   const [open, setOpen] = useState(false)
+  const active = books.filter((b) => !b.archivedAt)
   const stats = {
-    total: books.length,
-    progress: books.filter((b) => b.status === 'in_progress').length,
-    exported: books.filter((b) => b.status === 'exported').length
+    total: active.length,
+    progress: active.filter((b) => b.status === 'in_progress').length,
+    exported: active.filter((b) => b.status === 'exported').length,
+    kdp: books.filter((b) => !!b.publishing?.kdp).length,
+    etsy: books.filter((b) => !!b.publishing?.etsy).length
   }
 
   return (
@@ -34,11 +37,13 @@ export default function Dashboard() {
       </header>
 
       {books.length > 0 && (
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-5 gap-4">
           {[
             { label: 'Libros', value: stats.total },
             { label: 'En curso', value: stats.progress },
-            { label: 'Exportados', value: stats.exported }
+            { label: 'Exportados', value: stats.exported },
+            { label: 'En KDP', value: stats.kdp },
+            { label: 'En Etsy', value: stats.etsy }
           ].map((s) => (
             <div key={s.label} className="rounded-xl border bg-card px-5 py-4 shadow-sm">
               <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{s.label}</div>

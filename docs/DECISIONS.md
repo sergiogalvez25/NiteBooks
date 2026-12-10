@@ -150,3 +150,9 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **El catálogo de estilos viaja con la petición** (`styleDefs`): la app lo empaqueta al compilar y el backend empaquetado no necesita archivos de recursos. En desarrollo y tests, el backend lee el JSON del repo.
 - **Variedad entre páginas y libros** con el registro de uso (cubo de pistas): `mandala-style:<id>` y `mandala:<pieza>`. «Variado» recorre los estilos según el número de página.
 - **Control de calidad automático**: rasterizado con OpenCV y recuento de zonas cerradas demasiado pequeñas para colorear. Las piezas omiten detalles si no caben.
+
+## Marcas de tienda y archivo
+- **«Subido a KDP» y «Subido a Etsy» se guardan en el libro** (`book.publishing = {kdp, etsy}`, con la fecha en que se marcó) y se copian al índice `library.json` para filtrar sin abrir cada libro. Son campos opcionales: los libros antiguos no necesitan migración.
+- **Archivar no es borrar**: `book.archivedAt` saca el libro de la cuadrícula principal, pero se queda en `books/`. Así sigue contando en el registro de uso, que evita repetir palabras entre libros, y en Publicaciones. Se ve con el botón «Archivados» de la barra de filtros.
+- **Las marcas no cambian «Modificado»** (`library.setMarks` escribe sin tocar `updatedAt`): marcar un libro como publicado no es editarlo.
+- **Al duplicar un libro, la copia empieza sin marcas.**

@@ -24,6 +24,7 @@ const api: Api = {
     create: inv('library:create') as any,
     save: inv('library:save') as any,
     duplicate: inv('library:duplicate') as any,
+    setMarks: inv('library:setMarks') as any,
     trash: inv('library:trash') as any,
     restore: inv('library:restore') as any,
     purge: inv('library:purge') as any,

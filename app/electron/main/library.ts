@@ -15,11 +15,13 @@ import { migrateBook } from '../../src/lib/migrations'
 import { exportFolderName } from '../../src/lib/metadataExport'
 import { buildPages } from '../../src/lib/plan'
 import {
+  applyBookMarks,
   createBook,
   deriveStatus,
   duplicateBook,
   toLibraryEntry,
   type Book,
+  type BookMarks,
   type BookType,
   type LibraryEntry
 } from '../../src/lib/model'
@@ -177,6 +179,13 @@ export class Library {
     next.status = deriveStatus(next)
     this.write(next)
     return this.list().find((e) => e.id === book.id)!
+  }
+
+  /** KDP / Etsy / archived marks: written without changing «Modificado» (updatedAt). */
+  setMarks(id: string, marks: BookMarks): LibraryEntry {
+    const next = applyBookMarks(this.get(id), marks)
+    this.write(next)
+    return this.readIndex().find((e) => e.id === id)!
   }
 
   duplicate(id: string): Book {

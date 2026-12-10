@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import type { AppSettings, BackendStatus } from '@/shared/settings'
-import type { Book, BookType, LibraryEntry } from '@/lib/model'
+import type { Book, BookMarks, BookType, LibraryEntry } from '@/lib/model'
 
 interface AppState {
   settings: AppSettings | null
@@ -16,6 +16,7 @@ interface AppState {
   trashBook(id: string): Promise<void>
   restoreBook(id: string): Promise<void>
   purgeBook(id: string): Promise<void>
+  setMarks(id: string, marks: BookMarks): Promise<LibraryEntry>
   upsertEntry(e: LibraryEntry): void
 }
 
@@ -71,6 +72,11 @@ export const useApp = create<AppState>((set, get) => ({
   async purgeBook(id) {
     await window.api.library.purge(id)
     await get().refreshBooks()
+  },
+  async setMarks(id, marks) {
+    const e = await window.api.library.setMarks(id, marks)
+    set({ books: get().books.map((b) => (b.id === id ? e : b)) })
+    return e
   },
   upsertEntry(e) {
     set({ books: [...get().books.filter((b) => b.id !== e.id), e] })

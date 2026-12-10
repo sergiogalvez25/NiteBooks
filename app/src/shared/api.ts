@@ -1,4 +1,4 @@
-import type { Book, BookType, LibraryEntry } from '../lib/model'
+import type { Book, BookMarks, BookType, LibraryEntry } from '../lib/model'
 import type { AppSettings, BackendStatus } from './settings'
 
 export type TextResourceKind = 'wordlists' | 'clues'
@@ -103,6 +103,8 @@ export interface Api {
     create(type: BookType, title: string): Promise<Book>
     save(book: Book): Promise<LibraryEntry>
     duplicate(id: string): Promise<Book>
+    /** Uploaded to KDP / Etsy and archived marks (does not change «Modificado»). */
+    setMarks(id: string, marks: BookMarks): Promise<LibraryEntry>
     trash(id: string): Promise<void>
     restore(id: string): Promise<void>
     purge(id: string): Promise<void>

@@ -1,9 +1,9 @@
 import { memo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { MoreHorizontal, Pencil, Copy, Download, Trash2 } from 'lucide-react'
+import { MoreHorizontal, Pencil, Copy, Download, Trash2, Archive, ArchiveRestore, Check } from 'lucide-react'
 import { toast } from 'sonner'
-import type { LibraryEntry } from '@/lib/model'
-import { STATUS_LABEL } from '@/lib/model'
+import type { LibraryEntry, PublishChannel } from '@/lib/model'
+import { PUBLISH_CHANNEL_LABEL, STATUS_LABEL } from '@/lib/model'
 import { cn, formatDate } from '@/lib/utils'
 import { useApp } from '@/store/app'
 import { BOOK_TYPES } from './bookTypes'
@@ -24,7 +24,9 @@ export function bookThumbUrl(e: LibraryEntry): string | null {
 export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry }) {
   const nav = useNavigate()
   const meta = BOOK_TYPES[entry.type]
-  const { duplicateBook, trashBook } = useApp()
+  const { duplicateBook, trashBook, setMarks } = useApp()
+  const published = (['kdp', 'etsy'] as PublishChannel[]).filter((ch) => !!entry.publishing?.[ch])
+  const archived = !!entry.archivedAt
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [exporting, setExporting] = useState(false)
   const [imgError, setImgError] = useState(false)
@@ -49,6 +51,20 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
           <div className={cn('flex h-full w-full items-center justify-center bg-gradient-to-br', meta.gradient)}>
             <meta.icon className={cn('h-14 w-14 opacity-60', meta.text)} strokeWidth={1.4} />
           </div>
+        )}
+        {(published.length > 0 || archived) && (
+          <span className="absolute right-3 top-3 flex gap-1" data-testid="book-marks">
+            {published.map((ch) => (
+              <span
+                key={ch}
+                className={cn('rounded-full px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm', ch === 'kdp' ? 'bg-amber-600' : 'bg-orange-600')}
+                title={`Subido a ${PUBLISH_CHANNEL_LABEL[ch]} el ${formatDate(entry.publishing![ch]!)}`}
+              >
+                {PUBLISH_CHANNEL_LABEL[ch]}
+              </span>
+            ))}
+            {archived && <span className="rounded-full bg-muted-foreground px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm">Archivado</span>}
+          </span>
         )}
         <span className={cn('absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-background/90 px-2.5 py-1 text-[11px] font-semibold shadow-sm backdrop-blur', meta.text)}>
           <meta.icon className="h-3.5 w-3.5" />
@@ -83,6 +99,34 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setExporting(true)}>
                 <Download /> Exportar
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              {(['kdp', 'etsy'] as PublishChannel[]).map((ch) => {
+                const on = !!entry.publishing?.[ch]
+                return (
+                  <DropdownMenuItem
+                    key={ch}
+                    data-testid={`mark-${ch}`}
+                    onSelect={async () => {
+                      await setMarks(entry.id, { [ch]: !on })
+                      toast.success(on ? `Desmarcado de ${PUBLISH_CHANNEL_LABEL[ch]}` : `Marcado como subido a ${PUBLISH_CHANNEL_LABEL[ch]}`, { description: entry.title })
+                    }}
+                  >
+                    <Check className={on ? '' : 'invisible'} /> Subido a {PUBLISH_CHANNEL_LABEL[ch]}
+                  </DropdownMenuItem>
+                )
+              })}
+              <DropdownMenuItem
+                data-testid="mark-archive"
+                onSelect={async () => {
+                  await setMarks(entry.id, { archived: !archived })
+                  toast(archived ? 'Libro desarchivado' : 'Libro archivado', {
+                    description: entry.title,
+                    action: { label: 'Deshacer', onClick: () => void useApp.getState().setMarks(entry.id, { archived }) }
+                  })
+                }}
+              >
+                {archived ? <ArchiveRestore /> : <Archive />} {archived ? 'Desarchivar' : 'Archivar'}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem destructive onSelect={() => setConfirmDelete(true)}>

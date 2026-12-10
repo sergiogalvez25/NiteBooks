@@ -215,6 +215,40 @@ export interface Book {
   exports: ExportRecord[]
   /** Wizard step last visited (1–6). */
   wizardStep: number
+  /** Where the book is already on sale: date it was marked as uploaded (null = not uploaded). */
+  publishing?: BookPublishing
+  /** Archived books leave the main grid (still in the library, not in the trash). */
+  archivedAt?: string | null
+}
+
+export interface BookPublishing {
+  kdp: string | null
+  etsy: string | null
+}
+
+export type PublishChannel = keyof BookPublishing
+export type PubFilter = 'all' | 'kdp' | 'etsy' | 'any' | 'none'
+
+export function matchesPublishing(b: Pick<LibraryEntry, 'publishing'>, f: PubFilter): boolean {
+  const kdp = !!b.publishing?.kdp
+  const etsy = !!b.publishing?.etsy
+  return f === 'all' || (f === 'kdp' && kdp) || (f === 'etsy' && etsy) || (f === 'any' && (kdp || etsy)) || (f === 'none' && !kdp && !etsy)
+}
+
+export const PUBLISH_CHANNEL_LABEL: Record<PublishChannel, string> = { kdp: 'KDP', etsy: 'Etsy' }
+
+/** Marks changed from the library (they do not touch the content nor «Modificado»). */
+export interface BookMarks {
+  kdp?: boolean
+  etsy?: boolean
+  archived?: boolean
+}
+
+export function applyBookMarks(b: Book, marks: BookMarks, now = new Date().toISOString()): Book {
+  const pub: BookPublishing = { kdp: null, etsy: null, ...(b.publishing ?? {}) }
+  for (const ch of ['kdp', 'etsy'] as const) if (marks[ch] !== undefined) pub[ch] = marks[ch] ? pub[ch] ?? now : null
+  const archivedAt = marks.archived === undefined ? b.archivedAt ?? null : marks.archived ? b.archivedAt ?? now : null
+  return { ...b, publishing: pub, archivedAt }
 }
 
 /** Lightweight entry in library.json. */
@@ -230,6 +264,9 @@ export interface LibraryEntry {
   hasThumb: boolean
   coverFile: string | null
   trashedAt?: string | null
+  /** Dates the book was marked as uploaded to each store. */
+  publishing?: BookPublishing
+  archivedAt?: string | null
 }
 
 export const BOOK_TYPE_LABEL: Record<BookType, string> = {
@@ -368,7 +405,9 @@ export function toLibraryEntry(b: Book, extra: { hasThumb: boolean }): LibraryEn
     createdAt: b.createdAt,
     updatedAt: b.updatedAt,
     hasThumb: extra.hasThumb,
-    coverFile: b.cover?.file ?? null
+    coverFile: b.cover?.file ?? null,
+    publishing: { kdp: b.publishing?.kdp ?? null, etsy: b.publishing?.etsy ?? null },
+    archivedAt: b.archivedAt ?? null
   }
 }
 
@@ -399,6 +438,9 @@ export function duplicateBook(b: Book, now = new Date().toISOString()): Book {
   copy.updatedAt = now
   copy.status = copy.pages.some((p) => p.status !== 'pending') ? 'in_progress' : 'draft'
   copy.exports = []
+  // a copy is a new book: not on sale anywhere yet, and visible in the grid
+  copy.publishing = { kdp: null, etsy: null }
+  copy.archivedAt = null
   copy.metadata.kdp.title = `${bookTitle(b)} (copia)`
   for (const p of copy.pages) {
     const nid = uid()

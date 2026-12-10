@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Search, ArrowDownAZ, Clock, Trash2 } from 'lucide-react'
-import type { BookStatus, BookType, LibraryEntry } from '@/lib/model'
+import { Search, ArrowDownAZ, Clock, Trash2, Archive, ArrowLeft } from 'lucide-react'
+import type { BookStatus, BookType, LibraryEntry, PubFilter } from '@/lib/model'
+import { matchesPublishing } from '@/lib/model'
 import { STATUS_LABEL } from '@/lib/model'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/store/app'
@@ -12,6 +13,14 @@ import { Button } from './ui/button'
 import { TrashDialog } from './TrashDialog'
 
 type SortMode = 'date' | 'name'
+const PUB_OPTIONS: { value: PubFilter; label: string }[] = [
+  { value: 'all', label: 'Todas las tiendas' },
+  { value: 'kdp', label: 'Subidos a KDP' },
+  { value: 'etsy', label: 'Subidos a Etsy' },
+  { value: 'any', label: 'Subidos a alguna' },
+  { value: 'none', label: 'Sin subir' }
+]
+
 
 export function BookGrid({ books, fixedType, empty }: { books: LibraryEntry[]; fixedType?: BookType; empty: React.ReactNode }) {
   const loaded = useApp((s) => s.booksLoaded)
@@ -20,18 +29,24 @@ export function BookGrid({ books, fixedType, empty }: { books: LibraryEntry[]; f
   const [type, setType] = useState<BookType | 'all'>('all')
   const [status, setStatus] = useState<BookStatus | 'all'>('all')
   const [sort, setSort] = useState<SortMode>('date')
+  const [pub, setPub] = useState<PubFilter>('all')
+  const [showArchived, setShowArchived] = useState(false)
   const [trashOpen, setTrashOpen] = useState(false)
+  const ofType = books.filter((b) => !fixedType || b.type === fixedType)
+  const archivedCount = ofType.filter((b) => !!b.archivedAt).length
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLocaleLowerCase('es')
     return books
+      .filter((b) => !!b.archivedAt === showArchived)
+      .filter((b) => matchesPublishing(b, pub))
       .filter((b) => (fixedType ? b.type === fixedType : type === 'all' || b.type === type))
       .filter((b) => status === 'all' || b.status === status)
       .filter((b) => !needle || b.title.toLocaleLowerCase('es').includes(needle))
       .sort((a, b) => (sort === 'name' ? a.title.localeCompare(b.title, 'es') : b.updatedAt.localeCompare(a.updatedAt)))
-  }, [books, q, type, status, sort, fixedType])
+  }, [books, q, type, status, sort, fixedType, pub, showArchived])
 
-  const total = books.filter((b) => !fixedType || b.type === fixedType).length
+  const total = ofType.length
 
   return (
     <div className="space-y-5">
@@ -67,6 +82,7 @@ export function BookGrid({ books, fixedType, empty }: { books: LibraryEntry[]; f
           onValueChange={(v) => setStatus(v)}
           options={[{ value: 'all', label: 'Todos los estados' }, ...(Object.keys(STATUS_LABEL) as BookStatus[]).map((s) => ({ value: s, label: STATUS_LABEL[s] }))]}
         />
+        <Select className="w-48" ariaLabel="Filtrar por tienda" value={pub} onValueChange={(v) => setPub(v)} options={PUB_OPTIONS} />
         <Select
           className="w-48"
           ariaLabel="Ordenar"
@@ -78,6 +94,9 @@ export function BookGrid({ books, fixedType, empty }: { books: LibraryEntry[]; f
           ]}
         />
         <div className="flex-1" />
+        <Button variant={showArchived ? 'secondary' : 'ghost'} size="sm" onClick={() => setShowArchived((v) => !v)} data-testid="toggle-archived" aria-pressed={showArchived}>
+          {showArchived ? <ArrowLeft /> : <Archive />} {showArchived ? 'Volver a los libros' : `Archivados${archivedCount ? ` (${archivedCount})` : ''}`}
+        </Button>
         <Button variant="ghost" size="sm" onClick={() => setTrashOpen(true)} data-testid="open-trash">
           <Trash2 /> Papelera{trashCount ? ` (${trashCount})` : ''}
         </Button>
@@ -92,7 +111,11 @@ export function BookGrid({ books, fixedType, empty }: { books: LibraryEntry[]; f
       ) : total === 0 ? (
         empty
       ) : filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed py-16 text-center text-sm text-muted-foreground">Ningún libro coincide con la búsqueda o los filtros.</div>
+        <div className="rounded-xl border border-dashed py-16 text-center text-sm text-muted-foreground" data-testid="grid-empty">
+          {showArchived && archivedCount === 0
+            ? 'No hay libros archivados. Archiva un libro desde su menú «⋯» para quitarlo de la lista sin borrarlo.'
+            : 'Ningún libro coincide con la búsqueda o los filtros.'}
+        </div>
       ) : (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 animate-fade-in" data-testid="book-grid">
           {filtered.map((b) => (
