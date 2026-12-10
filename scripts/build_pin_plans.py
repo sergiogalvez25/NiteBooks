@@ -310,7 +310,135 @@ def hora_del_sudoku() -> dict:
             "schedule": {"start": "2026-12-26", "everyDays": 1, "times": ["16:00"]}, "pins": finish(o)}
 
 
-PLANS = {"mente-activa": mente_activa, "dibujos-de-navidad": dibujos_navidad, "mandalas-serenos": mandalas_serenos, "hora-del-sudoku": hora_del_sudoku}
+# ------------------------------------------------------------------ Libros publicados (calendario único)
+def libros_publicados() -> dict:
+    """Single calendar with only the books already on sale (Etsy / KDP), 2 pins a day from 11 Dec."""
+    boards = [
+        {"id": "mente", "name": "Mente Activa · Pasatiempos para adultos", "color": "#52796f",
+         "description": "La serie Mente Activa: libros de pasatiempos variados a todo color para adultos (sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros) en tres niveles."},
+        {"id": "sudoku", "name": "Hora del Sudoku · Libros de sudokus", "color": "#1b998b",
+         "description": "La serie Hora del Sudoku: libros de sudokus 9 × 9 para adultos, dos por página y con soluciones, de fácil a experto."},
+        {"id": "genios", "name": "Mini Genios · Pasatiempos para niños", "color": "#f59e0b",
+         "description": "Mini Genios: libros de pasatiempos a todo color para niños de 6 a 9 años. Laberintos, sopas de letras y sudokus sencillos para aprender jugando."},
+        {"id": "mandalas", "name": "Mandalas Serenos · Mandalas para colorear", "color": "#6d597a",
+         "description": "La serie Mandalas Serenos: libros de mandalas originales para colorear, impresos a una cara, de fáciles y relajantes a detallados para expertos."},
+        {"id": "mayores", "name": "Pasatiempos para mayores · Letra grande", "color": "#b5543a",
+         "description": "Pasatiempos fáciles de leer para personas mayores: sopas de letras con letra grande y ejercicios para mantener la mente activa. Ideas de regalo para abuelos."},
+        {"id": "viaje", "name": "Pasatiempos para viajes y vacaciones", "color": "#0891b2",
+         "description": "Libros de pasatiempos para llevar de viaje, a la playa o en vacaciones: formato de bolsillo, sudokus, sopas de letras y actividades para niños."},
+        {"id": "regalos", "name": "Regalos para amantes de los pasatiempos", "color": "#e60023",
+         "description": "Ideas de regalo para Navidad, Reyes y cumpleaños: libros de sudokus, crucigramas, pasatiempos para niños y mandalas para colorear."},
+        {"id": "relax", "name": "Colorear para relajarse (antiestrés)", "color": "#7c3aed",
+         "description": "Mandalas y libros para colorear antiestrés para adultos: colorear para desconectar, concentrarse y relajarse."},
+    ]
+    etsy = "Añade el enlace de Etsy del libro."
+    kdp = "Añade el enlace de Amazon del libro."
+    P = []
+
+    def add(board, book, image, title, desc, alt, tags, note):
+        P.append(pin(board, book, image, title, desc, alt, tags, notes=note))
+        return P[-1]
+
+    # --- gifts first (before Christmas and Reyes)
+    gifts = []
+    for n, l in ((1, "de fácil a medio"), (2, "de nivel medio"), (3, "de medio a difícil")):
+        gifts.append(add("regalos", f"Mente Activa {n}", "includes", f"Regalo para mentes inquietas: Mente Activa {n}, 80 pasatiempos {l}",
+                         f"Sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros a todo color, {l}, con soluciones. Un regalo para Navidad o Reyes que da horas de entretenimiento.",
+                         f"Portada de Mente Activa {n} y lista de lo que incluye", ["ideasderegalo", "pasatiempos", "regalosdenavidad", "crucigramas"], etsy))
+    for n, l in ((1, "de fácil a medio"), (2, "de medio a difícil"), (3, "de difícil a experto")):
+        gifts.append(add("regalos", f"Hora del Sudoku {n}", "includes", f"Regalo para amantes del sudoku: Hora del Sudoku {n} ({l})",
+                         f"160 sudokus 9 × 9 {l}, dos por página y con soluciones. Un regalo práctico para quien no sale de casa sin su lápiz: Navidad, Reyes o cumpleaños.",
+                         f"Portada de Hora del Sudoku {n} y lista de lo que incluye", ["ideasderegalo", "sudoku", "regalosoriginales", "pasatiempos"], etsy))
+    for n in (1, 2, 3):
+        gifts.append(add("regalos", f"Mini Genios {n}", "includes", f"Regalo para niños de 6 a 9 años: Mini Genios {n}, pasatiempos a todo color",
+                         "Laberintos, sopas de letras con palabras fáciles y sudokus sencillos para aprender jugando. Un regalo de Navidad o Reyes que entretiene sin pantallas.",
+                         f"Portada de Mini Genios {n} y lista de lo que incluye", ["regalosparaniños", "actividadesparaniños", "pasatiemposinfantiles", "sinpantallas"], etsy))
+    for n, l in ((1, "fáciles y relajantes"), (2, "de dificultad media"), (3, "detallados para expertos")):
+        gifts.append(add("regalos", f"Mandalas Serenos {n}", "includes", f"Regalo para quien ama colorear: Mandalas Serenos {n}, 40 mandalas {l}",
+                         f"40 mandalas originales {l}, impresos a una cara para que los rotuladores no traspasen. Un regalo tranquilo para Navidad, Reyes o un cumpleaños.",
+                         f"Portada de Mandalas Serenos {n} y lista de lo que incluye", ["regalosoriginales", "mandalas", "colorearadultos", "antiestres"], etsy))
+    gifts.append(add("mayores", "Sopas de letras con letra grande para mayores", "includes", "Regalo para los abuelos: 100 sopas de letras con letra grande",
+                     "Letra extragrande, cuadrículas despejadas y solo 10 palabras por página, con un tema distinto en cada sopa. Un regalo para que los mayores mantengan la mente activa.",
+                     "Portada del libro de sopas de letras con letra grande y lista de lo que incluye", ["regaloparaabuelos", "sopadeletras", "letragrande", "pasatiemposparamayores"], kdp))
+    gifts.append(add("viaje", "Pasatiempos de viaje2", "includes", "Pasatiempos de viaje: el libro de bolsillo para las vacaciones",
+                     "90 pasatiempos en tamaño 6 × 9 (15 × 23 cm): sopas de letras, sudokus, laberintos y crucigramas, con soluciones. Pequeño y ligero para el tren, el avión o la playa.",
+                     "Portada del libro Pasatiempos de viaje y lista de lo que incluye", ["pasatiemposdeviaje", "vacaciones", "sudoku", "sopadeletras"], kdp))
+
+    # --- series intros
+    intros = [
+        add("mente", "Mente Activa 1", "mockup", "Mente Activa: la serie de pasatiempos que sube de nivel contigo",
+            "Tres libros con 80 pasatiempos variados a todo color: de fácil a medio, de nivel medio y de medio a difícil. Empieza por el que más te apetezca.",
+            "Montaje del libro Mente Activa 1 abierto", ["pasatiempos", "pasatiemposparaadultos", "crucigramas", "sudoku"], etsy),
+        add("sudoku", "Hora del Sudoku 1", "mockup", "Hora del Sudoku: 480 sudokus en tres niveles",
+            "Tres libros con 160 sudokus 9 × 9 cada uno, dos por página y con soluciones: de fácil a medio, de medio a difícil y de difícil a experto.",
+            "Montaje del libro Hora del Sudoku 1 abierto por dos páginas de sudokus", ["sudoku", "sudokuparaadultos", "juegosdelogica", "pasatiempos"], etsy),
+        add("genios", "Mini Genios 1", "mockup", "Mini Genios: pasatiempos para aprender jugando (6 a 9 años)",
+            "Tres cuadernos a todo color con laberintos, sopas de letras y sudokus para niños. Cada volumen trae temas nuevos: animales, el mar, el espacio, la casa…",
+            "Montaje del cuaderno Mini Genios 1 abierto", ["actividadesparaniños", "pasatiemposinfantiles", "laberintos", "aprenderjugando"], etsy),
+        add("mandalas", "Mandalas Serenos 1", "mockup", "Mandalas Serenos: 120 mandalas originales en tres niveles",
+            "Tres libros de 40 mandalas para colorear, de fáciles y relajantes a detallados para expertos, cada uno distinto e impresos a una cara.",
+            "Montaje del libro Mandalas Serenos 1 abierto", ["mandalas", "mandalasparacolorear", "colorearadultos", "arteterapia"], etsy),
+    ]
+
+    # --- covers and interiors, every book in two more boards
+    looks = []
+    for n, l, extra in ((1, "nivel fácil a medio", "mayores"), (2, "nivel medio", "viaje"), (3, "nivel medio a difícil", "mente")):
+        b = f"Mente Activa {n}"
+        looks.append(add("mente", b, "cover", f"{b}: 80 pasatiempos variados a todo color ({l})",
+                         f"Volumen {n} de Mente Activa: sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros que se alternan página a página. {l.capitalize()}, con soluciones.",
+                         f"Portada del libro {b}", ["pasatiempos", "pasatiemposparaadultos", "librodepasatiempos", "ejerciciosmentales"], etsy))
+        looks.append(add(extra, b, "inside", f"Así es por dentro {b}: un pasatiempo distinto en cada página",
+                         "Interior a todo color con cuadrículas amplias y letra clara. Ideal para entrenar la memoria, la lógica y el vocabulario sin caer en la rutina.",
+                         f"Cuatro páginas interiores de {b}", ["mentesana", "crucigramas", "sopadeletras", "pasatiempos"], etsy))
+    for n, l, extra in ((1, "de fácil a medio", "viaje"), (2, "de medio a difícil", "mayores"), (3, "de difícil a experto", "sudoku")):
+        b = f"Hora del Sudoku {n}"
+        looks.append(add("sudoku", b, "cover", f"{b}: 160 sudokus {l}, 2 por página",
+                         f"160 sudokus clásicos 9 × 9 {l}, con cuadrículas amplias y soluciones al final. Volumen {n} de Hora del Sudoku. ¡Guárdalo para tu próximo café!",
+                         f"Portada del libro de sudokus {b}", ["sudoku", "sudokus", "sudokuparaadultos", "juegosdelogica"], etsy))
+        looks.append(add(extra, b, "inside", f"Así son las páginas de {b}: 2 sudokus por página",
+                         f"Dos sudokus 9 × 9 por página, con números grandes y espacio para anotar. Nivel {l}; la dificultad sube poco a poco a lo largo del libro.",
+                         f"Cuatro páginas interiores de {b} con sudokus", ["sudoku", "concentracion", "pasatiempos", "juegosdelogica"], etsy))
+    for n, t, extra in ((1, "animales, frutas, colores y la escuela", "viaje"), (2, "el mar, el espacio, deportes y transporte", "genios"), (3, "fantasía, la casa, el cuerpo y el campo", "viaje")):
+        b = f"Mini Genios {n}"
+        looks.append(add("genios", b, "cover", f"{b}: pasatiempos a todo color para niños de 6 a 9 años",
+                         f"20 laberintos, 20 sopas de letras con palabras fáciles y 16 sudokus sencillos. Temas de este volumen: {t}.",
+                         f"Portada del cuaderno {b}", ["actividadesparaniños", "pasatiemposinfantiles", "laberintosparaniños", "aprenderjugando"], etsy))
+        looks.append(add(extra, b, "inside", f"{b} por dentro: laberintos, sopas de letras y sudokus para niños",
+                         "Páginas a todo color con dibujos claros y retos a su medida: perfectas para las vacaciones, los viajes en coche o una tarde sin pantallas.",
+                         f"Cuatro páginas interiores de {b}", ["niños", "vacaciones", "sinpantallas", "actividadesparaniños"], etsy))
+    for n, l in ((1, "fáciles y relajantes"), (2, "de dificultad media"), (3, "detallados para expertos")):
+        b = f"Mandalas Serenos {n}"
+        looks.append(add("mandalas", b, "cover", f"{b}: 40 mandalas {l} para colorear",
+                         f"40 mandalas originales {l}, todos distintos: flores, lotos, estrellas, encajes y diseños geométricos. Impresos a una cara para que no traspasen.",
+                         f"Portada del libro {b}", ["mandalas", "mandalasparacolorear", "libroparacolorear", "colorearadultos"], etsy))
+        looks.append(add("relax", b, "inside", f"Colorear para relajarse: así son los mandalas de {b}",
+                         "Colorear mandalas ayuda a desconectar y a concentrarse. Cada página es un diseño distinto, con el reverso en blanco para que uses rotuladores sin miedo.",
+                         f"Cuatro mandalas para colorear del interior de {b}", ["antiestres", "colorearpararelajarse", "mandalas", "arteterapia"], etsy))
+    b = "Sopas de letras con letra grande para mayores"
+    looks.append(add("mayores", b, "cover", "Sopas de letras con letra grande para mayores: 100 temas distintos",
+                     "Un libro para leer sin esfuerzo: letra extragrande, cuadrículas despejadas y 10 palabras por página. Animales, cocina, viajes, oficios, música…",
+                     "Portada del libro de sopas de letras con letra grande", ["sopadeletras", "letragrande", "pasatiemposparamayores", "estimulacioncognitiva"], kdp))
+    looks.append(add("mayores", b, "inside", "Sopas de letras fáciles de leer: así son las páginas",
+                     "Cuadrículas grandes y palabras claras para que los mayores disfruten sin forzar la vista. Mantener la mente activa también puede ser un rato agradable.",
+                     "Páginas interiores con sopas de letras en letra grande", ["mayores", "sopadeletras", "mentesana", "letragrande"], kdp))
+    b = "Pasatiempos de viaje2"
+    looks.append(add("viaje", b, "cover", "Pasatiempos de viaje: sopas de letras, sudokus, laberintos y crucigramas",
+                     "Libro de bolsillo (15 × 23 cm) con 30 sopas de letras, 30 sudokus, 16 laberintos y 14 crucigramas, con soluciones. Para el avión, el tren o la playa.",
+                     "Portada del libro de bolsillo Pasatiempos de viaje", ["pasatiemposdeviaje", "librodebolsillo", "vacaciones", "pasatiempos"], kdp))
+    looks.append(add("viaje", b, "inside", "Pasatiempos de viaje por dentro: un reto distinto en cada página",
+                     "Sopas de letras, sudokus, laberintos y crucigramas alternados para que el viaje se pase volando. Tamaño bolsillo, ligero y con soluciones.",
+                     "Páginas interiores de Pasatiempos de viaje", ["viajes", "sudoku", "crucigramas", "sopadeletras"], kdp))
+
+    # order: series intros and gifts first (Christmas), then covers and interiors mixed
+    order = intros[:2] + gifts[:6] + intros[2:] + gifts[6:] + looks
+    assert len(order) == len(P) and len({id(p) for p in order}) == len(P)
+    for p in order:
+        p["link"] = ""
+    return {"nitebooks": "pinterest/1", "name": "Libros publicados (Etsy y KDP)", "boards": boards,
+            "schedule": {"start": "2026-12-11", "everyDays": 1, "times": ["10:00", "20:00"]}, "pins": order}
+
+
+PLANS = {"mente-activa": mente_activa, "dibujos-de-navidad": dibujos_navidad, "mandalas-serenos": mandalas_serenos, "hora-del-sudoku": hora_del_sudoku, "libros-publicados": libros_publicados}
 
 if __name__ == "__main__":
     only = sys.argv[1:]

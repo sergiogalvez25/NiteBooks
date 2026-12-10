@@ -1,0 +1,800 @@
+{
+  "nitebooks": "pinterest/1",
+  "name": "Libros publicados (Etsy y KDP)",
+  "boards": [
+    {
+      "id": "mente",
+      "name": "Mente Activa · Pasatiempos para adultos",
+      "color": "#52796f",
+      "description": "La serie Mente Activa: libros de pasatiempos variados a todo color para adultos (sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros) en tres niveles."
+    },
+    {
+      "id": "sudoku",
+      "name": "Hora del Sudoku · Libros de sudokus",
+      "color": "#1b998b",
+      "description": "La serie Hora del Sudoku: libros de sudokus 9 × 9 para adultos, dos por página y con soluciones, de fácil a experto."
+    },
+    {
+      "id": "genios",
+      "name": "Mini Genios · Pasatiempos para niños",
+      "color": "#f59e0b",
+      "description": "Mini Genios: libros de pasatiempos a todo color para niños de 6 a 9 años. Laberintos, sopas de letras y sudokus sencillos para aprender jugando."
+    },
+    {
+      "id": "mandalas",
+      "name": "Mandalas Serenos · Mandalas para colorear",
+      "color": "#6d597a",
+      "description": "La serie Mandalas Serenos: libros de mandalas originales para colorear, impresos a una cara, de fáciles y relajantes a detallados para expertos."
+    },
+    {
+      "id": "mayores",
+      "name": "Pasatiempos para mayores · Letra grande",
+      "color": "#b5543a",
+      "description": "Pasatiempos fáciles de leer para personas mayores: sopas de letras con letra grande y ejercicios para mantener la mente activa. Ideas de regalo para abuelos."
+    },
+    {
+      "id": "viaje",
+      "name": "Pasatiempos para viajes y vacaciones",
+      "color": "#0891b2",
+      "description": "Libros de pasatiempos para llevar de viaje, a la playa o en vacaciones: formato de bolsillo, sudokus, sopas de letras y actividades para niños."
+    },
+    {
+      "id": "regalos",
+      "name": "Regalos para amantes de los pasatiempos",
+      "color": "#e60023",
+      "description": "Ideas de regalo para Navidad, Reyes y cumpleaños: libros de sudokus, crucigramas, pasatiempos para niños y mandalas para colorear."
+    },
+    {
+      "id": "relax",
+      "name": "Colorear para relajarse (antiestrés)",
+      "color": "#7c3aed",
+      "description": "Mandalas y libros para colorear antiestrés para adultos: colorear para desconectar, concentrarse y relajarse."
+    }
+  ],
+  "schedule": {
+    "start": "2026-12-11",
+    "everyDays": 1,
+    "times": [
+      "10:00",
+      "20:00"
+    ]
+  },
+  "pins": [
+    {
+      "board": "mente",
+      "book": "Mente Activa 1",
+      "image": "Montaje del libro.png",
+      "title": "Mente Activa: la serie de pasatiempos que sube de nivel contigo",
+      "description": "Tres libros con 80 pasatiempos variados a todo color: de fácil a medio, de nivel medio y de medio a difícil. Empieza por el que más te apetezca.",
+      "altText": "Montaje del libro Mente Activa 1 abierto",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "crucigramas",
+        "sudoku"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "sudoku",
+      "book": "Hora del Sudoku 1",
+      "image": "Montaje del libro.png",
+      "title": "Hora del Sudoku: 480 sudokus en tres niveles",
+      "description": "Tres libros con 160 sudokus 9 × 9 cada uno, dos por página y con soluciones: de fácil a medio, de medio a difícil y de difícil a experto.",
+      "altText": "Montaje del libro Hora del Sudoku 1 abierto por dos páginas de sudokus",
+      "hashtags": [
+        "sudoku",
+        "sudokuparaadultos",
+        "juegosdelogica",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mente Activa 1",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para mentes inquietas: Mente Activa 1, 80 pasatiempos de fácil a medio",
+      "description": "Sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros a todo color, de fácil a medio, con soluciones. Un regalo para Navidad o Reyes que da horas de entretenimiento.",
+      "altText": "Portada de Mente Activa 1 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "pasatiempos",
+        "regalosdenavidad",
+        "crucigramas"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mente Activa 2",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para mentes inquietas: Mente Activa 2, 80 pasatiempos de nivel medio",
+      "description": "Sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros a todo color, de nivel medio, con soluciones. Un regalo para Navidad o Reyes que da horas de entretenimiento.",
+      "altText": "Portada de Mente Activa 2 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "pasatiempos",
+        "regalosdenavidad",
+        "crucigramas"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mente Activa 3",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para mentes inquietas: Mente Activa 3, 80 pasatiempos de medio a difícil",
+      "description": "Sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros a todo color, de medio a difícil, con soluciones. Un regalo para Navidad o Reyes que da horas de entretenimiento.",
+      "altText": "Portada de Mente Activa 3 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "pasatiempos",
+        "regalosdenavidad",
+        "crucigramas"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Hora del Sudoku 1",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para amantes del sudoku: Hora del Sudoku 1 (de fácil a medio)",
+      "description": "160 sudokus 9 × 9 de fácil a medio, dos por página y con soluciones. Un regalo práctico para quien no sale de casa sin su lápiz: Navidad, Reyes o cumpleaños.",
+      "altText": "Portada de Hora del Sudoku 1 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "sudoku",
+        "regalosoriginales",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Hora del Sudoku 2",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para amantes del sudoku: Hora del Sudoku 2 (de medio a difícil)",
+      "description": "160 sudokus 9 × 9 de medio a difícil, dos por página y con soluciones. Un regalo práctico para quien no sale de casa sin su lápiz: Navidad, Reyes o cumpleaños.",
+      "altText": "Portada de Hora del Sudoku 2 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "sudoku",
+        "regalosoriginales",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Hora del Sudoku 3",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para amantes del sudoku: Hora del Sudoku 3 (de difícil a experto)",
+      "description": "160 sudokus 9 × 9 de difícil a experto, dos por página y con soluciones. Un regalo práctico para quien no sale de casa sin su lápiz: Navidad, Reyes o cumpleaños.",
+      "altText": "Portada de Hora del Sudoku 3 y lista de lo que incluye",
+      "hashtags": [
+        "ideasderegalo",
+        "sudoku",
+        "regalosoriginales",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "genios",
+      "book": "Mini Genios 1",
+      "image": "Montaje del libro.png",
+      "title": "Mini Genios: pasatiempos para aprender jugando (6 a 9 años)",
+      "description": "Tres cuadernos a todo color con laberintos, sopas de letras y sudokus para niños. Cada volumen trae temas nuevos: animales, el mar, el espacio, la casa…",
+      "altText": "Montaje del cuaderno Mini Genios 1 abierto",
+      "hashtags": [
+        "actividadesparaniños",
+        "pasatiemposinfantiles",
+        "laberintos",
+        "aprenderjugando"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mandalas",
+      "book": "Mandalas Serenos 1",
+      "image": "Montaje del libro.png",
+      "title": "Mandalas Serenos: 120 mandalas originales en tres niveles",
+      "description": "Tres libros de 40 mandalas para colorear, de fáciles y relajantes a detallados para expertos, cada uno distinto e impresos a una cara.",
+      "altText": "Montaje del libro Mandalas Serenos 1 abierto",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "colorearadultos",
+        "arteterapia"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mini Genios 1",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para niños de 6 a 9 años: Mini Genios 1, pasatiempos a todo color",
+      "description": "Laberintos, sopas de letras con palabras fáciles y sudokus sencillos para aprender jugando. Un regalo de Navidad o Reyes que entretiene sin pantallas.",
+      "altText": "Portada de Mini Genios 1 y lista de lo que incluye",
+      "hashtags": [
+        "regalosparaniños",
+        "actividadesparaniños",
+        "pasatiemposinfantiles",
+        "sinpantallas"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mini Genios 2",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para niños de 6 a 9 años: Mini Genios 2, pasatiempos a todo color",
+      "description": "Laberintos, sopas de letras con palabras fáciles y sudokus sencillos para aprender jugando. Un regalo de Navidad o Reyes que entretiene sin pantallas.",
+      "altText": "Portada de Mini Genios 2 y lista de lo que incluye",
+      "hashtags": [
+        "regalosparaniños",
+        "actividadesparaniños",
+        "pasatiemposinfantiles",
+        "sinpantallas"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mini Genios 3",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para niños de 6 a 9 años: Mini Genios 3, pasatiempos a todo color",
+      "description": "Laberintos, sopas de letras con palabras fáciles y sudokus sencillos para aprender jugando. Un regalo de Navidad o Reyes que entretiene sin pantallas.",
+      "altText": "Portada de Mini Genios 3 y lista de lo que incluye",
+      "hashtags": [
+        "regalosparaniños",
+        "actividadesparaniños",
+        "pasatiemposinfantiles",
+        "sinpantallas"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mandalas Serenos 1",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para quien ama colorear: Mandalas Serenos 1, 40 mandalas fáciles y relajantes",
+      "description": "40 mandalas originales fáciles y relajantes, impresos a una cara para que los rotuladores no traspasen. Un regalo tranquilo para Navidad, Reyes o un cumpleaños.",
+      "altText": "Portada de Mandalas Serenos 1 y lista de lo que incluye",
+      "hashtags": [
+        "regalosoriginales",
+        "mandalas",
+        "colorearadultos",
+        "antiestres"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mandalas Serenos 2",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para quien ama colorear: Mandalas Serenos 2, 40 mandalas de dificultad media",
+      "description": "40 mandalas originales de dificultad media, impresos a una cara para que los rotuladores no traspasen. Un regalo tranquilo para Navidad, Reyes o un cumpleaños.",
+      "altText": "Portada de Mandalas Serenos 2 y lista de lo que incluye",
+      "hashtags": [
+        "regalosoriginales",
+        "mandalas",
+        "colorearadultos",
+        "antiestres"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "regalos",
+      "book": "Mandalas Serenos 3",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para quien ama colorear: Mandalas Serenos 3, 40 mandalas detallados para expertos",
+      "description": "40 mandalas originales detallados para expertos, impresos a una cara para que los rotuladores no traspasen. Un regalo tranquilo para Navidad, Reyes o un cumpleaños.",
+      "altText": "Portada de Mandalas Serenos 3 y lista de lo que incluye",
+      "hashtags": [
+        "regalosoriginales",
+        "mandalas",
+        "colorearadultos",
+        "antiestres"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mayores",
+      "book": "Sopas de letras con letra grande para mayores",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Regalo para los abuelos: 100 sopas de letras con letra grande",
+      "description": "Letra extragrande, cuadrículas despejadas y solo 10 palabras por página, con un tema distinto en cada sopa. Un regalo para que los mayores mantengan la mente activa.",
+      "altText": "Portada del libro de sopas de letras con letra grande y lista de lo que incluye",
+      "hashtags": [
+        "regaloparaabuelos",
+        "sopadeletras",
+        "letragrande",
+        "pasatiemposparamayores"
+      ],
+      "notes": "Añade el enlace de Amazon del libro.",
+      "link": ""
+    },
+    {
+      "board": "viaje",
+      "book": "Pasatiempos de viaje2",
+      "image": "Pinterest 3 Qué incluye.png",
+      "title": "Pasatiempos de viaje: el libro de bolsillo para las vacaciones",
+      "description": "90 pasatiempos en tamaño 6 × 9 (15 × 23 cm): sopas de letras, sudokus, laberintos y crucigramas, con soluciones. Pequeño y ligero para el tren, el avión o la playa.",
+      "altText": "Portada del libro Pasatiempos de viaje y lista de lo que incluye",
+      "hashtags": [
+        "pasatiemposdeviaje",
+        "vacaciones",
+        "sudoku",
+        "sopadeletras"
+      ],
+      "notes": "Añade el enlace de Amazon del libro.",
+      "link": ""
+    },
+    {
+      "board": "mente",
+      "book": "Mente Activa 1",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mente Activa 1: 80 pasatiempos variados a todo color (nivel fácil a medio)",
+      "description": "Volumen 1 de Mente Activa: sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros que se alternan página a página. Nivel fácil a medio, con soluciones.",
+      "altText": "Portada del libro Mente Activa 1",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "librodepasatiempos",
+        "ejerciciosmentales"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mayores",
+      "book": "Mente Activa 1",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Así es por dentro Mente Activa 1: un pasatiempo distinto en cada página",
+      "description": "Interior a todo color con cuadrículas amplias y letra clara. Ideal para entrenar la memoria, la lógica y el vocabulario sin caer en la rutina.",
+      "altText": "Cuatro páginas interiores de Mente Activa 1",
+      "hashtags": [
+        "mentesana",
+        "crucigramas",
+        "sopadeletras",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mente",
+      "book": "Mente Activa 2",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mente Activa 2: 80 pasatiempos variados a todo color (nivel medio)",
+      "description": "Volumen 2 de Mente Activa: sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros que se alternan página a página. Nivel medio, con soluciones.",
+      "altText": "Portada del libro Mente Activa 2",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "librodepasatiempos",
+        "ejerciciosmentales"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "viaje",
+      "book": "Mente Activa 2",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Así es por dentro Mente Activa 2: un pasatiempo distinto en cada página",
+      "description": "Interior a todo color con cuadrículas amplias y letra clara. Ideal para entrenar la memoria, la lógica y el vocabulario sin caer en la rutina.",
+      "altText": "Cuatro páginas interiores de Mente Activa 2",
+      "hashtags": [
+        "mentesana",
+        "crucigramas",
+        "sopadeletras",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mente",
+      "book": "Mente Activa 3",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mente Activa 3: 80 pasatiempos variados a todo color (nivel medio a difícil)",
+      "description": "Volumen 3 de Mente Activa: sopas de letras, sudokus, crucigramas, autodefinidos, laberintos y kakuros que se alternan página a página. Nivel medio a difícil, con soluciones.",
+      "altText": "Portada del libro Mente Activa 3",
+      "hashtags": [
+        "pasatiempos",
+        "pasatiemposparaadultos",
+        "librodepasatiempos",
+        "ejerciciosmentales"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mente",
+      "book": "Mente Activa 3",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Así es por dentro Mente Activa 3: un pasatiempo distinto en cada página",
+      "description": "Interior a todo color con cuadrículas amplias y letra clara. Ideal para entrenar la memoria, la lógica y el vocabulario sin caer en la rutina.",
+      "altText": "Cuatro páginas interiores de Mente Activa 3",
+      "hashtags": [
+        "mentesana",
+        "crucigramas",
+        "sopadeletras",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "sudoku",
+      "book": "Hora del Sudoku 1",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Hora del Sudoku 1: 160 sudokus de fácil a medio, 2 por página",
+      "description": "160 sudokus clásicos 9 × 9 de fácil a medio, con cuadrículas amplias y soluciones al final. Volumen 1 de Hora del Sudoku. ¡Guárdalo para tu próximo café!",
+      "altText": "Portada del libro de sudokus Hora del Sudoku 1",
+      "hashtags": [
+        "sudoku",
+        "sudokus",
+        "sudokuparaadultos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "viaje",
+      "book": "Hora del Sudoku 1",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Así son las páginas de Hora del Sudoku 1: 2 sudokus por página",
+      "description": "Dos sudokus 9 × 9 por página, con números grandes y espacio para anotar. Nivel de fácil a medio; la dificultad sube poco a poco a lo largo del libro.",
+      "altText": "Cuatro páginas interiores de Hora del Sudoku 1 con sudokus",
+      "hashtags": [
+        "sudoku",
+        "concentracion",
+        "pasatiempos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "sudoku",
+      "book": "Hora del Sudoku 2",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Hora del Sudoku 2: 160 sudokus de medio a difícil, 2 por página",
+      "description": "160 sudokus clásicos 9 × 9 de medio a difícil, con cuadrículas amplias y soluciones al final. Volumen 2 de Hora del Sudoku. ¡Guárdalo para tu próximo café!",
+      "altText": "Portada del libro de sudokus Hora del Sudoku 2",
+      "hashtags": [
+        "sudoku",
+        "sudokus",
+        "sudokuparaadultos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mayores",
+      "book": "Hora del Sudoku 2",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Así son las páginas de Hora del Sudoku 2: 2 sudokus por página",
+      "description": "Dos sudokus 9 × 9 por página, con números grandes y espacio para anotar. Nivel de medio a difícil; la dificultad sube poco a poco a lo largo del libro.",
+      "altText": "Cuatro páginas interiores de Hora del Sudoku 2 con sudokus",
+      "hashtags": [
+        "sudoku",
+        "concentracion",
+        "pasatiempos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "sudoku",
+      "book": "Hora del Sudoku 3",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Hora del Sudoku 3: 160 sudokus de difícil a experto, 2 por página",
+      "description": "160 sudokus clásicos 9 × 9 de difícil a experto, con cuadrículas amplias y soluciones al final. Volumen 3 de Hora del Sudoku. ¡Guárdalo para tu próximo café!",
+      "altText": "Portada del libro de sudokus Hora del Sudoku 3",
+      "hashtags": [
+        "sudoku",
+        "sudokus",
+        "sudokuparaadultos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "sudoku",
+      "book": "Hora del Sudoku 3",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Así son las páginas de Hora del Sudoku 3: 2 sudokus por página",
+      "description": "Dos sudokus 9 × 9 por página, con números grandes y espacio para anotar. Nivel de difícil a experto; la dificultad sube poco a poco a lo largo del libro.",
+      "altText": "Cuatro páginas interiores de Hora del Sudoku 3 con sudokus",
+      "hashtags": [
+        "sudoku",
+        "concentracion",
+        "pasatiempos",
+        "juegosdelogica"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "genios",
+      "book": "Mini Genios 1",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mini Genios 1: pasatiempos a todo color para niños de 6 a 9 años",
+      "description": "20 laberintos, 20 sopas de letras con palabras fáciles y 16 sudokus sencillos. Temas de este volumen: animales, frutas, colores y la escuela.",
+      "altText": "Portada del cuaderno Mini Genios 1",
+      "hashtags": [
+        "actividadesparaniños",
+        "pasatiemposinfantiles",
+        "laberintosparaniños",
+        "aprenderjugando"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "viaje",
+      "book": "Mini Genios 1",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Mini Genios 1 por dentro: laberintos, sopas de letras y sudokus para niños",
+      "description": "Páginas a todo color con dibujos claros y retos a su medida: perfectas para las vacaciones, los viajes en coche o una tarde sin pantallas.",
+      "altText": "Cuatro páginas interiores de Mini Genios 1",
+      "hashtags": [
+        "niños",
+        "vacaciones",
+        "sinpantallas",
+        "actividadesparaniños"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "genios",
+      "book": "Mini Genios 2",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mini Genios 2: pasatiempos a todo color para niños de 6 a 9 años",
+      "description": "20 laberintos, 20 sopas de letras con palabras fáciles y 16 sudokus sencillos. Temas de este volumen: el mar, el espacio, deportes y transporte.",
+      "altText": "Portada del cuaderno Mini Genios 2",
+      "hashtags": [
+        "actividadesparaniños",
+        "pasatiemposinfantiles",
+        "laberintosparaniños",
+        "aprenderjugando"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "genios",
+      "book": "Mini Genios 2",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Mini Genios 2 por dentro: laberintos, sopas de letras y sudokus para niños",
+      "description": "Páginas a todo color con dibujos claros y retos a su medida: perfectas para las vacaciones, los viajes en coche o una tarde sin pantallas.",
+      "altText": "Cuatro páginas interiores de Mini Genios 2",
+      "hashtags": [
+        "niños",
+        "vacaciones",
+        "sinpantallas",
+        "actividadesparaniños"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "genios",
+      "book": "Mini Genios 3",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mini Genios 3: pasatiempos a todo color para niños de 6 a 9 años",
+      "description": "20 laberintos, 20 sopas de letras con palabras fáciles y 16 sudokus sencillos. Temas de este volumen: fantasía, la casa, el cuerpo y el campo.",
+      "altText": "Portada del cuaderno Mini Genios 3",
+      "hashtags": [
+        "actividadesparaniños",
+        "pasatiemposinfantiles",
+        "laberintosparaniños",
+        "aprenderjugando"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "viaje",
+      "book": "Mini Genios 3",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Mini Genios 3 por dentro: laberintos, sopas de letras y sudokus para niños",
+      "description": "Páginas a todo color con dibujos claros y retos a su medida: perfectas para las vacaciones, los viajes en coche o una tarde sin pantallas.",
+      "altText": "Cuatro páginas interiores de Mini Genios 3",
+      "hashtags": [
+        "niños",
+        "vacaciones",
+        "sinpantallas",
+        "actividadesparaniños"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mandalas",
+      "book": "Mandalas Serenos 1",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mandalas Serenos 1: 40 mandalas fáciles y relajantes para colorear",
+      "description": "40 mandalas originales fáciles y relajantes, todos distintos: flores, lotos, estrellas, encajes y diseños geométricos. Impresos a una cara para que no traspasen.",
+      "altText": "Portada del libro Mandalas Serenos 1",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "libroparacolorear",
+        "colorearadultos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "relax",
+      "book": "Mandalas Serenos 1",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Colorear para relajarse: así son los mandalas de Mandalas Serenos 1",
+      "description": "Colorear mandalas ayuda a desconectar y a concentrarse. Cada página es un diseño distinto, con el reverso en blanco para que uses rotuladores sin miedo.",
+      "altText": "Cuatro mandalas para colorear del interior de Mandalas Serenos 1",
+      "hashtags": [
+        "antiestres",
+        "colorearpararelajarse",
+        "mandalas",
+        "arteterapia"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mandalas",
+      "book": "Mandalas Serenos 2",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mandalas Serenos 2: 40 mandalas de dificultad media para colorear",
+      "description": "40 mandalas originales de dificultad media, todos distintos: flores, lotos, estrellas, encajes y diseños geométricos. Impresos a una cara para que no traspasen.",
+      "altText": "Portada del libro Mandalas Serenos 2",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "libroparacolorear",
+        "colorearadultos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "relax",
+      "book": "Mandalas Serenos 2",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Colorear para relajarse: así son los mandalas de Mandalas Serenos 2",
+      "description": "Colorear mandalas ayuda a desconectar y a concentrarse. Cada página es un diseño distinto, con el reverso en blanco para que uses rotuladores sin miedo.",
+      "altText": "Cuatro mandalas para colorear del interior de Mandalas Serenos 2",
+      "hashtags": [
+        "antiestres",
+        "colorearpararelajarse",
+        "mandalas",
+        "arteterapia"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mandalas",
+      "book": "Mandalas Serenos 3",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Mandalas Serenos 3: 40 mandalas detallados para expertos para colorear",
+      "description": "40 mandalas originales detallados para expertos, todos distintos: flores, lotos, estrellas, encajes y diseños geométricos. Impresos a una cara para que no traspasen.",
+      "altText": "Portada del libro Mandalas Serenos 3",
+      "hashtags": [
+        "mandalas",
+        "mandalasparacolorear",
+        "libroparacolorear",
+        "colorearadultos"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "relax",
+      "book": "Mandalas Serenos 3",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Colorear para relajarse: así son los mandalas de Mandalas Serenos 3",
+      "description": "Colorear mandalas ayuda a desconectar y a concentrarse. Cada página es un diseño distinto, con el reverso en blanco para que uses rotuladores sin miedo.",
+      "altText": "Cuatro mandalas para colorear del interior de Mandalas Serenos 3",
+      "hashtags": [
+        "antiestres",
+        "colorearpararelajarse",
+        "mandalas",
+        "arteterapia"
+      ],
+      "notes": "Añade el enlace de Etsy del libro.",
+      "link": ""
+    },
+    {
+      "board": "mayores",
+      "book": "Sopas de letras con letra grande para mayores",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Sopas de letras con letra grande para mayores: 100 temas distintos",
+      "description": "Un libro para leer sin esfuerzo: letra extragrande, cuadrículas despejadas y 10 palabras por página. Animales, cocina, viajes, oficios, música…",
+      "altText": "Portada del libro de sopas de letras con letra grande",
+      "hashtags": [
+        "sopadeletras",
+        "letragrande",
+        "pasatiemposparamayores",
+        "estimulacioncognitiva"
+      ],
+      "notes": "Añade el enlace de Amazon del libro.",
+      "link": ""
+    },
+    {
+      "board": "mayores",
+      "book": "Sopas de letras con letra grande para mayores",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Sopas de letras fáciles de leer: así son las páginas",
+      "description": "Cuadrículas grandes y palabras claras para que los mayores disfruten sin forzar la vista. Mantener la mente activa también puede ser un rato agradable.",
+      "altText": "Páginas interiores con sopas de letras en letra grande",
+      "hashtags": [
+        "mayores",
+        "sopadeletras",
+        "mentesana",
+        "letragrande"
+      ],
+      "notes": "Añade el enlace de Amazon del libro.",
+      "link": ""
+    },
+    {
+      "board": "viaje",
+      "book": "Pasatiempos de viaje2",
+      "image": "Pinterest 1 Portada.png",
+      "title": "Pasatiempos de viaje: sopas de letras, sudokus, laberintos y crucigramas",
+      "description": "Libro de bolsillo (15 × 23 cm) con 30 sopas de letras, 30 sudokus, 16 laberintos y 14 crucigramas, con soluciones. Para el avión, el tren o la playa.",
+      "altText": "Portada del libro de bolsillo Pasatiempos de viaje",
+      "hashtags": [
+        "pasatiemposdeviaje",
+        "librodebolsillo",
+        "vacaciones",
+        "pasatiempos"
+      ],
+      "notes": "Añade el enlace de Amazon del libro.",
+      "link": ""
+    },
+    {
+      "board": "viaje",
+      "book": "Pasatiempos de viaje2",
+      "image": "Pinterest 2 Interior.png",
+      "title": "Pasatiempos de viaje por dentro: un reto distinto en cada página",
+      "description": "Sopas de letras, sudokus, laberintos y crucigramas alternados para que el viaje se pase volando. Tamaño bolsillo, ligero y con soluciones.",
+      "altText": "Páginas interiores de Pasatiempos de viaje",
+      "hashtags": [
+        "viajes",
+        "sudoku",
+        "crucigramas",
+        "sopadeletras"
+      ],
+      "notes": "Añade el enlace de Amazon del libro.",
+      "link": ""
+    }
+  ]
+}

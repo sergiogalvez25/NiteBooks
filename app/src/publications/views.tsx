@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Link2, Pencil, Plus, LayoutGrid } from 'lucide-react'
+import { ArrowLeft, BookOpen, CalendarDays, ChevronLeft, ChevronRight, FolderDown, Link2, Pencil, Plus, LayoutGrid } from 'lucide-react'
 import type { LibraryEntry } from '@/lib/model'
 import { comparePins, monthGrid, pinsByDate, todayLocal, type Pin, type PinBoard } from '@/lib/publications'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { usePublications } from '@/store/publications'
-import { PinImage, StatusBadge, formatPinDate } from './shared'
+import { PinImage, StatusBadge, exportPinsWithToast, formatPinDate } from './shared'
 import type { PinDialogTarget } from './dialogs'
 
 export interface ViewProps {
@@ -89,6 +89,15 @@ export function BoardsView({ books, onEditPin, onEditBoard, openBoard, setOpenBo
           </div>
           <Button variant="outline" onClick={() => onEditBoard(board)}>
             <Pencil /> Editar tablero
+          </Button>
+          <Button
+            variant="outline"
+            disabled={!list.length}
+            onClick={() => void exportPinsWithToast(list, boards, [...books.values()])}
+            data-testid="board-export"
+            title="Una carpeta por pin con sus imágenes y un .txt con el texto para publicar"
+          >
+            <FolderDown /> Exportar publicaciones
           </Button>
           <Button onClick={() => onEditPin({ pin: null, boardId: board.id })} data-testid="board-new-pin">
             <Plus /> Pin en este tablero

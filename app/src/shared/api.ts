@@ -155,6 +155,10 @@ export interface Api {
     bookImages(bookId: string): Promise<{ name: string; url: string; file: string }[]>
     /** Writes a plan (JSON or CSV) chosen with dialog.saveFile. */
     saveText(dest: string, content: string): Promise<void>
+    /** Writes each pin to Exportados/Pinterest/<path…>: its images and «Publicación.txt». */
+    exportPosts(posts: PinPostExport[]): Promise<{ root: string; dirs: string[] }>
+    /** Opens a folder inside Exportados. */
+    openFolder(dir: string): Promise<string>
   }
   usage: {
     set(bookId: string, pageId: string, words: string[], clues: string[]): Promise<void>
@@ -164,4 +168,13 @@ export interface Api {
   test: {
     setNextOpenFile(path: string): Promise<void>
   }
+}
+
+/** One pin ready to publish by hand (see Publicaciones → Exportar publicación). */
+export interface PinPostExport {
+  /** Folder names under Exportados/Pinterest (board, then "date - title"). */
+  path: string[]
+  /** Images to copy (absolute paths inside Exportados) and their names in the folder. */
+  images: { src: string; name: string }[]
+  text: string
 }

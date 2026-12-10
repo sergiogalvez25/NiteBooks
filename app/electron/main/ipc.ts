@@ -1,6 +1,6 @@
 import { ipcMain, dialog, shell, BrowserWindow, app } from 'electron'
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, relative, sep } from 'node:path'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join, relative, resolve, sep } from 'node:path'
 import { Library } from './library'
 import { Resources, type TextResourceKind, type FileResourceKind, type JsonResource } from './resources'
 import { getSettings, updateSettings } from './settings'
@@ -9,6 +9,7 @@ import { exportBook, saveMarketingPack, type ExportOptions, type PackImage } fro
 import { UsageLedger, lexiconIndex, lexiconPhrases, lexiconTheme } from './lexicon'
 import type { Book, BookMarks, BookType } from '../../src/lib/model'
 import type { AppSettings } from '../../src/shared/settings'
+import type { PinPostExport } from '../../src/shared/api'
 
 export const library = new Library(() => getSettings().libraryDir)
 export const resources = new Resources(() => getSettings().libraryDir)
@@ -81,6 +82,32 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
     return out
   })
   h('pub:saveText', (dest: string, content: string) => writeFileSync(dest, content, 'utf-8'))
+  // One folder per pin under Exportados/Pinterest/<board>/<date - title>: its images and a text file.
+  h('pub:exportPosts', (posts: PinPostExport[]) => {
+    const root = join(library.exportsRoot, 'Pinterest')
+    const okName = (s: string) => !!s && !/[<>:"/\\|?*\x00-\x1f]/.test(s) && s !== '.' && s !== '..'
+    const dirs: string[] = []
+    for (const p of posts) {
+      if (!p.path.length || !p.path.every(okName)) throw new Error('Nombre de carpeta no válido')
+      const dir = join(root, ...p.path)
+      mkdirSync(dir, { recursive: true })
+      // a re-export replaces the previous images of this pin
+      for (const f of readdirSync(dir)) if (/\.(png|jpe?g)$/i.test(f)) rmSync(join(dir, f), { force: true })
+      for (const img of p.images) {
+        const src = resolve(img.src)
+        if (!src.startsWith(resolve(library.exportsRoot) + sep) || !okName(img.name) || !existsSync(src)) continue
+        copyFileSync(src, join(dir, img.name))
+      }
+      writeFileSync(join(dir, 'Publicación.txt'), '\ufeff' + p.text, 'utf-8')
+      dirs.push(dir)
+    }
+    return { root, dirs }
+  })
+  h('pub:openFolder', (dir: string) => {
+    const d = resolve(dir)
+    if (!d.startsWith(resolve(library.exportsRoot))) throw new Error('Carpeta no válida')
+    return shell.openPath(d)
+  })
 
   // Lexicon (bundled) and usage ledger
   h('lexicon:index', () => lexiconIndex())

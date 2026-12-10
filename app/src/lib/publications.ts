@@ -521,3 +521,63 @@ export function toPinterestCsv(state: PublicationsState): string {
     ])
   return [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
+
+// ------------------------------------------------------------------ export a pin (images + text)
+/** File/folder name safe on Windows: no reserved characters, no trailing dots or spaces. */
+export function safeName(s: string, max = 80): string {
+  const clean = s
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max)
+    .replace(/[. ]+$/, '')
+  return clean || 'Sin título'
+}
+
+/** Folder of one exported pin: "2026-12-11 10.00 - Título" (sorted by date in the explorer). */
+export function pinExportFolder(p: Pick<Pin, 'date' | 'time' | 'title'>): string {
+  const when = p.date ? `${p.date} ${p.time.replace(':', '.')}` : 'Sin fecha'
+  return safeName(`${when} - ${p.title}`, 90)
+}
+
+export function hashtagLine(tags: string[]): string {
+  return tags.map((t) => `#${t}`).join(' ')
+}
+
+/** Everything needed to publish the pin by hand, ready to copy and paste. */
+export function pinExportText(p: Pin, board: Pick<PinBoard, 'name'> | undefined, bookTitle: string | null, images: string[]): string {
+  const tags = hashtagLine(p.hashtags)
+  const when = p.date ? `${p.date} a las ${p.time}` : 'Sin fecha'
+  const lines = [
+    `PIN DE PINTEREST: ${p.title}`,
+    '',
+    `Tablero: ${board?.name ?? '(sin tablero)'}`,
+    `Fecha de publicación: ${when}`,
+    `Estado: ${PIN_STATUS_LABEL[p.status]}`,
+    `Libro: ${bookTitle ?? '(ninguno)'}`,
+    `Enlace: ${p.link || '(pendiente: añade el enlace de la tienda)'}`,
+    `Imágenes: ${images.length ? images.join(', ') : '(ninguna)'}`,
+    '',
+    '── TÍTULO ──',
+    p.title,
+    '',
+    '── DESCRIPCIÓN ──',
+    p.description,
+    '',
+    '── HASHTAGS ──',
+    tags || '(sin hashtags)',
+    '',
+    '── DESCRIPCIÓN CON HASHTAGS (para pegar) ──',
+    [p.description, tags].filter(Boolean).join('\n\n'),
+    '',
+    '── TEXTO ALTERNATIVO ──',
+    p.altText || '(vacío)',
+    ''
+  ]
+  const problems = pinProblems(p)
+  const pasted = [p.description, tags].filter(Boolean).join('\n\n')
+  if (pasted.length > PIN_LIMITS.description) problems.push(`La descripción con hashtags ocupa ${pasted.length} caracteres (Pinterest admite ${PIN_LIMITS.description}): quita algún hashtag.`)
+  if (problems.length) lines.push('── AVISOS ──', ...problems.map((x) => `• ${x}`), '')
+  if (p.notes) lines.push('── NOTAS INTERNAS (no se publican) ──', p.notes, '')
+  return lines.join('\r\n')
+}

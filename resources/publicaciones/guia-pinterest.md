@@ -71,6 +71,7 @@ También están `Montaje del libro.png`, `Interior.png`, `Qué incluye.png`, `Po
 - **Temporada**: Pinterest se planifica con antelación; los pines de Navidad funcionan desde septiembre y octubre.
 
 ## Subir y exportar
+- **Exportar publicación** (en la ventana de cada pin), **Exportar publicaciones** (en cada tablero) o **Exportar → Todas las publicaciones**: crea una carpeta por pin en `Exportados/Pinterest/<tablero>/<fecha hora - título>`. Dentro están la imagen del pin (`1 Imagen del pin - …`), las otras imágenes verticales del libro (`Otra imagen - …`) y `Publicación.txt`, con el tablero, la fecha, el libro, el enlace, el título, la descripción, los hashtags, la descripción con los hashtags lista para pegar, el texto alternativo y las notas. Si exportas otra vez el mismo pin, se reemplazan sus imágenes.
 - **Subir JSON**: añade los tableros y pines (puedes revisar los avisos antes de confirmar).
 - **Exportar → JSON**: guarda tu planificación completa en este mismo formato.
 - **Exportar → CSV de Pinterest**: columnas de la subida masiva de Pinterest (Title, Media URL, Pinterest board, Thumbnail, Description, Link, Publish date, Keywords). Pinterest pide en «Media URL» una dirección pública de la imagen: el CSV pone el nombre del archivo para que sepas cuál subir.

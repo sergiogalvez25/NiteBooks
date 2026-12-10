@@ -71,6 +71,8 @@ const api: Api = {
   },
   publications: {
     bookImages: inv('pub:bookImages') as any,
+    exportPosts: inv('pub:exportPosts') as any,
+    openFolder: inv('pub:openFolder') as any,
     saveText: inv('pub:saveText') as any
   },
   usage: {

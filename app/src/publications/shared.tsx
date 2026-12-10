@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { toast } from 'sonner'
 import { ImageIcon } from 'lucide-react'
 import type { LibraryEntry } from '@/lib/model'
 import type { Pin, PinBoard, PinStatus } from '@/lib/publications'
-import { PIN_STATUS_LABEL } from '@/lib/publications'
+import { PIN_STATUS_LABEL, pinExportFolder, pinExportText, safeName } from '@/lib/publications'
+import type { PinPostExport } from '@/shared/api'
 import { bookThumbUrl } from '@/components/BookCard'
 import { Badge } from '@/components/ui/primitives'
 import { cn } from '@/lib/utils'
@@ -88,6 +90,46 @@ export function PinImage({
     )
   }
   return <img src={url} alt="" loading="lazy" onError={() => setFailed(true)} className={cn('w-full bg-muted', fixedRatio ? 'aspect-[2/3] object-cover' : 'h-auto', className)} />
+}
+
+/**
+ * Exports pins as folders ready to publish by hand: Exportados/Pinterest/<board>/<date - title>/
+ * with the pin image (first), the book's other vertical Pinterest images and «Publicación.txt».
+ */
+export async function exportPinPosts(pins: Pin[], boards: PinBoard[], books: LibraryEntry[]): Promise<{ root: string; dirs: string[] }> {
+  const posts: PinPostExport[] = []
+  for (const p of pins) {
+    const board = boards.find((b) => b.id === p.boardId)
+    const book = books.find((b) => b.id === p.bookId)
+    const all = p.bookId ? await bookImages(p.bookId) : []
+    const main = all.find((i) => i.name === p.image) ?? all.find((i) => i.name.startsWith('Pinterest 1')) ?? null
+    const others = all.filter((i) => i !== main && i.name.startsWith('Pinterest '))
+    const images = [
+      ...(main ? [{ src: main.file, name: `1 Imagen del pin - ${main.name}` }] : []),
+      ...others.map((i) => ({ src: i.file, name: `Otra imagen - ${i.name}` }))
+    ]
+    posts.push({
+      path: [safeName(board?.name ?? 'Sin tablero', 60), pinExportFolder(p)],
+      images,
+      text: pinExportText(p, board, book?.title ?? null, images.map((i) => i.name))
+    })
+  }
+  return window.api.publications.exportPosts(posts)
+}
+
+/** Runs the export with a toast that opens the folder (a single pin: its own folder). */
+export async function exportPinsWithToast(pins: Pin[], boards: PinBoard[], books: LibraryEntry[]): Promise<void> {
+  if (!pins.length) return void toast.error('No hay pines que exportar.')
+  try {
+    const r = await exportPinPosts(pins, boards, books)
+    const dir = pins.length === 1 ? r.dirs[0] : r.root
+    toast.success(pins.length === 1 ? 'Publicación exportada' : `${pins.length} publicaciones exportadas`, {
+      description: 'Imágenes y Publicación.txt en Exportados › Pinterest',
+      action: { label: 'Abrir carpeta', onClick: () => void window.api.publications.openFolder(dir) }
+    })
+  } catch (e: any) {
+    toast.error('No se pudo exportar', { description: e?.message ?? String(e) })
+  }
 }
 
 const STATUS_VARIANT: Record<PinStatus, 'secondary' | 'default' | 'warning' | 'success'> = {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { AlertTriangle, BookOpen, CalendarDays, ClipboardCopy, Download, FileJson, FileSpreadsheet, LayoutGrid, List, Pin as PinIcon, Plus, RefreshCw, Upload, Library } from 'lucide-react'
+import { AlertTriangle, BookOpen, CalendarDays, ClipboardCopy, Download, FileJson, FolderDown, FileSpreadsheet, LayoutGrid, List, Pin as PinIcon, Plus, RefreshCw, Upload, Library } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown'
@@ -10,7 +10,7 @@ import { usePublications } from '@/store/publications'
 import { addDays, parsePinPlan, toPinterestCsv, toPlanJson, todayLocal, type PinBoard, type PlanImportResult } from '@/lib/publications'
 import { BoardDialog, PinDialog, type PinDialogTarget } from '@/publications/dialogs'
 import { BoardsView, CalendarView, ListView } from '@/publications/views'
-import { refreshBookImages } from '@/publications/shared'
+import { exportPinsWithToast, refreshBookImages } from '@/publications/shared'
 import guide from '../../../resources/publicaciones/guia-pinterest.md?raw'
 
 // Publishing plans of the series (resources/publicaciones/planes/*.json), loadable in one click.
@@ -170,6 +170,9 @@ export default function PublicationsPage() {
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => void exportAs('csv')}>
               <FileSpreadsheet /> CSV para la subida masiva de Pinterest
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void exportPinsWithToast(pub.pins, pub.boards, useApp.getState().books)} data-testid="pub-export-posts">
+              <FolderDown /> Todas las publicaciones (imágenes y .txt por pin)
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

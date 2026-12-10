@@ -157,3 +157,10 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Las marcas no cambian «Modificado»** (`library.setMarks` escribe sin tocar `updatedAt`): marcar un libro como publicado no es editarlo.
 - **Al duplicar un libro, la copia empieza sin marcas.**
 - **Archivados por series**: el índice guarda `series` y `volume` (de la ficha KDP). Los índices antiguos que no los tienen se reconstruyen una vez al leerlos. En la vista de Archivados, la serie es el título de cada grupo y la etiqueta «Archivado» de la tarjeta sobra.
+
+## Exportar publicaciones de Pinterest
+- **Una carpeta por pin**, en `Exportados/Pinterest/<tablero>/<AAAA-MM-DD HH.mm - título>`: el nombre empieza por la fecha para que el explorador las ordene como el calendario. Los caracteres que Windows no admite se quitan.
+- **Imágenes**: la del pin va primero (`1 Imagen del pin - …`). Las otras imágenes verticales `Pinterest *` del libro se añaden como alternativas. Si el pin no tiene imagen, se usa `Pinterest 1 Portada.png`.
+- **`Publicación.txt` en UTF-8 con BOM y saltos CRLF**, para que el Bloc de notas lo abra bien. Incluye la descripción con los hashtags ya unida y avisa si así supera los 500 caracteres de Pinterest.
+- **El proceso principal solo copia imágenes que estén dentro de `Exportados`** y rechaza nombres de carpeta no válidos.
+- **Calendario reorganizado (10-12-2026)** solo con los libros marcados como subidos a Etsy o KDP. El calendario anterior se guardó como `resources/publications.antes-2026-12-10.json` en la biblioteca.

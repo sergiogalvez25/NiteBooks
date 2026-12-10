@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { AlertTriangle, Check, Copy, ImageIcon, Trash2 } from 'lucide-react'
+import { AlertTriangle, Check, Copy, FolderDown, ImageIcon, Trash2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, ConfirmDialog } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Field, Input, Textarea } from '@/components/ui/primitives'
@@ -21,7 +21,7 @@ import {
   type PinStatus
 } from '@/lib/publications'
 import { bookThumbUrl } from '@/components/BookCard'
-import { PinImage, useBookImages } from './shared'
+import { PinImage, exportPinsWithToast, useBookImages } from './shared'
 
 function Counter({ value, max }: { value: string; max: number }) {
   return <span className={cn('tabular-nums', value.length > max ? 'font-semibold text-destructive' : 'text-muted-foreground')}>{`${value.length}/${max}`}</span>
@@ -271,6 +271,14 @@ export function PinDialog({ target, onClose }: { target: PinDialogTarget | null;
                   }}
                 >
                   <Copy /> Duplicar
+                </Button>
+                <Button
+                  variant="ghost"
+                  data-testid="pin-export"
+                  title="Guarda la imagen del pin, las otras imágenes del libro y un .txt con título, descripción, hashtags y texto alternativo"
+                  onClick={() => void exportPinsWithToast([{ ...target.pin!, ...d, hashtags: normalizeHashtags(d.hashtags) }], boards, books)}
+                >
+                  <FolderDown /> Exportar publicación
                 </Button>
               </div>
             ) : (
