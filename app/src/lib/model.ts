@@ -227,6 +227,29 @@ export interface BookPublishing {
 }
 
 export type PublishChannel = keyof BookPublishing
+export interface SeriesGroup<T> {
+  /** '' = books without a series. */
+  series: string
+  books: T[]
+}
+
+/** Books grouped by series (A–Z, books without a series last), each series by volume then title. */
+export function groupBySeries<T extends Pick<LibraryEntry, 'series' | 'volume' | 'title'>>(books: T[]): SeriesGroup<T>[] {
+  const map = new Map<string, T[]>()
+  for (const b of books) {
+    const k = b.series?.trim() ?? ''
+    if (!map.has(k)) map.set(k, [])
+    map.get(k)!.push(b)
+  }
+  const vol = (b: T) => {
+    const n = parseFloat(b.volume ?? '')
+    return Number.isFinite(n) ? n : Infinity
+  }
+  return [...map.entries()]
+    .sort(([a], [b]) => (!a ? 1 : !b ? -1 : a.localeCompare(b, 'es')))
+    .map(([series, list]) => ({ series, books: list.sort((a, b) => vol(a) - vol(b) || a.title.localeCompare(b.title, 'es')) }))
+}
+
 export type PubFilter = 'all' | 'kdp' | 'etsy' | 'any' | 'none'
 
 export function matchesPublishing(b: Pick<LibraryEntry, 'publishing'>, f: PubFilter): boolean {
@@ -267,6 +290,9 @@ export interface LibraryEntry {
   /** Dates the book was marked as uploaded to each store. */
   publishing?: BookPublishing
   archivedAt?: string | null
+  /** Series name and volume (from the KDP metadata), to group books by series. */
+  series?: string
+  volume?: string
 }
 
 export const BOOK_TYPE_LABEL: Record<BookType, string> = {
@@ -407,7 +433,9 @@ export function toLibraryEntry(b: Book, extra: { hasThumb: boolean }): LibraryEn
     hasThumb: extra.hasThumb,
     coverFile: b.cover?.file ?? null,
     publishing: { kdp: b.publishing?.kdp ?? null, etsy: b.publishing?.etsy ?? null },
-    archivedAt: b.archivedAt ?? null
+    archivedAt: b.archivedAt ?? null,
+    series: b.metadata?.kdp?.series?.trim() ?? '',
+    volume: b.metadata?.kdp?.volume?.trim() ?? ''
   }
 }
 

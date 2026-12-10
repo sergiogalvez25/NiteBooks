@@ -43,7 +43,8 @@ test('marcar libros como subidos a KDP o Etsy y archivarlos', async ({ page }) =
   await expect(page.getByTestId('toggle-archived')).toHaveText(/Archivados \(1\)/)
   await page.getByTestId('toggle-archived').click()
   await expect(cards).toHaveCount(1)
-  await expect(second.getByTestId('book-marks')).toHaveText('Archivado')
+  await expect(second.getByTestId('book-marks')).toHaveCount(0)
+  await expect(page.getByTestId('series-name')).toHaveText(['Sin serie'])
 
   // unarchive from the archived view
   await second.getByTestId('book-actions').click()

@@ -52,7 +52,7 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
             <meta.icon className={cn('h-14 w-14 opacity-60', meta.text)} strokeWidth={1.4} />
           </div>
         )}
-        {(published.length > 0 || archived) && (
+        {published.length > 0 && (
           <span className="absolute right-3 top-3 flex gap-1" data-testid="book-marks">
             {published.map((ch) => (
               <span
@@ -63,7 +63,6 @@ export const BookCard = memo(function BookCard({ entry }: { entry: LibraryEntry 
                 {PUBLISH_CHANNEL_LABEL[ch]}
               </span>
             ))}
-            {archived && <span className="rounded-full bg-muted-foreground px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm">Archivado</span>}
           </span>
         )}
         <span className={cn('absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-background/90 px-2.5 py-1 text-[11px] font-semibold shadow-sm backdrop-blur', meta.text)}>

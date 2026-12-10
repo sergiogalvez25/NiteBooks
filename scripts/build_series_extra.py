@@ -1,6 +1,6 @@
-"""Builds the Fast Book JSONs (fastbook/1) of the series Hora del Sudoku, Mandalas Serenos and Dibujos de Navidad.
+"""Builds the Fast Book JSONs (fastbook/1) of the series Hora del Sudoku, Mandalas Serenos, Dibujos de Navidad and Mundo Mandala.
 
-    python -X utf8 scripts/build_series_extra.py      # writes resources/fastbooks/series/s4-…, s5-…, s6-…
+    python -X utf8 scripts/build_series_extra.py      # writes resources/fastbooks/series/s4-…, s5-…, s6-…, s7-…
 
 Each series has 3 volumes with the same design; the palette and the difficulty change per volume.
 Generate them in NiteBooks → Fast Books (load the JSON and press «Generar»).
@@ -192,6 +192,60 @@ def christmas(v: dict) -> dict:
     }
 
 
+# ------------------------------------------------------------------ s7 Mundo Mandala (one type per volume, B/W interior, one side)
+# Each volume is a family of related styles; pages alternate between them and the usage ledger
+# varies the pieces, so no two mandalas of the same type repeat the same pattern.
+MUNDO = [
+    {"n": 1, "theme": "de flores y naturaleza", "short": "Flores y naturaleza", "styles": ["floral", "loto", "naturaleza"],
+     "palette": ["#1f3d2b", "#4f7942", "#e07a5f", "#f3f6ee"],
+     "blurb": "pétalos, flores de loto, hojas, helechos y plumas"},
+    {"n": 2, "theme": "geométricos", "short": "Geometría y estrellas", "styles": ["geometrico", "marroqui", "sol"],
+     "palette": ["#14213d", "#2a6f97", "#fca311", "#eef3f8"],
+     "blurb": "rombos, hexágonos, estrellas, grecas y celosías de inspiración marroquí"},
+    {"n": 3, "theme": "de encaje y ornamentos", "short": "Encajes y ornamentos", "styles": ["encaje", "ornamental", "celta"],
+     "palette": ["#3b1f2b", "#8e3b5a", "#d4a373", "#f8f0f3"],
+     "blurb": "festones, cachemir, volutas, cúpulas, cordones y nudos de estilo celta"},
+]
+
+
+def mundo(v: dict) -> dict:
+    n = v["n"]
+    title = f"Mundo Mandala {n}"
+    desc = (f"Volumen {n} de «Mundo Mandala», la serie de mandalas para colorear organizada por tipos. Este volumen reúne 40 mandalas {v['theme']}: "
+            f"{v['blurb']}. Cada mandala es distinto: dentro del mismo tipo cambian las formas, los anillos y la simetría.\n\n"
+            "Cada mandala está impreso a una sola cara, con el reverso en blanco, para que los rotuladores no traspasen. "
+            "La dificultad sube poco a poco a lo largo del libro.\n\n"
+            f"• 40 mandalas originales {v['theme']}\n• Dificultad progresiva, de sencilla a detallada\n• Impresos a una cara\n• Formato grande (21,6 × 27,9 cm)")
+    return {
+        "nitebooks": "fastbook/1",
+        "type": "coloring",
+        "seed": 5700 + n,
+        "book": {
+            "title": title,
+            "subtitle": f"40 mandalas {v['theme']} para colorear · {v['short']}",
+            "author": AUTHOR, "series": "Mundo Mandala", "volume": str(n),
+            "description": desc,
+            "keywords": ["mandalas para colorear adultos", f"mandalas {v['theme']}", "libro para colorear antiestrés",
+                         "colorear para relajarse", "regalo para adultos", "libro de mandalas", "arteterapia"],
+            "categories": "Libros > Arte > Libros para colorear para adultos",
+            "ageRange": "Adultos",
+            "language": "Español",
+            "paperType": "white",
+        },
+        "format": {"trim": "8.5x11", "bleed": False, "template": "vintage", "colorMode": "bw",
+                   "overrides": {"palette": v["palette"], "frame": {"color": v["palette"][0]}}},
+        "plan": {"singleSided": True, "backStyle": "blank", "extras": ["belongs_to", "title_page", "copyright", "blank_to_even"]},
+        "sections": [{"kind": "coloring", "count": 40, "params": {
+            "source": "mandala", "lineWidthPt": 1.2,
+            "mandala": {"style": {"cycle": v["styles"]}, "axes": 0, "layers": 0, "complexity": {"progression": [2, 3, 3, 4]}},
+        }}],
+        "extras": {"copyright": {"text": "© {year} {author}. Todos los derechos reservados.\n\n{title}. Mandalas originales generados con NiteBooks, sin inteligencia artificial."}},
+        "cover": {"layout": "centered", "background": "dark", "tagline": v["short"],
+                  "backText": f"Volumen {n} de «Mundo Mandala»: 40 mandalas originales {v['theme']}, todos distintos, impresos a una cara.",
+                  "backPoints": ["40 mandalas originales", v["short"], "Dificultad progresiva", "Impresos a una cara"]},
+    }
+
+
 if __name__ == "__main__":
     for v in SUDOKU:
         write(f"s4-hora-del-sudoku-vol{v['n']}", sudoku(v))
@@ -199,3 +253,5 @@ if __name__ == "__main__":
         write(f"s5-mandalas-serenos-vol{v['n']}", mandalas(v))
     for v in XMAS:
         write(f"s6-dibujos-de-navidad-vol{v['n']}", christmas(v))
+    for v in MUNDO:
+        write(f"s7-mundo-mandala-vol{v['n']}", mundo(v))

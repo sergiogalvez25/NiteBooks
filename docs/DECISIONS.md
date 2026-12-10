@@ -156,3 +156,4 @@ Decisiones no cubiertas (o ajustadas) por el briefing. Cada entrada: qué se dec
 - **Archivar no es borrar**: `book.archivedAt` saca el libro de la cuadrícula principal, pero se queda en `books/`. Así sigue contando en el registro de uso, que evita repetir palabras entre libros, y en Publicaciones. Se ve con el botón «Archivados» de la barra de filtros.
 - **Las marcas no cambian «Modificado»** (`library.setMarks` escribe sin tocar `updatedAt`): marcar un libro como publicado no es editarlo.
 - **Al duplicar un libro, la copia empieza sin marcas.**
+- **Archivados por series**: el índice guarda `series` y `volume` (de la ficha KDP). Los índices antiguos que no los tienen se reconstruyen una vez al leerlos. En la vista de Archivados, la serie es el título de cada grupo y la etiqueta «Archivado» de la tarjeta sobra.

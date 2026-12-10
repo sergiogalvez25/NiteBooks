@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyBookMarks, createBook, duplicateBook, matchesPublishing, toLibraryEntry } from './model'
+import { applyBookMarks, createBook, duplicateBook, groupBySeries, matchesPublishing, toLibraryEntry } from './model'
 
 describe('book marks (KDP / Etsy / archived)', () => {
   it('sets and clears each mark, keeping the first date', () => {
@@ -36,5 +36,14 @@ describe('book marks (KDP / Etsy / archived)', () => {
     expect(matchesPublishing(none, 'none')).toBe(true)
     expect(matchesPublishing(old, 'none')).toBe(true)
     expect(matchesPublishing(old, 'all')).toBe(true)
+  })
+
+  it('groups archived books by series, in volume order', () => {
+    const e = (title: string, series = '', volume = '') => ({ title, series, volume })
+    const g = groupBySeries([e('Suelto'), e('Mente Activa 2', 'Mente Activa', '2'), e('Hora 1', 'Hora del Sudoku', '1'), e('Mente Activa 10', 'Mente Activa', '10'), e('Mente Activa 1', 'Mente Activa', '1')])
+    expect(g.map((x) => x.series)).toEqual(['Hora del Sudoku', 'Mente Activa', ''])
+    expect(g[1].books.map((b) => b.title)).toEqual(['Mente Activa 1', 'Mente Activa 2', 'Mente Activa 10'])
+    const entry = toLibraryEntry({ ...createBook('puzzles', 'X'), metadata: { ...createBook('puzzles', 'X').metadata, kdp: { ...createBook('puzzles', 'X').metadata.kdp, series: ' Serie ', volume: '3' } } }, { hasThumb: false })
+    expect([entry.series, entry.volume]).toEqual(['Serie', '3'])
   })
 })

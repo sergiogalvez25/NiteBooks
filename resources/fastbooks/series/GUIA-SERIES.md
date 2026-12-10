@@ -132,6 +132,20 @@ Los dibujos los hace un generador nuevo de NiteBooks (origen **Navidad** en las 
 
 ---
 
+## 7. Mundo Mandala
+
+**Para quién:** adultos que prefieren un tipo concreto de mandala.
+
+**Qué incluye cada volumen:** 40 mandalas de un mismo tipo, **impresos a una cara**. Cada página alterna 3 estilos afines, y el generador cambia las piezas, los anillos y la simetría, así que no hay dos mandalas con el mismo patrón. La dificultad sube a lo largo del libro (complejidad 2 → 4) y la línea es de 1,2 pt.
+
+**Plantilla:** Vintage. El interior es en blanco y negro y la portada, a color.
+
+| Vol. | Tipo | Estilos | Paleta de portada | Archivo |
+|---|---|---|---|---|
+| 1 | Flores y naturaleza | Floral, Loto, Naturaleza | Verde y terracota | `s7-mundo-mandala-vol1.json` |
+| 2 | Geometría y estrellas | Geométrico, Marroquí, Sol y estrellas | Azul y ámbar | `s7-mundo-mandala-vol2.json` |
+| 3 | Encajes y ornamentos | Encaje, Ornamental, Celta | Burdeos y arena | `s7-mundo-mandala-vol3.json` |
+
 ## Calendario de Pinterest (todas las series)
 | Hora | Serie | Fechas |
 |---|---|---|

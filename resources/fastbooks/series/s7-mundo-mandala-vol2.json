@@ -1,0 +1,99 @@
+{
+  "nitebooks": "fastbook/1",
+  "type": "coloring",
+  "seed": 5702,
+  "book": {
+    "title": "Mundo Mandala 2",
+    "subtitle": "40 mandalas geométricos para colorear · Geometría y estrellas",
+    "author": "Nite Books",
+    "series": "Mundo Mandala",
+    "volume": "2",
+    "description": "Volumen 2 de «Mundo Mandala», la serie de mandalas para colorear organizada por tipos. Este volumen reúne 40 mandalas geométricos: rombos, hexágonos, estrellas, grecas y celosías de inspiración marroquí. Cada mandala es distinto: dentro del mismo tipo cambian las formas, los anillos y la simetría.\n\nCada mandala está impreso a una sola cara, con el reverso en blanco, para que los rotuladores no traspasen. La dificultad sube poco a poco a lo largo del libro.\n\n• 40 mandalas originales geométricos\n• Dificultad progresiva, de sencilla a detallada\n• Impresos a una cara\n• Formato grande (21,6 × 27,9 cm)",
+    "keywords": [
+      "mandalas para colorear adultos",
+      "mandalas geométricos",
+      "libro para colorear antiestrés",
+      "colorear para relajarse",
+      "regalo para adultos",
+      "libro de mandalas",
+      "arteterapia"
+    ],
+    "categories": "Libros > Arte > Libros para colorear para adultos",
+    "ageRange": "Adultos",
+    "language": "Español",
+    "paperType": "white"
+  },
+  "format": {
+    "trim": "8.5x11",
+    "bleed": false,
+    "template": "vintage",
+    "colorMode": "bw",
+    "overrides": {
+      "palette": [
+        "#14213d",
+        "#2a6f97",
+        "#fca311",
+        "#eef3f8"
+      ],
+      "frame": {
+        "color": "#14213d"
+      }
+    }
+  },
+  "plan": {
+    "singleSided": true,
+    "backStyle": "blank",
+    "extras": [
+      "belongs_to",
+      "title_page",
+      "copyright",
+      "blank_to_even"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "coloring",
+      "count": 40,
+      "params": {
+        "source": "mandala",
+        "lineWidthPt": 1.2,
+        "mandala": {
+          "style": {
+            "cycle": [
+              "geometrico",
+              "marroqui",
+              "sol"
+            ]
+          },
+          "axes": 0,
+          "layers": 0,
+          "complexity": {
+            "progression": [
+              2,
+              3,
+              3,
+              4
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "extras": {
+    "copyright": {
+      "text": "© {year} {author}. Todos los derechos reservados.\n\n{title}. Mandalas originales generados con NiteBooks, sin inteligencia artificial."
+    }
+  },
+  "cover": {
+    "layout": "centered",
+    "background": "dark",
+    "tagline": "Geometría y estrellas",
+    "backText": "Volumen 2 de «Mundo Mandala»: 40 mandalas originales geométricos, todos distintos, impresos a una cara.",
+    "backPoints": [
+      "40 mandalas originales",
+      "Geometría y estrellas",
+      "Dificultad progresiva",
+      "Impresos a una cara"
+    ]
+  }
+}

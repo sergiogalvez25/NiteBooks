@@ -102,7 +102,8 @@ export class Library {
   private readIndex(): LibraryEntry[] {
     try {
       const raw = JSON.parse(readFileSync(this.indexFile, 'utf-8'))
-      if (Array.isArray(raw?.books)) return raw.books
+      // entries written before series/volume were indexed: rebuild once from the books
+      if (Array.isArray(raw?.books) && raw.books.every((e: LibraryEntry) => e.series !== undefined)) return raw.books
     } catch {
       /* rebuild below */
     }

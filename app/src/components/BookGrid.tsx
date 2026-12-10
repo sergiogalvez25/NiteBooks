@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Search, ArrowDownAZ, Clock, Trash2, Archive, ArrowLeft } from 'lucide-react'
 import type { BookStatus, BookType, LibraryEntry, PubFilter } from '@/lib/model'
-import { matchesPublishing } from '@/lib/model'
+import { groupBySeries, matchesPublishing } from '@/lib/model'
 import { STATUS_LABEL } from '@/lib/model'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/store/app'
@@ -115,6 +115,27 @@ export function BookGrid({ books, fixedType, empty }: { books: LibraryEntry[]; f
           {showArchived && archivedCount === 0
             ? 'No hay libros archivados. Archiva un libro desde su menú «⋯» para quitarlo de la lista sin borrarlo.'
             : 'Ningún libro coincide con la búsqueda o los filtros.'}
+        </div>
+      ) : showArchived ? (
+        // archived books, grouped by series (volume order)
+        <div className="space-y-8 animate-fade-in" data-testid="archived-series">
+          {groupBySeries(filtered).map((g) => (
+            <section key={g.series || '-'} data-testid="series-group" data-series={g.series}>
+              <div className="mb-3 flex items-baseline gap-3 border-b pb-2">
+                <h2 className="text-base font-semibold" data-testid="series-name">
+                  {g.series || 'Sin serie'}
+                </h2>
+                <span className="text-xs text-muted-foreground">
+                  {g.books.length} {g.books.length === 1 ? 'libro' : 'libros'}
+                </span>
+              </div>
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5" data-testid="book-grid">
+                {g.books.map((b) => (
+                  <BookCard key={b.id} entry={b} />
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       ) : (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 animate-fade-in" data-testid="book-grid">
