@@ -16,3 +16,4 @@ Thumbs.db
 *.log
 .tmp/
 data/lexicon/_revision.html
+*.tsbuildinfo
