@@ -33,7 +33,8 @@ const api: Api = {
     writeAsset: inv('library:writeAsset') as any,
     absPath: inv('library:absPath') as any,
     openFolder: inv('library:openFolder') as any,
-    rootDir: inv('library:rootDir') as any
+    rootDir: inv('library:rootDir') as any,
+    diskUsage: inv('library:diskUsage') as any
   },
   resources: {
     listText: inv('res:listText') as any,
@@ -72,6 +73,8 @@ const api: Api = {
   publications: {
     bookImages: inv('pub:bookImages') as any,
     exportPosts: inv('pub:exportPosts') as any,
+    folders: inv('pub:folders') as any,
+    removeFolders: inv('pub:removeFolders') as any,
     openFolder: inv('pub:openFolder') as any,
     saveText: inv('pub:saveText') as any
   },

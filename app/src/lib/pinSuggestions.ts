@@ -7,6 +7,7 @@
 import { KINDS } from './kinds'
 import type { Book, PublishChannel } from './model'
 import { bookStoreLink } from './model'
+import { freeDays } from './boardPosts'
 import { PIN_LIMITS, slugify, type Pin, type PinBoard } from './publications'
 
 /** What the generator needs to know about a book. */
@@ -348,26 +349,28 @@ export function suggestPins(books: SuggestBook[], existing: { boards: PinBoard[]
 export interface SuggestSchedule {
   /** null = no dates (the pins stay as ideas). */
   start: string | null
-  times: string[]
+  /** Days between board publications (1 = a board every day). */
+  everyDays: number
+  time: string
+  /** Days that already hold a publication (skipped). */
+  busy?: Set<string>
 }
 
 /**
- * The chosen suggestions as a `pinterest/1` plan (books by id). Pins are interleaved by book so
- * consecutive slots promote different books; the importer dates them in the free slots.
+ * The chosen suggestions as a `pinterest/1` plan (books by id), one publication per board: all
+ * the pins of a board go out the same day (the user uploads whole boards), boards on
+ * consecutive free days in suggestion order.
  */
 export function suggestionsToPlan(s: Suggestions, chosen: Set<string>, schedule: SuggestSchedule): Record<string, unknown> {
   const pins = s.pins.filter((p) => chosen.has(p.key))
-  const usedBoards = new Set(pins.map((p) => p.boardKey))
-  const byBook = new Map<string, PinSuggestion[]>()
-  for (const p of pins) byBook.set(p.bookId, [...(byBook.get(p.bookId) ?? []), p])
-  const order: PinSuggestion[] = []
-  const queues = [...byBook.values()]
-  for (let i = 0; order.length < pins.length; i++) for (const q of queues) if (q[i]) order.push(q[i])
+  const boardOrder = [...new Set(pins.map((p) => p.boardKey))]
+  const days = schedule.start ? freeDays(schedule.start, schedule.everyDays, boardOrder.length, schedule.busy ?? new Set()) : []
+  const dayOf = new Map(boardOrder.map((k, i) => [k, days[i] ?? null]))
+  const order = boardOrder.flatMap((k) => pins.filter((p) => p.boardKey === k))
   return {
     nitebooks: 'pinterest/1',
     name: 'Sugerencias de publicaciones',
-    boards: s.boards.filter((b) => usedBoards.has(b.key)).map((b) => ({ id: b.key, name: b.name, description: b.description, color: b.color })),
-    ...(schedule.start ? { schedule: { start: schedule.start, everyDays: 1, times: schedule.times } } : {}),
+    boards: s.boards.filter((b) => dayOf.has(b.key)).map((b) => ({ id: b.key, name: b.name, description: b.description, color: b.color })),
     pins: order.map((p) => ({
       board: p.boardKey,
       book: p.bookId,
@@ -378,7 +381,7 @@ export function suggestionsToPlan(s: Suggestions, chosen: Set<string>, schedule:
       hashtags: p.hashtags,
       // no own link: the pin follows the store link saved on the book (also when it changes later)
       link: '',
-      ...(schedule.start ? {} : { status: 'idea' }),
+      ...(schedule.start ? { date: dayOf.get(p.boardKey), time: schedule.time } : { status: 'idea' }),
       notes: p.link ? '' : 'Sin enlace: guárdalo en el libro (menú «⋯» → Subido a Etsy/KDP) o escríbelo en el pin.'
     }))
   }

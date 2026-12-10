@@ -114,6 +114,8 @@ export interface Api {
     absPath(id: string, rel: string): Promise<string>
     openFolder(id?: string, sub?: string): Promise<string>
     rootDir(): Promise<string>
+    /** Size of the library folder by part, and the free space of its disk. */
+    diskUsage(): Promise<DiskUsage>
   }
   resources: {
     listText(kind: TextResourceKind): Promise<{ id: string; name: string; count: number }[]>
@@ -155,9 +157,13 @@ export interface Api {
     bookImages(bookId: string): Promise<{ name: string; url: string; file: string }[]>
     /** Writes a plan (JSON or CSV) chosen with dialog.saveFile. */
     saveText(dest: string, content: string): Promise<void>
-    /** Writes each pin to Exportados/Pinterest/<path…>: its images and «Publicación.txt». */
+    /** Writes each board publication to <library>/Pinterest/<folder>: its images and «Publicaciones.txt». */
     exportPosts(posts: PinPostExport[]): Promise<{ root: string; dirs: string[] }>
-    /** Opens a folder inside Exportados. */
+    /** Exported publications (<library>/Pinterest) and the size of the old Exportados/Pinterest. */
+    folders(): Promise<{ root: string; folders: { name: string; bytes: number }[]; legacyBytes: number }>
+    /** Deletes exported publications (and the old Exportados/Pinterest with legacy). */
+    removeFolders(names: string[], legacy?: boolean): Promise<void>
+    /** Opens a folder inside the library. */
     openFolder(dir: string): Promise<string>
   }
   usage: {
@@ -170,10 +176,17 @@ export interface Api {
   }
 }
 
-/** One pin ready to publish by hand (see Publicaciones → Exportar publicación). */
+export interface DiskUsage {
+  root: string
+  total: number
+  parts: { books: number; exports: number; pinterest: number; trash: number; other: number }
+  disk: { free: number; size: number } | null
+}
+
+/** One board publication ready to upload by hand (see Publicaciones → Exportar). */
 export interface PinPostExport {
-  /** Folder names under Exportados/Pinterest (board, then "date - title"). */
-  path: string[]
+  /** Folder name under <library>/Pinterest ("2026-12-11 - Tablero"). */
+  folder: string
   /** Images to copy (absolute paths inside Exportados) and their names in the folder. */
   images: { src: string; name: string }[]
   text: string

@@ -3,6 +3,7 @@ import { LayoutGrid, Puzzle, PenLine, Palette, Library, Settings, Zap, Pin } fro
 import logo from '@/assets/logo.svg'
 import { cn } from '@/lib/utils'
 import { BackendBanner, BackendDot } from './BackendStatus'
+import { DiskMeter } from './DiskMeter'
 
 export const APP_NAME = 'NiteBooks'
 
@@ -48,7 +49,8 @@ export function Layout() {
             </div>
           ))}
         </nav>
-        <div className="border-t px-5 py-4">
+        <div className="space-y-3 border-t px-4 py-4">
+          <DiskMeter />
           <BackendDot />
         </div>
       </aside>

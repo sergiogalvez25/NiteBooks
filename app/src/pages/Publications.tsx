@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { AlertTriangle, BookOpen, CalendarDays, ClipboardCopy, Download, FileJson, FolderDown, FileSpreadsheet, LayoutGrid, List, Pin as PinIcon, Plus, RefreshCw, Upload, Library, Sparkles } from 'lucide-react'
+import { AlertTriangle, BookOpen, CalendarDays, ClipboardCopy, Download, FileJson, FolderDown, FileSpreadsheet, LayoutGrid, List, Pin as PinIcon, Plus, RefreshCw, Upload, Library, Sparkles, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown'
@@ -11,7 +11,9 @@ import { usePublications } from '@/store/publications'
 import { addDays, parsePinPlan, toPinterestCsv, toPlanJson, todayLocal, type PinBoard, type PlanImportResult } from '@/lib/publications'
 import { BoardDialog, PinDialog, type PinDialogTarget } from '@/publications/dialogs'
 import { BoardsView, CalendarView, ListView } from '@/publications/views'
-import { exportPinsWithToast, refreshBookImages } from '@/publications/shared'
+import { exportPostsWithToast, formatBytes, freePostFolders, postFolder, refreshBookImages, usePinterestFolders } from '@/publications/shared'
+import { PostDialog, RegroupDialog } from '@/publications/post'
+import { boardPosts } from '@/lib/boardPosts'
 import { SuggestDialog } from '@/publications/suggest'
 import guide from '../../../resources/publicaciones/guia-pinterest.md?raw'
 
@@ -34,6 +36,9 @@ export default function PublicationsPage() {
   const [tab, setTab] = useState('boards')
   const [openBoard, setOpenBoard] = useState<string | null>(null)
   const [suggestOpen, setSuggestOpen] = useState(false)
+  const [postKey, setPostKey] = useState<string | null>(null)
+  const [regroupOpen, setRegroupOpen] = useState(false)
+  const folders = usePinterestFolders()
   const [pinTarget, setPinTarget] = useState<PinDialogTarget | null>(null)
   const [boardTarget, setBoardTarget] = useState<{ board: PinBoard | null } | null>(null)
   const [guideOpen, setGuideOpen] = useState(false)
@@ -51,6 +56,13 @@ export default function PublicationsPage() {
   useEffect(() => {
     if (!pub.loaded) void pub.load()
   }, [pub])
+  useEffect(() => {
+    void usePinterestFolders.getState().refresh()
+  }, [])
+  const posts = useMemo(() => boardPosts(pub.pins), [pub.pins])
+  // folders of publications already published (and the old per-pin export), to free space
+  const publishedFolders = posts.filter((p) => p.published).map((p) => postFolder(p, pub.boards)).filter((f) => folders.sizes[f] !== undefined)
+  const freeable = publishedFolders.reduce((s, f) => s + folders.sizes[f], 0) + folders.legacyBytes
 
   const bookMap = useMemo(() => new Map(books.map((b) => [b.id, b])), [books])
   const bookRefs = useMemo(() => books.map((b) => ({ id: b.id, title: b.title })), [books])
@@ -177,8 +189,11 @@ export default function PublicationsPage() {
             <DropdownMenuItem onSelect={() => void exportAs('csv')}>
               <FileSpreadsheet /> CSV para la subida masiva de Pinterest
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => void exportPinsWithToast(pub.pins, pub.boards, useApp.getState().books)} data-testid="pub-export-posts">
-              <FolderDown /> Todas las publicaciones (imágenes y .txt por pin)
+            <DropdownMenuItem onSelect={() => void exportPostsWithToast(posts.filter((p) => !p.published), pub.boards, useApp.getState().books)} data-testid="pub-export-posts">
+              <FolderDown /> Publicaciones pendientes (una carpeta por tablero y día)
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled={!freeable} onSelect={() => void freePostFolders(publishedFolders, folders.legacyBytes > 0)} data-testid="pub-free-published">
+              <Trash2 /> Liberar espacio de lo ya publicado{freeable ? ` (${formatBytes(freeable)})` : ''}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -219,13 +234,23 @@ export default function PublicationsPage() {
           <BoardsView books={bookMap} onEditPin={setPinTarget} onEditBoard={(b) => setBoardTarget({ board: b })} openBoard={openBoard} setOpenBoard={setOpenBoard} />
         </TabsContent>
         <TabsContent value="calendar" className="pt-4">
-          <CalendarView books={bookMap} onEditPin={setPinTarget} onEditBoard={(b) => setBoardTarget({ board: b })} month={month} setMonth={setMonth} />
+          <CalendarView books={bookMap} onOpenPost={setPostKey} onRegroup={() => setRegroupOpen(true)} month={month} setMonth={setMonth} />
         </TabsContent>
         <TabsContent value="list" className="pt-4">
           <ListView books={bookMap} onEditPin={setPinTarget} onEditBoard={(b) => setBoardTarget({ board: b })} />
         </TabsContent>
       </Tabs>
 
+      <PostDialog
+        postKey={postKey}
+        onClose={() => setPostKey(null)}
+        onEditPin={setPinTarget}
+        onOpenBoard={(id) => {
+          setOpenBoard(id)
+          setTab('boards')
+        }}
+      />
+      <RegroupDialog open={regroupOpen} onClose={() => setRegroupOpen(false)} />
       <SuggestDialog open={suggestOpen} onClose={() => setSuggestOpen(false)} />
       <PinDialog target={pinTarget} onClose={() => setPinTarget(null)} />
       <BoardDialog open={!!boardTarget} onOpenChange={(v) => !v && setBoardTarget(null)} board={boardTarget?.board ?? null} />

@@ -22,7 +22,8 @@ import {
   type PinStatus
 } from '@/lib/publications'
 import { bookThumbUrl } from '@/components/BookCard'
-import { PinImage, exportPinsWithToast, useBookImages } from './shared'
+import { PinImage, exportPostsWithToast, useBookImages } from './shared'
+import { boardPosts, postKey } from '@/lib/boardPosts'
 
 function Counter({ value, max }: { value: string; max: number }) {
   return <span className={cn('tabular-nums', value.length > max ? 'font-semibold text-destructive' : 'text-muted-foreground')}>{`${value.length}/${max}`}</span>
@@ -277,10 +278,14 @@ export function PinDialog({ target, onClose }: { target: PinDialogTarget | null;
                 <Button
                   variant="ghost"
                   data-testid="pin-export"
-                  title="Guarda la imagen del pin, las otras imágenes del libro y un .txt con título, descripción, hashtags y texto alternativo"
-                  onClick={() => void exportPinsWithToast([{ ...target.pin!, ...d, hashtags: normalizeHashtags(d.hashtags) }], boards, books)}
+                  title="Exporta el tablero entero de ese día: las imágenes de sus pines y un único .txt con el texto de todos"
+                  onClick={() => {
+                    const pins = usePublications.getState().pins
+                    const post = boardPosts(pins).find((p) => p.key === postKey(target.pin!.boardId, target.pin!.date))
+                    if (post) void exportPostsWithToast([post], boards, books)
+                  }}
                 >
-                  <FolderDown /> Exportar publicación
+                  <FolderDown /> Exportar publicación del tablero
                 </Button>
               </div>
             ) : (

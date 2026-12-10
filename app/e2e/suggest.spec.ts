@@ -55,6 +55,11 @@ test('Publicaciones: sugerencias de pines para libros subidos y marcar pines com
   await page.getByTestId('pub-tab-calendar').click()
   const month = page.getByTestId('cal-month')
   for (let i = 0; i < 12 && !/marzo.*2027/i.test((await month.textContent()) ?? ''); i++) await page.getByRole('button', { name: 'Mes siguiente' }).click()
-  await expect(page.locator('[data-testid="cal-pin"][data-status="published"]')).toHaveCount(1)
+  // a board is published whole: the one with the published pin is «partial» until all its pins are
+  const partial = page.locator('[data-testid="cal-post"][data-status="partial"]')
+  const single = page.locator('[data-testid="cal-post"][data-status="published"]')
+  await expect(partial.or(single)).toHaveCount(1)
+  if (await partial.count()) await partial.getByTestId('post-published-toggle').click()
+  await expect(single).toHaveCount(1)
   expect(b).toBeTruthy()
 })

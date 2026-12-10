@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { create } from 'zustand'
 import { Check, ImageIcon } from 'lucide-react'
 import { usePublications } from '@/store/publications'
 import { bookStoreLink, type LibraryEntry } from '@/lib/model'
 import type { Pin, PinBoard, PinStatus } from '@/lib/publications'
-import { PIN_STATUS_LABEL, pinExportFolder, pinExportText, safeName } from '@/lib/publications'
+import { PIN_STATUS_LABEL } from '@/lib/publications'
+import { boardPostText, postFolderName, postImageName, type BoardPost } from '@/lib/boardPosts'
 import type { PinPostExport } from '@/shared/api'
 import { bookThumbUrl } from '@/components/BookCard'
 import { Badge } from '@/components/ui/primitives'
@@ -93,44 +95,91 @@ export function PinImage({
   return <img src={url} alt="" loading="lazy" onError={() => setFailed(true)} className={cn('w-full bg-muted', fixedRatio ? 'aspect-[2/3] object-cover' : 'h-auto', className)} />
 }
 
-/**
- * Exports pins as folders ready to publish by hand: Exportados/Pinterest/<board>/<date - title>/
- * with the pin image (first), the book's other vertical Pinterest images and «Publicación.txt».
- */
-export async function exportPinPosts(pins: Pin[], boards: PinBoard[], books: LibraryEntry[]): Promise<{ root: string; dirs: string[] }> {
-  const posts: PinPostExport[] = []
-  for (const p of pins) {
-    const board = boards.find((b) => b.id === p.boardId)
-    const book = books.find((b) => b.id === p.bookId)
-    const all = p.bookId ? await bookImages(p.bookId) : []
-    const main = all.find((i) => i.name === p.image) ?? all.find((i) => i.name.startsWith('Pinterest 1')) ?? null
-    const others = all.filter((i) => i !== main && i.name.startsWith('Pinterest '))
-    const images = [
-      ...(main ? [{ src: main.file, name: `1 Imagen del pin - ${main.name}` }] : []),
-      ...others.map((i) => ({ src: i.file, name: `Otra imagen - ${i.name}` }))
-    ]
-    posts.push({
-      path: [safeName(board?.name ?? 'Sin tablero', 60), pinExportFolder(p)],
-      images,
-      text: pinExportText(p, board, book?.title ?? null, images.map((i) => i.name), bookStoreLink(book))
-    })
+/** Lets the disk meter know that the library folder changed size. */
+export const DISK_CHANGED = 'nitebooks:disk-changed'
+export const notifyDiskChanged = () => window.dispatchEvent(new Event(DISK_CHANGED))
+
+export function formatBytes(n: number): string {
+  if (n < 1024) return `${n} B`
+  const units = ['KB', 'MB', 'GB', 'TB']
+  let v = n / 1024
+  let i = 0
+  while (v >= 1024 && i < units.length - 1) {
+    v /= 1024
+    i++
   }
-  return window.api.publications.exportPosts(posts)
+  return `${v.toLocaleString('es-ES', { maximumFractionDigits: v < 10 ? 1 : 0 })} ${units[i]}`
 }
 
-/** Runs the export with a toast that opens the folder (a single pin: its own folder). */
-export async function exportPinsWithToast(pins: Pin[], boards: PinBoard[], books: LibraryEntry[]): Promise<void> {
-  if (!pins.length) return void toast.error('No hay pines que exportar.')
+/** Exported board publications (<library>/Pinterest/<folder>) with their size. */
+export const usePinterestFolders = create<{ root: string; sizes: Record<string, number>; legacyBytes: number; refresh(): Promise<void> }>((set) => ({
+  root: '',
+  sizes: {},
+  legacyBytes: 0,
+  async refresh() {
+    const r = await window.api.publications.folders().catch(() => null)
+    if (r) set({ root: r.root, sizes: Object.fromEntries(r.folders.map((f) => [f.name, f.bytes])), legacyBytes: r.legacyBytes })
+  }
+}))
+
+export const postFolder = (post: Pick<BoardPost, 'date' | 'boardId'>, boards: PinBoard[]) => postFolderName(post, boards.find((b) => b.id === post.boardId)?.name ?? 'Sin tablero')
+
+/**
+ * Exports board publications to <library>/Pinterest/<date - board>/: one image per pin, numbered
+ * in publishing order, and a single «Publicaciones.txt» with every pin.
+ */
+export async function exportBoardPosts(posts: BoardPost[], boards: PinBoard[], books: LibraryEntry[]): Promise<{ root: string; dirs: string[] }> {
+  const out: PinPostExport[] = []
+  const bookOf = (id: string | null) => {
+    const b = books.find((x) => x.id === id)
+    return b ? { title: b.title, link: bookStoreLink(b) } : undefined
+  }
+  for (const post of posts) {
+    const board = boards.find((b) => b.id === post.boardId)
+    const images: { src: string; name: string }[] = []
+    const names: (string | null)[] = []
+    for (const [i, p] of post.pins.entries()) {
+      const all = p.bookId ? await bookImages(p.bookId) : []
+      const img = all.find((x) => x.name === p.image) ?? all.find((x) => x.name.startsWith('Pinterest 1')) ?? null
+      const name = img ? postImageName(i, p, img.name.match(/\.[a-z]+$/i)?.[0] ?? '.png') : null
+      if (img && name) images.push({ src: img.file, name })
+      names.push(name)
+    }
+    out.push({ folder: postFolder(post, boards), images, text: boardPostText(post, board, bookOf, names) })
+  }
+  const r = await window.api.publications.exportPosts(out)
+  void usePinterestFolders.getState().refresh()
+  notifyDiskChanged()
+  return r
+}
+
+/** Runs the export with a toast that opens the folder (a single publication: its own folder). */
+export async function exportPostsWithToast(posts: BoardPost[], boards: PinBoard[], books: LibraryEntry[]): Promise<void> {
+  if (!posts.length) return void toast.error('No hay publicaciones que exportar.')
   try {
-    const r = await exportPinPosts(pins, boards, books)
-    const dir = pins.length === 1 ? r.dirs[0] : r.root
-    toast.success(pins.length === 1 ? 'Publicación exportada' : `${pins.length} publicaciones exportadas`, {
-      description: 'Imágenes y Publicación.txt en Exportados › Pinterest',
+    const r = await exportBoardPosts(posts, boards, books)
+    const dir = posts.length === 1 ? r.dirs[0] : r.root
+    toast.success(posts.length === 1 ? 'Publicación exportada' : `${posts.length} publicaciones exportadas`, {
+      description: 'Imágenes y Publicaciones.txt en NiteBooks › Pinterest',
       action: { label: 'Abrir carpeta', onClick: () => void window.api.publications.openFolder(dir) }
     })
   } catch (e: any) {
     toast.error('No se pudo exportar', { description: e?.message ?? String(e) })
   }
+}
+
+/** Deletes exported publication folders (and the old Exportados/Pinterest with legacy). */
+export async function freePostFolders(names: string[], legacy = false): Promise<void> {
+  const { sizes, legacyBytes } = usePinterestFolders.getState()
+  const bytes = names.reduce((s, n) => s + (sizes[n] ?? 0), 0) + (legacy ? legacyBytes : 0)
+  try {
+    await window.api.publications.removeFolders(names, legacy)
+    toast.success(`Espacio liberado: ${formatBytes(bytes)}`)
+  } catch (e: any) {
+    toast.error('No se pudo borrar la carpeta', { description: e?.message ?? String(e) })
+  }
+  await usePinterestFolders.getState().refresh()
+  notifyDiskChanged()
 }
 
 /** Round check that marks a pin as published on Pinterest (or takes the mark back). */

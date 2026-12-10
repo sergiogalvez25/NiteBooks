@@ -61,15 +61,15 @@ test('Publicaciones: tableros, pines con libro, subida de JSON con calendario y 
   // Calendar: March 2027 (the first date of the upload) with the scheduled pins.
   await page.getByTestId('pub-tab-calendar').click()
   await expect(page.getByTestId('cal-month')).toHaveText('marzo 2027')
-  await expect(page.getByTestId('cal-day-2027-03-01').getByTestId('cal-pin')).toHaveCount(2) // Monday: 10:00 and 20:00
-  await expect(page.getByTestId('cal-day-2027-03-02').getByTestId('cal-pin')).toHaveCount(1) // the manual pin
-  await expect(page.getByTestId('cal-day-2027-03-03').getByTestId('cal-pin')).toHaveCount(1) // Wednesday 10:00
-  await expect(page.getByTestId('cal-unscheduled').getByTestId('cal-pin')).toHaveCount(1)
+  await expect(page.getByTestId('cal-day-2027-03-01').getByTestId('cal-post')).toHaveCount(2) // Monday: 10:00 and 20:00
+  await expect(page.getByTestId('cal-day-2027-03-02').getByTestId('cal-post')).toHaveCount(1) // the manual pin
+  await expect(page.getByTestId('cal-day-2027-03-03').getByTestId('cal-post')).toHaveCount(1) // Wednesday 10:00
+  await expect(page.getByTestId('cal-unscheduled').getByTestId('cal-post')).toHaveCount(1)
 
   // Drag the idea onto a day: it gets that date.
-  await page.getByTestId('cal-unscheduled').getByTestId('cal-pin').dragTo(page.getByTestId('cal-day-2027-03-10'))
-  await expect(page.getByTestId('cal-day-2027-03-10').getByTestId('cal-pin')).toHaveCount(1)
-  await expect(page.getByTestId('cal-unscheduled').getByTestId('cal-pin')).toHaveCount(0)
+  await page.getByTestId('cal-unscheduled').getByTestId('cal-post').dragTo(page.getByTestId('cal-day-2027-03-10'))
+  await expect(page.getByTestId('cal-day-2027-03-10').getByTestId('cal-post')).toHaveCount(1)
+  await expect(page.getByTestId('cal-unscheduled').getByTestId('cal-post')).toHaveCount(0)
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/publications-calendar.png` })
 
   // Uploading the same file again adds nothing.

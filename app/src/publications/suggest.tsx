@@ -7,18 +7,12 @@ import { Badge, Checkbox, Field, Input, Spinner, Textarea } from '@/components/u
 import { Select } from '@/components/ui/select'
 import { bookStoreLink, groupBySeries, type LibraryEntry } from '@/lib/model'
 import { ANGLE_LABEL, suggestPins, suggestionsToPlan, toSuggestBook, type PinSuggestion, type Suggestions } from '@/lib/pinSuggestions'
-import { addDays, parsePinPlan, todayLocal } from '@/lib/publications'
+import { addDays, DEFAULT_TIME, parsePinPlan, todayLocal } from '@/lib/publications'
+import { busyDays } from '@/lib/boardPosts'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/store/app'
 import { usePublications } from '@/store/publications'
 import { bookImages, useBookImages } from './shared'
-
-const PER_DAY: Record<string, string[]> = {
-  '1': ['10:00'],
-  '2': ['10:00', '20:00'],
-  '3': ['09:00', '14:00', '20:00'],
-  '0': []
-}
 
 function Thumb({ pin }: { pin: PinSuggestion }) {
   const images = useBookImages(pin.bookId)
@@ -42,7 +36,7 @@ export function SuggestDialog({ open, onClose }: { open: boolean; onClose: () =>
   const [chosen, setChosen] = useState<Set<string>>(new Set())
   const lastDay = pub.pins.reduce((m, p) => (p.date && p.date > m ? p.date : m), '')
   const [start, setStart] = useState('')
-  const [perDay, setPerDay] = useState('2')
+  const [every, setEvery] = useState('1')
 
   const visible = entries.filter((b) => !onlyOnSale || b.publishing?.kdp || b.publishing?.etsy)
   const groups = useMemo(() => groupBySeries(visible), [visible])
@@ -90,12 +84,12 @@ export function SuggestDialog({ open, onClose }: { open: boolean; onClose: () =>
 
   const addToCalendar = async () => {
     if (!sugg || !chosen.size) return
-    const plan = suggestionsToPlan(sugg, chosen, { start: perDay === '0' ? null : start, times: PER_DAY[perDay] })
+    const plan = suggestionsToPlan(sugg, chosen, { start: every === '0' ? null : start, everyDays: Number(every), time: DEFAULT_TIME, busy: busyDays(pub.pins) })
     const r = parsePinPlan(plan, { version: 1, boards: pub.boards, pins: pub.pins }, entries.map((e) => ({ id: e.id, title: e.title })))
     if (!r.ok) return toast.error('No se pudieron añadir', { description: r.errors[0] })
     await pub.importPlan(r)
     const days = r.pins.map((p) => p.date).filter(Boolean).sort()
-    toast.success(`${r.pins.length} pines añadidos${r.boards.length ? ` y ${r.boards.length} tableros nuevos` : ''}`, {
+    toast.success(`${r.pins.length} pines añadidos en ${usedBoards.size} publicaciones de tablero${r.boards.length ? ` (${r.boards.length} tableros nuevos)` : ''}`, {
       description: days.length ? `Del ${days[0]} al ${days[days.length - 1]}` : 'Sin fecha: arrástralos al calendario'
     })
     close()
@@ -171,25 +165,26 @@ export function SuggestDialog({ open, onClose }: { open: boolean; onClose: () =>
             <div className="space-y-4 overflow-y-auto pr-1">
               <div className="space-y-2 rounded-lg border p-3">
                 <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Calendario</div>
-                <Field label="Pines al día">
+                <Field label="Un tablero entero cada">
                   <Select
-                    value={perDay}
-                    onValueChange={setPerDay}
-                    ariaLabel="Pines al día"
+                    value={every}
+                    onValueChange={setEvery}
+                    ariaLabel="Días entre tableros"
                     options={[
-                      { value: '1', label: '1 al día (10:00)' },
-                      { value: '2', label: '2 al día (10:00 y 20:00)' },
-                      { value: '3', label: '3 al día (9:00, 14:00 y 20:00)' },
+                      { value: '1', label: '1 día' },
+                      { value: '2', label: '2 días' },
+                      { value: '3', label: '3 días' },
+                      { value: '7', label: 'semana' },
                       { value: '0', label: 'Sin fecha (como ideas)' }
                     ]}
                   />
                 </Field>
-                {perDay !== '0' && (
+                {every !== '0' && (
                   <Field label="Empezar el">
                     <Input type="date" value={start} onChange={(e) => setStart(e.target.value)} data-testid="suggest-start" />
                   </Field>
                 )}
-                <p className="text-[11px] text-muted-foreground">Los pines ocupan los huecos libres sin pisar los que ya tienes programados, alternando libros.</p>
+                <p className="text-[11px] text-muted-foreground">Todos los pines de un tablero salen el mismo día ({usedBoards.size} tableros). Se saltan los días que ya tienen una publicación.</p>
               </div>
               <div className="space-y-1.5 rounded-lg border p-3">
                 <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Tableros</div>
@@ -265,7 +260,7 @@ export function SuggestDialog({ open, onClose }: { open: boolean; onClose: () =>
                 {busy ? <Spinner /> : <Sparkles />} Generar sugerencias
               </Button>
             ) : (
-              <Button onClick={() => void addToCalendar()} disabled={!chosen.size || (perDay !== '0' && !start)} data-testid="suggest-add">
+              <Button onClick={() => void addToCalendar()} disabled={!chosen.size || (every !== '0' && !start)} data-testid="suggest-add">
                 Añadir {chosen.size} pines al calendario
               </Button>
             )}

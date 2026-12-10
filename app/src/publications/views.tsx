@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, BookOpen, CalendarDays, ChevronLeft, ChevronRight, FolderDown, Link2, Pencil, Plus, LayoutGrid } from 'lucide-react'
+import { ArrowLeft, BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, FolderDown, Link2, Pencil, Plus, LayoutGrid } from 'lucide-react'
 import { bookStoreLink, type LibraryEntry } from '@/lib/model'
-import { comparePins, monthGrid, pinsByDate, todayLocal, type Pin, type PinBoard } from '@/lib/publications'
+import { comparePins, monthGrid, todayLocal, type Pin, type PinBoard } from '@/lib/publications'
+import { boardPosts, postsByDate, type BoardPost } from '@/lib/boardPosts'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { usePublications } from '@/store/publications'
-import { PinImage, PublishedToggle, StatusBadge, exportPinsWithToast, formatPinDate } from './shared'
+import { PinImage, PublishedToggle, StatusBadge, exportPostsWithToast, formatPinDate, postFolder, usePinterestFolders } from './shared'
 import type { PinDialogTarget } from './dialogs'
 
 export interface ViewProps {
@@ -94,9 +95,13 @@ export function BoardsView({ books, onEditPin, onEditBoard, openBoard, setOpenBo
           <Button
             variant="outline"
             disabled={!list.length}
-            onClick={() => void exportPinsWithToast(list, boards, [...books.values()])}
+            onClick={() => {
+              const all = boardPosts(list)
+              const pending = all.filter((p) => !p.published)
+              void exportPostsWithToast(pending.length ? pending : all, boards, [...books.values()])
+            }}
             data-testid="board-export"
-            title="Una carpeta por pin con sus imágenes y un .txt con el texto para publicar"
+            title="Una carpeta por día de publicación con las imágenes de los pines y un único .txt con el texto de todos"
           >
             <FolderDown /> Exportar publicaciones
           </Button>
@@ -145,16 +150,53 @@ export function BoardsView({ books, onEditPin, onEditBoard, openBoard, setOpenBo
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 const WEEKDAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 
-export function CalendarView({ books, onEditPin, month, setMonth }: ViewProps & { month: { y: number; m: number }; setMonth: (v: { y: number; m: number }) => void }) {
-  const { boards, pins, updatePin } = usePublications()
+/** Round check for a whole board publication (all its pins published, or the mark taken back). */
+export function PostPublishedToggle({ post, className }: { post: BoardPost; className?: string }) {
+  const updatePins = usePublications((s) => s.updatePins)
+  const done = post.published
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation()
+        void updatePins(
+          post.pins.map((p) => p.id),
+          (p) => ({ status: done ? (p.date ? 'scheduled' : 'ready') : 'published' })
+        )
+      }}
+      className={cn(
+        'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition',
+        done ? 'border-success bg-success text-white' : post.partial ? 'border-success text-success' : 'border-muted-foreground/40 bg-background text-transparent hover:border-success hover:text-success',
+        className
+      )}
+      title={done ? 'Publicado en Pinterest · pulsa para quitar la marca' : 'Marcar el tablero entero como publicado'}
+      aria-label={done ? 'Quitar la marca de publicado' : 'Marcar como publicado'}
+      aria-pressed={done}
+      data-testid="post-published-toggle"
+    >
+      <Check className="h-3 w-3" strokeWidth={3} />
+    </button>
+  )
+}
+
+export function CalendarView({
+  books,
+  onOpenPost,
+  onRegroup,
+  month,
+  setMonth
+}: Pick<ViewProps, 'books'> & { onOpenPost: (key: string) => void; onRegroup: () => void; month: { y: number; m: number }; setMonth: (v: { y: number; m: number }) => void }) {
+  const { boards, pins, updatePins } = usePublications()
+  const sizes = usePinterestFolders((s) => s.sizes)
   const [over, setOver] = useState<string | null>(null)
   const grid = useMemo(() => monthGrid(month.y, month.m), [month])
-  const byDate = useMemo(() => pinsByDate(pins), [pins])
-  const unscheduled = pins.filter((p) => !p.date).sort(comparePins)
+  const posts = useMemo(() => boardPosts(pins), [pins])
+  const byDate = useMemo(() => postsByDate(posts), [posts])
+  const unscheduled = posts.filter((p) => !p.date)
   const today = todayLocal()
   const boardOf = (id: string) => boards.find((b) => b.id === id)
   const prefix = `${month.y}-${String(month.m).padStart(2, '0')}`
-  const inMonth = pins.filter((p) => p.date?.startsWith(prefix)).length
+  const inMonth = posts.filter((p) => p.date?.startsWith(prefix))
   const shift = (n: number) => {
     const m0 = month.m - 1 + n
     setMonth({ y: month.y + Math.floor(m0 / 12), m: (((m0 % 12) + 12) % 12) + 1 })
@@ -162,40 +204,46 @@ export function CalendarView({ books, onEditPin, month, setMonth }: ViewProps & 
   const drop = async (e: React.DragEvent, date: string | null) => {
     e.preventDefault()
     setOver(null)
-    const id = e.dataTransfer.getData('text/pin-id')
-    const pin = pins.find((p) => p.id === id)
-    if (!pin) return
-    await updatePin(id, { date, status: date ? (pin.status === 'idea' ? 'scheduled' : pin.status) : pin.status === 'scheduled' ? 'ready' : pin.status })
+    const post = posts.find((p) => p.key === e.dataTransfer.getData('text/post-key'))
+    if (!post || post.date === date) return
+    await updatePins(
+      post.pins.map((p) => p.id),
+      (p) => ({ date, status: date ? (p.status === 'idea' ? 'scheduled' : p.status) : p.status === 'scheduled' ? 'ready' : p.status })
+    )
   }
-  const chip = (p: Pin, compact: boolean) => {
-    const b = boardOf(p.boardId)
-    const done = p.status === 'published'
+  const chip = (post: BoardPost) => {
+    const b = boardOf(post.boardId)
+    const done = post.published
+    const exported = sizes[postFolder(post, boards)] !== undefined
     return (
       <div
-        key={p.id}
+        key={post.key}
         draggable
-        onDragStart={(e) => e.dataTransfer.setData('text/pin-id', p.id)}
-        title={`${p.time} · ${p.title}${b ? ` (${b.name})` : ''}${done ? ' · publicado' : ''}`}
-        className={cn(
-          'group/chip relative flex w-full items-center rounded-md border-l-[3px] bg-background text-[11px] shadow-sm hover:bg-accent',
-          done && 'bg-success/10'
-        )}
+        onDragStart={(e) => e.dataTransfer.setData('text/post-key', post.key)}
+        title={`${b?.name ?? 'Sin tablero'} · ${post.pins.length} pines${post.date ? ` · ${post.time}` : ''}${done ? ' · publicado' : ''}`}
+        className={cn('group/chip relative w-full rounded-md border-l-[3px] bg-background text-[11px] shadow-sm hover:bg-accent', done && 'bg-success/10')}
         style={{ borderLeftColor: b?.color }}
-        data-testid="cal-pin"
-        data-status={p.status}
+        data-testid="cal-post"
+        data-board={b?.name}
+        data-status={done ? 'published' : post.partial ? 'partial' : 'pending'}
       >
-        <button onClick={() => onEditPin({ pin: p })} className="flex min-w-0 flex-1 items-center gap-1.5 px-1.5 py-1 text-left">
-          {!compact && (
-            <span className={cn('h-8 w-[22px] shrink-0 overflow-hidden rounded-sm', done && 'opacity-60')}>
-              <PinImage pin={p} book={p.bookId ? books.get(p.bookId) : undefined} board={b} fixedRatio className="h-full" />
+        <button onClick={() => onOpenPost(post.key)} className="block w-full min-w-0 py-1 pl-1.5 pr-5 text-left">
+          <span className={cn('line-clamp-3 break-words font-semibold leading-tight', done && 'text-muted-foreground line-through')}>{b?.name ?? 'Sin tablero'}</span>
+          <span className="mt-1 flex items-center gap-1.5 text-muted-foreground">
+            <span className={cn('flex shrink-0 -space-x-2', done && 'opacity-60')}>
+              {post.pins.slice(0, 3).map((p) => (
+                <span key={p.id} className="h-6 w-4 overflow-hidden rounded-[3px] ring-1 ring-background">
+                  <PinImage pin={p} book={p.bookId ? books.get(p.bookId) : undefined} board={b} fixedRatio className="h-full" />
+                </span>
+              ))}
             </span>
-          )}
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold tabular-nums text-muted-foreground">{p.time}</span>
-            <span className={cn('block truncate', done && 'text-muted-foreground line-through')}>{p.title}</span>
+            <span className="truncate tabular-nums">
+              {post.pins.length} {post.pins.length === 1 ? 'pin' : 'pines'}
+            </span>
+            {exported && <FolderDown className="h-3 w-3 shrink-0" aria-label="Exportada" />}
           </span>
         </button>
-        <PublishedToggle pin={p} className={cn('mr-1', !done && 'opacity-0 group-hover/chip:opacity-100 focus-visible:opacity-100')} />
+        <PostPublishedToggle post={post} className={cn('absolute right-1 top-1', !done && !post.partial && 'opacity-0 group-hover/chip:opacity-100 focus-visible:opacity-100')} />
       </div>
     )
   }
@@ -212,10 +260,14 @@ export function CalendarView({ books, onEditPin, month, setMonth }: ViewProps & 
           <h2 className="ml-2 text-lg font-semibold capitalize" data-testid="cal-month">
             {MONTHS[month.m - 1]} {month.y}
           </h2>
-          <span className="text-sm text-muted-foreground">· {inMonth} pines</span>
+          <span className="text-sm text-muted-foreground">
+            · {inMonth.length} publicaciones · {inMonth.reduce((s, p) => s + p.pins.length, 0)} pines
+          </span>
+          <Button variant="outline" className="ml-auto" onClick={onRegroup} disabled={!pins.some((p) => p.date && p.status !== 'published')} data-testid="cal-regroup">
+            <CalendarDays /> Un tablero por día
+          </Button>
           <Button
             variant="ghost"
-            className="ml-auto"
             onClick={() => {
               const [y, m] = today.split('-').map(Number)
               setMonth({ y, m })
@@ -245,26 +297,19 @@ export function CalendarView({ books, onEditPin, month, setMonth }: ViewProps & 
                   }}
                   onDragLeave={() => setOver((o) => (o === day ? null : o))}
                   onDrop={(e) => void drop(e, day)}
-                  onDoubleClick={() => onEditPin({ pin: null, date: day })}
-                  className={cn('group/day min-h-[118px] border-b border-r p-1.5 [&:nth-child(7n)]:border-r-0', outside && 'bg-muted/30', over === day && 'bg-primary/10')}
+                  className={cn('group/day min-h-[104px] border-b border-r p-1.5 [&:nth-child(7n)]:border-r-0', outside && 'bg-muted/30', over === day && 'bg-primary/10')}
                   data-testid={`cal-day-${day}`}
                 >
-                  <div className="mb-1 flex items-center justify-between">
+                  <div className="mb-1 flex items-center">
                     <span className={cn('flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold', day === today ? 'bg-[#e60023] text-white' : outside ? 'text-muted-foreground/60' : '')}>{Number(day.slice(8))}</span>
-                    <button onClick={() => onEditPin({ pin: null, date: day })} className="rounded p-0.5 text-muted-foreground opacity-0 hover:bg-accent group-hover/day:opacity-100" aria-label={`Nuevo pin el ${day}`}>
-                      <Plus className="h-3.5 w-3.5" />
-                    </button>
                   </div>
-                  <div className="space-y-1">
-                    {list.slice(0, 3).map((p) => chip(p, false))}
-                    {list.length > 3 && <div className="px-1 text-[11px] font-medium text-muted-foreground">+{list.length - 3} más</div>}
-                  </div>
+                  <div className="space-y-1">{list.map((p) => chip(p))}</div>
                 </div>
               )
             })}
           </div>
         </div>
-        <p className="text-xs text-muted-foreground">Arrastra un pin a otro día para moverlo. Doble clic en un día para crear un pin ese día.</p>
+        <p className="text-xs text-muted-foreground">Cada recuadro es un tablero entero: todos sus pines se publican ese día. Pulsa uno para exportarlo, marcarlo como publicado o liberar su carpeta. Arrástralo a otro día para moverlo.</p>
       </div>
       <aside
         className={cn('h-fit space-y-2 rounded-xl border bg-card p-3', over === 'none' && 'ring-2 ring-primary')}
@@ -276,9 +321,9 @@ export function CalendarView({ books, onEditPin, month, setMonth }: ViewProps & 
         onDrop={(e) => void drop(e, null)}
         data-testid="cal-unscheduled"
       >
-        <div className="text-sm font-semibold">Sin programar ({unscheduled.length})</div>
-        <p className="text-xs text-muted-foreground">Arrastra estos pines al calendario. Suelta aquí un pin para quitarle la fecha.</p>
-        <div className="max-h-[640px] space-y-1 overflow-y-auto">{unscheduled.map((p) => chip(p, false))}</div>
+        <div className="text-sm font-semibold">Sin programar ({unscheduled.reduce((s, p) => s + p.pins.length, 0)} pines)</div>
+        <p className="text-xs text-muted-foreground">Arrastra un tablero al calendario. Suelta aquí uno para quitarle la fecha.</p>
+        <div className="max-h-[640px] space-y-1 overflow-y-auto">{unscheduled.map((p) => chip(p))}</div>
       </aside>
     </div>
   )

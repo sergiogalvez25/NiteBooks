@@ -1,5 +1,6 @@
 import { ipcMain, dialog, shell, BrowserWindow, app } from 'electron'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { readdir, stat, statfs } from 'node:fs/promises'
 import { join, relative, resolve, sep } from 'node:path'
 import { Library } from './library'
 import { Resources, type TextResourceKind, type FileResourceKind, type JsonResource } from './resources'
@@ -83,30 +84,67 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
   })
   h('pub:saveText', (dest: string, content: string) => writeFileSync(dest, content, 'utf-8'))
   // One folder per pin under Exportados/Pinterest/<board>/<date - title>: its images and a text file.
+  // Board publications ready to upload by hand: <library>/Pinterest/<date - board>/
+  const pinterestRoot = () => join(library.root, 'Pinterest')
+  const okName = (s: string) => !!s && !/[<>:"/\\|?*\x00-\x1f]/.test(s) && s !== '.' && s !== '..'
   h('pub:exportPosts', (posts: PinPostExport[]) => {
-    const root = join(library.exportsRoot, 'Pinterest')
-    const okName = (s: string) => !!s && !/[<>:"/\\|?*\x00-\x1f]/.test(s) && s !== '.' && s !== '..'
+    const root = pinterestRoot()
     const dirs: string[] = []
     for (const p of posts) {
-      if (!p.path.length || !p.path.every(okName)) throw new Error('Nombre de carpeta no válido')
-      const dir = join(root, ...p.path)
+      if (!okName(p.folder)) throw new Error('Nombre de carpeta no válido')
+      const dir = join(root, p.folder)
       mkdirSync(dir, { recursive: true })
-      // a re-export replaces the previous images of this pin
+      // a re-export replaces the previous images of this publication
       for (const f of readdirSync(dir)) if (/\.(png|jpe?g)$/i.test(f)) rmSync(join(dir, f), { force: true })
       for (const img of p.images) {
         const src = resolve(img.src)
         if (!src.startsWith(resolve(library.exportsRoot) + sep) || !okName(img.name) || !existsSync(src)) continue
         copyFileSync(src, join(dir, img.name))
       }
-      writeFileSync(join(dir, 'Publicación.txt'), '\ufeff' + p.text, 'utf-8')
+      writeFileSync(join(dir, 'Publicaciones.txt'), '\ufeff' + p.text, 'utf-8')
       dirs.push(dir)
     }
     return { root, dirs }
   })
+  h('pub:folders', async () => {
+    const root = pinterestRoot()
+    const names = existsSync(root) ? readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []
+    const folders = await Promise.all(names.map(async (name) => ({ name, bytes: await dirSize(join(root, name)) })))
+    // exports of the previous version (one folder per pin, under Exportados)
+    const legacy = join(library.exportsRoot, 'Pinterest')
+    return { root, folders, legacyBytes: existsSync(legacy) ? await dirSize(legacy) : 0 }
+  })
+  h('pub:removeFolders', (names: string[], legacy = false) => {
+    const root = pinterestRoot()
+    for (const n of names) {
+      if (!okName(n)) throw new Error('Nombre de carpeta no válido')
+      rmSync(join(root, n), { recursive: true, force: true })
+    }
+    if (legacy) rmSync(join(library.exportsRoot, 'Pinterest'), { recursive: true, force: true })
+  })
   h('pub:openFolder', (dir: string) => {
     const d = resolve(dir)
-    if (!d.startsWith(resolve(library.exportsRoot))) throw new Error('Carpeta no válida')
+    if (d !== resolve(library.root) && !d.startsWith(resolve(library.root) + sep)) throw new Error('Carpeta no válida')
+    mkdirSync(d, { recursive: true })
     return shell.openPath(d)
+  })
+  h('library:diskUsage', async () => {
+    const root = library.root
+    const top = existsSync(root) ? readdirSync(root, { withFileTypes: true }) : []
+    const parts = { books: 0, exports: 0, pinterest: 0, trash: 0, other: 0 }
+    const partOf: Record<string, keyof typeof parts> = { books: 'books', Exportados: 'exports', Pinterest: 'pinterest', trash: 'trash' }
+    await Promise.all(
+      top.map(async (d) => {
+        const p = join(root, d.name)
+        const bytes = d.isDirectory() ? await dirSize(p) : await stat(p).then((s) => s.size).catch(() => 0)
+        parts[partOf[d.name] ?? 'other'] += bytes
+      })
+    )
+    const total = Object.values(parts).reduce((a, b) => a + b, 0)
+    const disk = await statfs(root)
+      .then((s) => ({ free: s.bavail * s.bsize, size: s.blocks * s.bsize }))
+      .catch(() => null)
+    return { root, total, parts, disk }
   })
 
   // Lexicon (bundled) and usage ledger
@@ -175,4 +213,18 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
   h('export:run', (bookId: string, opts: ExportOptions) =>
     exportBook(bookId, opts, (msg) => getWin()?.webContents.send('export:progress', msg))
   )
+}
+
+/** Bytes of a folder and everything inside it. */
+async function dirSize(dir: string): Promise<number> {
+  let total = 0
+  const entries = await readdir(dir, { withFileTypes: true }).catch(() => [])
+  await Promise.all(
+    entries.map(async (e) => {
+      const p = join(dir, e.name)
+      if (e.isDirectory()) total += await dirSize(p)
+      else if (e.isFile()) total += await stat(p).then((s) => s.size).catch(() => 0)
+    })
+  )
+  return total
 }

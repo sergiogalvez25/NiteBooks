@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { applyBookMarks, bookStoreLink, createBook } from './model'
-import { parsePinPlan, pinExportText, type Pin, type PinBoard } from './publications'
+import { parsePinPlan, type Pin, type PinBoard } from './publications'
+import { boardPostText, boardPosts } from './boardPosts'
 import { suggestPins, suggestionsToPlan, type SuggestBook } from './pinSuggestions'
 
 const book = (over: Partial<SuggestBook>): SuggestBook => ({
@@ -35,8 +36,9 @@ describe('store links of a book', () => {
 
   it('fill the link of a pin export when the pin has none', () => {
     const pin = { id: 'p', boardId: 'b', title: 'T', description: 'D', hashtags: [], link: '', altText: '', date: null, time: null, status: 'ready', bookId: 'x', image: null } as unknown as Pin
-    expect(pinExportText(pin, undefined, null, [], 'https://etsy.com/l/2')).toContain('https://etsy.com/l/2')
-    expect(pinExportText({ ...pin, link: 'https://otra.com' }, undefined, null, [], 'https://etsy.com/l/2')).not.toContain('etsy.com/l/2')
+    const text = (p: Pin) => boardPostText(boardPosts([p])[0], undefined, () => ({ title: 'X', link: 'https://etsy.com/l/2' }), [null])
+    expect(text(pin)).toContain('https://etsy.com/l/2')
+    expect(text({ ...pin, link: 'https://otra.com' })).not.toContain('etsy.com/l/2')
   })
 })
 
@@ -68,18 +70,22 @@ describe('pin suggestions', () => {
   it('turn the chosen ones into a plan the importer schedules', () => {
     const s = suggestPins([book({}), book({ id: 'b2', title: 'Hora del Sudoku 2', volume: '2' })], { boards: [], pins: [] })
     const chosen = new Set(s.pins.filter((p) => p.angle !== 'mockup').map((p) => p.key))
-    const plan = suggestionsToPlan(s, chosen, { start: '2027-01-03', times: ['10:00', '20:00'] })
+    const plan = suggestionsToPlan(s, chosen, { start: '2027-01-03', everyDays: 1, time: '10:00', busy: new Set(['2027-01-04']) })
     const r = parsePinPlan(plan, { version: 1, boards: [], pins: [] }, [
       { id: 'b1', title: 'Hora del Sudoku 1' },
       { id: 'b2', title: 'Hora del Sudoku 2' }
     ])
     expect(r.ok).toBe(true)
     expect(r.pins).toHaveLength(chosen.size)
-    expect(r.pins.every((p) => p.date && p.date >= '2027-01-03')).toBe(true)
-    expect(new Set(r.pins.map((p) => `${p.date} ${p.time}`)).size).toBe(r.pins.length)
-    // consecutive pins alternate books
-    expect(r.pins[1].bookId).not.toBe(r.pins[2].bookId)
-    const ideas = parsePinPlan(suggestionsToPlan(s, chosen, { start: null, times: [] }), { version: 1, boards: [], pins: [] }, [{ id: 'b1', title: 'Hora del Sudoku 1' }, { id: 'b2', title: 'Hora del Sudoku 2' }])
+    // one day per board, skipping the busy day
+    const days = new Map<string, Set<string>>()
+    for (const p of r.pins) days.set(p.boardId, (days.get(p.boardId) ?? new Set()).add(p.date!))
+    expect([...days.values()].every((d) => d.size === 1)).toBe(true)
+    const all = [...new Set(r.pins.map((p) => p.date))].sort()
+    expect(all.length).toBe(days.size)
+    expect(all[0]).toBe('2027-01-03')
+    expect(all).not.toContain('2027-01-04')
+    const ideas = parsePinPlan(suggestionsToPlan(s, chosen, { start: null, everyDays: 1, time: '10:00' }), { version: 1, boards: [], pins: [] }, [{ id: 'b1', title: 'Hora del Sudoku 1' }, { id: 'b2', title: 'Hora del Sudoku 2' }])
     expect(ideas.pins.every((p) => !p.date && p.status === 'idea')).toBe(true)
   })
 })

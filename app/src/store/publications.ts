@@ -21,6 +21,10 @@ interface Store extends PublicationsState {
   deleteBoard(id: string): Promise<void>
   addPin(p: Partial<Pin> & Pick<Pin, 'boardId' | 'title'>): Promise<Pin>
   updatePin(id: string, patch: Partial<Omit<Pin, 'id' | 'createdAt'>>): Promise<void>
+  /** Same patch on several pins (a whole board publication). */
+  updatePins(ids: string[], patch: Partial<Omit<Pin, 'id' | 'createdAt'>> | ((p: Pin) => Partial<Pin>)): Promise<void>
+  /** Replaces every pin (calendar re-planning). */
+  setPins(pins: Pin[]): Promise<void>
   deletePin(id: string): Promise<void>
   duplicatePin(id: string): Promise<Pin | null>
   importPlan(r: PlanImportResult): Promise<void>
@@ -86,6 +90,14 @@ export const usePublications = create<Store>((set, get) => {
     },
     async updatePin(id, patch) {
       await commit({ ...state(), pins: get().pins.map((p) => (p.id === id ? { ...p, ...patch, updatedAt: stamp() } : p)) })
+    },
+    async updatePins(ids, patch) {
+      const set = new Set(ids)
+      const now = stamp()
+      await commit({ ...state(), pins: get().pins.map((p) => (set.has(p.id) ? { ...p, ...(typeof patch === 'function' ? patch(p) : patch), updatedAt: now } : p)) })
+    },
+    async setPins(pins) {
+      await commit({ ...state(), pins })
     },
     async deletePin(id) {
       await commit({ ...state(), pins: get().pins.filter((p) => p.id !== id) })
