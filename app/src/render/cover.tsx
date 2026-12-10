@@ -76,7 +76,9 @@ function ArtCard({ ctx, rect, page, rotate = 0, radius = 10, round = false }: { 
     // Lay the content out at its real interior size, then scale it into the card (same look as inside).
     const geom = kdpGeometry(book.format, book.pages.length, page.index)
     const area = contentArea(book.format, geom.live, page)
-    const s = Math.min(inner.w / area.w, inner.h / area.h)
+    // A mandala is round: in a round card it fills the circle (the clip hides the empty page around it).
+    const roundArt = round && page.kind === 'coloring' && page.generated?.items?.[0]?.source === 'mandala'
+    const s = roundArt ? (Math.min(rect.w, rect.h) * 0.86) / area.w : Math.min(inner.w / area.w, inner.h / area.h)
     const ox = inner.x + (inner.w - area.w * s) / 2
     const oy = inner.y + (inner.h - area.h * s) / 2
     art = (
@@ -226,6 +228,8 @@ function Front({ ctx }: { ctx: Ctx }) {
           <TitleBlock ctx={ctx} box={{ x: F.x + s, y: F.y + s, w: F.w - 2 * s, h: F.h * 0.26 }} color={inkOn(bg, ['#ffffff', c[3], c[0]])} />
           {Array.from({ length: ring }, (_, i) => {
             const a = (Math.PI * 2 * i) / ring - Math.PI / 2
+            // none straight above (it would touch the subtitle) nor, for symmetry, straight below
+            if (i === 0 || i === ring / 2) return null
             return <OrnamentShape key={i} kind={ctx.book.format.design?.ornament !== 'none' ? ctx.book.format.design.ornament : 'sparkles'} x={cxF + Math.cos(a) * (r + F.w * 0.06)} y={cy + Math.sin(a) * (r + F.w * 0.06)} size={F.w * 0.032} fill={i % 2 ? c[2] : c[1] === bg ? c[3] : c[1]} fill2={c[2]} rotate={(a * 180) / Math.PI} />
           })}
           <ArtCard ctx={ctx} page={hero} rect={{ x: cxF - r, y: cy - r, w: 2 * r, h: 2 * r }} round />

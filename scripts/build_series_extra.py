@@ -222,7 +222,7 @@ def mundo(v: dict) -> dict:
         "seed": 5700 + n,
         "book": {
             "title": title,
-            "subtitle": f"40 mandalas {v['theme']} para colorear · {v['short']}",
+            "subtitle": f"40 mandalas {v['theme']} para colorear",
             "author": AUTHOR, "series": "Mundo Mandala", "volume": str(n),
             "description": desc,
             "keywords": ["mandalas para colorear adultos", f"mandalas {v['theme']}", "libro para colorear antiestrés",
